@@ -43,6 +43,7 @@ coverage/
 internal/
 **/.DS_Store
 .settings
+.vscode/*
 **/.vs
 **/.vscode/*
 !**/.vscode/tasks.json
