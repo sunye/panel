@@ -1,0 +1,30 @@
+<div class="card">
+    <div class="card-header">
+      API
+    </div>
+    <div class="card-body">
+        <form>
+            <div class="mb-3">
+              <label for="exampleInputEmail1" class="form-label">Id User</label>
+              <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label">Token</label>
+              <input type="password" class="form-control" id="exampleInputPassword1">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+          <div *ngIf="loading">
+            <p>Chargement des données...</p>
+          </div>
+          
+          <div *ngIf="error">
+            <p>{{ error }}</p>
+          </div>
+          
+          <div *ngIf="data && !loading">
+            <h1>Données récupérées de l'API :</h1>
+            <pre>{{ data | json }}</pre>
+          </div>
+    </div>
+  </div>
