@@ -64,6 +64,5 @@ package-lock.json
 .eslintcache
 *v8.log
 /lib/
-.angular/cache
 **/.angular/*
-.angular/
+/.angular/cache

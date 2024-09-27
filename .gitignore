@@ -6,4 +6,4 @@
 **/.vs
 **/.vscode/*
 **/.angular/*
-**/.angular/
+**/.angular/cache
