@@ -1,30 +1,36 @@
 import { Component } from '@angular/core';
 import { ApiService } from '../services/api.service';
 import { NgIf, JsonPipe } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { User } from '../User';
 
 @Component({
   selector: 'app-ask-api',
   standalone: true,
-  imports: [NgIf, JsonPipe],
+  imports: [NgIf, JsonPipe, FormsModule, ReactiveFormsModule],
   templateUrl: './ask-api.component.html',
   styleUrl: './ask-api.component.css'
 })
 export class AskApiComponent {
   data: any;
+  result: any = [];
   loading: boolean = false;
+  description: boolean = false;
   error: string | null = null;
+  user: User = new User();
+  projectDescription: string | undefined = "";
+
 
   constructor(private serviceApi: ApiService) { }
 
-  ngOnInit() {
-    this.getProjects();
-  }
-
-  getProjects() {
+  onSubmit() {
     this.loading = true;
-    this.serviceApi.getProjects().subscribe(
+    this.error = null
+
+    this.serviceApi.getUserMembershipProjects(this.user).subscribe(
       (response) => {
       this.data = response;
+      console.log(this.data.length+" data le")
       this.loading = false;
     },
     (error) => {
@@ -33,6 +39,27 @@ export class AskApiComponent {
       this.loading = false;
     }
   );
+  }
+
+  /**
+   * search all project with the similar input description
+   * if no description is given there is still a problem 
+   * because we don't obtain all the user project just the project with description="", 
+   * not the project where the description = null
+   */
+  searchByDescription() {
+    this.loading = true;
+    this.result = [];
+
+    for(let i=0; i< this.data.length; i++){
+      if(this.data[i]["description"] != null && this.data[i]["description"].includes(this.projectDescription?.toUpperCase())){
+          this.result.push(this.data[i]);
+      }
+    }
+
+    this.loading = false;
+    this.description = true;
+    console.log(this.result.length+" resu len")
   }
 
 }

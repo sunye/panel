@@ -3,16 +3,16 @@
       API
     </div>
     <div class="card-body">
-        <form>
+        <form class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
             <div class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Id User</label>
-              <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+              <input type="email" class="form-control" id="exampleInputEmail1" name="id" [(ngModel)]="user.id" required>
             </div>
             <div class="mb-3">
               <label for="exampleInputPassword1" class="form-label">Token</label>
-              <input type="password" class="form-control" id="exampleInputPassword1">
+              <input type="password" class="form-control" id="exampleInputPassword1" name="token" [(ngModel)]="user.token" required>
             </div>
-            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!userForm.valid">Submit</button>
           </form>
           <div *ngIf="loading">
             <p>Chargement des données...</p>
@@ -23,8 +23,16 @@
           </div>
           
           <div *ngIf="data && !loading">
+            <form class="login-form" (ngSubmit)="searchByDescription()" #descriFrom="ngForm">
+                <label for="exampleInputDesription" class="form-label">Description</label>
+                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescritpion" [(ngModel)]="projectDescription" required>  
+              <button type="submit" class="btn btn-primary">Search by description</button>
+            </form>
+          </div>
+
+          <div *ngIf="result && description">
             <h1>Données récupérées de l'API :</h1>
-            <pre>{{ data | json }}</pre>
+            <pre>{{ result | json }}</pre>
           </div>
     </div>
   </div>

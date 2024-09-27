@@ -1,0 +1,15 @@
+# CapStone_Tab_Git
+
+## Lancement du serveur Angular
+Si jamais vous n'avez pas encore téléchargées les dépendances
+
+[source, sh]
+----
+./init_npm.sh
+----
+
+puis 
+[source, sh]
+----
+ng serve
+----

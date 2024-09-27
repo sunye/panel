@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "fornt_app": {
+    "front_app": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/fornt_app",
+            "outputPath": "dist/front_app",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -61,10 +61,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "fornt_app:build:production"
+              "buildTarget": "front_app:build:production"
             },
             "development": {
-              "buildTarget": "fornt_app:build:development"
+              "buildTarget": "front_app:build:development"
             }
           },
           "defaultConfiguration": "development"
