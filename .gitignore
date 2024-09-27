@@ -5,6 +5,5 @@
 /.idea/
 **/.vs
 **/.vscode/*
-**/angular/*
-**/angular/cache
+**/angular/
 .angular/
