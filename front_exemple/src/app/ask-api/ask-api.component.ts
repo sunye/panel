@@ -75,7 +75,7 @@ export class AskApiComponent {
       this.serviceApi.baseUrl = 'https://gitlab.univ-nantes.fr/api/v4';
     }else{
       this.buttonText = 'GitHub';
-      this.serviceApi.baseUrl = 'https://gitlab.univ-nantes.fr/api/v4';
+      this.serviceApi.baseUrl = 'https://api.github.com';
     }
   }
 }
