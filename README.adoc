@@ -13,3 +13,12 @@ puis
 ----
 ng serve
 ----
+
+== Script Docker
+Se placer dans le répertoire /front_exemple pour lancer la commande
+
+[source, docker]
+----
+docker build -t front_exemple:v1 .
+docker run -p 4201:4200 front_exemple:v1
+----
