@@ -1,0 +1,9 @@
+FROM docker.io/node:18-alpine3.19
+
+WORKDIR /front_exemple
+
+COPY . /front_exemple
+
+RUN ./init_npm.sh
+
+CMD ["ng", "serve", "--host", "0.0.0.0"]

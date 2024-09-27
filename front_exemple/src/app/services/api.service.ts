@@ -13,7 +13,11 @@ export class ApiService {
   constructor(private _http: HttpClient) { }
 
   getUserMembershipProjects(user : User): Observable<any> {
-    return this._http.get<any>(this.baseUrl+'/users/'+user.id+'/projects?membership=true&private_token='+user.token);
+    return this._http.get<any>(this.baseUrl+'/users/'+user.id+'/projects?membership=true', {
+      headers: {
+        'PRIVATE-TOKEN' : ''+user.token
+      }
+    });
   }
 
 }
