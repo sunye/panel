@@ -7,4 +7,4 @@
 **/.vscode/*
 **/angular/
 .angular/
-front_exemple/.angular/*
+front_exemple/.angular/cache/*
