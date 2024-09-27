@@ -1,0 +1,6 @@
+#gitbutton:hover {
+    background-color: #45a049;
+}
+#gitbutton {
+    background-color: #4caf50; color: #fff; padding: 10px 15px; border: none; border-radius: 4px;
+}

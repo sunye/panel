@@ -1,25 +1,27 @@
 import { Component } from '@angular/core';
 import { ApiService } from '../services/api.service';
-import { NgIf, JsonPipe } from '@angular/common';
+import { NgIf, JsonPipe, NgClass } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { User } from '../User';
 
 @Component({
   selector: 'app-ask-api',
   standalone: true,
-  imports: [NgIf, JsonPipe, FormsModule, ReactiveFormsModule],
+  imports: [NgIf, JsonPipe, FormsModule, ReactiveFormsModule, NgClass],
   templateUrl: './ask-api.component.html',
   styleUrl: './ask-api.component.css'
 })
 export class AskApiComponent {
-  data: any;
-  result: any = [];
   loading: boolean = false;
   description: boolean = false;
+  isGitlab: boolean = true;
+  buttonText: string = 'GitLab'
   error: string | null = null;
+
   user: User = new User();
   projectDescription: string | undefined = "";
-
+  data: any;
+  result: any = [];
 
   constructor(private serviceApi: ApiService) { }
 
@@ -30,7 +32,7 @@ export class AskApiComponent {
     this.serviceApi.getUserMembershipProjects(this.user).subscribe(
       (response) => {
       this.data = response;
-      console.log(this.data.length+" data le")
+      console.log(this.data.length+" data length")
       this.loading = false;
     },
     (error) => {
@@ -59,7 +61,21 @@ export class AskApiComponent {
 
     this.loading = false;
     this.description = true;
-    console.log(this.result.length+" resu len")
+    console.log(this.result.length+" resu length")
   }
 
+  /**
+   * Change the ApiService baseURL with the button in html
+   * TODO : Change second base url API and test it with a account and token for github
+   */
+  changeAPI(){
+    this.isGitlab = !this.isGitlab
+    if(this.isGitlab){
+      this.buttonText = 'GitLab';
+      this.serviceApi.baseUrl = 'https://gitlab.univ-nantes.fr/api/v4';
+    }else{
+      this.buttonText = 'GitHub';
+      this.serviceApi.baseUrl = 'https://api.github.com';
+    }
+  }
 }
