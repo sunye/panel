@@ -1,16 +1,19 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { User } from '../User';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
 
+  baseUrl = 'https://gitlab.univ-nantes.fr/api/v4'
+
   constructor(private _http: HttpClient) { }
 
-  getProjects(): Observable<any> {
-    return this._http.get<any>('https://gitlab.univ-nantes.fr/api/v4/users/12373/projects?private_token=glpat-wjQ32kzDm6sy3Gzyt2Y4');
+  getUserMembershipProjects(user : User): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/users/'+user.id+'/projects?membership=true&private_token='+user.token);
   }
 
 }
