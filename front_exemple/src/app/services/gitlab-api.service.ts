@@ -6,7 +6,7 @@ import { User } from '../User';
 @Injectable({
   providedIn: 'root'
 })
-export class ApiService {
+export class GitlabApiService {
 
   baseUrl = 'https://gitlab.univ-nantes.fr/api/v4'
 
