@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ApiService } from './api.service';
+import { GitlabApiService } from './gitlab-api.service';
 
-describe('ApiService', () => {
-  let service: ApiService;
+describe('GitlabApiService', () => {
+  let service: GitlabApiService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ApiService);
+    service = TestBed.inject(GitlabApiService);
   });
 
   it('should be created', () => {

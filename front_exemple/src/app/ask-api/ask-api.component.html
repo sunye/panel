@@ -5,7 +5,7 @@
     <div class="card-body">
       <button id="gitbutton" [ngClass]="{'bi bi-gitlab': isGitlab, 'bi bi-github': !isGitlab}" (click)="changeAPI()"> {{buttonText}} </button>
         <form class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
-            <div class="mb-3">
+            <div *ngIf="isGitlab" class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Id User</label>
               <input type="email" class="form-control" id="exampleInputEmail1" name="id" [(ngModel)]="user.id" required>
             </div>
@@ -26,7 +26,7 @@
           <div *ngIf="data && !loading">
             <form class="login-form" (ngSubmit)="searchByDescription()" #descriFrom="ngForm">
                 <label for="exampleInputDesription" class="form-label">Description</label>
-                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescritpion" [(ngModel)]="projectDescription" required>  
+                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescription" [(ngModel)]="projectDescription" required>  
               <button type="submit" class="btn btn-primary">Search by description</button>
             </form>
           </div>
