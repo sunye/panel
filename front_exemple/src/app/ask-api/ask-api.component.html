@@ -5,7 +5,7 @@
     <div class="card-body">
       <button id="gitbutton" [ngClass]="{'bi bi-gitlab': isGitlab, 'bi bi-github': !isGitlab}" (click)="changeAPI()"> {{buttonText}} </button>
         <form class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
-            <div class="mb-3">
+            <div *ngIf="isGitlab" class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Id User</label>
               <input type="email" class="form-control" id="exampleInputEmail1" name="id" [(ngModel)]="user.id" required>
             </div>
