@@ -63,7 +63,7 @@ export class AskApiComponent {
     this.result = [];
     
     for(let i=0; i< this.data.length; i++){
-      if(this.data[i]["description"] != null && this.data[i]["description"].includes(this.projectDescription?.toUpperCase())){
+      if(this.data[i]["description"] != null && this.data[i]["description"].includes(this.projectDescription)){
           this.result.push(this.data[i]);
       }
     }
