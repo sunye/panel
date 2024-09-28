@@ -26,7 +26,7 @@
           <div *ngIf="data && !loading">
             <form class="login-form" (ngSubmit)="searchByDescription()" #descriFrom="ngForm">
                 <label for="exampleInputDesription" class="form-label">Description</label>
-                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescritpion" [(ngModel)]="projectDescription" required>  
+                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescription" [(ngModel)]="projectDescription" required>  
               <button type="submit" class="btn btn-primary">Search by description</button>
             </form>
           </div>
