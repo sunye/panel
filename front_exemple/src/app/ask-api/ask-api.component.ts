@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { GitlabApiService } from '../services/gitlab-api.service';
-import { NgIf, JsonPipe, NgClass } from '@angular/common';
+import { NgIf, JsonPipe, NgClass, NgFor } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { User } from '../User';
 import { GithubApiService } from '../services/github-api.service';
@@ -8,7 +8,7 @@ import { GithubApiService } from '../services/github-api.service';
 @Component({
   selector: 'app-ask-api',
   standalone: true,
-  imports: [NgIf, JsonPipe, FormsModule, ReactiveFormsModule, NgClass],
+  imports: [NgIf, NgFor, JsonPipe, FormsModule, ReactiveFormsModule, NgClass],
   templateUrl: './ask-api.component.html',
   styleUrl: './ask-api.component.css'
 })
