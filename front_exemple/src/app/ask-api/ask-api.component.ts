@@ -53,20 +53,21 @@ export class AskApiComponent {
   }
 
   /**
-   * search all project with the similar input description
-   * if no description is given there is still a problem 
-   * because we don't obtain all the user project just the project with description="", 
-   * not the project where the description = null
+   * Search all project with the similar input description
    */
   searchByDescription() {
     this.loading = true;
     this.result = [];
     
-    for(let i=0; i< this.data.length; i++){
-      if(this.data[i]["description"] != null && this.data[i]["description"].includes(this.projectDescription)){
+    for(let i=0; i< this.data.length; i++){      
+      if(this.data[i]["description"] != null && this.data[i]["description"].toUpperCase().includes(this.projectDescription?.toUpperCase())){
           this.result.push(this.data[i]);
       }
-    }
+      if(this.data[i]["description"] == null && this.projectDescription == "") {
+        this.result.push(this.data[i]);
+      }
+
+    } 
 
     this.loading = false;
     this.description = true;
