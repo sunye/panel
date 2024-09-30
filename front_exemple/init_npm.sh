@@ -1,4 +1,5 @@
 npm init --yes
+npm install typescript --save-dev
 npm install express
 npm install ejs
 npm install ip
