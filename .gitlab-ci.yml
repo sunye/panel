@@ -12,10 +12,14 @@ services:
 
 build image:
   stage: build
+  before_script:
+    - docker info
+    - unset DOCKER_HOST
+    - docker info
   script:
     - cd front_exemple
-    - echo $CI_REGISTRY
-    - echo $CI_REGISTRY_IMAGE
+    - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
+    - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker pull $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest || true
     - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION .
