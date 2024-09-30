@@ -1,4 +1,4 @@
-image: docker:27.3.1 --privileged=true
+image: docker:27.3.1
 
 variables:
   IMAGE_VERSION: 'v1.1'
@@ -7,8 +7,8 @@ variables:
 stages:
   - build
 
-services:
-  - docker:27.3.1-dind --privileged=true
+# services:
+#   - docker:27.3.1-dind --privileged=true
 
 build image:
   stage: build
