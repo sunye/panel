@@ -8,9 +8,7 @@ stages:
   - build
 
 services:
-  docker:
-    image: docker:27.3.1-dind
-    privileged: true
+  - docker:27.3.1-dind
 
 build image:
   stage: build
@@ -18,7 +16,7 @@ build image:
     - cd front_exemple
     - echo $CI_REGISTRY
     - echo $CI_REGISTRY_IMAGE
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    - echo "CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - cat dockerfile
     - docker pull $CI_REGISTRY_IMAGE:latest ||true
     # - docker build --cache-from $CI_REGISTRY_IMAGE:latest -t $CI_REGISTRY_IMAGE:latest .
