@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
-import { ApiService } from '../services/api.service';
-import { NgIf, JsonPipe, NgClass } from '@angular/common';
+import { GitlabApiService } from '../services/gitlab-api.service';
+import { NgIf, JsonPipe, NgClass, NgFor } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { User } from '../User';
+import { GithubApiService } from '../services/github-api.service';
 
 @Component({
   selector: 'app-ask-api',
   standalone: true,
-  imports: [NgIf, JsonPipe, FormsModule, ReactiveFormsModule, NgClass],
+  imports: [NgIf, NgFor, JsonPipe, FormsModule, ReactiveFormsModule, NgClass],
   templateUrl: './ask-api.component.html',
   styleUrl: './ask-api.component.css'
 })
@@ -23,13 +24,21 @@ export class AskApiComponent {
   data: any;
   result: any = [];
 
-  constructor(private serviceApi: ApiService) { }
+  constructor(private serviceApi: GitlabApiService, private githubApiService : GithubApiService) { }
 
   onSubmit() {
     this.loading = true;
-    this.error = null
+    this.error = null;
 
-    this.serviceApi.getUserMembershipProjects(this.user).subscribe(
+    let observable = null;
+    if (this.isGitlab) {
+      observable = this.serviceApi.getUserMembershipProjects(this.user);
+    } else {
+      observable = this.githubApiService.getUserMembershipProjects(this.user);
+    }
+    
+
+    observable.subscribe(
       (response) => {
       this.data = response;
       console.log(this.data.length+" data length")
@@ -52,9 +61,9 @@ export class AskApiComponent {
   searchByDescription() {
     this.loading = true;
     this.result = [];
-
+    
     for(let i=0; i< this.data.length; i++){
-      if(this.data[i]["description"] != null && this.data[i]["description"].includes(this.projectDescription?.toUpperCase())){
+      if(this.data[i]["description"] != null && this.data[i]["description"].includes(this.projectDescription)){
           this.result.push(this.data[i]);
       }
     }
@@ -63,19 +72,13 @@ export class AskApiComponent {
     this.description = true;
     console.log(this.result.length+" resu length")
   }
-
-  /**
-   * Change the ApiService baseURL with the button in html
-   * TODO : Change second base url API and test it with a account and token for github
-   */
+  
   changeAPI(){
     this.isGitlab = !this.isGitlab
     if(this.isGitlab){
       this.buttonText = 'GitLab';
-      this.serviceApi.baseUrl = 'https://gitlab.univ-nantes.fr/api/v4';
     }else{
       this.buttonText = 'GitHub';
-      this.serviceApi.baseUrl = 'https://gitlab.univ-nantes.fr/api/v4';
     }
   }
 }
