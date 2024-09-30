@@ -1,4 +1,4 @@
-image: docker:27.3.1
+image: docker:27.3.1-dind
 
 variables:
   IMAGE_VERSION: 'v1.1'
@@ -15,8 +15,8 @@ build image:
   before_script:
   script:
     - cd front_exemple
-    - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
-    - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
+    # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
+    # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker pull $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest || true
     - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION .
