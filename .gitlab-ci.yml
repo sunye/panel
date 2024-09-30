@@ -13,7 +13,6 @@ services:
 build image:
   stage: build
   before_script:
-    - unset DOCKER_HOST
   script:
     - cd front_exemple
     - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
