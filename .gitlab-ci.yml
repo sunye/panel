@@ -19,7 +19,7 @@ build image:
   #   DOCKER_TLS_CERTDIR: ""
   #   DOCKER_DRIVER: overlay2
   before_script:
-    - docker ps -a
+    # - docker ps -a
     - unset $DOCKER_HOST
     - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   script:
