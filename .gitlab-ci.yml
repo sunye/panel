@@ -1,4 +1,4 @@
-image: docker:27.3.1-dind
+#image: docker:27.3.1-dind
 
 variables:
   IMAGE_VERSION: 'v1.1'
@@ -12,6 +12,9 @@ stages:
 
 build image:
   stage: build
+  image: docker:latest
+  services:
+    - docker:27.3.1-dind
   before_script:
   script:
     - cd front_exemple
