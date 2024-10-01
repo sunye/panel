@@ -1,4 +1,4 @@
-image: docker:22.06-rc-git
+image: docker:stable
 
 variables:
   IMAGE_VERSION: 'v1.1'
@@ -8,11 +8,11 @@ stages:
   - build
 
 services:
-  - docker:22.06-rc-dind
+  - docker:dind
 
 build image:
-  tags:
-   - docker
+  # tags:
+  #  - docker
   stage: build
   # variables:
   #   DOCKER_HOST: "tcp://docker:2375"
@@ -20,7 +20,7 @@ build image:
   #   DOCKER_DRIVER: overlay2
   before_script:
     # - docker ps -a
-    - unset $DOCKER_HOST
+    # - unset $DOCKER_HOST
     - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   script:
     - cd front_exemple
