@@ -11,6 +11,8 @@ services:
   - docker:22.06-rc-dind
 
 build image:
+  tag:
+   - docker
   stage: build
   # variables:
   #   DOCKER_HOST: "tcp://docker:2375"
