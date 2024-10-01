@@ -12,7 +12,7 @@ stages:
 
 build image:
   stage: build
-  image: docker:stable
+  image: docker:27.3.1
   services:
     - docker:27.3.1-dind
   # variables:
