@@ -1,5 +1,4 @@
-image: docker:stable
-
+image: docker:27.3.1
 variables:
   IMAGE_VERSION: 'v1.1'
   IMAGE_NAME: 'front_exemple'
