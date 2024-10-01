@@ -12,8 +12,6 @@ stages:
 
 build image:
   stage: build
-  # tags:
-  #   - docker
   image: docker:27.3.1
   services:
     - docker:27.3.1-dind
@@ -21,13 +19,13 @@ build image:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
     DOCKER_DRIVER: overlay2
-  # before_script:
-  #   - docker info
+  before_script:
+    - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   script:
     - cd front_exemple
     # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
     # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
-    - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    # - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker pull $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest || true
-    - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION .
-    - docker push --privileged $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
+    - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION -t $CI_REGISTRY_IMAGE:$CI_PIPELINE_IID --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${http_proxy} .
+    - docker push $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
