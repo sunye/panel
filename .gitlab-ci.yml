@@ -26,6 +26,6 @@ build image:
     # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
     # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
     # - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - docker pull $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest || true
+    - docker pull $CI_REGISTRY_IMAGE || true
     - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION -t $CI_REGISTRY_IMAGE:$CI_PIPELINE_IID --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${http_proxy} .
     - docker push $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
