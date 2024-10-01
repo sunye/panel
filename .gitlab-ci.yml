@@ -14,11 +14,13 @@ build image:
   tag:
    - docker
   stage: build
-  # variables:
-  #   DOCKER_HOST: "tcp://docker:2375"
-  #   DOCKER_TLS_CERTDIR: ""
-  #   DOCKER_DRIVER: overlay2
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_DRIVER: overlay2
   before_script:
+    - docker ps -a
+    - unset $DOCKER_HOST
     - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   script:
     - cd front_exemple
