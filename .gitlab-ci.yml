@@ -11,7 +11,7 @@ services:
   - docker:22.06-rc-dind
 
 build image:
-  tag:
+  tags:
    - docker
   stage: build
   # variables:
