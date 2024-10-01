@@ -15,10 +15,10 @@ build image:
   image: docker:stable
   services:
     - docker:dind
-  variables:
-    DOCKER_HOST: "tcp://docker:2375"
-    DOCKER_TLS_CERTDIR: ""
-    DOCKER_DRIVER: overlay2
+  # variables:
+  #   DOCKER_HOST: "tcp://docker:2375"
+  #   DOCKER_TLS_CERTDIR: ""
+  #   DOCKER_DRIVER: overlay2
   before_script:
     - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   script:
