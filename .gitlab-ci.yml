@@ -1,4 +1,4 @@
-image: docker:27.3.1
+image: docker:22.06-rc-git
 
 variables:
   IMAGE_VERSION: 'v1.1'
@@ -8,7 +8,7 @@ stages:
   - build
 
 services:
-  - docker:dind
+  - docker:22.06-rc-dind
 
 build image:
   stage: build
