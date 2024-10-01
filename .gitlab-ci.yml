@@ -22,5 +22,5 @@ build image:
     # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker pull $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest || true
-    - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION .
-    - docker push $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
+    - docker build --cache-from $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest --privileged -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION .
+    - docker push --privileged $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
