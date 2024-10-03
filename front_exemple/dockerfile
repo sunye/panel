@@ -4,6 +4,7 @@ WORKDIR /front_exemple
 
 COPY . /front_exemple
 
-RUN chmod +x ./init_npm.sh
+RUN npm install
+RUN npm install -g @angular/cli
 
 CMD ["ng", "serve", "--host", "0.0.0.0"]

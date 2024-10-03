@@ -27,7 +27,6 @@ test:
   before_script: []
   script:
     - cd front_exemple
-    - npm list -g @angular/cli
     - node -v
     - npm -v
     - ng --version
