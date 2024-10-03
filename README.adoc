@@ -15,10 +15,8 @@ ng serve
 ----
 
 == Script Docker
-Se placer dans le répertoire /front_exemple pour lancer la commande
 
 [source, docker]
 ----
-docker build -t front_exemple:v1 .
-docker run -p 4201:4200 docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/front_exemple:v1
+docker run -d -p 4202:4200 docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/front_exemple:latest
 ----

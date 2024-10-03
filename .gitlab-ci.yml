@@ -1,5 +1,5 @@
 variables:
-  IMAGE_VERSION: 'v1.1'
+  IMAGE_VERSION: 'v1.2'
   IMAGE_NAME: 'front_exemple'
 
 stages:
@@ -20,6 +20,8 @@ build:
         --dockerfile "${CI_PROJECT_DIR}/front_exemple/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest"
+  only:
+    - main
 
 test:
   stage: test_Image
@@ -30,3 +32,5 @@ test:
     - node -v
     - npm -v
     - ng --version
+  only:
+    - main
