@@ -4,6 +4,9 @@ import { NgIf, JsonPipe, NgClass, NgFor } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { User } from '../User';
 import { GithubApiService } from '../services/github-api.service';
+import { response } from 'express';
+import { switchMap } from 'rxjs/operators';
+
 
 @Component({
   selector: 'app-ask-api',
@@ -32,7 +35,14 @@ export class AskApiComponent {
 
     let observable = null;
     if (this.isGitlab) {
-      observable = this.serviceApi.getUserMembershipProjects(this.user);
+      // First we get the user id
+      observable = this.serviceApi.getUserIdByUsername(this.user).pipe(
+        switchMap((response) => {
+          this.user.id = response[0]["id"];
+          // Then we get the projects
+          return this.serviceApi.getUserMembershipProjects(this.user);
+        })
+      );
     } else {
       observable = this.githubApiService.getUserMembershipProjects(this.user);
     }

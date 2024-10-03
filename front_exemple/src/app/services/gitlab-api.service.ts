@@ -20,4 +20,9 @@ export class GitlabApiService {
     });
   }
 
+  getUserIdByUsername(user : User): Observable<any> {
+    console.log(this.baseUrl+'/users?username='+user.username)
+    return this._http.get<any>(this.baseUrl+'/users?username='+user.username)
+  }
+
 }
