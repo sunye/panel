@@ -1,33 +1,17 @@
-image: docker:27.3.1
-variables:
-  IMAGE_VERSION: 'v1.1'
-  IMAGE_NAME: 'front_exemple'
-
 stages:
   - build
-
-services:
-  - docker:dind
-
-build image:
-  # tags:
-  #  - docker
+build:
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    entrypoint: [""]
   stage: build
-  # variables:
-  #   DOCKER_HOST: "tcp://docker:2375"
-  #   DOCKER_TLS_CERTDIR: ""
-  #   DOCKER_DRIVER: overlay2
-  before_script:
-    # - docker ps -a
-    # - unset $DOCKER_HOST
-    - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   script:
-    - cd front_exemple
-    # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
-    # - echo $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
-    # - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - docker pull $CI_REGISTRY_IMAGE || true
-    - docker build --cache-from $CI_REGISTRY_IMAGE -t $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION -t $CI_REGISTRY_IMAGE:$CI_PIPELINE_IID --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${http_proxy} .
-    - docker push $CI_REGISTRY_IMAGE/$IMAGE_NAME:$IMAGE_VERSION
-
-    
+    - /kaniko/executor
+        --context "${CI_PROJECT_DIR}"
+        --build-arg http_proxy=$http_proxy
+        --build-arg https_proxy=$https_proxy
+        --build-arg no_proxy=$no_proxy
+        --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+        --destination "${CI_REGISTRY_IMAGE}:${CI_PIPELINE_IID}"
+        --destination "${CI_REGISTRY_IMAGE}:latest"
+        
