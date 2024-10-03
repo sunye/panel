@@ -12,6 +12,7 @@ build:
     entrypoint: [""]
   stage: build
   script:
+    - cd front_exemple
     - /kaniko/executor
         --context "${CI_PROJECT_DIR}"
         --build-arg http_proxy=$http_proxy
