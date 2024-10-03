@@ -4,6 +4,6 @@ WORKDIR /front_exemple
 
 COPY . /front_exemple
 
-RUN ./init_npm.sh
+RUN npm install
 
 CMD ["ng", "serve", "--host", "0.0.0.0"]
