@@ -28,3 +28,4 @@ test:
   script:
     - node -v
     - npm -v
+    - ng --version
