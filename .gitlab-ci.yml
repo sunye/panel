@@ -1,19 +1,30 @@
+variables:
+  IMAGE_VERSION: 'v1.1'
+  IMAGE_NAME: 'front_exemple'
+
 stages:
   - build
+  - test_Image
+
 build:
   image:
     name: gcr.io/kaniko-project/executor:v1.9.0-debug
     entrypoint: [""]
   stage: build
   script:
-    - cd front_exemple
-    - echo $CI_PROJECT_DIR
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/front_exemple"
+        --context "${CI_PROJECT_DIR}"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
         --dockerfile "${CI_PROJECT_DIR}/front_exemple/dockerfile"
-        --destination "${CI_REGISTRY_IMAGE}:${CI_PIPELINE_IID}"
-        --destination "${CI_REGISTRY_IMAGE}:latest"
-        
+        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${IMAGE_VERSION}"
+        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest"
+
+test:
+  stage: test_Image
+  image: $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
+  before_script: []
+  script:
+    - node -v
+    - npm -v
