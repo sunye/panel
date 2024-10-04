@@ -11,7 +11,6 @@ import { NgIf } from '@angular/common';
 })
 export class ProjectComponent {
   selectedFile: any;
-  fileName = '';
   uploadProgress = 0;
   uploading = false;
 
@@ -20,11 +19,12 @@ export class ProjectComponent {
   onFilechange(event: any) {
     console.log(event.target.files[0])
     this.selectedFile = event.target.files[0]
+    this.uploadProgress = 0;
+    this.uploading = false; 
   }
 
   onUpload() {
       if (this.selectedFile) {
-          this.fileName = this.selectedFile.name;
           this.uploading = true
 
           const formData = new FormData();
@@ -43,8 +43,10 @@ export class ProjectComponent {
                 }
               } else if (event.type === HttpEventType.Response) {
                 console.log('Fichier téléchargé avec succès:', event.body);
-                this.uploading = false;
-                this.uploadProgress = 0;
+                setTimeout(() => {
+                  this.uploading = false;
+                  this.uploadProgress = 0;
+                }, 2000); 
               }
             },
             error: (error) => {
