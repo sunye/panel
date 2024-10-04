@@ -1,0 +1,20 @@
+<div class="card">
+    <div class="card-header">Création d'un projet</div>
+    <div class="card-body">
+        <div class="row mt-2">
+            <div class="col-md-4">
+              <div class="mb-3">
+                <label for="formFile" class="form-label">Renseignez la liste de vos étudiants pour ce projet</label>
+                <input (change)="this.onFilechange($event)" class="form-control" type="file" id="formFile">
+                <button (click)="this.onUpload()" [disabled]="!selectedFile" type="button" class="btn btn-primary mt-3">Upload</button>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="uploading" class="progress mt-3">
+            <div class="progress-bar" role="progressbar" [style.width.%]="uploadProgress" [attr.aria-valuenow]="uploadProgress" aria-valuemin="0" aria-valuemax="100">
+              {{uploadProgress}}%
+            </div>
+          </div>
+    </div>
+    
+</div>
