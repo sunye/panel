@@ -16,4 +16,20 @@
             </div>
           </div>
     </div>
+    
+    
+    <div *ngIf="uploadProgress == 100" class="mt-3">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th *ngFor="let header of (students[0] | keyvalue)">{{ header.key }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of students">
+              <td *ngFor="let header of (student | keyvalue)">{{ student[''+header.key] }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 </div>

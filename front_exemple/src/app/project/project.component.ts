@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http'; // Importation de HttpClient et des types d'événements
-import { NgIf } from '@angular/common';
+import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-project',
   standalone: true,
-  imports: [NgIf],
+  imports: [NgIf, NgFor, CommonModule],
   templateUrl: './project.component.html',
   styleUrl: './project.component.css'
 })
@@ -13,6 +13,7 @@ export class ProjectComponent {
   selectedFile: any;
   uploadProgress = 0;
   uploading = false;
+  students: any[] = [];
 
   constructor(private http: HttpClient) {}
 
@@ -43,10 +44,6 @@ export class ProjectComponent {
                 }
               } else if (event.type === HttpEventType.Response) {
                 console.log('Fichier téléchargé avec succès:', event.body);
-                setTimeout(() => {
-                  this.uploading = false;
-                  this.uploadProgress = 0;
-                }, 2000); 
               }
             },
             error: (error) => {
@@ -54,6 +51,31 @@ export class ProjectComponent {
               this.uploading = false;
             }
           });
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const csv = reader.result as string;
+            this.parseCSV(csv);
+          };
+          reader.readAsText(this.selectedFile);
+          console.log(this.students)
+
       }
+  }
+
+  parseCSV(csv: string): void {
+    const lines = csv.split('\n');
+    const header = lines[0].split(';'); // We assume that the first line contains the headers
+
+    lines.forEach(line => {
+      const values = line.split(';');
+      const jsonObject : any = {}
+
+      header.forEach((key, index) => {
+        jsonObject[key] = values[index]; // We associate each value with its corresponding header
+      });
+
+      this.students.push(jsonObject)
+    });
   }
 }
