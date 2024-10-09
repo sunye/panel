@@ -3,8 +3,17 @@ variables:
   IMAGE_NAME: 'front_exemple'
 
 stages:
+  - lint
   - build
   - test_Image
+
+lint:
+  stage: lint
+  image: docker.io/node:18-alpine3.19
+  script:
+    - cd front_exemple
+    - npm install
+    - npx eslint src/app/**/*.ts src/app/*.ts
 
 build:
   image:
