@@ -6,6 +6,7 @@ import { User } from '../User';
 import { GithubApiService } from '../services/github-api.service';
 import { response } from 'express';
 import { switchMap } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -27,7 +28,13 @@ export class AskApiComponent {
   data: any;
   result: any = [];
 
-  constructor(private serviceApi: GitlabApiService, private githubApiService : GithubApiService) { }
+  constructor(private serviceApi: GitlabApiService, private githubApiService : GithubApiService, private router: Router) { }
+
+  ngOnInit() {
+    if (localStorage.getItem('username')===null) {
+      this.router.navigate(['/login']);
+    }
+  }
 
   onSubmit() {
     this.loading = true;
