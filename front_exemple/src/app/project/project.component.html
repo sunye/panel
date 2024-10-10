@@ -15,21 +15,53 @@
               {{uploadProgress}}%
             </div>
           </div>
-    </div>
-    
-    
-    <div *ngIf="uploadProgress == 100" class="mt-3">
-        <table class="table table-striped">
-          <thead>
-            <tr>
-              <th *ngFor="let header of (students[0] | keyvalue)">{{ header.key }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let student of students">
-              <td *ngFor="let header of (student | keyvalue)">{{ student[''+header.key] }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+
+          <form *ngIf="uploadProgress == 100" class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
+            <div class="mb-3">
+              <label for="exampleInputEmail1" class="form-label">Identifiant du projet</label>
+              <input type="email" class="form-control" id="exampleInputEmail1" name="projectId" [(ngModel)]="projectId" required>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label">Token</label>
+              <input type="password" class="form-control" id="exampleInputPassword1" name="token" [(ngModel)]="this.token" required>
+            </div>
+            <button type="submit" class="btn btn-primary" [disabled]="!userForm.valid">Submit</button>
+          </form>
+          <div *ngIf="loading">
+            <p>Chargement des données...</p>
+          </div>
+          <div *ngIf="uploadProgress == 100 && showStudentList" class="mt-3 table-container">
+            <div class="table-section">
+              <table class="table table-striped">
+                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants qui ont créé une bifurcation de votre projet</caption>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let student of studentsFound">
+                    {{student}}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-section">
+              <table class="table table-striped">
+                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations n'ont pas été trouvées</caption>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let student of studentsNotFound">
+                    {{student}}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+    </div>    
 </div>
