@@ -20,3 +20,9 @@ ng serve
 ----
 docker run -d -p 4202:4200 docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/front_exemple:latest
 ----
+
+== Simulation du backend avec Mockoon pour les uploads de fichiers
+* Télécharger Mockoon à l'adresse : https://mockoon.com/
+* Ouvrir Mockoon et créer un nouvel environnement
+* Ajouter un endpoint avec comme URL `/uploads` et comme méthode `POST`
+* Lancer l'environnement Mockoon sur le port 3000

@@ -25,4 +25,28 @@ export class GitlabApiService {
     return this._http.get<any>(this.baseUrl+'/users?username='+user.username)
   }
 
+  getProjectMembers(projectId: string | undefined, token: string): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/members',  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
+  getProjectForks(projectId: string | undefined, token: string): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/forks',  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
+  makeGetHttpRequest(request: string, token: string): Observable<any> {
+    return this._http.get<any>(request, {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
 }
