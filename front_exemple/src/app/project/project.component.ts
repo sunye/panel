@@ -19,8 +19,8 @@ export class ProjectComponent {
   uploadProgress = 0;
   uploading = false;
   students: any[] = [];
-  studentsFound: string[] = []
-  studentsNotFound: string[] = []
+  studentsFound: any[] = []
+  studentsNotFound: any[] = []
   loading = false;
   projectId: string | undefined;
   token: string = "";
@@ -109,15 +109,18 @@ export class ProjectComponent {
         for (let i=0; i < membersList.length; i++) {
           const l = membersList[i];
           for (let j=0; j < l.length; j++) {
-            this.studentsFound.push(l[j]['username']);
+            const username = l[j]['username'];
+            const name = l[j]['name']
+            this.studentsFound.push({username: username, name: name});
           }
         }
 
-        let studentsIds = this.students.map(json => {return json['Id']})
-        studentsIds.shift(); // Remove the header (Id)
-        studentsIds.forEach(s => {
-          if(!this.studentsFound.includes(s)) {
-              this.studentsNotFound.push(s);
+        this.students.shift(); // Remove header line
+        this.students.forEach(s => {
+          if(!this.findStudentId(s['Identifiant'], this.studentsFound)) {
+              const username = s['Identifiant'];
+              const name = s['Prénom']+" "+s['Nom']
+              this.studentsNotFound.push({username: username, name: name});
           }
         })
         this.loading = false;
@@ -127,5 +130,16 @@ export class ProjectComponent {
         console.error('Erreur lors de la récupération des forks ou des membres:', error);
       }
     );
+  }
+
+  // returns true if id is in the list of students false otherwise
+  private findStudentId (id: string, students: any[]): boolean {
+    let i = 0;
+    let found = false;
+    while (!found && i < students.length)  {
+      found = students[i].username == id;
+      i += 1;
+    }
+    return found;
   }
 }

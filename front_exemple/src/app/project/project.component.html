@@ -4,7 +4,7 @@
         <div class="row mt-2">
             <div class="col-md-4">
               <div class="mb-3">
-                <label for="formFile" class="form-label bold ">Renseignez la liste de vos étudiants pour ce projet</label>
+                <label for="formFile" class="form-label bold ">Renseignez la liste de vos étudiants pour ce projet avec un fichier au format csv contenant les champs <strong>Identifiant</strong>,<strong> Nom</strong> et <strong>Prénom</strong></label>
                 <input (change)="this.onFilechange($event)" class="form-control" type="file" id="formFile">
                 <button (click)="this.onUpload()" [disabled]="!selectedFile" type="button" class="btn btn-primary mt-3">Upload</button>
               </div>
@@ -33,15 +33,17 @@
           <div *ngIf="uploadProgress == 100 && showStudentList" class="mt-3 table-container">
             <div class="table-section">
               <table class="table table-striped">
-                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants qui ont créé une bifurcation de votre projet</caption>
+                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet ont été trouvées</caption>
                 <thead>
                   <tr>
-                    <th>ID</th>
+                    <th>Identifiant</th>
+                    <th>Nom</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let student of studentsFound">
-                    {{student}}
+                  <tr *ngFor="let s of studentsFound">
+                    <td>{{ s.username }}</td>
+                    <td>{{ s.name }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -49,15 +51,17 @@
 
             <div class="table-section">
               <table class="table table-striped">
-                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations n'ont pas été trouvées</caption>
+                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet n'ont pas été trouvées</caption>
                 <thead>
                   <tr>
-                    <th>ID</th>
+                    <th>Identifiant</th>
+                    <th>Nom</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let student of studentsNotFound">
-                    {{student}}
+                  <tr *ngFor="let s of studentsNotFound">
+                    <td>{{ s.username }}</td>
+                    <td>{{ s.name }}</td>
                   </tr>
                 </tbody>
               </table>
