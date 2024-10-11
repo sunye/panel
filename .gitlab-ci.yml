@@ -3,8 +3,8 @@ variables:
   IMAGE_NAME: 'front_exemple'
 
 stages:
-  - build
   - lint
+  - build
   - test_Image
 
 lint:
