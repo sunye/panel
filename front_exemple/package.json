@@ -29,6 +29,7 @@
     "eslint-define-config": "^2.1.0",
     "express": "^4.21.0",
     "ip": "^2.0.1",
-    "random": "^5.1.1"
+    "random": "^5.1.1",
+    "xlsx": "^0.18.5"
   }
 }
