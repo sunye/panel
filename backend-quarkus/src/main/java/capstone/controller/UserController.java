@@ -26,6 +26,7 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(Users user) {
         if (Boolean.TRUE.equals(usersService.isInRepository(user))) {
+            user = usersService.findByUserName(user.getUsername());
             return Response.ok(user).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
