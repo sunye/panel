@@ -39,18 +39,18 @@ export class UserLoginComponent {
     );
   }
 
-  onRegister() {
-    this.userService.register(this.utilisateur).subscribe(
-      data => {
-        console.log(data);
-        this.msg = 'User registered';
-        this.router.navigate(['/login']);
-      },
-      error => {
-        console.log(error);
-        this.msg = 'User not registered';
-      }
-    );
-  }
+  // onRegister() {
+  //   this.userService.register(this.utilisateur).subscribe(
+  //     data => {
+  //       console.log(data);
+  //       this.msg = 'User registered';
+  //       this.router.navigate(['/login']);
+  //     },
+  //     error => {
+  //       console.log(error);
+  //       this.msg = 'User not registered';
+  //     }
+  //   );
+  // }
 
 }

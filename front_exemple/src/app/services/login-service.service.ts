@@ -23,8 +23,16 @@ export class LoginServiceService {
     localStorage.removeItem('username');
   }
 
-  register(user: any) {
+  register(user: User) {
     return this._http.post(this.baseUrl+'/registers', user);
+  }
+
+  resetUserPassword(user: User){
+    return this._http.put(this.baseUrl+"/newPassword", user);
+  }
+
+  getUser(username: string){
+    return this._http.get(this.baseUrl+'/user/'+username );
   }
 
 }

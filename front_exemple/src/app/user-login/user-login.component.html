@@ -7,6 +7,7 @@
       <input type="password" name="password" placeholder="Mot de passe" [(ngModel)]="user.password" required>
       <button [disabled]="!playerForm.form.valid" >Se Connecter</button>
     </form>
-    <p>Pas de compte ? <button (click)="onRegister()">Cliquez ici </button>pour créer votre compte</p>
-    <!--<p>Mot de passe oublié ?<a routerLink="/resetPassword">Cliquez ici </a>pour changer de mot de passe</p>-->
+    <p>Pas de compte ? <a routerLink="/create">Cliquez ici </a>pour créer votre compte</p>
+    <p>Mot de passe oublié ? <a routerLink="/resetPassword">Cliquez ici </a>pour changer de mot de passe</p>
+    
 </div>
