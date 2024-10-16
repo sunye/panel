@@ -22,4 +22,12 @@ public interface UsersRepository extends JpaRepository<Users, Long> {
      */
     @Query("SELECT u FROM Users u WHERE u.username=?1")
     Users findByUserName(String username);
+
+    /**
+     * Find a user by his token
+     * @param token token to be find in repository
+     * @return the user find, null if none
+     */
+    @Query("SELECT u FROM Users u WHERE u.token=?1")
+    Users findByToken(String token);
 }

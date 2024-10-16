@@ -19,5 +19,7 @@ public interface UsersService {
 
     Users findByUserName(String user);
 
+    Users findByToken(String token);
+
     void flush();
 }
