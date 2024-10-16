@@ -34,6 +34,10 @@ public class UsersServiceImpl implements UsersService {
     @Override
     public Boolean isInRepository(Users user) {
         Users userFind = findByUserName(user.getUsername());
+//        log.info(user.getPassword());
+//        if(userFind != null){
+//            log.info(Constant.getSHA512SecurePassword(user.getPassword())+" et "+userFind.getPassword());
+//        }
         return (userFind!=null && Objects.equals(Constant.getSHA512SecurePassword(user.getPassword()), userFind.getPassword()));
     }
 
@@ -47,7 +51,6 @@ public class UsersServiceImpl implements UsersService {
         if(Boolean.TRUE.equals(isInRepository(user))){
             return null;
         }
-        log.info("register with username "+user.getUsername());
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         return usersRepository.save(user);
