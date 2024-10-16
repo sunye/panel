@@ -8,6 +8,10 @@ import java.security.NoSuchAlgorithmException;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Constant {
+    public static final int HTTP_OK = 200;
+    public static final int HTTP_CREATED = 201;
+    public static final int HTTP_UNAUTHORIZED = 401;
+
     /**
      * Generate a string hash with SHA-512 algorithm for a string given
      * @param passwordToHash string to be hash

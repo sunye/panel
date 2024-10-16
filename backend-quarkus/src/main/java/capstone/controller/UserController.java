@@ -1,23 +1,25 @@
 package capstone.controller;
 
 import capstone.core.user.Users;
+import capstone.core.util.Constant;
 import capstone.data.service.UsersService;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.jboss.resteasy.reactive.ResponseStatus;
+import org.jboss.resteasy.reactive.RestPath;
 
-@Path("/userAccount")
+import java.io.File;
+
+@Path("/api")
 @RequiredArgsConstructor
 @Slf4j
 public class UserController {
 
-    @Autowired
+    @Inject
     private final UsersService usersService;
 
     @POST
@@ -25,6 +27,7 @@ public class UserController {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(Users user) {
+        log.info("login with username : "+user.getUsername());
         if (Boolean.TRUE.equals(usersService.isInRepository(user))) {
             user = usersService.findByUserName(user.getUsername());
             return Response.ok(user).build();
@@ -49,6 +52,68 @@ public class UserController {
             return Response.ok(userSaved).build();
         }
         return Response.status(Response.Status.CONFLICT).build();
+    }
+
+    /**
+     * Create an account for a user given
+     * @param user user who want to create an account
+     * @return true if the user has been stored, false otherwise
+     */
+    @POST
+    @Path("/registers")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    @ResponseStatus(Constant.HTTP_CREATED)
+    public boolean registers(/*@RestPath("user")*/ Users user){
+        log.info("register with username "+user.getUsername());
+        try{
+            Users userSaved = usersService.saveUser(new Users(user.getUsername(),user.getPassword(), user.getToken()));
+            return userSaved!=null;
+        }catch(Exception e){
+            log.warn(e.getMessage());
+            return false;
+        }
+    }
+
+
+    /**
+     * Change a user password with a new value
+     * @param user user to change password
+     * @return true if the password has been changed, false otherwise
+     */
+    @PUT
+    @Path("/newPassword")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public boolean newPassword(/*@RestPath("user")*/ Users user){
+        log.info("newPassword for user "+user.getUsername());
+        if(resetPassword(user.getUsername())){
+            log.info("resetPassword with username : "+user.getUsername());
+            return usersService.changePassword(user.getUsername(), user.getPassword());
+        }
+        return false;
+    }
+
+    /**
+     * @see UserController#newPassword(Users) newPassword
+     */
+    public boolean resetPassword(String username) {
+        log.info("resetPassword with username : "+username);
+        return usersService.resetPassword(username);
+    }
+
+    /**
+     * Retrieve a user for a certain username
+     * @param username username of the user retrieved
+     * @return A user
+     */
+    @GET
+    @Path("/user/{username}")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Users getUser(/*@RestPath("username")*/ String username){
+        log.info("get user for username : "+username);
+        return usersService.findByUserName(username);
     }
 
 }

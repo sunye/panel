@@ -5,7 +5,6 @@ import capstone.core.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UsersService;
-import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import lombok.extern.slf4j.Slf4j;
 
@@ -48,6 +47,8 @@ public class UsersServiceImpl implements UsersService {
         if(Boolean.TRUE.equals(isInRepository(user))){
             return null;
         }
+        log.info("register with username "+user.getUsername());
+
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         return usersRepository.save(user);
     }
@@ -57,8 +58,6 @@ public class UsersServiceImpl implements UsersService {
      * @return A list composed of the users of the repository
      */
     @Override
-    @GET
-    @Path("/allUser")
     public List<Users> findAll() {
         return usersRepository.findAll();
     }
@@ -102,10 +101,18 @@ public class UsersServiceImpl implements UsersService {
      * @return The user found, null if none
      */
     @Override
-    @GET
-    @Path("/byUser/{username}")
     public Users findByUserName(String username) {
         return usersRepository.findByUserName(username);
+    }
+
+    /**
+     * Find a user by his token
+     * @param token token to be found
+     * @return The user found, null if none
+     */
+    @Override
+    public Users findByToken(String token) {
+        return usersRepository.findByToken(token);
     }
 
     /**

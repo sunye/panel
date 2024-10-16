@@ -7,7 +7,7 @@ import { User } from '../User';
 })
 export class LoginServiceService {
 
-  baseUrl = 'http://localhost:8082/userAccount';
+  baseUrl = 'http://localhost:8082/api';
 
   constructor(private _http: HttpClient) { }
 
@@ -24,7 +24,7 @@ export class LoginServiceService {
   }
 
   register(user: any) {
-    return this._http.post(this.baseUrl+'/register', user);
+    return this._http.post(this.baseUrl+'/registers', user);
   }
 
 }
