@@ -5,34 +5,34 @@ export class User {
     private _password: string | undefined;
 
     get token(): string | undefined {
-        return this._token; // Retourne la propriété privée directement
+        return this._token;
     }
 
     set token(token: string) {
-        this._token = token; // Affecte à la propriété privée
+        this._token = token;
     }
 
     get username(): string | undefined {
-        return this._username; // Retourne la propriété privée directement
+        return this._username;
     }
 
     set username(username: string) {
-        this._username = username; // Affecte à la propriété privée
+        this._username = username;
     }
 
     get id(): string | undefined {
-        return this._id; // Retourne la propriété privée directement
+        return this._id;
     }
 
     set id(id: string) {
-        this._id = id; // Affecte à la propriété privée
+        this._id = id;
     }
 
     get password(): string | undefined {
-        return this._password; // Retourne la propriété privée directement
+        return this._password;
     }
 
     set password(password: string) {
-        this._password = password; // Affecte à la propriété privée
+        this._password = password;
     }
 }
