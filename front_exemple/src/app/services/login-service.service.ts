@@ -1,0 +1,38 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { User } from '../User';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LoginServiceService {
+
+  baseUrl = 'http://localhost:8082/api';
+
+  constructor(private _http: HttpClient) { }
+
+  login(user: User) {
+    return this._http.post(this.baseUrl+'/login', user);
+  }
+
+  isAuth() {
+    return !!localStorage.getItem('username');
+  }
+
+  logout() {
+    localStorage.removeItem('username');
+  }
+
+  register(user: User) {
+    return this._http.post(this.baseUrl+'/registers', user);
+  }
+
+  resetUserPassword(user: User){
+    return this._http.put(this.baseUrl+"/newPassword", user);
+  }
+
+  getUser(username: string){
+    return this._http.get(this.baseUrl+'/user/'+username );
+  }
+
+}
