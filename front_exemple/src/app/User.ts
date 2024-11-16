@@ -1,37 +1,38 @@
 export class User {
-    private _id : string | undefined;
-    private _username : string | undefined; 
-    private _token : string | undefined;
-    private _password : string | undefined;
+    private _id: string | undefined;
+    private _username: string | undefined;
+    private _token: string | undefined;
+    private _password: string | undefined;
 
-    get token() : string | undefined {
-        return this.token;
+    get token(): string | undefined {
+        return this._token; // Retourne la propriété privée directement
     }
 
-    set token(token : string) {
-        this.token = token;
-    }
-    get username() : string | undefined {
-        return this.username;
+    set token(token: string) {
+        this._token = token; // Affecte à la propriété privée
     }
 
-    set username(username : string) {
-        this.username = username;
+    get username(): string | undefined {
+        return this._username; // Retourne la propriété privée directement
     }
 
-    get id() : string | undefined {
-        return this.id;
+    set username(username: string) {
+        this._username = username; // Affecte à la propriété privée
     }
 
-    set id(id : string) {
-        this.id = id;
+    get id(): string | undefined {
+        return this._id; // Retourne la propriété privée directement
     }
 
-    get password() : string | undefined {
-        return this.password;
+    set id(id: string) {
+        this._id = id; // Affecte à la propriété privée
     }
 
-    set password(password : string) {
-        this.password = password;
+    get password(): string | undefined {
+        return this._password; // Retourne la propriété privée directement
+    }
+
+    set password(password: string) {
+        this._password = password; // Affecte à la propriété privée
     }
 }
