@@ -46,7 +46,7 @@ export class ProjectComponent {
 
           formData.append("uploads", this.selectedFile);
 
-          const req = new HttpRequest('POST', 'http://localhost:3000/uploads', formData, {
+          const req = new HttpRequest('POST', 'http://localhost:8082/uploads/track-progress', formData, {
             reportProgress: true
           });
 
