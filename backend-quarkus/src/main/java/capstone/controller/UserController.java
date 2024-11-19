@@ -105,10 +105,10 @@ public class UserController {
     @Path("/newPassword")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean newPassword(/*@RestPath("user")*/ Users user){
+    public boolean newPassword(/*@RestPath("user")*/ UserCredentials user){
         log.info("newPassword for user: "+user.getUsername());
         if(resetPassword(user.getUsername())){
-            log.info("resetPassword with username : "+user.getUsername());
+            log.info("changePassword with username : "+user.getUsername());
             return usersService.changePassword(user.getUsername(), user.getPassword());
         }
         return false;

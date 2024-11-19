@@ -126,7 +126,7 @@ public class UsersServiceImpl implements UsersService {
         Users user = usersRepository.findByUserName(username);
         if(user!=null){
             user.setPassword(null);
-            flush();
+            usersRepository.save(user);
             return true;
         }
         return false;
@@ -143,7 +143,7 @@ public class UsersServiceImpl implements UsersService {
         Users user = usersRepository.findByUserName(username);
         if(user!=null){
             user.setPassword(Constant.getSHA512SecurePassword(password));
-            flush();
+            usersRepository.save(user);
             return true;
         }
         return false;
