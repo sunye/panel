@@ -117,22 +117,6 @@ public class UsersServiceImpl implements UsersService {
     }
 
     /**
-     * Reset the password of a user to null
-     * @param username username of a user in the repository
-     * @return True if the password has been nullified, false otherwise
-     */
-    @Override
-    public Boolean resetPassword(String username) {
-        Users user = usersRepository.findByUsername(username);
-        if(user!=null){
-            user.setPassword(null);
-            usersRepository.save(user);
-            return true;
-        }
-        return false;
-    }
-
-    /**
      * Set the password of a user with a new value
      * @param username username of a user in the repository
      * @param password new password to be set

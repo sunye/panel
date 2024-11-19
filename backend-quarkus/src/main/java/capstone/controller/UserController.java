@@ -106,20 +106,8 @@ public class UserController {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public boolean newPassword(/*@RestPath("user")*/ UserCredentials user){
-        log.info("newPassword for user: "+user.getUsername());
-        if(resetPassword(user.getUsername())){
-            log.info("changePassword with username : "+user.getUsername());
-            return usersService.changePassword(user.getUsername(), user.getPassword());
-        }
-        return false;
-    }
-
-    /**
-     * @see UserController#newPassword(Users) newPassword
-     */
-    public boolean resetPassword(String username) {
-        log.info("resetPassword with username: "+username);
-        return usersService.resetPassword(username);
+        log.info("changePassword with username: "+user.getUsername());
+        return usersService.changePassword(user.getUsername(), user.getPassword());
     }
 
     /**

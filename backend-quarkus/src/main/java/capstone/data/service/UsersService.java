@@ -21,8 +21,6 @@ public interface UsersService {
 
     List<Users> findAll();
 
-    Boolean resetPassword(String username);
-
     Boolean changePassword(String username, String password);
 
     Users findByUsername(String user);
