@@ -39,7 +39,7 @@ class UsersRepositoryTest {
         Assertions.assertEquals("pass", userRepository.findByUser(user).getPassword());
         Assertions.assertNotEquals("password", userRepository.findByUser(user).getPassword());
 
-        Assertions.assertEquals(user, userRepository.findByUserName("username"));
+        Assertions.assertEquals(user, userRepository.findByUsername("username"));
     }
 
     @Test
@@ -58,6 +58,6 @@ class UsersRepositoryTest {
         Assertions.assertEquals("pass", userRepository.findByUser(user).getPassword());
         Assertions.assertNotEquals("password", userRepository.findByUser(user).getPassword());
 
-        Assertions.assertEquals(user, userRepository.findByUserName("username-2"));
+        Assertions.assertEquals(user, userRepository.findByUsername("username-2"));
     }
 }

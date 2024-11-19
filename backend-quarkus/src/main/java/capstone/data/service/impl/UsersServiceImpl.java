@@ -123,7 +123,7 @@ public class UsersServiceImpl implements UsersService {
      */
     @Override
     public Boolean resetPassword(String username) {
-        Users user = usersRepository.findByUserName(username);
+        Users user = usersRepository.findByUsername(username);
         if(user!=null){
             user.setPassword(null);
             usersRepository.save(user);
@@ -140,7 +140,7 @@ public class UsersServiceImpl implements UsersService {
      */
     @Override
     public Boolean changePassword(String username, String password) {
-        Users user = usersRepository.findByUserName(username);
+        Users user = usersRepository.findByUsername(username);
         if(user!=null){
             user.setPassword(Constant.getSHA512SecurePassword(password));
             usersRepository.save(user);
@@ -156,7 +156,7 @@ public class UsersServiceImpl implements UsersService {
      */
     @Override
     public Users findByUsername(String username) {
-        return usersRepository.findByUserName(username);
+        return usersRepository.findByUsername(username);
     }
 
     /**
