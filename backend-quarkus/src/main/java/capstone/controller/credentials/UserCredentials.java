@@ -15,4 +15,8 @@ public class UserCredentials {
     private String password;
     private String token;
     private String number;
+
+    public UserCredentials(String username) {
+        this.username = username;
+    }
 }
