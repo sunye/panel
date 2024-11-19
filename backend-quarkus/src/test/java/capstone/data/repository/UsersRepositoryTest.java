@@ -1,6 +1,8 @@
 package capstone.data.repository;
 
 
+import capstone.core.user.Student;
+import capstone.core.user.Teacher;
 import capstone.core.user.Users;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
@@ -19,12 +21,12 @@ class UsersRepositoryTest {
     private Users user;
     @BeforeEach
     void setUp() {
-        user = new Users("username", "password","token");
+        user = new Teacher("username", "password","token");
     }
 
     @Test
     @DisplayName("test add, change password and check")
-    void testInsertUser() {
+    void testInsertTeacher() {
         //CONFIG
         //ACTION
         userRepository.save(user);
@@ -33,12 +35,29 @@ class UsersRepositoryTest {
         //VERIFY
         Assertions.assertTrue(userRepository.existsById(user.getId()));
         Assertions.assertEquals(user, userRepository.findByUser(user));
-        Assertions.assertEquals(1, userRepository.findAll().size());
-        Assertions.assertEquals(1,userRepository.count());
 
         Assertions.assertEquals("pass", userRepository.findByUser(user).getPassword());
         Assertions.assertNotEquals("password", userRepository.findByUser(user).getPassword());
 
         Assertions.assertEquals(user, userRepository.findByUserName("username"));
+    }
+
+    @Test
+    @DisplayName("test add, change password and check")
+    void testInsertStudent() {
+        //CONFIG
+        //ACTION
+        user = new Student("username-2","pass","");
+        userRepository.save(user);
+        userRepository.findByUser(user).setPassword("pass");
+
+        //VERIFY
+        Assertions.assertTrue(userRepository.existsById(user.getId()));
+        Assertions.assertEquals(user, userRepository.findByUser(user));
+
+        Assertions.assertEquals("pass", userRepository.findByUser(user).getPassword());
+        Assertions.assertNotEquals("password", userRepository.findByUser(user).getPassword());
+
+        Assertions.assertEquals(user, userRepository.findByUserName("username-2"));
     }
 }

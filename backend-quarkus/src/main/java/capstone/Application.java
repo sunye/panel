@@ -1,5 +1,6 @@
 package capstone;
 
+import capstone.core.user.Teacher;
 import capstone.core.user.Users;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -17,6 +18,6 @@ public class Application {
     @Path("/test")
     @GET
     public Users user(){
-        return new Users("cc","toi", "token");
+        return new Teacher("cc","toi","token");
     }
 }
