@@ -24,7 +24,7 @@ export class LoginServiceService {
   }
 
   register(user: User) {
-    return this._http.post(this.baseUrl+'/registers', user);
+    return this._http.post(this.baseUrl+'/registersTeacher', user);
   }
 
   resetUserPassword(user: User){
