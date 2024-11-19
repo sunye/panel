@@ -1,4 +1,4 @@
-package capstone.controller;
+package capstone.controller.credentials;
 
 
 import lombok.AllArgsConstructor;

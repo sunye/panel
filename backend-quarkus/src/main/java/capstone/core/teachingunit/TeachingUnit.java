@@ -25,4 +25,12 @@ public class TeachingUnit {
 
     private String name;
 
+    @ManyToMany(mappedBy = "teachingUnits")
+    private Collection<Users> users;
+
+    public TeachingUnit(String code, String name) {
+        this.code = code;
+        this.name = name;
+    }
+
 }

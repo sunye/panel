@@ -1,16 +1,19 @@
 package capstone.data.service.impl;
 
 
-import capstone.controller.UserCredentials;
+import capstone.controller.credentials.UserCredentials;
+import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Student;
 import capstone.core.user.Teacher;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
+import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UsersService;
 import jakarta.ws.rs.Path;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -19,13 +22,17 @@ import java.util.Objects;
 public class UsersServiceImpl implements UsersService {
     private UsersRepository usersRepository;
 
+    private TeachingUnitRepository teachingUnitRepository;
+
     /**
      * Constructor of a UserServiceImpl
      * @param usersRepository userRepository field
      */
-    public UsersServiceImpl(UsersRepository usersRepository){
+    public UsersServiceImpl(UsersRepository usersRepository, TeachingUnitRepository teachingUnitRepository){
         this.usersRepository = usersRepository;
+        this.teachingUnitRepository = teachingUnitRepository;
         usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"),"token"));
+        teachingUnitRepository.save(new TeachingUnit("X22720","initulé"));
     }
 
 
@@ -159,5 +166,37 @@ public class UsersServiceImpl implements UsersService {
     @Override
     public void flush(){
         usersRepository.flush();
+    }
+
+
+    @Override
+    public Boolean addUserToTeachingUnit(String username, String code) {
+        Users user = usersRepository.findByUsername(username);
+        TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
+
+        if(user != null && teachingUnit != null) {
+            Collection<Users> users = teachingUnit.getUsers();
+            for(Users u : users) {
+                if(u.getUsername().equals(username)) {
+                    return false; // The user is already in the teaching unit so we don't have to add it
+                }
+            }
+            user.getTeachingUnits().add(teachingUnit);
+            teachingUnit.getUsers().add(user);
+
+            usersRepository.save(user);
+            return true;
+        }
+        return false;
+    }
+
+    public Collection<TeachingUnit> getTeachingUnits(String username) {
+        Users user = usersRepository.findByUsername(username);
+
+        if(user != null) {
+            return user.getTeachingUnits();
+        } else {
+            return null;
+        }
     }
 }
