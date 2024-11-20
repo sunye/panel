@@ -35,4 +35,12 @@ export class LoginServiceService {
     return this._http.get(this.baseUrl+'/user/'+username );
   }
 
+  getRoles(): []{
+    return JSON.parse(localStorage.getItem('roles') || '[]');
+  }
+
+  setRoles(roles: []) {
+    localStorage.setItem('roles', JSON.stringify(roles));
+  }
+
 }

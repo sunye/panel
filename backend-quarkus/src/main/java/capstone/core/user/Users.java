@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @NoArgsConstructor
 @Getter
@@ -20,6 +23,9 @@ public abstract class Users {
     @Column(unique = true)
     private String username;
     private String password;
+
+    @OneToMany(mappedBy = "users", cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
+    private List<UserRole> roles = new ArrayList<>();
 
     /**
      * Constructor of a User with two field.

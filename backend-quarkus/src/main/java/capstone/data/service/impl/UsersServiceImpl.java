@@ -4,13 +4,16 @@ package capstone.data.service.impl;
 import capstone.controller.UserCredentials;
 import capstone.core.user.Student;
 import capstone.core.user.Teacher;
+import capstone.core.user.UserRole;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.repository.UsersRepository;
+import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import jakarta.ws.rs.Path;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -18,14 +21,16 @@ import java.util.Objects;
 @Path("/user")
 public class UsersServiceImpl implements UsersService {
     private UsersRepository usersRepository;
+    private UserRoleService userRoleService;
 
     /**
      * Constructor of a UserServiceImpl
      * @param usersRepository userRepository field
      */
-    public UsersServiceImpl(UsersRepository usersRepository){
+    public UsersServiceImpl(UsersRepository usersRepository, UserRoleService userRoleService){
         this.usersRepository = usersRepository;
-        usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"),"token"));
+        this.userRoleService = userRoleService;
+        Users usersSaved = usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"),"token"));
     }
 
 
@@ -88,7 +93,19 @@ public class UsersServiceImpl implements UsersService {
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         Users users = new Teacher(user.getUsername(), user.getPassword(), user.getToken());
-        return usersRepository.save(users);
+        UserRole role = userRoleService.findByRole("TEACHER");
+        if (role == null) {
+            log.info("Le role n'existe pas");
+            role = new UserRole("TEACHER");
+            role = userRoleService.saveRole(role);
+            log.info("Le role a ete cree et le voici " + userRoleService.findAll().get(0));
+        }
+        List<UserRole> roles = new ArrayList<>();
+        roles.add(role);
+        users.setRoles(roles);
+        users = usersRepository.save(users);
+        log.info("Le role existe bien et l'utilisateur est cree "+users.getUsername() + " "+users.getRoles());
+        return users;
     }
 
     /**
@@ -159,5 +176,18 @@ public class UsersServiceImpl implements UsersService {
     @Override
     public void flush(){
         usersRepository.flush();
+    }
+
+    /**
+     * Update the role of a user
+     * @param user user to be updated
+     * @param role new role to be set
+     * @return The user updated
+     */
+    @Override
+    public Users updateUserRole(Users user, List<UserRole> role){
+        user.setRoles(role);
+        usersRepository.save(user);
+        return user;
     }
 }

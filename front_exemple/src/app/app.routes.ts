@@ -9,9 +9,9 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { authGuard } from './authGard/auth.guard';
 
 export const routes: Routes = [
-    {path:'home', component: HomeComponent, canActivate: [authGuard]},
-    {path:'ask-api', component: AskApiComponent, canActivate: [authGuard]},
-    {path:'project', component: ProjectComponent, canActivate: [authGuard]},
+    {path:'home', component: HomeComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'STUDENT']}},
+    {path:'ask-api', component: AskApiComponent, canActivate: [authGuard], data: {roles: ['TEACHER']}},
+    {path:'project', component: ProjectComponent, canActivate: [authGuard], data: {roles: ['TEACHER']}},
     {path:'login', component: UserLoginComponent},
     {path: 'create', component: CreateAccountComponent },
     {path: 'resetPassword', component: ResetPasswordComponent },

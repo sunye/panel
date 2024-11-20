@@ -1,8 +1,10 @@
 package capstone.controller;
 
 import capstone.core.user.Teacher;
+import capstone.core.user.UserRole;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
+import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -12,6 +14,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jboss.resteasy.reactive.ResponseStatus;
 
+import javax.management.relation.Role;
+import java.util.ArrayList;
+import java.util.List;
+
 @Path("/api")
 @RequiredArgsConstructor
 @Slf4j
@@ -19,15 +25,30 @@ public class UserController {
 
     @Inject
     private UsersService usersService;
+    @Inject
+    private UserRoleService userRoleService;
 
     @POST
     @Path("/login")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(UserCredentials user) {
+        UserCredentials userCred = new UserCredentials();
+        userCred.setPassword("tient");
+        userCred.setUsername("tient");
+        userCred.setToken("tient");
+        userCred.setNumber("210");
+        usersService.saveTeacher(userCred);
         log.info("login with username: "+user.getUsername());
+
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
+            UserRole roleSaved = userRoleService.findByRole("TEACHER");
+            log.info("Le role existe bien "+roleSaved.getRole());
+            log.info("Le role du user "+u.getRoles());
+            List<UserRole> roles = new ArrayList<>();
+            roles.add(roleSaved);
+            u.setRoles(roles);
             return Response.ok(u).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
@@ -64,9 +85,19 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public boolean registersTeacher(/*@RestPath("user")*/ UserCredentials user){
+        UserRole role = userRoleService.findByRole("TEACHER");
+        if (role == null) {
+            role = new UserRole("TEACHER");
+            role = userRoleService.saveRole(role);
+        }
         log.info("register with username: "+user.getUsername());
         try{
             Users userSaved = usersService.saveTeacher(user);
+            if (userSaved != null) {
+                List<UserRole> roles = new ArrayList<>();
+                roles.add(role);
+                usersService.updateUserRole(userSaved, roles);
+            }
             return userSaved!=null;
         }catch(Exception e){
             log.warn(e.getMessage());
@@ -85,9 +116,19 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public boolean registersStudent(/*@RestPath("user")*/ UserCredentials user){
+        UserRole role = userRoleService.findByRole("STUDENT");
+        if (role == null) {
+            role = new UserRole("STUDENT");
+            role = userRoleService.saveRole(role);
+        }
         log.info("register with username: "+user.getUsername());
         try{
             Users userSaved = usersService.saveStudent(user);
+            if (userSaved != null) {
+                List<UserRole> roles = new ArrayList<>();
+                roles.add(role);
+                usersService.updateUserRole(userSaved, roles);
+            }
             return userSaved!=null;
         }catch(Exception e){
             log.warn(e.getMessage());

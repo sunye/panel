@@ -3,6 +3,7 @@ package capstone.data.service;
 
 
 import capstone.controller.UserCredentials;
+import capstone.core.user.UserRole;
 import capstone.core.user.Users;
 
 import java.util.List;
@@ -28,4 +29,6 @@ public interface UsersService {
     Users findByToken(String token);
 
     void flush();
+
+    Users updateUserRole(Users user, List<UserRole> role);
 }
