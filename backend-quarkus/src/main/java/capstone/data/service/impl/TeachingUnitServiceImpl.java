@@ -2,20 +2,15 @@ package capstone.data.service.impl;
 
 import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.Teacher;
 import capstone.core.user.Users;
-import capstone.core.util.Constant;
 import capstone.data.repository.TeachingUnitRepository;
-import capstone.data.repository.UsersRepository;
 import capstone.data.service.TeachingUnitService;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.ws.rs.Path;
-import lombok.extern.slf4j.Slf4j;
+
 
 import java.util.Collection;
 
-@Slf4j
-@Path("/user")
+@ApplicationScoped
 public class TeachingUnitServiceImpl implements TeachingUnitService {
     private TeachingUnitRepository teachingUnitRepository;
 

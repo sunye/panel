@@ -10,15 +10,13 @@ import capstone.core.util.Constant;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UsersService;
-import jakarta.ws.rs.Path;
-import lombok.extern.slf4j.Slf4j;
+import jakarta.enterprise.context.ApplicationScoped;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
-@Slf4j
-@Path("/user")
+@ApplicationScoped
 public class UsersServiceImpl implements UsersService {
     private UsersRepository usersRepository;
 
