@@ -1,10 +1,13 @@
 package capstone.core.user;
 
+import capstone.core.teachingunit.TeachingUnit;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.Collection;
 
 @Entity
 @NoArgsConstructor
@@ -20,6 +23,14 @@ public abstract class Users {
     @Column(unique = true)
     private String username;
     private String password;
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_teaching_units",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "teaching_unit_code")
+    )
+    private Collection<TeachingUnit> teachingUnits;
 
     /**
      * Constructor of a User with two field.

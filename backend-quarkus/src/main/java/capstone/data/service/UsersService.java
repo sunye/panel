@@ -2,9 +2,11 @@ package capstone.data.service;
 
 
 
-import capstone.controller.UserCredentials;
+import capstone.controller.credentials.UserCredentials;
+import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Users;
 
+import java.util.Collection;
 import java.util.List;
 
 public interface UsersService {
@@ -28,4 +30,8 @@ public interface UsersService {
     Users findByToken(String token);
 
     void flush();
+
+    Boolean addUserToTeachingUnit(String username, String code);
+
+    Collection<TeachingUnit> getTeachingUnits(String username);
 }
