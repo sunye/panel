@@ -21,10 +21,12 @@ export class ProjectComponent {
   students: any[] = [];
   studentsFound: any[] = []
   studentsNotFound: any[] = []
+  studentsFoundButNotInList: any[] = []
   loading = false;
   projectId: string | undefined;
   token: string = "";
   showStudentList: boolean = false;
+  error: string | undefined;
 
   constructor(private http: HttpClient, private apiService: GitlabApiService) {}
 
@@ -36,12 +38,14 @@ export class ProjectComponent {
     this.students.splice(0, this.students.length);
     this.studentsFound.splice(0, this.studentsFound.length);
     this.studentsNotFound.splice(0, this.studentsNotFound.length);
+    this.studentsFoundButNotInList.splice(0, this.studentsFoundButNotInList.length);
   }
 
   onUpload() {
       if (this.selectedFile) {
           this.uploading = true;
-
+          this.token = "";
+          this.projectId = undefined;
           const formData = new FormData();
 
           formData.append("uploads", this.selectedFile);
@@ -86,13 +90,19 @@ export class ProjectComponent {
       header.forEach((key, index) => {
         jsonObject[key] = values[index]; // We associate each value with its corresponding header
       });
-
-      this.students.push(jsonObject);
+      // Clear Carriage return in line and push it to the list
+      this.students.push(JSON.parse(JSON.stringify(jsonObject).replaceAll("\\r", ''))); 
     });
     this.students.shift(); // Remove header line
   }
   
   onSubmit() {
+    // Reinit variables
+    this.studentsFound = [];
+    this.studentsNotFound = [];
+    this.studentsFoundButNotInList = [];
+    this.error = undefined;
+    this.showStudentList = false;
     this.loading = true;
 
     this.apiService.getProjectForks(this.projectId,this.token)
@@ -119,9 +129,9 @@ export class ProjectComponent {
         this.students.shift(); // Remove header line
         this.students.forEach(s => {
           if(!this.findStudentId(s['Identifiant'], this.studentsFound)) {
-              const username = s['Identifiant'];
-              const name = s['Prénom']+" "+s['Nom']
-              this.studentsNotFound.push({username: username, name: name});
+            const username = s['Identifiant'];
+            const name = s['Prénom']+" "+s['Nom'];
+            this.studentsNotFound.push({username: username, name: name});
           }
         })
         this.loading = false;
@@ -129,6 +139,7 @@ export class ProjectComponent {
       },
       (error) => {
         console.error('Erreur lors de la récupération des forks ou des membres:', error);
+        this.error = 'Erreur lors de la récupération des forks ou des membres:\n'+JSON.stringify(error);
       }
     );
   }
