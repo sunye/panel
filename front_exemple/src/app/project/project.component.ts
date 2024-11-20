@@ -89,6 +89,7 @@ export class ProjectComponent {
 
       this.students.push(jsonObject);
     });
+    this.students.shift(); // Remove header line
   }
   
   onSubmit() {
