@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { AskApiComponent } from './ask-api/ask-api.component';
-import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { ProjectComponent } from './project/project.component';
 import { UserLoginComponent } from './user-login/user-login.component';
@@ -9,10 +8,12 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { authGuard } from './authGard/auth.guard';
 
 export const routes: Routes = [
+    {path: '', redirectTo: '/login', pathMatch: 'full' }, // Redirection vers login de base
     {path:'home', component: HomeComponent, canActivate: [authGuard]},
     {path:'ask-api', component: AskApiComponent, canActivate: [authGuard]},
     {path:'project', component: ProjectComponent, canActivate: [authGuard]},
     {path:'login', component: UserLoginComponent},
     {path: 'create', component: CreateAccountComponent },
     {path: 'resetPassword', component: ResetPasswordComponent },
+    {path: '**', redirectTo: '/home' } // Optionnel : redirection des chemins inconnus
 ];

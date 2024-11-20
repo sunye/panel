@@ -3,7 +3,7 @@ import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GitlabApiService } from '../services/gitlab-api.service';
-import { switchMap } from 'rxjs/operators';
+import { switchMap, toArray } from 'rxjs/operators';
 import { forkJoin } from 'rxjs'
 
 
@@ -21,10 +21,12 @@ export class ProjectComponent {
   students: any[] = [];
   studentsFound: any[] = []
   studentsNotFound: any[] = []
+  studentsFoundButNotInList: any[] = []
   loading = false;
   projectId: string | undefined;
   token: string = "";
   showStudentList: boolean = false;
+  error: string | undefined;
 
   constructor(private http: HttpClient, private apiService: GitlabApiService) {}
 
@@ -36,12 +38,14 @@ export class ProjectComponent {
     this.students.splice(0, this.students.length);
     this.studentsFound.splice(0, this.studentsFound.length);
     this.studentsNotFound.splice(0, this.studentsNotFound.length);
+    this.studentsFoundButNotInList.splice(0, this.studentsFoundButNotInList.length);
   }
 
   onUpload() {
       if (this.selectedFile) {
           this.uploading = true;
-
+          this.token = "";
+          this.projectId = undefined;
           const formData = new FormData();
 
           formData.append("uploads", this.selectedFile);
@@ -86,41 +90,67 @@ export class ProjectComponent {
       header.forEach((key, index) => {
         jsonObject[key] = values[index]; // We associate each value with its corresponding header
       });
-
-      this.students.push(jsonObject);
+      // Clear Carriage return in line and push it to the list
+      this.students.push(JSON.parse(JSON.stringify(jsonObject).replaceAll("\\r", ''))); 
     });
+    this.students.shift(); // Remove header line
   }
   
   onSubmit() {
+    // Reinit variables
+    this.studentsFound = [];
+    this.studentsNotFound = [];
+    this.studentsFoundButNotInList = [];
+    this.error = undefined;
+    this.showStudentList = false;
     this.loading = true;
 
     this.apiService.getProjectForks(this.projectId,this.token)
     .pipe(
       switchMap((forks) => {
-        let membersRequests = []
+        let membersWithUrls = []
         for (let i=0; i < forks.length; i++) {
           const f = forks[i];
-          membersRequests.push( this.apiService.makeGetHttpRequest(f['_links']['members'], this.token));
+          const fork_url = f['web_url']
+          const membersRequest = this.apiService.makeGetHttpRequest(f['_links']['members'], this.token).pipe(
+            switchMap((members: any[]) => {
+              // Pour chaque membre, on crée un couple [membre, webUrl]
+              return members.map(member => ({
+                member,   // Le membre
+                fork_url  // L'URL du projet
+              }));
+            }),
+            toArray() // Cast vers un tableau d'observable pour récupérer l'ensemble des membres d'un fork
+          );
+          membersWithUrls.push(membersRequest);
         }
-        return forkJoin(membersRequests);
+        return forkJoin(membersWithUrls);
       })
     ).subscribe(
-      (membersList: any[]) => {
-        for (let i=0; i < membersList.length; i++) {
-          const l = membersList[i];
-          for (let j=0; j < l.length; j++) {
-            const username = l[j]['username'];
-            const name = l[j]['name']
-            this.studentsFound.push({username: username, name: name});
+      (membersWithUrls: any[]) => {
+        // Tableau contenant chaque fork et à l'intérieur y'a un tableau de couple pour chaque membre du fork
+        for (let i=0; i < membersWithUrls.length; i++) {
+          for (let j=0; j < membersWithUrls[i].length; j++) {
+            const username = membersWithUrls[i][j]['member']['username'];
+            const name = membersWithUrls[i][j]['member']['name'];
+            const url = membersWithUrls[i][j]['fork_url'];
+
+            // Check if we find student not in the list given but still in project fork
+            if(this.findStudentId(username, this.students)){
+              // Ajouter les informations du membre à la liste `studentsFound`
+              this.studentsFound.push({username: username, name: name, url: url });
+            }else{
+              // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
+              this.studentsFoundButNotInList.push({username: username, name: name, url: url });
+            }
           }
         }
-
-        this.students.shift(); // Remove header line
+        
         this.students.forEach(s => {
           if(!this.findStudentId(s['Identifiant'], this.studentsFound)) {
-              const username = s['Identifiant'];
-              const name = s['Prénom']+" "+s['Nom']
-              this.studentsNotFound.push({username: username, name: name});
+            const username = s['Identifiant'];
+            const name = s['Prénom']+" "+s['Nom'];
+            this.studentsNotFound.push({username: username, name: name});
           }
         })
         this.loading = false;
@@ -128,6 +158,7 @@ export class ProjectComponent {
       },
       (error) => {
         console.error('Erreur lors de la récupération des forks ou des membres:', error);
+        this.error = 'Erreur lors de la récupération des forks ou des membres:\n'+JSON.stringify(error);
       }
     );
   }
@@ -137,7 +168,11 @@ export class ProjectComponent {
     let i = 0;
     let found = false;
     while (!found && i < students.length)  {
-      found = students[i].username == id;
+      if(students[i].username != undefined){
+        found = students[i].username == id;
+      }else{
+        found = students[i]["Identifiant"] == id;
+      }
       i += 1;
     }
     return found;
