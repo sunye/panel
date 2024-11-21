@@ -40,14 +40,20 @@ public class UserController {
         userCred.setNumber("210");
         usersService.saveTeacher(userCred);
         log.info("login with username: "+user.getUsername());
+        UserRole roleStudent = new UserRole("STUDENT");
+        userRoleService.saveRole(roleStudent);
 
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
             UserRole roleSaved = userRoleService.findByRole("TEACHER");
             log.info("Le role existe bien "+roleSaved.getRole());
+            log.info("Le role student "+userRoleService.findByRole("STUDENT").getRole());
             log.info("Le role du user "+u.getRoles());
+            log.info("utilisateurs 1 "+usersService.findAll().get(0).getUsername());
+            log.info("Utilisateurs 2 "+usersService.findAll().get(1).getUsername());
+            log.info("roles "+ userRoleService.findAll());
             List<UserRole> roles = new ArrayList<>();
-            roles.add(roleSaved);
+            roles.add(roleStudent);
             u.setRoles(roles);
             return Response.ok(u).build();
         }

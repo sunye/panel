@@ -24,10 +24,13 @@ export const authGuard: CanActivateFn = (route, state) => {
         }
       }
       // return forbidden page
-      router.navigate(['/login']);
+      router.navigate(['/forbidden']);
       return false;
     }
 
+  }else{
+    router.navigate(['/login']);
+    return false;
   }
 
   return true;

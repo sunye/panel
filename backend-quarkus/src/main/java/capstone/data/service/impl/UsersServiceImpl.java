@@ -98,7 +98,7 @@ public class UsersServiceImpl implements UsersService {
             log.info("Le role n'existe pas");
             role = new UserRole("TEACHER");
             role = userRoleService.saveRole(role);
-            log.info("Le role a ete cree et le voici " + userRoleService.findAll().get(0));
+            log.info("Le role a ete cree et le voici ");
         }
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);

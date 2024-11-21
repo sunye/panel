@@ -7,6 +7,7 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { CreateAccountComponent } from './create-account/create-account.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { authGuard } from './authGard/auth.guard';
+import { ForbiddenComponent } from './forbidden/forbidden.component';
 
 export const routes: Routes = [
     {path:'home', component: HomeComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'STUDENT']}},
@@ -15,4 +16,5 @@ export const routes: Routes = [
     {path:'login', component: UserLoginComponent},
     {path: 'create', component: CreateAccountComponent },
     {path: 'resetPassword', component: ResetPasswordComponent },
+    {path: 'forbidden', component: ForbiddenComponent}
 ];

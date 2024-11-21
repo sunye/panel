@@ -33,8 +33,10 @@ public class UserRoleServiceImpl implements UserRoleService {
 
     @Override
     public UserRole saveRole(UserRole role) {
-        log.warn("Role : "+role.getRole());
-        if (role == null) {
+        if(role == null){
+            return null;
+        }
+        if (userRoleRepository.findByRole(role.getRole()) != null) {
             return null;
         }
         return userRoleRepository.save(role);
