@@ -1,8 +1,10 @@
 package capstone.controller;
 
 
+import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.controller.credentials.UserCredentials;
+import capstone.core.labevaluation.LabEvaluation;
 import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
@@ -37,6 +39,7 @@ public class TeachingUnitController {
         return teachingUnitCredentials;
     }
 
+    // TODO: update Path : replace /createTeachingUnit with /teachingUnits
     @POST
     @Path("/createTeachingUnit")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -74,6 +77,33 @@ public class TeachingUnitController {
         log.info("rename with code: " + code + ", newName: " + newName);
         return teachingUnitService.renameTeachingUnit(code,newName);
 
+    }
+    @GET
+    @Path("/teachingUnits/{code}/labEvaluations")
+    public Collection<LabEvaluationCredentials> getAllLabEvaluations(@PathParam("code") String code) {
+        log.info("getAllLabEvaluations with code: " + code);
+        Collection<LabEvaluation> labEvaluations = teachingUnitService.findAllLabEvaluations(code);
+        Collection<LabEvaluationCredentials> labEvaluationCredentials = new ArrayList<>();
+
+        for(LabEvaluation le : labEvaluations) {
+            LabEvaluationCredentials temp = new LabEvaluationCredentials();
+            temp.setId(le.getId());
+            temp.setName(le.getName());
+            temp.setStartDate(le.getStartDate());
+            temp.setEndDate(le.getEndDate());
+
+            labEvaluationCredentials.add(temp);
+        }
+        return labEvaluationCredentials;
+    }
+
+    @POST
+    @Path("/teachingUnits/{code}/labEvaluations")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public boolean addEvaluationToTeachingUnit(@PathParam("code") String code, LabEvaluationCredentials labEvaluationCredentials) {
+        log.info("addEvaluationToTeachingUnit with code: " + code);
+        return teachingUnitService.addLabEvaluation(code, labEvaluationCredentials);
     }
 
 }
