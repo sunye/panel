@@ -7,6 +7,7 @@ import capstone.core.user.Student;
 import capstone.core.user.Teacher;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
+import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UsersService;
@@ -18,9 +19,9 @@ import java.util.Objects;
 
 @ApplicationScoped
 public class UsersServiceImpl implements UsersService {
-    private UsersRepository usersRepository;
+    private final UsersRepository usersRepository;
 
-    private TeachingUnitRepository teachingUnitRepository;
+    private final TeachingUnitRepository teachingUnitRepository;
 
     /**
      * Constructor of a UserServiceImpl
@@ -30,7 +31,7 @@ public class UsersServiceImpl implements UsersService {
         this.usersRepository = usersRepository;
         this.teachingUnitRepository = teachingUnitRepository;
         usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"),"token"));
-        teachingUnitRepository.save(new TeachingUnit("X22720","initulé"));
+        teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
     }
 
 

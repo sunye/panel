@@ -1,5 +1,6 @@
 package capstone.core.teachingunit;
 
+import capstone.core.labevaluation.LabEvaluation;
 import capstone.core.user.Student;
 import capstone.core.user.Users;
 import jakarta.persistence.*;
@@ -27,6 +28,9 @@ public class TeachingUnit {
 
     @ManyToMany(mappedBy = "teachingUnits")
     private Collection<Users> users;
+
+    @OneToMany(mappedBy = "teachingUnit")
+    private Collection<LabEvaluation> labEvaluations;
 
     public TeachingUnit(String code, String name) {
         this.code = code;

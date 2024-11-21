@@ -1,6 +1,8 @@
 package capstone.data.service;
 
+import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.controller.credentials.TeachingUnitCredentials;
+import capstone.core.labevaluation.LabEvaluation;
 import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Users;
 
@@ -18,4 +20,9 @@ public interface TeachingUnitService {
     Collection<Users> getUsers(String code);
 
     Boolean renameTeachingUnit(String code, String newName);
+
+    Boolean addLabEvaluation(String code, LabEvaluationCredentials labEvaluationCredentials);
+
+    Collection<LabEvaluation> findAllLabEvaluations(String code);
+
 }
