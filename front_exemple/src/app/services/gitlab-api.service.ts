@@ -49,4 +49,20 @@ export class GitlabApiService {
     })
   }
 
+  getProjectPipelines(projectId: string | undefined, token: string): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/pipelines',  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
+  getProjectPipelinesJobs(projectId: string | undefined, token: string, pipelineId: string | undefined ): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/pipelines/'+pipelineId+"/jobs",  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
 }

@@ -1,0 +1,58 @@
+<p>project-monitoring works!</p>
+<h1>Suivi du projet</h1>
+<p>ID du projet : {{ projectId }}</p>
+<div class="mt-3 table-container">
+  <a [href]="pipelinesLink" [ngClass]="['status-badge', status]" target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngStyle]="{ backgroundColor: status === 'success' ? '#52b87a' : '#f77f6c' }">
+      <path
+        *ngIf="status === 'success'"
+        fill-rule="evenodd"
+        d="M13.78 3.22a.75.75 0 01.073.976l-.073.084-7.25 7.25a.75.75 0 01-.976.073l-.084-.073-3.25-3.25a.75.75 0 01.976-1.134l.084.073L6 9.94l6.72-6.72a.75.75 0 011.06 0z"
+      ></path>
+      <path
+        *ngIf="status === 'failed'"
+        fill-rule="evenodd"
+        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+      ></path>
+    </svg>
+    {{ status === 'success' ? 'Passed' : 'Failed' }}
+
+  </a>
+  <div class="table-section">
+    <table class="table table-striped">
+      <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Jobs du dernier pipeline lancé</caption>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Stage</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let j of jobsFound">
+          <td>{{ j.name }}</td>
+          <td>{{ j.stage }}</td>
+          <td>
+            <a [href]="j.url" [ngClass]="['status-badge', j.status]" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngStyle]="{ backgroundColor: j.status === 'success' ? '#52b87a' : j.status === 'failed' ? '#f77f6c' : '#1f1e24' }">
+                <path
+                  *ngIf="j.status === 'success'"
+                  fill-rule="evenodd"
+                  d="M13.78 3.22a.75.75 0 01.073.976l-.073.084-7.25 7.25a.75.75 0 01-.976.073l-.084-.073-3.25-3.25a.75.75 0 01.976-1.134l.084.073L6 9.94l6.72-6.72a.75.75 0 011.06 0z"
+                ></path>
+                <path
+                  *ngIf="j.status === 'failed'"
+                  fill-rule="evenodd"
+                  d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                ></path>
+                <path *ngIf="j.status === 'skipped'" fill-rule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"/>
+                <path *ngIf="j.status === 'skipped'" fill-rule="evenodd" d="M8.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L14.293 8 8.646 2.354a.5.5 0 0 1 0-.708"/>
+              </svg>
+            {{ j.status.charAt(0).toUpperCase() + j.status.slice(1) }}
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

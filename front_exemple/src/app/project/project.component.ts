@@ -4,7 +4,8 @@ import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { switchMap, toArray } from 'rxjs/operators';
-import { forkJoin } from 'rxjs'
+import { forkJoin } from 'rxjs';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -28,7 +29,11 @@ export class ProjectComponent {
   showStudentList: boolean = false;
   error: string | undefined;
 
-  constructor(private http: HttpClient, private apiService: GitlabApiService) {}
+  constructor(private http: HttpClient, private apiService: GitlabApiService, private router: Router ) {}
+
+  goToProject(projectId: string | undefined): void {
+    this.router.navigate(['/project-monitoring', projectId]);
+  }
 
   onFilechange(event: any) {
     this.selectedFile = event.target.files[0];

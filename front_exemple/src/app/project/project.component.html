@@ -32,6 +32,7 @@
           </div>
           <div [hidden]="error == undefined" class="alert alert-danger">{{ error }}</div>
           <div *ngIf="uploadProgress == 100 && showStudentList" class="mt-3 table-container">
+            <button (click)="goToProject(projectId)">Aller au projet</button>
             <div class="table-section">
               <table class="table table-striped">
                 <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet ont été trouvées</caption>
@@ -51,7 +52,7 @@
                 </tbody>
               </table>
             </div>
-            
+
             <div [hidden]="studentsFoundButNotInList.length == 0" class="table-section">
               <table class="table table-striped">
                 <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet ont été trouvées mais qui n'apparaissent pas dans la liste</caption>
