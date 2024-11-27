@@ -1,3 +1,10 @@
-2024-10-15 20:30:53 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 7.035s. Listening on: http://localhost:8082
-2024-10-15 20:30:53 INFO  [i.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2024-10-15 20:30:53 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, narayana-jta, rest, rest-jackson, smallrye-context-propagation, spring-data-jpa, spring-di, vertx]
+2024-11-27 20:41:06 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 10.234s. Listening on: http://localhost:8082
+2024-11-27 20:41:06 INFO  [i.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2024-11-27 20:41:06 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, narayana-jta, rest, rest-jackson, smallrye-context-propagation, spring-data-jpa, spring-di, vertx]
+2024-11-27 20:44:56 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.030s 
+2024-11-27 20:44:56 INFO  [c.c.UserController] (executor-thread-1) login with username: test
+2024-11-27 20:44:57 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: test
+2024-11-27 20:45:00 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.022s 
+2024-11-27 20:45:00 INFO  [c.c.TeachingUnitController] (executor-thread-1) getAllLabEvaluations with code: X22720
+2024-11-27 20:45:00 WARN  [o.h.t.CollectionType] (executor-thread-1) HHH000494: Attempt to merge an uninitialized collection with queued operations; queued operations will be ignored: [capstone.core.teachingunit.TeachingUnit.labEvaluations#X22720]
+2024-11-27 20:45:00 INFO  [c.c.TeachingUnitController] (executor-thread-1) 2
