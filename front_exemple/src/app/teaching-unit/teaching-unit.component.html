@@ -1,1 +1,21 @@
-<p>teaching-unit works!</p>
+<div class="mt-3 table-container">
+    <div class="table-section">
+      <table class="table table-striped">
+        <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Lab evaluation trouvées</caption>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Nom</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of labEvaluations">
+            <td>{{ l.code }}</td>
+            <td>{{ l.name }}</td>
+            <td><button (click)="goToProject(l.code)">Go to</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</div> 
