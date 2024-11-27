@@ -8,27 +8,41 @@
     padding-right: 10px;
     text-decoration: none;
     color: white;
-  }
-  
-  .status-badge.success {
-    background-color: #0d532a;
-  }
+}
 
-  .status-badge.failed {
-    background-color: #8d1300;
-  }
+.status-badge.success {
+  background-color: #0d532a;
+}
 
-  .status-badge.skipped {
-    background-color: #434248;
-  }
+.status-badge.failed {
+  background-color: #8d1300;
+}
 
-  .status-badge svg {
-    width: 1.2em;
-    height: 1.2em;
-    margin-right: 0.4em;
-    border-radius: 10px;
-    fill: white;
-    padding: 2px;
-    stroke-width: 1;
-    stroke: white;
-  }
+.status-badge.skipped {
+  background-color: #434248;
+}
+
+.status-badge svg {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.4em;
+  border-radius: 10px;
+  fill: white;
+  padding: 2px;
+  stroke-width: 1;
+  stroke: white;
+}
+
+th {
+  background-color: #1abc9c;
+  color: white;
+  text-align: center;
+}
+
+td {
+  text-align: center;
+}
+
+.table-section {
+  width: 45%; 
+}
