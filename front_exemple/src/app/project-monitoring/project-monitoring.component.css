@@ -1,0 +1,48 @@
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2em 0.6em;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 20px;
+    padding-right: 10px;
+    text-decoration: none;
+    color: white;
+}
+
+.status-badge.success {
+  background-color: #0d532a;
+}
+
+.status-badge.failed {
+  background-color: #8d1300;
+}
+
+.status-badge.skipped {
+  background-color: #434248;
+}
+
+.status-badge svg {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.4em;
+  border-radius: 10px;
+  fill: white;
+  padding: 2px;
+  stroke-width: 1;
+  stroke: white;
+}
+
+th {
+  background-color: #1abc9c;
+  color: white;
+  text-align: center;
+}
+
+td {
+  text-align: center;
+}
+
+.table-section {
+  width: 45%; 
+}
