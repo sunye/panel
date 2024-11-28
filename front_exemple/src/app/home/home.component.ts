@@ -19,7 +19,7 @@ export class HomeComponent {
   constructor(public router: Router, public userService: UserServiceService) { }
 
   goToProject(code: string | undefined): void {
-    this.router.navigate(['/teaching-unit', code]);
+    this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
   }
 
   ngOnInit() {
