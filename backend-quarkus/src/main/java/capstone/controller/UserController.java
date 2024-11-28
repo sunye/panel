@@ -1,7 +1,13 @@
 package capstone.controller;
 
+
 import capstone.core.user.Teacher;
 import capstone.core.user.UserRole;
+
+import capstone.controller.credentials.TeachingUnitCredentials;
+import capstone.controller.credentials.UserCredentials;
+import capstone.core.teachingunit.TeachingUnit;
+
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.service.UserRoleService;
@@ -17,6 +23,7 @@ import org.jboss.resteasy.reactive.ResponseStatus;
 import javax.management.relation.Role;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collection;
 
 @Path("/api")
 @RequiredArgsConstructor
@@ -49,26 +56,6 @@ public class UserController {
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }
-    /*
-    @POST
-    @Path("/register")
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response register(Users user) {
-        if(user.getUsername() == null || user.getPassword() == null){
-            user.setUsername("admin");
-            user.setPassword("admin");
-        }
-        if (Boolean.TRUE.equals(usersService.isInRepository(user))) {
-            return Response.status(Response.Status.CONFLICT).build();
-        }
-        Users userSaved = usersService.saveUser(user);
-        if (userSaved != null) {
-            return Response.ok(userSaved).build();
-        }
-        return Response.status(Response.Status.CONFLICT).build();
-    }
-    */
 
     /**
      * Create an account for a user given
@@ -178,6 +165,27 @@ public class UserController {
             roles.add(role);
         }
         return usersService.updateUserRole(u, roles);
+    }
+
+    @POST
+    @Path("users/{username}/teachingUnits/{code}")
+    public boolean addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
+        log.info("addUserToTeachingUnit with username: "+username+ " and code :"+" code");
+        return usersService.addUserToTeachingUnit(username, code);
+    }
+
+    @GET
+    @Path("users/{username}/teachingUnits")
+    public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {
+        log.info("getTeachingUnits with username: "+username);
+        usersService.addUserToTeachingUnit(username, "X22720");
+        Collection<TeachingUnit> teachingUnits = usersService.getTeachingUnits(username);
+        Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
+        for(TeachingUnit t : teachingUnits) {
+            TeachingUnitCredentials temp = new TeachingUnitCredentials(t.getCode(),t.getName());
+            teachingUnitCredentials.add(temp);
+        }
+        return teachingUnitCredentials;
     }
 
 }

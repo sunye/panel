@@ -1,11 +1,14 @@
 import { Routes } from '@angular/router';
 import { AskApiComponent } from './ask-api/ask-api.component';
-import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { ProjectComponent } from './project/project.component';
 import { UserLoginComponent } from './user-login/user-login.component';
 import { CreateAccountComponent } from './create-account/create-account.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { ProjectMonitoringComponent } from './project-monitoring/project-monitoring.component';
+import { TeachingUnitComponent } from './teaching-unit/teaching-unit.component';
+import { LabEvaluationComponent } from './lab-evaluation/lab-evaluation.component';
+
 import { authGuard } from './authGard/auth.guard';
 import { ForbiddenComponent } from './forbidden/forbidden.component';
 import { AdminComponent } from './admin/admin.component';
@@ -19,4 +22,9 @@ export const routes: Routes = [
     {path: 'resetPassword', component: ResetPasswordComponent },
     {path: 'forbidden', component: ForbiddenComponent},
     {path: 'admin', component: AdminComponent, canActivate: [authGuard], data: {roles: ['ADMIN']}},
+    {path: '', redirectTo: '/login', pathMatch: 'full' }, // Redirection vers login de base
+    {path: 'project-monitoring', component: ProjectMonitoringComponent }, // Route dynamique
+    {path: 'teaching-unit', component: TeachingUnitComponent }, // Route dynamique
+    {path: 'lab-evaluation', component: LabEvaluationComponent }, // Route dynamique
+    {path: '**', redirectTo: '/home' } // Optionnel : redirection des chemins inconnus
 ];

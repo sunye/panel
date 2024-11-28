@@ -1,38 +1,44 @@
 package capstone.data.service.impl;
 
-
-import capstone.controller.UserCredentials;
+import capstone.controller.credentials.UserCredentials;
+import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Student;
 import capstone.core.user.Teacher;
 import capstone.core.user.UserRole;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
+import capstone.data.repository.LabEvaluationRepository;
+import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
-import jakarta.ws.rs.Path;
+import jakarta.enterprise.context.ApplicationScoped;
 import lombok.extern.slf4j.Slf4j;
-
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
+@ApplicationScoped
 @Slf4j
-@Path("/user")
 public class UsersServiceImpl implements UsersService {
-    private UsersRepository usersRepository;
+    
+    private final UsersRepository usersRepository;
     private UserRoleService userRoleService;
+    private final TeachingUnitRepository teachingUnitRepository;
 
     /**
      * Constructor of a UserServiceImpl
      * @param usersRepository userRepository field
      */
-    public UsersServiceImpl(UsersRepository usersRepository, UserRoleService userRoleService){
+    public UsersServiceImpl(UsersRepository usersRepository, TeachingUnitRepository teachingUnitRepository, UserRoleService userRoleService){
         this.usersRepository = usersRepository;
+        this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
         if (usersRepository.findByUsername("test") == null) {
-            Users usersSaved = usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
-        }
+            usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
+        }        
+        teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
     }
 
 
@@ -102,17 +108,14 @@ public class UsersServiceImpl implements UsersService {
             roleADMIN = userRoleService.saveRole(roleADMIN);
         }
         if (role == null) {
-            log.info("Le role n'existe pas");
             role = new UserRole("TEACHER");
             role = userRoleService.saveRole(role);
-            log.info("Le role a ete cree et le voici ");
         }
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         roles.add(roleADMIN);
         users.setRoles(roles);
         users = usersRepository.save(users);
-        log.info("Le role existe bien et l'utilisateur est cree "+users.getUsername() + " "+users.getRoles());
         return users;
     }
 
@@ -198,4 +201,37 @@ public class UsersServiceImpl implements UsersService {
         usersRepository.save(user);
         return user;
     }
+
+    @Override
+    public Boolean addUserToTeachingUnit(String username, String code) {
+        Users user = usersRepository.findByUsername(username);
+        TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
+
+        if(user != null && teachingUnit != null) {
+            Collection<Users> users = teachingUnit.getUsers();
+            for(Users u : users) {
+                if(u.getUsername().equals(username)) {
+                    return false; // The user is already in the teaching unit so we don't have to add it
+                }
+            }
+            user.getTeachingUnits().add(teachingUnit);
+            teachingUnit.getUsers().add(user);
+
+            usersRepository.save(user);
+            return true;
+        }
+        return false;
+    }
+
+
+    public Collection<TeachingUnit> getTeachingUnits(String username) {
+        Users user = usersRepository.findByUsername(username);
+
+        if(user != null) {
+            return user.getTeachingUnits();
+        } else {
+            return null;
+        }
+    }
+
 }

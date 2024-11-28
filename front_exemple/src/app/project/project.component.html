@@ -1,71 +1,249 @@
 <div class="card">
-    <div class="card-header fw-bold">Création d'un projet</div>
-    <div class="card-body">
-        <div class="row mt-2">
-            <div class="col-md-4">
-              <div class="mb-3">
-                <label for="formFile" class="form-label bold ">Renseignez la liste de vos étudiants pour ce projet avec un fichier au format csv contenant les champs <strong>Identifiant</strong>,<strong> Nom</strong> et <strong>Prénom</strong></label>
-                <input (change)="this.onFilechange($event)" class="form-control" type="file" id="formFile">
-                <button (click)="this.onUpload()" [disabled]="!selectedFile" type="button" class="btn btn-primary mt-3">Upload</button>
-              </div>
-            </div>
-          </div>
-          <div *ngIf="uploading" class="progress mt-3">
-            <div class="progress-bar" role="progressbar" [style.width.%]="uploadProgress" [attr.aria-valuenow]="uploadProgress" aria-valuemin="0" aria-valuemax="100">
-              {{uploadProgress}}%
-            </div>
-          </div>
+  <div class="card-header fw-bold">Création d'un projet</div>
+  <div class="card-body">
+    <div class="row mt-2">
+      <div class="">
+        <div class="mb-3">
+          <label for="formFile" class="form-label bold">
+            Renseignez la liste de vos étudiants pour ce projet avec un fichier
+            au format csv contenant les champs
+            <strong>Identifiant</strong>,<strong> Nom</strong> et
+            <strong>Prénom</strong>
+          </label>
+          <input
+            (change)="this.onFilechange($event)"
+            class="form-control"
+            type="file"
+            id="formFile"
+          />
+          <button
+            (click)="this.onUpload()"
+            [disabled]="!selectedFile"
+            type="button"
+            class="btn btn-primary mt-3"
+          >
+            Upload
+          </button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="uploading" class="progress mt-3">
+      <div
+        class="progress-bar"
+        role="progressbar"
+        [style.width.%]="uploadProgress"
+        [attr.aria-valuenow]="uploadProgress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        {{ uploadProgress }}%
+      </div>
+    </div>
 
-          <form *ngIf="uploadProgress == 100" class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
-            <div class="mb-3">
-              <label for="exampleInputEmail1" class="form-label">Identifiant du projet</label>
-              <input type="email" class="form-control" id="exampleInputEmail1" name="projectId" [(ngModel)]="projectId" required>
-            </div>
-            <div class="mb-3">
-              <label for="exampleInputPassword1" class="form-label">Token</label>
-              <input type="password" class="form-control" id="exampleInputPassword1" name="token" [(ngModel)]="this.token" required>
-            </div>
-            <button type="submit" class="btn btn-primary" [disabled]="!userForm.valid">Submit</button>
-          </form>
-          <div *ngIf="loading">
-            <p>Chargement des données...</p>
-          </div>
-          <div *ngIf="uploadProgress == 100 && showStudentList" class="mt-3 table-container">
-            <div class="table-section">
-              <table class="table table-striped">
-                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet ont été trouvées</caption>
-                <thead>
-                  <tr>
-                    <th>Identifiant</th>
-                    <th>Nom</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let s of studentsFound">
-                    <td>{{ s.username }}</td>
-                    <td>{{ s.name }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+    <form
+      *ngIf="uploadProgress == 100"
+      class="login-form"
+      (ngSubmit)="onSubmit()"
+      #userForm="ngForm"
+    >
+      <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">
+          Identifiant du projet
+        </label>
+        <input
+          type="email"
+          class="form-control"
+          id="exampleInputEmail1"
+          name="projectId"
+          [(ngModel)]="projectId"
+          required
+        />
+      </div>
+      <div class="mb-3">
+        <label for="exampleInputPassword1" class="form-label">Token</label>
+        <input
+          type="password"
+          class="form-control"
+          id="exampleInputPassword1"
+          name="token"
+          [(ngModel)]="this.token"
+          required
+        />
+      </div>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="!userForm.valid"
+      >
+        Submit
+      </button>
+    </form>
+    <div *ngIf="loading">
+      <p>Chargement des données...</p>
+    </div>
+    <div [hidden]="error == undefined" class="alert alert-danger">
+      {{ error }}
+    </div>
+    <div *ngIf="uploadProgress == 100 && showStudentList">
+      <hr />
+      <div>
+        <button
+          (click)="goToProject(projectId)"
+          class="btn btn-primary goToProject"
+        >
+          Aller au projet
+        </button>
+        <div class="table-button-group">
+          <button
+            [disabled]="studentsFound.length == 0"
+            (click)="selectedTable = 1"
+            class="table-button btn btn-primary"
+            [ngClass]="{ 'active-button': selectedTable == 1 }"
+          >
+            Étudiants trouvés
+          </button>
 
-            <div class="table-section">
-              <table class="table table-striped">
-                <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet n'ont pas été trouvées</caption>
-                <thead>
-                  <tr>
-                    <th>Identifiant</th>
-                    <th>Nom</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let s of studentsNotFound">
-                    <td>{{ s.username }}</td>
-                    <td>{{ s.name }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-    </div>    
+          <button
+            [disabled]="studentsFoundButNotInList.length == 0"
+            (click)="selectedTable = 2"
+            class="table-button btn btn-primary"
+            [ngClass]="{ 'active-button': selectedTable == 2 }"
+          >
+            Inconnus trouvés
+          </button>
+          <button
+            [disabled]="studentsNotFound.length == 0"
+            (click)="selectedTable = 3"
+            class="table-button btn btn-primary"
+            [ngClass]="{ 'active-button': selectedTable == 3 }"
+          >
+            Étudiants absents
+          </button>
+        </div>
+      </div>
+      <style>
+        .table-button:first-child {
+          border-top-left-radius: 7.5px;
+          border-bottom-left-radius: 7.5px;
+        }
+        .table-button:last-child {
+          border-top-right-radius: 7.5px;
+          border-bottom-right-radius: 7.5px;
+        }
+      </style>
+
+      <div class="mt-3 table-container">
+        <div [hidden]="selectedTable != 1" class="table-section">
+          <table class="table table-striped">
+            <caption
+              style="
+                caption-side: top;
+                text-align: center;
+                font-weight: bold;
+                color: black;
+              "
+            >
+              Étudiants dont les bifurcations de votre projet ont été trouvées
+            </caption>
+            <thead>
+              <tr>
+                <th style="width: 20%">Identifiant</th>
+                <th>Nom</th>
+                <th style="width: 70px">Dépot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of studentsFound">
+                <td>{{ s.username }}</td>
+                <td>{{ s.name }}</td>
+                <td>
+                  <a [href]="s.url" target="_blank" class="gitlab-link">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M22.55 13.11l-2.423-7.435c-.26-.8-1.382-.8-1.642 0l-1.574 4.832H7.088L5.514 5.675c-.26-.8-1.382-.8-1.642 0L1.45 13.11c-.197.602.015 1.26.532 1.642l9.018 6.526a.87.87 0 00.997 0l9.018-6.526c.517-.382.729-1.04.532-1.642z"
+                      />
+                    </svg>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div [hidden]="selectedTable != 2" class="table-section">
+          <table class="table table-striped">
+            <caption
+              style="
+                caption-side: top;
+                text-align: center;
+                font-weight: bold;
+                color: black;
+              "
+            >
+              Étudiants dont les bifurcations de votre projet ont été trouvées
+              mais qui n'apparaissent pas dans la liste
+            </caption>
+            <thead>
+              <tr>
+                <th style="width: 20%">Identifiant</th>
+                <th>Nom</th>
+                <th style="width: 70px">Dépot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of studentsFoundButNotInList">
+                <td>{{ s.username }}</td>
+                <td>{{ s.name }}</td>
+                <td>
+                  <a [href]="s.url" target="_blank" class="gitlab-link">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M22.55 13.11l-2.423-7.435c-.26-.8-1.382-.8-1.642 0l-1.574 4.832H7.088L5.514 5.675c-.26-.8-1.382-.8-1.642 0L1.45 13.11c-.197.602.015 1.26.532 1.642l9.018 6.526a.87.87 0 00.997 0l9.018-6.526c.517-.382.729-1.04.532-1.642z"
+                      />
+                    </svg>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div [hidden]="selectedTable != 3" class="table-section">
+          <table class="table table-striped">
+            <caption
+              style="
+                caption-side: top;
+                text-align: center;
+                font-weight: bold;
+                color: black;
+              "
+            >
+              Étudiants dont les bifurcations de votre projet n'ont pas été
+              trouvées
+            </caption>
+            <thead>
+              <tr>
+                <th style="width: 20%">Identifiant</th>
+                <th>Nom</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of studentsNotFound">
+                <td>{{ s.username }}</td>
+                <td>{{ s.name }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

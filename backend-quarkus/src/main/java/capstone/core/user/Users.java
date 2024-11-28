@@ -1,5 +1,6 @@
 package capstone.core.user;
 
+import capstone.core.teachingunit.TeachingUnit;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -8,6 +9,7 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collection;
 
 @Entity
 @NoArgsConstructor
@@ -31,6 +33,13 @@ public abstract class Users {
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
     private List<UserRole> roles = new ArrayList<>();
+    @ManyToMany
+    @JoinTable(
+            name = "user_teaching_units",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "teaching_unit_code")
+    )
+    private Collection<TeachingUnit> teachingUnits;
 
     /**
      * Constructor of a User with two field.
