@@ -29,4 +29,8 @@ public class LabEvaluation {
 
     @ManyToOne
     private TeachingUnit teachingUnit;
+
+    @OneToOne
+    @JoinColumn(name = "git_project_id")
+    private GitProject gitProject;
 }
