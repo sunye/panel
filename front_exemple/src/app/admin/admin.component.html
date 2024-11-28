@@ -1,0 +1,88 @@
+<div class="container mt-4">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Update User</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Add Users</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Reset password</button>
+        </li>
+
+        <!-- <li class="nav-item" role="presentation">
+          <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane" type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false" disabled>Disabled</button>
+        </li> -->
+      </ul>
+      <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Update User</h4>
+                                </div>
+                                <div class="card-body">
+                                    <form (ngSubmit)="checkUserByUsername()">
+                                        <div class="form-group">
+                                            <label for="name">Pseudo</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" name="name" placeholder="Enter your pseudo" [(ngModel)]="user.username">
+                                                <button class="btn btn-primary ml-1" type="submit">Search</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" *ngIf="userExists">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Update roles</h4>
+                                </div>
+                                <div class="card-body">
+                                    <form (ngSubmit)="updateRoles()" novalidate>
+                                        <div class="form-group">
+                                            <label for="options">Liste des rôles existants</label>
+                                            <div class="d-flex align-items-center">
+                                                <div class="form-check me-3" *ngFor="let r of rolesExistant">
+                                                    <input 
+                                                        *ngIf="matchRole(r); else unchecked"
+                                                        class="form-check-input" 
+                                                        type="checkbox" value="{{r}}" 
+                                                        id="{{r}}" 
+                                                        [value]="r"
+                                                        name="{{r}}"
+                                                        checked
+                                                        (change)="onRoleChange($event, r)"
+                                                        >
+                                                    <ng-template #unchecked>
+                                                        <input 
+                                                            class="form-check-input" 
+                                                            type="checkbox" 
+                                                            [value]="r" 
+                                                            id="{{r}}" 
+                                                            name="{{r}}"
+                                                            (change)="onRoleChange($event, r)"
+                                                        >
+                                                    </ng-template>
+                                                    <label class="form-check-label" for="{{r}}">{{r}}</label>
+                                                </div>
+                                                <div>
+                                                    <button class="btn btn-secondary ml-1" type="submit">update</button>
+                                                </div>
+                                            </div>
+                                        </div>                                        
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">...</div>
+        <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">...</div>
+        <!-- <div class="tab-pane fade" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab" tabindex="0">...</div> -->
+      </div>
+</div>

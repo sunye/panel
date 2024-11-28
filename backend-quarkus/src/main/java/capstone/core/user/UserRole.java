@@ -19,9 +19,6 @@ public class UserRole {
     @Column(unique = true)
     private String role;
 
-    @ManyToOne()
-    @JoinColumn(name = "user_id", nullable = true)
-    private Users users;
 
     public UserRole(String role) {
         this.role = role;

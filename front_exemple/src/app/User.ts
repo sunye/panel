@@ -3,6 +3,7 @@ export class User {
     private _username: string | undefined;
     private _token: string | undefined;
     private _password: string | undefined;
+    private _roles: string[] | undefined;
 
     get token(): string | undefined {
         return this._token;
@@ -34,5 +35,13 @@ export class User {
 
     set password(password: string) {
         this._password = password;
+    }
+
+    get roles(): string[] | undefined {
+        return this._roles;
+    }
+
+    set roles(roles: string[]) {
+        this._roles = roles;
     }
 }

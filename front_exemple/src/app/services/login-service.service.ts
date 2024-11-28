@@ -43,4 +43,14 @@ export class LoginServiceService {
     localStorage.setItem('roles', JSON.stringify(roles));
   }
 
+  public hasRole(role: string) {
+    const userRoles = this.getRoles();
+    for (let userRole of userRoles) {
+      if (userRole['role'] === role) {
+        return true;
+      }
+    }
+    return false;
+  }
+
 }

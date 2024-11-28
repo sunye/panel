@@ -32,5 +32,9 @@ export class AppComponent {
     this.router.navigate(['/login']);
   }
 
+  public hasRole(role: string) {
+    return this.login_service.hasRole(role);
+  }
+
 
 }

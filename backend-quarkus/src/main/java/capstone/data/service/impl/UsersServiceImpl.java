@@ -30,7 +30,9 @@ public class UsersServiceImpl implements UsersService {
     public UsersServiceImpl(UsersRepository usersRepository, UserRoleService userRoleService){
         this.usersRepository = usersRepository;
         this.userRoleService = userRoleService;
-        Users usersSaved = usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"),"token"));
+        if (usersRepository.findByUsername("test") == null) {
+            Users usersSaved = usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
+        }
     }
 
 
@@ -94,6 +96,11 @@ public class UsersServiceImpl implements UsersService {
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         Users users = new Teacher(user.getUsername(), user.getPassword(), user.getToken());
         UserRole role = userRoleService.findByRole("TEACHER");
+        UserRole roleADMIN = userRoleService.findByRole("ADMIN");
+        if (roleADMIN == null) {
+            roleADMIN = new UserRole("ADMIN");
+            roleADMIN = userRoleService.saveRole(roleADMIN);
+        }
         if (role == null) {
             log.info("Le role n'existe pas");
             role = new UserRole("TEACHER");
@@ -102,6 +109,7 @@ public class UsersServiceImpl implements UsersService {
         }
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
+        roles.add(roleADMIN);
         users.setRoles(roles);
         users = usersRepository.save(users);
         log.info("Le role existe bien et l'utilisateur est cree "+users.getUsername() + " "+users.getRoles());

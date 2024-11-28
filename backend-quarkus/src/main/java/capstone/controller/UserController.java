@@ -45,16 +45,6 @@ public class UserController {
 
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
-            UserRole roleSaved = userRoleService.findByRole("TEACHER");
-            log.info("Le role existe bien "+roleSaved.getRole());
-            log.info("Le role student "+userRoleService.findByRole("STUDENT").getRole());
-            log.info("Le role du user "+u.getRoles());
-            log.info("utilisateurs 1 "+usersService.findAll().get(0).getUsername());
-            log.info("Utilisateurs 2 "+usersService.findAll().get(1).getUsername());
-            log.info("roles "+ userRoleService.findAll());
-            List<UserRole> roles = new ArrayList<>();
-            roles.add(roleStudent);
-            u.setRoles(roles);
             return Response.ok(u).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
@@ -169,6 +159,25 @@ public class UserController {
     public Users getUser(/*@RestPath("username")*/ String username){
         log.info("get user for username: "+username);
         return usersService.findByUsername(username);
+    }
+
+    @POST
+    @Path("/updateUserRole")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Users updateUserRole(/*@RestPath("user")*/ UpdateRoleUserDTO user) {
+        log.info("updateUserRole with username: "+user.getUsername());
+        log.info("updateUserRole with roles: "+user.getRoles());
+        Users u = usersService.findByUsername(user.getUsername());
+        if (u == null) {
+            return null;
+        }
+        List<UserRole> roles = new ArrayList<>();
+        for (int i = 0; i < user.getRoles().size(); i++) {
+            UserRole role = userRoleService.findByRole(user.getRoles().get(i));
+            roles.add(role);
+        }
+        return usersService.updateUserRole(u, roles);
     }
 
 }

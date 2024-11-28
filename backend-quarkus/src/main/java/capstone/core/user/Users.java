@@ -24,7 +24,12 @@ public abstract class Users {
     private String username;
     private String password;
 
-    @OneToMany(mappedBy = "users", cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
+    @ManyToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "users_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
     private List<UserRole> roles = new ArrayList<>();
 
     /**
