@@ -34,3 +34,16 @@ h3 {
 .table-section {
   width: 100%;
 }
+
+.gitlab-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none; /* Supprime le soulignement du lien */
+  color: #fc6d26; /* Couleur officielle de GitLab */
+}
+
+td {
+  text-align: center; /* Centre le contenu dans la cellule */
+  vertical-align: middle; /* Centre verticalement dans la cellule */
+}
