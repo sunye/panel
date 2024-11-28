@@ -1,0 +1,36 @@
+th {
+    background-color: #1abc9c;
+    color: white;
+    text-align: center;
+}
+
+tr {
+    text-align: center;
+}
+
+    table {
+    width: 50%;
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 25px;
+    margin: 20px 0;
+}
+
+.file-input {
+    display: none;  
+}
+
+.table-container {
+    display: flex;  
+    gap: 20px;
+}
+
+.table-section {
+    width: 45%; 
+}
