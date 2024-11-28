@@ -84,107 +84,129 @@
     <div [hidden]="error == undefined" class="alert alert-danger">
       {{ error }}
     </div>
-    <div
-      *ngIf="uploadProgress == 100 && showStudentList"
-      class="mt-3 table-container"
-    >
-      <!--TODO:-->
-      <button (click)="goToProject(projectId)">Aller au projet</button>
-
-      <!--TODO:-->
-      <div [hidden]="studentsFound.length == 0" class="table-section">
-        <div class="table-section">
-          <table class="table table-striped">
-            <caption
-              style="
-                caption-side: top;
-                text-align: center;
-                font-weight: bold;
-                color: black;
-              "
-            >
-              Étudiants dont les bifurcations de votre projet ont été trouvées
-            </caption>
-            <thead>
-              <tr>
-                <th>Identifiant</th>
-                <th>Nom</th>
-                <th>URL</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let s of studentsFound">
-                <td>{{ s.username }}</td>
-                <td>{{ s.name }}</td>
-                <td><a [href]="s.url" target="_blank">Link</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!--TODO:-->
-      <div
-        [hidden]="studentsFoundButNotInList.length == 0"
-        class="table-section"
-      >
-        <table class="table table-striped">
-          <caption
-            style="
-              caption-side: top;
-              text-align: center;
-              font-weight: bold;
-              color: black;
-            "
+    <!--TODO: rm le flex de table-container-->
+    <div *ngIf="uploadProgress == 100 && showStudentList">
+      <div class="card">
+        <div class="card-header fw-bold">
+          <!--TODO:-->
+          <button (click)="goToProject(projectId)">Aller au projet</button>
+          <button
+            [hidden]="studentsFound.length == 0"
+            (click)="selectedTable = 1"
           >
-            Étudiants dont les bifurcations de votre projet ont été trouvées
-            mais qui n'apparaissent pas dans la liste
-          </caption>
-          <thead>
-            <tr>
-              <th>Identifiant</th>
-              <th>Nom</th>
-              <th>URL</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let s of studentsFoundButNotInList">
-              <td>{{ s.username }}</td>
-              <td>{{ s.name }}</td>
-              <td><a [href]="s.url" target="_blank">Link</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            Table 1
+          </button>
+          <button
+            [hidden]="studentsFoundButNotInList.length == 0"
+            (click)="selectedTable = 2"
+          >
+            Table 2
+          </button>
+          <button
+            [hidden]="studentsNotFound.length == 0"
+            (click)="selectedTable = 3"
+          >
+            Table 3
+          </button>
+          <a>{{ selectedTable }}</a>
+        </div>
+        <div class="card-body">
+          <div class="mt-3 table-container">
+            <!--TODO:-->
+            <div [hidden]="selectedTable != 1" class="table-section">
+              <div class="table-section">
+                <table class="table table-striped">
+                  <caption
+                    style="
+                      caption-side: top;
+                      text-align: center;
+                      font-weight: bold;
+                      color: black;
+                    "
+                  >
+                    Étudiants dont les bifurcations de votre projet ont été
+                    trouvées
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Identifiant</th>
+                      <th>Nom</th>
+                      <th>URL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let s of studentsFound">
+                      <td>{{ s.username }}</td>
+                      <td>{{ s.name }}</td>
+                      <td><a [href]="s.url" target="_blank">Link</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-      <!--TODO:-->
-      <div [hidden]="studentsNotFound.length == 0" class="table-section">
-        <div class="table-section">
-          <table class="table table-striped">
-            <caption
-              style="
-                caption-side: top;
-                text-align: center;
-                font-weight: bold;
-                color: black;
-              "
-            >
-              Étudiants dont les bifurcations de votre projet n'ont pas été
-              trouvées
-            </caption>
-            <thead>
-              <tr>
-                <th>Identifiant</th>
-                <th>Nom</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let s of studentsNotFound">
-                <td>{{ s.username }}</td>
-                <td>{{ s.name }}</td>
-              </tr>
-            </tbody>
-          </table>
+            <!--TODO:-->
+            <div [hidden]="selectedTable != 2" class="table-section">
+              <table class="table table-striped">
+                <caption
+                  style="
+                    caption-side: top;
+                    text-align: center;
+                    font-weight: bold;
+                    color: black;
+                  "
+                >
+                  Étudiants dont les bifurcations de votre projet ont été
+                  trouvées mais qui n'apparaissent pas dans la liste
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Identifiant</th>
+                    <th>Nom</th>
+                    <th>URL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let s of studentsFoundButNotInList">
+                    <td>{{ s.username }}</td>
+                    <td>{{ s.name }}</td>
+                    <td><a [href]="s.url" target="_blank">Link</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!--TODO:-->
+            <div [hidden]="selectedTable != 3" class="table-section">
+              <div class="table-section">
+                <table class="table table-striped">
+                  <caption
+                    style="
+                      caption-side: top;
+                      text-align: center;
+                      font-weight: bold;
+                      color: black;
+                    "
+                  >
+                    Étudiants dont les bifurcations de votre projet n'ont pas
+                    été trouvées
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Identifiant</th>
+                      <th>Nom</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let s of studentsNotFound">
+                      <td>{{ s.username }}</td>
+                      <td>{{ s.name }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

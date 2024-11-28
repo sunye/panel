@@ -27,6 +27,7 @@ export class ProjectComponent {
   token: string = '';
   showStudentList: boolean = false;
   error: string | undefined;
+  selectedTable = 0;
 
   constructor(
     private http: HttpClient,
