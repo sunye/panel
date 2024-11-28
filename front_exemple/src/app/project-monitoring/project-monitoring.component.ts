@@ -26,7 +26,7 @@ export class ProjectMonitoringComponent implements OnInit {
 
   ngOnInit(): void {
     // Récupérer le paramètre dynamique "id" de l'URL
-    this.route.params.subscribe(params => {
+    this.route.queryParams.subscribe(params => {
       this.projectId = params['id'];
       console.log('ID du projet:', this.projectId);
     });

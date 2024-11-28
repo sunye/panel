@@ -19,8 +19,8 @@ export const routes: Routes = [
     {path:'login', component: UserLoginComponent},
     {path: 'create', component: CreateAccountComponent },
     {path: 'resetPassword', component: ResetPasswordComponent },
-    {path: 'project-monitoring/:id', component: ProjectMonitoringComponent }, // Route dynamique
-    {path: 'teaching-unit/:id', component: TeachingUnitComponent }, // Route dynamique
-    {path: 'lab-evaluation/:id', component: LabEvaluationComponent }, // Route dynamique
+    {path: 'project-monitoring', component: ProjectMonitoringComponent }, // Route dynamique
+    {path: 'teaching-unit', component: TeachingUnitComponent }, // Route dynamique
+    {path: 'lab-evaluation', component: LabEvaluationComponent }, // Route dynamique
     {path: '**', redirectTo: '/home' } // Optionnel : redirection des chemins inconnus
 ];

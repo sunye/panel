@@ -3,6 +3,7 @@
     {{msg}}
     <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
       <input type="email" name="username" class="ng-untouched ng-pristine ng-valid" #mail="ngModel" placeholder="Username" [(ngModel)]="user.username" name="mail" required>
+      <!-- TODO changer Email si c'est pas le truc use pour se connecter avec le password -->
       <div [hidden]="mail.valid || mail.pristine" class="alert alert-danger">Email required</div>
       <input type="password" name="password" placeholder="Mot de passe" [(ngModel)]="user.password" required>
       <button [disabled]="!playerForm.form.valid" >Se Connecter</button>
