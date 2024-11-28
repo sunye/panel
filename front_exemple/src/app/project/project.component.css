@@ -35,6 +35,23 @@ h3 {
   width: 100%;
 }
 
+.table-button {
+  border-radius: 0;
+  border: solid 1.5px white;
+}
+
+.table-button:disabled {
+  background-color: #bbb;
+}
+
+.goToProject {
+  margin-bottom: 6px;
+}
+
+.active-button {
+  background-color: #056f5a;
+}
+
 .gitlab-link {
   display: flex;
   justify-content: center;
