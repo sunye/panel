@@ -16,7 +16,13 @@ export class TeachingUnitService {
     return this._http.get<any>(this.baseUrl+"/teachingUnits/"+code+"/labEvaluations");
   }
 
+  getAllTeachingUnits(): Observable<any> {
+    return this._http.get<any>(this.baseUrl+"/teachingUnits/");
+  }
+
   addLabEvalution(code: string, labEvaluation: any) {
     return this._http.post(this.baseUrl+"/teachingUnits/"+code+"/labEvaluations", labEvaluation);
   }
+
+  
 }
