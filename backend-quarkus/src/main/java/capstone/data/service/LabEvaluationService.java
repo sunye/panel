@@ -1,5 +1,8 @@
 package capstone.data.service;
 
+import capstone.controller.credentials.GitProjectCredentials;
+import capstone.core.labevaluation.GitProject;
+
 import java.sql.Date;
 
 public interface LabEvaluationService {
@@ -8,4 +11,8 @@ public interface LabEvaluationService {
     Boolean updateLabEvaluationStartDate(Long id, Date newStartDate);
 
     Boolean updateLabEvaluationEndDate(Long id, Date newEndDate);
+
+    Boolean addGitProject(Long id, GitProjectCredentials gitProjectCredentials);
+
+    GitProject getGitProject(Long id);
 }

@@ -1,6 +1,9 @@
 package capstone.data.service.impl;
 
+import capstone.controller.credentials.GitProjectCredentials;
+import capstone.core.labevaluation.GitProject;
 import capstone.core.labevaluation.LabEvaluation;
+import capstone.data.repository.GitProjectRepository;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.service.LabEvaluationService;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -12,8 +15,11 @@ import java.util.Optional;
 public class LabEvaluationServiceImpl implements LabEvaluationService {
     private LabEvaluationRepository labEvaluationRepository;
 
-    public LabEvaluationServiceImpl(LabEvaluationRepository labEvaluationRepository) {
+    private GitProjectRepository gitProjectRepository;
+
+    public LabEvaluationServiceImpl(LabEvaluationRepository labEvaluationRepository, GitProjectRepository gitProjectRepository) {
         this.labEvaluationRepository = labEvaluationRepository;
+        this.gitProjectRepository = gitProjectRepository;
     }
 
     @Override
@@ -65,5 +71,40 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
         }
         // TODO: throw exception
         return false;
+    }
+
+    @Override
+    public Boolean addGitProject(Long id, GitProjectCredentials gitProjectCredentials) {
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        if(labEvaluationOptional.isPresent()) {
+            LabEvaluation labEvaluation = labEvaluationOptional.get();
+            GitProject gitProject = new GitProject();
+            gitProject.setGitProjectId(gitProjectCredentials.getId());
+            gitProject.setDescription(gitProjectCredentials.getDescription());
+            gitProject.setLabEvaluation(labEvaluation);
+            gitProjectRepository.save(gitProject);
+
+            labEvaluation.setGitProject(gitProject);
+            labEvaluationRepository.save(labEvaluation);
+            return true;
+        }
+        // TODO: throw exception
+        return false;
+    }
+
+    @Override
+    public GitProject getGitProject(Long id) {
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        if(labEvaluationOptional.isPresent()) {
+            LabEvaluation labEvaluation = labEvaluationOptional.get();
+            if(labEvaluation.getGitProject() == null) {
+                return new GitProject();
+            } else {
+                return labEvaluation.getGitProject();
+            }
+        }else {
+            // TODO: throw exception
+            return new GitProject();
+        }
     }
 }
