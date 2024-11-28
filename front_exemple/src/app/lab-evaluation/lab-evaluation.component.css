@@ -1,36 +1,66 @@
 th {
-    background-color: #1abc9c;
-    color: white;
-    text-align: center;
+  background-color: #1abc9c;
+  color: white;
+  text-align: center;
 }
 
 tr {
-    text-align: center;
+  text-align: center;
 }
 
-    table {
-    width: 50%;
+table {
+  width: 100%;
 }
 
 h3 {
-    text-align: center;
-    margin-bottom: 10px;
+  text-align: center;
+  margin-bottom: 10px;
 }
 
 .progress {
-    height: 25px;
-    margin: 20px 0;
+  height: 25px;
+  margin: 20px 0;
 }
 
 .file-input {
-    display: none;  
+  display: none;
 }
 
 .table-container {
-    display: flex;  
-    gap: 20px;
+  display: flex;
+  gap: 20px;
 }
 
 .table-section {
-    width: 45%; 
+  width: 100%;
+}
+
+.table-button {
+  border-radius: 0;
+  border: solid 1.5px white;
+}
+
+.table-button:disabled {
+  background-color: #bbb;
+}
+
+.goToProject {
+  margin-bottom: 6px;
+}
+
+.active-button {
+  background-color: #056f5a;
+}
+
+.gitlab-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none; /* Supprime le soulignement du lien */
+  color: #fc6d26; /* Couleur officielle de GitLab */
+}
+
+td {
+  text-align: center; /* Centre le contenu dans la cellule */
+  vertical-align: middle; /* Centre verticalement dans la cellule */
 }

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { LabEvaluationService} from '../services/lab-evaluation.service';
@@ -11,7 +11,7 @@ import { GitlabApiService } from '../services/gitlab-api.service';
 @Component({
   selector: 'app-lab-evaluation',
   standalone: true,
-  imports: [NgFor, FormsModule, NgIf],
+  imports: [NgFor, FormsModule, NgIf, CommonModule],
   templateUrl: './lab-evaluation.component.html',
   styleUrl: './lab-evaluation.component.css'
 })
@@ -28,6 +28,7 @@ export class LabEvaluationComponent {
   showFormGitRef: boolean = false;
   error: string | undefined;
   labId: string | null | undefined;
+  selectedTable = 0;
 
   constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public apiService: GitlabApiService){ }
 
