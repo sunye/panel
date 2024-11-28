@@ -1,7 +1,7 @@
 package capstone.controller;
 
 
-import capstone.core.user.Teacher;
+import capstone.controller.credentials.UpdateRoleUserDTO;
 import capstone.core.user.UserRole;
 
 import capstone.controller.credentials.TeachingUnitCredentials;
@@ -20,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jboss.resteasy.reactive.ResponseStatus;
 
-import javax.management.relation.Role;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collection;
