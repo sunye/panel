@@ -27,9 +27,11 @@ export class UserLoginComponent {
   onSubmit() {
     console.log('User:', this.user);
     this.userService.login(this.user).subscribe(
-      data => {
+      (data: any) => {
         console.log(data);
         localStorage.setItem('username', this.user.username);
+        console.log('Roles:', data.roles);
+        this.userService.setRoles(data.roles);
         this.router.navigate(['/home']);
       },
       error => {
