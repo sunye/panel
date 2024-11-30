@@ -9,6 +9,6 @@ EXPOSE 8082
 RUN chmod +x mvnw
 
 #Create a bigger image but container launch is faster
-RUN mvn clean install 
+RUN mvn -Dhttps.proxyHost=proxy-serveur.univ-nantes.prive -Dhttps.proxyPort=3128 -Dmaven.repo.local=.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true clean install 
 
 CMD ["./mvnw", "quarkus:dev"]

@@ -11,12 +11,9 @@ docker compose up -d
 On peut ensuite aller sur le link:localhost:4200[Frontend]
 
 
-🚨 **Warning:** Ne fonctionne pas encore XD
-
-[WARNING]
-----
+🚨 **Warning:** Ne fonctionne pas encore +
 Communication entre le conteneur du front et du back en cause du dysfonctionnement
-----
+
 
 // ## Lancement du serveur Angular
 // Si jamais vous n'avez pas encore téléchargées les dépendances
