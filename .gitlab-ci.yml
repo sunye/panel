@@ -70,6 +70,6 @@ test-back:
   script:
     - cd backend-quarkus
     - mvn -v
-    - java -v
+    - java --version
   only:
     - main
