@@ -1,36 +1,43 @@
 package capstone.data.service.impl;
 
-
 import capstone.controller.credentials.UserCredentials;
 import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Student;
 import capstone.core.user.Teacher;
+import capstone.core.user.UserRole;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
+import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import jakarta.enterprise.context.ApplicationScoped;
-
+import lombok.extern.slf4j.Slf4j;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
 @ApplicationScoped
+@Slf4j
 public class UsersServiceImpl implements UsersService {
+    
     private final UsersRepository usersRepository;
-
+    private UserRoleService userRoleService;
     private final TeachingUnitRepository teachingUnitRepository;
 
     /**
      * Constructor of a UserServiceImpl
      * @param usersRepository userRepository field
      */
-    public UsersServiceImpl(UsersRepository usersRepository, TeachingUnitRepository teachingUnitRepository){
+    public UsersServiceImpl(UsersRepository usersRepository, TeachingUnitRepository teachingUnitRepository, UserRoleService userRoleService){
         this.usersRepository = usersRepository;
         this.teachingUnitRepository = teachingUnitRepository;
-        usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"),"token"));
+        this.userRoleService = userRoleService;
+        if (usersRepository.findByUsername("test") == null) {
+            usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
+        }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
     }
 
@@ -94,7 +101,22 @@ public class UsersServiceImpl implements UsersService {
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         Users users = new Teacher(user.getUsername(), user.getPassword(), user.getToken());
-        return usersRepository.save(users);
+        UserRole role = userRoleService.findByRole("TEACHER");
+        UserRole roleADMIN = userRoleService.findByRole("ADMIN");
+        if (roleADMIN == null) {
+            roleADMIN = new UserRole("ADMIN");
+            roleADMIN = userRoleService.saveRole(roleADMIN);
+        }
+        if (role == null) {
+            role = new UserRole("TEACHER");
+            role = userRoleService.saveRole(role);
+        }
+        List<UserRole> roles = new ArrayList<>();
+        roles.add(role);
+        roles.add(roleADMIN);
+        users.setRoles(roles);
+        users = usersRepository.save(users);
+        return users;
     }
 
     /**
@@ -167,6 +189,18 @@ public class UsersServiceImpl implements UsersService {
         usersRepository.flush();
     }
 
+    /**
+     * Update the role of a user
+     * @param user user to be updated
+     * @param role new role to be set
+     * @return The user updated
+     */
+    @Override
+    public Users updateUserRole(Users user, List<UserRole> role){
+        user.setRoles(role);
+        usersRepository.save(user);
+        return user;
+    }
 
     @Override
     public Boolean addUserToTeachingUnit(String username, String code) {
@@ -189,6 +223,7 @@ public class UsersServiceImpl implements UsersService {
         return false;
     }
 
+
     public Collection<TeachingUnit> getTeachingUnits(String username) {
         Users user = usersRepository.findByUsername(username);
 
@@ -198,4 +233,5 @@ public class UsersServiceImpl implements UsersService {
             return null;
         }
     }
+
 }

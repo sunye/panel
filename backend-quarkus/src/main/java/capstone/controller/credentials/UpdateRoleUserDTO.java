@@ -1,18 +1,17 @@
-package capstone.controller;
-
+package capstone.controller.credentials;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
+@AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-@AllArgsConstructor
-public class UserCredentials {
+public class UpdateRoleUserDTO {
     private String username;
-    private String password;
-    private String token;
-    private String number;
+    private List<String> roles;
 }

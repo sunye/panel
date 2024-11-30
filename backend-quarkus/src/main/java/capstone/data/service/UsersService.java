@@ -3,9 +3,9 @@ package capstone.data.service;
 
 
 import capstone.controller.credentials.UserCredentials;
-import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Users;
-
+import capstone.core.teachingunit.TeachingUnit;
+import capstone.core.user.UserRole;
 import java.util.Collection;
 import java.util.List;
 
@@ -34,4 +34,6 @@ public interface UsersService {
     Boolean addUserToTeachingUnit(String username, String code);
 
     Collection<TeachingUnit> getTeachingUnits(String username);
+
+    Users updateUserRole(Users user, List<UserRole> role);
 }

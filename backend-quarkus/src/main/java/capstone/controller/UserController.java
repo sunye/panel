@@ -1,10 +1,16 @@
 package capstone.controller;
 
+
+import capstone.controller.credentials.UpdateRoleUserDTO;
+import capstone.core.user.UserRole;
+
 import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.controller.credentials.UserCredentials;
 import capstone.core.teachingunit.TeachingUnit;
+
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
+import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -15,6 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.jboss.resteasy.reactive.ResponseStatus;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Collection;
 
 @Path("/api")
@@ -24,13 +31,24 @@ public class UserController {
 
     @Inject
     private UsersService usersService;
+    @Inject
+    private UserRoleService userRoleService;
 
     @POST
     @Path("/login")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(UserCredentials user) {
+        UserCredentials userCred = new UserCredentials();
+        userCred.setPassword("tient");
+        userCred.setUsername("tient");
+        userCred.setToken("tient");
+        userCred.setNumber("210");
+        usersService.saveTeacher(userCred);
         log.info("login with username: "+user.getUsername());
+        UserRole roleStudent = new UserRole("STUDENT");
+        userRoleService.saveRole(roleStudent);
+
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
             return Response.ok(u).build();
@@ -49,9 +67,19 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public boolean registersTeacher(/*@RestPath("user")*/ UserCredentials user){
+        UserRole role = userRoleService.findByRole("TEACHER");
+        if (role == null) {
+            role = new UserRole("TEACHER");
+            role = userRoleService.saveRole(role);
+        }
         log.info("register with username: "+user.getUsername());
         try{
             Users userSaved = usersService.saveTeacher(user);
+            if (userSaved != null) {
+                List<UserRole> roles = new ArrayList<>();
+                roles.add(role);
+                usersService.updateUserRole(userSaved, roles);
+            }
             return userSaved!=null;
         }catch(Exception e){
             log.warn(e.getMessage());
@@ -70,9 +98,19 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public boolean registersStudent(/*@RestPath("user")*/ UserCredentials user){
+        UserRole role = userRoleService.findByRole("STUDENT");
+        if (role == null) {
+            role = new UserRole("STUDENT");
+            role = userRoleService.saveRole(role);
+        }
         log.info("register with username: "+user.getUsername());
         try{
             Users userSaved = usersService.saveStudent(user);
+            if (userSaved != null) {
+                List<UserRole> roles = new ArrayList<>();
+                roles.add(role);
+                usersService.updateUserRole(userSaved, roles);
+            }
             return userSaved!=null;
         }catch(Exception e){
             log.warn(e.getMessage());
@@ -107,6 +145,25 @@ public class UserController {
     public Users getUser(/*@RestPath("username")*/ String username){
         log.info("get user for username: "+username);
         return usersService.findByUsername(username);
+    }
+
+    @POST
+    @Path("/updateUserRole")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Users updateUserRole(/*@RestPath("user")*/ UpdateRoleUserDTO user) {
+        log.info("updateUserRole with username: "+user.getUsername());
+        log.info("updateUserRole with roles: "+user.getRoles());
+        Users u = usersService.findByUsername(user.getUsername());
+        if (u == null) {
+            return null;
+        }
+        List<UserRole> roles = new ArrayList<>();
+        for (int i = 0; i < user.getRoles().size(); i++) {
+            UserRole role = userRoleService.findByRole(user.getRoles().get(i));
+            roles.add(role);
+        }
+        return usersService.updateUserRole(u, roles);
     }
 
     @POST
