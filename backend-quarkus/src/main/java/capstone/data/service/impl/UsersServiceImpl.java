@@ -14,6 +14,8 @@ import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.extern.slf4j.Slf4j;
+import org.h2.engine.User;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -200,6 +202,30 @@ public class UsersServiceImpl implements UsersService {
         user.setRoles(role);
         usersRepository.save(user);
         return user;
+    }
+
+    @Override
+    public Boolean saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code) {
+        TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
+        if(teachingUnit != null) {
+            for (UserCredentials u : users) {
+                // We create a new Student only if he does not have an account
+                Users temp = findByUsername(u.getNumber());
+                if(temp == null) {
+                    u.setPassword("default-password");
+                    u.setUsername(u.getNumber());
+                    saveStudent(u);
+                    //addUserToTeachingUnit(u.getNumber(),code); //Bug : it prevent a user to login, has to be fixed
+                } else {
+                    temp.getTeachingUnits().add(teachingUnit);
+                    usersRepository.save(temp);
+                }
+            }
+            return true;
+        } else {
+            // TODO: throw exception
+            return false;
+        }
     }
 
     @Override

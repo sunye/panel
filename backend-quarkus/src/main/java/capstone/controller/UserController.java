@@ -187,4 +187,27 @@ public class UserController {
         return teachingUnitCredentials;
     }
 
+    @POST
+    @Path("/users/registersStudentsWithTeachingUnit")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public boolean createStudentsWithTeachingUnit( @QueryParam("code") String code, Collection<UserCredentials> usersCredentials) {
+        log.info("createStudentsWithTeachingUnit with Teaching Unit code: "+code);
+        return usersService.saveStudentsWithTeachingUnit(usersCredentials, code);
+    }
+
+    //TODO: replace this method by 2, 1 for teachers, 1 for students
+    @GET
+    @Path("/users")
+    public Collection<UserCredentials> getUsers() {
+        log.info("getUsers");
+        Collection<Users> users = usersService.findAll();
+        Collection<UserCredentials> usersCredentials = new ArrayList<>();
+        for(Users u : users) {
+            UserCredentials temp = new UserCredentials(u.getUsername(),u.getPassword(),"","");
+            usersCredentials.add(temp);
+        }
+        return usersCredentials;
+    }
+
 }

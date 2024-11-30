@@ -13,18 +13,28 @@
         <input type="email" class="form-control" id="exampleInputEmail1" name="name" [(ngModel)]="name" required>
       </div>
 
+      
       <div class="mb-3">
-        <label for="formFile" class="form-label">
-          Renseignez la liste de vos étudiants pour ce projet avec un fichier
-          au format CSV contenant les champs
-          <strong>Identifiant</strong>, <strong>Nom</strong> et
-          <strong>Prénom</strong>
+        
+      </div>
+      
+
+      <div class="mb-3">
+        Renseignez la liste de vos étudiants pour ce projet avec un fichier
+          au format CSV contenant les champs <strong>Identifiant</strong>, <strong>Nom</strong> et <strong>Prénom</strong>
+        <label for="formFile" class="btn btn-outline-secondary mt-3 d-flex align-items-center">
+          
+          <i class="bi bi-file-earmark-arrow-up me-2"></i>
+          Choisir un fichier
+          <span *ngIf="selectedFile" class="ms-2 text-muted">{{ selectedFile.name }}</span>
         </label>
+        
         <input
-          (change)="this.onFilechange($event)"
-          class="form-control"
-          type="file"
           id="formFile"
+          type="file"
+          accept=".csv"
+          (change)="onFileChange($event)"
+          style="display: none"  
         />
         
         <button
@@ -36,6 +46,7 @@
           Upload
         </button>
       </div>
+      
       <div *ngIf="uploading" class="progress mt-3">
         <div
           class="progress-bar bg-success"
@@ -48,6 +59,7 @@
           {{ uploadProgress }}%
         </div>
       </div>
+      
 
       
       <div class="d-flex w-100">

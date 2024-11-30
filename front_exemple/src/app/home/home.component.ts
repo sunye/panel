@@ -63,7 +63,7 @@ export class HomeComponent {
     )
   }
 
-  onFilechange(event: any) {
+  onFileChange(event: any) {
     this.selectedFile = event.target.files[0];
     this.uploadProgress = 0;
     this.uploading = false;
@@ -133,6 +133,9 @@ export class HomeComponent {
   }
 
   onSubmit() {
+    console.log(this.students)
+    console.log("Code: "+this.code)
+    console.log("Code: "+this.name)
 
   }
 }
