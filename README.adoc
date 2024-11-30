@@ -1,28 +1,46 @@
 # CapStone_Tab_Git
 
-## Lancement du serveur Angular
-Si jamais vous n'avez pas encore téléchargées les dépendances
 
+## Lancement du projet via docker
+Il faut avoir docker et que le daemon soit démarrer, se placer à la racine et lancer :
 [source, sh]
 ----
-./init_npm.sh
+docker compose up -d
 ----
 
-puis 
-[source, sh]
+On peut ensuite aller sur le link:localhost:4200[Frontend]
+
+
+🚨 **Warning:** Ne fonctionne pas encore XD
+
+[WARNING]
 ----
-ng serve
+Communication entre le conteneur du front et du back en cause du dysfonctionnement
 ----
 
-== Script Docker
+// ## Lancement du serveur Angular
+// Si jamais vous n'avez pas encore téléchargées les dépendances
 
-[source, docker]
-----
-docker run -d -p 4202:4200 docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/front_exemple:latest
-----
+// [source, sh]
+// ----
+// ./init_npm.sh
+// ----
 
-== Simulation du backend avec Mockoon pour les uploads de fichiers
-* Télécharger Mockoon à l'adresse : https://mockoon.com/
-* Ouvrir Mockoon et créer un nouvel environnement
-* Ajouter un endpoint avec comme URL `/uploads` et comme méthode `POST`
-* Lancer l'environnement Mockoon sur le port 3000
+// puis 
+// [source, sh]
+// ----
+// ng serve
+// ----
+
+// == Script Docker
+
+// [source, docker]
+// ----
+// docker run -d -p 4202:4200 docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/front_exemple:latest
+// ----
+
+// == Simulation du backend avec Mockoon pour les uploads de fichiers
+// * Télécharger Mockoon à l'adresse : https://mockoon.com/
+// * Ouvrir Mockoon et créer un nouvel environnement
+// * Ajouter un endpoint avec comme URL `/uploads` et comme méthode `POST`
+// * Lancer l'environnement Mockoon sur le port 3000

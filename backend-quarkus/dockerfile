@@ -8,4 +8,7 @@ EXPOSE 8082
 
 RUN chmod +x mvnw
 
+#Create a bigger image but container launch is faster
+RUN mvn clean install 
+
 CMD ["./mvnw", "quarkus:dev"]
