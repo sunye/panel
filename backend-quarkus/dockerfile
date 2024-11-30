@@ -6,4 +6,6 @@ COPY . /backend-quarkus
 
 EXPOSE 8082
 
+RUN chmod +x mvnw
+
 CMD ["./mvnw", "quarkus:dev"]

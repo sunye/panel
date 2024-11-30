@@ -51,14 +51,25 @@ build-back:
   only:
     - main
 
-test:
+test-front:
   stage: test_Image
-  image: $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
+  image: $CI_REGISTRY_IMAGE/$IMAGE_FRONT_NAME:latest
   before_script: []
   script:
     - cd front_exemple
     - node -v
     - npm -v
     - ng --version
+  only:
+    - main
+
+test-back:
+  stage: test_Image
+  image: $CI_REGISTRY_IMAGE/$IMAGE_BACK_NAME:latest
+  before_script: []
+  script:
+    - cd backend-quarkus
+    - mvn -v
+    - java -v
   only:
     - main
