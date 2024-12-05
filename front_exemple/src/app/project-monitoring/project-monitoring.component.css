@@ -10,16 +10,33 @@
     color: white;
 }
 
+.link {
+  text-decoration: none;
+  border-radius: 5px;
+  background-color: #ececef;
+  color: #626168;
+  /* background-color: #28272d;
+  color: #bfbfc3; */
+  padding: 0.1em 0.1em;
+}
+
 .status-badge.success {
   background-color: #0d532a;
 }
-
 .status-badge.failed {
   background-color: #8d1300;
 }
-
 .status-badge.skipped {
-  background-color: #434248;
+  background-color: #64646c;
+}
+.status-badge.canceled {
+  background-color: #64646c;
+}
+.status-badge.running {
+  background-color: #63a6e9;
+}
+.status-badge.created {
+  background-color: #64646c;
 }
 
 .status-badge svg {
@@ -45,4 +62,32 @@ td {
 
 .table-section {
   width: 45%; 
+}
+
+.pipelineLogo {
+  background-color: blueviolet;
+}
+
+.pipelineLogo.canceled {
+  background-color: #1f1e24;
+}
+.pipelineLogo.skipped {
+  background-color: #1f1e24;
+}
+.pipelineLogo.failed {
+  background-color: #f77f6c;
+}
+.pipelineLogo.success {
+  background-color: #52b87a;
+}
+.pipelineLogo.running {
+  background-color: #033464;
+}
+.pipelineLogo.created {
+  background-color: #1f1e24;
+  border-color: #1f1e24
+}
+
+.duration {
+  margin-bottom: 4px;
 }

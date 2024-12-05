@@ -1,3 +1,0 @@
-2024-10-15 20:30:53 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 7.035s. Listening on: http://localhost:8082
-2024-10-15 20:30:53 INFO  [i.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2024-10-15 20:30:53 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, narayana-jta, rest, rest-jackson, smallrye-context-propagation, spring-data-jpa, spring-di, vertx]
