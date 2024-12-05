@@ -41,6 +41,14 @@ export class GitlabApiService {
     })
   }
 
+  getProjectData(projectId: string | undefined, token: string): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId,  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
   makeGetHttpRequest(request: string, token: string): Observable<any> {
     return this._http.get<any>(request, {
       headers: {
@@ -57,6 +65,14 @@ export class GitlabApiService {
     })
   }
 
+  getProjectPipelineData(projectId: string | undefined, token: string, pipelineId: string | undefined): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/pipelines/'+pipelineId,  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
+
   getProjectPipelinesJobs(projectId: string | undefined, token: string, pipelineId: string | undefined ): Observable<any> {
     return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/pipelines/'+pipelineId+"/jobs",  {
       headers: {
@@ -65,4 +81,11 @@ export class GitlabApiService {
     })
   }
 
+  getProjectCommitBySha(projectId: string | undefined, token: string, commitSha: string | undefined ): Observable<any> {
+    return this._http.get<any>(this.baseUrl+'/projects/'+projectId+'/repository/commits/'+commitSha,  {
+      headers: {
+        'PRIVATE-TOKEN' : ''+token
+      }
+    })
+  }
 }
