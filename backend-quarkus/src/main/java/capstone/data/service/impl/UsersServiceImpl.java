@@ -7,14 +7,13 @@ import capstone.core.user.Teacher;
 import capstone.core.user.UserRole;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
-import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import org.h2.engine.User;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,7 +23,8 @@ import java.util.Objects;
 @ApplicationScoped
 @Slf4j
 public class UsersServiceImpl implements UsersService {
-    
+
+    public static final String DEFAULT_PASSWORD = "default-password";
     private final UsersRepository usersRepository;
     private UserRoleService userRoleService;
     private final TeachingUnitRepository teachingUnitRepository;
@@ -68,10 +68,6 @@ public class UsersServiceImpl implements UsersService {
     @Override
     public Boolean isInRepository(String username, String password) {
         Users userFind = findByUsername(username);
-//        log.info(user.getPassword());
-//        if(userFind != null){
-//            log.info(Constant.getSHA512SecurePassword(user.getPassword())+" et "+userFind.getPassword());
-//        }
         return (userFind!=null && Objects.equals(Constant.getSHA512SecurePassword(password), userFind.getPassword()));
     }
 
@@ -204,6 +200,7 @@ public class UsersServiceImpl implements UsersService {
         return user;
     }
 
+    @Transactional
     @Override
     public Boolean saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code) {
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
@@ -212,10 +209,10 @@ public class UsersServiceImpl implements UsersService {
                 // We create a new Student only if he does not have an account
                 Users temp = findByUsername(u.getNumber());
                 if(temp == null) {
-                    u.setPassword("default-password");
+                    u.setPassword(DEFAULT_PASSWORD);
                     u.setUsername(u.getNumber());
                     saveStudent(u);
-                    //addUserToTeachingUnit(u.getNumber(),code); //Bug : it prevent a user to login, has to be fixed
+                    addUserToTeachingUnit(u.getNumber(), code);
                 } else {
                     temp.getTeachingUnits().add(teachingUnit);
                     usersRepository.save(temp);
@@ -228,6 +225,7 @@ public class UsersServiceImpl implements UsersService {
         }
     }
 
+    @Transactional
     @Override
     public Boolean addUserToTeachingUnit(String username, String code) {
         Users user = usersRepository.findByUsername(username);
@@ -244,6 +242,7 @@ public class UsersServiceImpl implements UsersService {
             teachingUnit.getUsers().add(user);
 
             usersRepository.save(user);
+            teachingUnitRepository.save(teachingUnit);
             return true;
         }
         return false;

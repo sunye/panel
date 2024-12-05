@@ -33,13 +33,13 @@ public abstract class Users {
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
     private List<UserRole> roles = new ArrayList<>();
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.ALL)
     @JoinTable(
             name = "user_teaching_units",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "teaching_unit_code")
     )
-    private Collection<TeachingUnit> teachingUnits;
+    private Collection<TeachingUnit> teachingUnits = new ArrayList<>();
 
     /**
      * Constructor of a User with two field.

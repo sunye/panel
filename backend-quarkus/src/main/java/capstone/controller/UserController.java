@@ -51,7 +51,9 @@ public class UserController {
 
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
-            return Response.ok(u).build();
+            UserCredentials userCredentials = new UserCredentials(u.getUsername());
+            userCredentials.setRoles(u.getRoles());
+            return Response.ok(userCredentials).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }
@@ -177,7 +179,7 @@ public class UserController {
     @Path("users/{username}/teachingUnits")
     public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {
         log.info("getTeachingUnits with username: "+username);
-        usersService.addUserToTeachingUnit(username, "X22720");
+        //usersService.addUserToTeachingUnit(username, "X22720");
         Collection<TeachingUnit> teachingUnits = usersService.getTeachingUnits(username);
         Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
         for(TeachingUnit t : teachingUnits) {
@@ -204,7 +206,7 @@ public class UserController {
         Collection<Users> users = usersService.findAll();
         Collection<UserCredentials> usersCredentials = new ArrayList<>();
         for(Users u : users) {
-            UserCredentials temp = new UserCredentials(u.getUsername(),u.getPassword(),"","");
+            UserCredentials temp = new UserCredentials(u.getUsername(),"","","",u.getRoles());
             usersCredentials.add(temp);
         }
         return usersCredentials;

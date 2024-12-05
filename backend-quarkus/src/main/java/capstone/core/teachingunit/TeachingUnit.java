@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.Collection;
 
 
@@ -27,7 +28,7 @@ public class TeachingUnit {
     private String name;
 
     @ManyToMany(mappedBy = "teachingUnits")
-    private Collection<Users> users;
+    private Collection<Users> users = new ArrayList<>();
 
     @OneToMany(mappedBy = "teachingUnit")
     private Collection<LabEvaluation> labEvaluations;
