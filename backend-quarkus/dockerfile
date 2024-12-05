@@ -12,4 +12,4 @@ RUN chmod +x mvnw
 #Create a bigger image but container launch is faster
 RUN mvn $MAVEN_OPTS clean install 
 
-CMD ["./mvnw", "quarkus:dev"]
+CMD ["mvn", "quarkus:dev"]
