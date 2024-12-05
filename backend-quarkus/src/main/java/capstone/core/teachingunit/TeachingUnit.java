@@ -3,6 +3,7 @@ package capstone.core.teachingunit;
 import capstone.core.labevaluation.LabEvaluation;
 import capstone.core.user.Student;
 import capstone.core.user.Users;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,6 +28,7 @@ public class TeachingUnit {
     private String name;
 
     @ManyToMany(mappedBy = "teachingUnits")
+    @JsonIgnore
     private Collection<Users> users;
 
     @OneToMany(mappedBy = "teachingUnit")

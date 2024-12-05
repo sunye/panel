@@ -33,7 +33,7 @@ public abstract class Users {
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
     private List<UserRole> roles = new ArrayList<>();
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
     @JoinTable(
             name = "user_teaching_units",
             joinColumns = @JoinColumn(name = "user_id"),
