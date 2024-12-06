@@ -17,7 +17,7 @@
             <button
               [disabled]="studentsFound.length == 0"
               (click)="selectedTable = 1"
-              class="table-button btn btn-primary"
+              class="table-button btn btn-success"
               [ngClass]="{ 'active-button': selectedTable == 1 }"
             >
               Étudiants trouvés
@@ -26,7 +26,7 @@
             <button
               [disabled]="studentsFoundButNotInList.length == 0"
               (click)="selectedTable = 2"
-              class="table-button btn btn-primary"
+              class="table-button btn btn-success"
               [ngClass]="{ 'active-button': selectedTable == 2 }"
             >
               Inconnus trouvés
@@ -34,7 +34,7 @@
             <button
               [disabled]="studentsNotFound.length == 0"
               (click)="selectedTable = 3"
-              class="table-button btn btn-primary"
+              class="table-button btn btn-success"
               [ngClass]="{ 'active-button': selectedTable == 3 }"
             >
               Étudiants absents
@@ -81,7 +81,7 @@
                         </svg>
                     </a>
                 </td>
-                <td><button (click)="goToProject(s.forkId)">Suivi</button></td>
+                <td><button (click)="goToProject(s.forkId)" class="btn-outline-success">Suivi</button></td>
                 </tr>
             </tbody>
             </table>
@@ -116,7 +116,7 @@
                         </svg>
                     </a>
                 </td>
-                <td><button (click)="goToProject(s.forkId)">Suivi</button></td>
+                <td><button (click)="goToProject(s.forkId)" class="btn-outline-success">Suivi</button></td>
                 </tr>
             </tbody>
             </table>

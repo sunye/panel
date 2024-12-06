@@ -36,4 +36,6 @@ public interface UsersService {
     Collection<TeachingUnit> getTeachingUnits(String username);
 
     Users updateUserRole(Users user, List<UserRole> role);
+
+    Boolean saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code);
 }

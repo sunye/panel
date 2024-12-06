@@ -39,19 +39,15 @@ public class UserController {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(UserCredentials user) {
-        UserCredentials userCred = new UserCredentials();
-        userCred.setPassword("tient");
-        userCred.setUsername("tient");
-        userCred.setToken("tient");
-        userCred.setNumber("210");
-        usersService.saveTeacher(userCred);
         log.info("login with username: "+user.getUsername());
         UserRole roleStudent = new UserRole("STUDENT");
         userRoleService.saveRole(roleStudent);
 
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
-            return Response.ok(u).build();
+            UserCredentials userCredentials = new UserCredentials(u.getUsername());
+            userCredentials.setRoles(u.getRoles());
+            return Response.ok(userCredentials).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }
@@ -169,15 +165,18 @@ public class UserController {
     @POST
     @Path("users/{username}/teachingUnits/{code}")
     public boolean addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
-        log.info("addUserToTeachingUnit with username: "+username+ " and code :"+" code");
-        return usersService.addUserToTeachingUnit(username, code);
+        log.info("addUserToTeachingUnit with username: "+username+ " and code :"+code);
+        boolean b = usersService.addUserToTeachingUnit(username, code);
+        if(!b) {
+            System.out.println("CA VA PAS");
+        }
+        return b;
     }
 
     @GET
     @Path("users/{username}/teachingUnits")
     public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {
         log.info("getTeachingUnits with username: "+username);
-        usersService.addUserToTeachingUnit(username, "X22720");
         Collection<TeachingUnit> teachingUnits = usersService.getTeachingUnits(username);
         Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
         for(TeachingUnit t : teachingUnits) {
@@ -185,6 +184,29 @@ public class UserController {
             teachingUnitCredentials.add(temp);
         }
         return teachingUnitCredentials;
+    }
+
+    @POST
+    @Path("/users/registersStudentsWithTeachingUnit")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public boolean createStudentsWithTeachingUnit( @QueryParam("code") String code, Collection<UserCredentials> usersCredentials) {
+        log.info("createStudentsWithTeachingUnit with Teaching Unit code: "+code);
+        return usersService.saveStudentsWithTeachingUnit(usersCredentials, code);
+    }
+
+    //TODO: replace this method by 2, 1 for teachers, 1 for students
+    @GET
+    @Path("/users")
+    public Collection<UserCredentials> getUsers() {
+        log.info("getUsers");
+        Collection<Users> users = usersService.findAll();
+        Collection<UserCredentials> usersCredentials = new ArrayList<>();
+        for(Users u : users) {
+            UserCredentials temp = new UserCredentials(u.getUsername(),"","","",u.getRoles());
+            usersCredentials.add(temp);
+        }
+        return usersCredentials;
     }
 
 }
