@@ -1,0 +1,21 @@
+<div class="mt-3 table-container">
+    <div class="table-section">
+      <table class="table table-striped">
+        <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Unités d'enseignements</caption>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Nom</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of teachingUnits">
+            <td>{{ t.code }}</td>
+            <td>{{ t.name }}</td>
+            <td><button (click)="goToProject(t.code)" class="btn btn-outline-success">Aller</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div> 

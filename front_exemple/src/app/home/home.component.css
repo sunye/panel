@@ -24,11 +24,6 @@ tr:last-child td:last-child {
     border-bottom-right-radius: 15px; 
 }
 
-h3 {
-    text-align: center;
-    margin-bottom: 10px;
-  }
-
 table {
     width: 50%;
     border-collapse: separate; 
