@@ -27,6 +27,7 @@ export class HomeComponent {
   selectedFile: any;
   uploading = false;
   uploadProgress = 0;
+  successMessage: string | null = null;
 
 
   constructor(
@@ -38,6 +39,7 @@ export class HomeComponent {
 
   toggleActive(): void {
     this.isButtonCreateTeachingUnitActive = !this.isButtonCreateTeachingUnitActive; // Change la valeur du booléen
+    this.successMessage = null;
   }
 
   goToProject(code: string | undefined): void {
@@ -133,6 +135,8 @@ export class HomeComponent {
   }
 
   onSubmit() {
+    let addTeacherSuccesfully = false
+    let registerStudentSuccessfully = false
     console.log(this.students)
     console.log("Code: "+this.code)
     console.log("UE: "+this.name)
@@ -163,17 +167,30 @@ export class HomeComponent {
       })
     ).subscribe({ 
       next: (result: [boolean, boolean]) => { 
-        console.log('Ue créée avec succés', result);
+        registerStudentSuccessfully = result[0]
+        addTeacherSuccesfully = result[1]
+        if(registerStudentSuccessfully && addTeacherSuccesfully) {
+          console.log('Ue créée avec succés', result);
+          this.resetForm();
+          this.successMessage = 'Création de l\'unité d\'enseignement terminée avec succès';
+        }
+        
       },
       error: (error: Error) => {
         console.error('Une erreur s\'est produite :', error.message);
       },
     });
-    
-      
 
 
-  
+  }
 
+  resetForm() {
+  this.isButtonCreateTeachingUnitActive = false;
+  this.code = "";
+  this.name = "";
+  this.students = [];
+  this.selectedFile = null;
+  this.uploading = false;
+  this.uploadProgress = 0;
   }
 }
