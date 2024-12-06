@@ -41,11 +41,11 @@ public class TeachingUnitController {
 
     // TODO: update Path : replace /createTeachingUnit with /teachingUnits
     @POST
-    @Path("/createTeachingUnit")
+    @Path("/teachingUnits/create")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
-    public boolean createTeachingUnit(/*@RestPath("user")*/ TeachingUnitCredentials teachingUnitCredentials){
+    public boolean createTeachingUnit(TeachingUnitCredentials teachingUnitCredentials){
         log.info("createTeachingUnit with code: "+teachingUnitCredentials.getCode());
         try{
             TeachingUnit teachingUnitSaved = teachingUnitService.saveTeachingUnit(teachingUnitCredentials);

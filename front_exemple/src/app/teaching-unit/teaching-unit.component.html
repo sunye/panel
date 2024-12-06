@@ -1,7 +1,7 @@
 <div class="mt-3 table-container">
   <div class="table-section">
     <table class="table table-striped">
-      <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Lab evaluation trouvées</caption>
+      <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Évaluations Pratiques</caption>
       <thead>
         <tr>
           <th>Code</th>
@@ -15,7 +15,7 @@
         <tr *ngFor="let l of labEvaluations">
           <td>{{ l.code }}</td>
           <td>{{ l.name }}</td>
-          <td><button (click)="goToProject(l.code)">Go to</button></td>
+          <td><button (click)="goToProject(l.code)" class="btn btn-outline-success">Voir</button></td>
           <td>{{ l.startDate }}</td>
           <td>{{ l.endDate }}</td>
         </tr>
@@ -28,7 +28,7 @@
       <input type="text" name="name" #name="ngModel" placeholder="Nom" [(ngModel)]="labEvaluation.name" required>
       <input type="date" name="dateDebut" placeholder="Date de début" [(ngModel)]="labEvaluation.startDate" required>
       <input type="date" name="dateFin" placeholder="Date de fin" [(ngModel)]="labEvaluation.endDate" required>
-      <button [disabled]="!LabEvaForm.form.valid" >Créer</button>
+      <button [disabled]="!LabEvaForm.form.valid" class="btn btn-custom-submit" >Créer</button>
     </form>      
   </div>
 </div> 

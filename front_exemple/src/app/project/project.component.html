@@ -20,7 +20,7 @@
             (click)="this.onUpload()"
             [disabled]="!selectedFile"
             type="button"
-            class="btn btn-primary mt-3"
+            class="btn btn-custom-submit mt-3"
           >
             Upload
           </button>
@@ -29,7 +29,7 @@
     </div>
     <div *ngIf="uploading" class="progress mt-3">
       <div
-        class="progress-bar"
+        class="progress-bar bg-success"
         role="progressbar"
         [style.width.%]="uploadProgress"
         [attr.aria-valuenow]="uploadProgress"
@@ -72,10 +72,10 @@
       </div>
       <button
         type="submit"
-        class="btn btn-primary"
+        class="btn btn-custom-submit"
         [disabled]="!userForm.valid"
       >
-        Submit
+        Soumettre
       </button>
     </form>
     <div *ngIf="loading">
@@ -89,7 +89,7 @@
       <div>
         <button
           (click)="goToProject(projectId)"
-          class="btn btn-primary goToProject"
+          class="btn btn-success goToProject"
         >
           Aller au projet
         </button>
@@ -97,7 +97,7 @@
           <button
             [disabled]="studentsFound.length == 0"
             (click)="selectedTable = 1"
-            class="table-button btn btn-primary"
+            class="table-button btn btn-success"
             [ngClass]="{ 'active-button': selectedTable == 1 }"
           >
             Étudiants trouvés
@@ -106,7 +106,7 @@
           <button
             [disabled]="studentsFoundButNotInList.length == 0"
             (click)="selectedTable = 2"
-            class="table-button btn btn-primary"
+            class="table-button btn btn-success"
             [ngClass]="{ 'active-button': selectedTable == 2 }"
           >
             Inconnus trouvés
@@ -114,7 +114,7 @@
           <button
             [disabled]="studentsNotFound.length == 0"
             (click)="selectedTable = 3"
-            class="table-button btn btn-primary"
+            class="table-button btn btn-success"
             [ngClass]="{ 'active-button': selectedTable == 3 }"
           >
             Étudiants absents
