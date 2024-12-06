@@ -177,7 +177,6 @@ public class UserController {
     @Path("users/{username}/teachingUnits")
     public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {
         log.info("getTeachingUnits with username: "+username);
-        //usersService.addUserToTeachingUnit(username, "X22720");
         Collection<TeachingUnit> teachingUnits = usersService.getTeachingUnits(username);
         Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
         for(TeachingUnit t : teachingUnits) {
