@@ -39,12 +39,6 @@ public class UserController {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(UserCredentials user) {
-        UserCredentials userCred = new UserCredentials();
-        userCred.setPassword("tient");
-        userCred.setUsername("tient");
-        userCred.setToken("tient");
-        userCred.setNumber("210");
-        usersService.saveTeacher(userCred);
         log.info("login with username: "+user.getUsername());
         UserRole roleStudent = new UserRole("STUDENT");
         userRoleService.saveRole(roleStudent);
@@ -171,8 +165,12 @@ public class UserController {
     @POST
     @Path("users/{username}/teachingUnits/{code}")
     public boolean addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
-        log.info("addUserToTeachingUnit with username: "+username+ " and code :"+" code");
-        return usersService.addUserToTeachingUnit(username, code);
+        log.info("addUserToTeachingUnit with username: "+username+ " and code :"+code);
+        boolean b = usersService.addUserToTeachingUnit(username, code);
+        if(!b) {
+            System.out.println("CA VA PAS");
+        }
+        return b;
     }
 
     @GET

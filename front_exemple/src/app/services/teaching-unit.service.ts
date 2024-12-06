@@ -24,5 +24,9 @@ export class TeachingUnitService {
     return this._http.post(this.baseUrl+"/teachingUnits/"+code+"/labEvaluations", labEvaluation);
   }
 
+  createTeachingUnit(teachingUnitCredentials: any):Observable<boolean> {
+    return this._http.post<boolean>(this.baseUrl+"/teachingUnits/create",teachingUnitCredentials);
+  }
+
   
 }

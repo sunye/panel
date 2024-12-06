@@ -7,7 +7,7 @@ import { switchMap, toArray } from 'rxjs/operators';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
 import { GitlabApiService } from '../services/gitlab-api.service';
-
+import { forkJoin } from 'rxjs';
 
 
 @Component({
@@ -21,7 +21,7 @@ export class HomeComponent {
   
   teachingUnits: any[] = [];
   isButtonCreateTeachingUnitActive: boolean = false;
-  code: string | undefined;
+  code: string = "";
   name: string | undefined;
   students: any[] = [];
   selectedFile: any;
@@ -135,7 +135,45 @@ export class HomeComponent {
   onSubmit() {
     console.log(this.students)
     console.log("Code: "+this.code)
-    console.log("Code: "+this.name)
+    console.log("UE: "+this.name)
+    this.students = this.students.map(student => ({ number: student.Identifiant }));
+    console.log(this.students);
+
+
+    const teachingUnitCredentials = {code: this.code, name: this.name}
+
+    this.teachingUnitService.createTeachingUnit(teachingUnitCredentials).pipe(
+      switchMap((isCreated) => {
+        if (!isCreated) {
+          throw new Error('La création de l\'unité d\'enseignement a échoué.');
+        }
+    
+        const teacherUsername = localStorage.getItem('username');
+        if (!teacherUsername) {
+          throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
+        }
+    
+        const addTeacherCall = this.userService.addUserToTeachingUnit(teacherUsername, this.code);
+        const registerStudentsCall = this.userService.createStudentsWithTeachingUnit(
+          this.students,
+          this.code
+        );
+    
+        return forkJoin([registerStudentsCall, addTeacherCall]);
+      })
+    ).subscribe({ 
+      next: (result: [boolean, boolean]) => { 
+        console.log('Ue créée avec succés', result);
+      },
+      error: (error: Error) => {
+        console.error('Une erreur s\'est produite :', error.message);
+      },
+    });
+    
+      
+
+
+  
 
   }
 }

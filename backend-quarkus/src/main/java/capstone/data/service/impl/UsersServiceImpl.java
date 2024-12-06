@@ -41,6 +41,16 @@ public class UsersServiceImpl implements UsersService {
             usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
         }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
+
+        if (usersRepository.findByUsername("tient") == null) {
+            UserCredentials userCred = new UserCredentials();
+            userCred.setPassword("tient");
+            userCred.setUsername("tient");
+            userCred.setToken("tient");
+            userCred.setNumber("210");
+            saveTeacher(userCred);
+        }
+
     }
 
 
@@ -117,6 +127,7 @@ public class UsersServiceImpl implements UsersService {
         return users;
     }
 
+    //TODO: Give STUDENT role
     /**
      * Store a student in the repository
      * @param user student to be stored
