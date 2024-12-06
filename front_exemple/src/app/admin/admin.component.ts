@@ -31,8 +31,10 @@ export class AdminComponent {
     username: '',
     roles: []
   }
+  successMessage: string = '';
 
   checkUserByUsername() {
+    this.userExists = false;
     if(this.user.username) {
       this.selectedRoles.clear();
       this.roles = [];
@@ -47,6 +49,7 @@ export class AdminComponent {
           console.log('Roles:', this.roles);
         },
         error => {
+          console.log("Erreur lors de la récupération de l'utilisateur");
           console.log(error);
         }
       );
@@ -62,6 +65,7 @@ export class AdminComponent {
       (data: any) => {
         console.log(data);
         this.checkUserByUsername();
+        this.successMessage = 'Rôles mis à jour avec succès';
       },
       error => {
         console.log(error);

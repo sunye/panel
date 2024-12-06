@@ -1,9 +1,10 @@
-<p>project-monitoring works!</p>
-<h1>Suivi du projet</h1>
-<p>ID du projet : {{ projectId }}</p>
+<h1>Suivi du projet : {{ projectName }}</h1>
 <div class="mt-3 table-container">
-  <a [href]="pipelinesLink" [ngClass]="['status-badge', status]" target="_blank">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngStyle]="{ backgroundColor: status === 'success' ? '#52b87a' : '#f77f6c' }">
+  <p>Dernier pipeline lancé :</p>
+  <h3>{{ titleCommitLinkToLastPipeline }}</h3>
+  <p>
+    <a [href]="pipelinesLink" [ngClass]="['status-badge', status]" target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', status]">
       <path
         *ngIf="status === 'success'"
         fill-rule="evenodd"
@@ -14,13 +15,33 @@
         fill-rule="evenodd"
         d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
       ></path>
+      <path 
+      *ngIf="status === 'canceled'" 
+      fill-rule="evenodd" 
+      d="M3 3 L13 13" 
+      stroke-width="3"></path>
+      <path 
+      *ngIf="status === 'running'" 
+      fill-rule="evenodd" 
+      d="M7 3c2.2 0 4 1.8 4 4s-1.8 4-4 4c-1.3 0-2.5-.7-3.3-1.7L7 7V3" 
+      transform="translate(-2, -2) scale(1.4)"></path>
     </svg>
-    {{ status === 'success' ? 'Passed' : 'Failed' }}
-
-  </a>
+    {{ status === 'success' ? 'Passed' : status.charAt(0).toUpperCase() + status.slice(1) }}
+    </a>
+    <strong>{{ pipelineAndCommitAuthor }}</strong> created pipeline for commit 
+    <a [href]="commitLink" class="link" target="_blank">
+      {{ this.pipelines['sha'].slice(0,8) }}
+    </a>
+    ,
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="duration">
+      <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+      <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+    </svg>
+    {{ duration }}
+  </p>
   <div class="table-section">
     <table class="table table-striped">
-      <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Jobs du dernier pipeline lancé</caption>
+      <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Jobs</caption>
       <thead>
         <tr>
           <th>Nom</th>
@@ -34,7 +55,7 @@
           <td>{{ j.stage }}</td>
           <td>
             <a [href]="j.url" [ngClass]="['status-badge', j.status]" target="_blank">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngStyle]="{ backgroundColor: j.status === 'success' ? '#52b87a' : j.status === 'failed' ? '#f77f6c' : '#1f1e24' }">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', j.status]">
                 <path
                   *ngIf="j.status === 'success'"
                   fill-rule="evenodd"
@@ -47,6 +68,10 @@
                 ></path>
                 <path *ngIf="j.status === 'skipped'" fill-rule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"/>
                 <path *ngIf="j.status === 'skipped'" fill-rule="evenodd" d="M8.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L14.293 8 8.646 2.354a.5.5 0 0 1 0-.708"/>
+                <path *ngIf="j.status === 'canceled'" fill-rule="evenodd" d="M3 3 L13 13" stroke-width="3"/>
+                <path *ngIf="j.status === 'running'" fill-rule="evenodd" d="M7 3c2.2 0 4 1.8 4 4s-1.8 4-4 4c-1.3 0-2.5-.7-3.3-1.7L7 7V3" transform="translate(-2, -2) scale(1.4)"/>
+                <path *ngIf="j.status === 'created'" fill-rule="evenodd" d="M6 10a4 4 0 100-8 4 4 0 000 8zm0 2A6 6 0 106 0a6 6 0 000 12z" stroke="white" style="fill: white" transform="translate(2, 2)"/>
+
               </svg>
             {{ j.status.charAt(0).toUpperCase() + j.status.slice(1) }}
             </a>

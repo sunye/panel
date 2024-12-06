@@ -1,6 +1,8 @@
 variables:
-  IMAGE_VERSION: 'v1.2'
-  IMAGE_NAME: 'front_exemple'
+  IMAGE_VERSION: 'v1.3'
+  IMAGE_FRONT_NAME: 'frontend'
+  IMAGE_BACK_NAME: 'backend'
+
 
 stages:
   - lint
@@ -15,7 +17,7 @@ lint:
     - npm install
     - npx eslint src/app/**/*.ts src/app/*.ts
 
-build:
+build-front:
   image:
     name: gcr.io/kaniko-project/executor:v1.9.0-debug
     entrypoint: [""]
@@ -27,19 +29,47 @@ build:
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
         --dockerfile "${CI_PROJECT_DIR}/front_exemple/dockerfile"
-        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${IMAGE_VERSION}"
-        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest"
+        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:${IMAGE_VERSION}"
+        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:latest"
   only:
     - main
 
-test:
+build-back:
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    entrypoint: [""]
+  stage: build
+  script:
+    - /kaniko/executor
+        --context "${CI_PROJECT_DIR}/backend-quarkus"
+        --build-arg http_proxy=$http_proxy
+        --build-arg https_proxy=$https_proxy
+        --build-arg no_proxy=$no_proxy
+        --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/dockerfile"
+        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:${IMAGE_VERSION}"
+        --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:latest"
+  only:
+    - main
+
+test-front:
   stage: test_Image
-  image: $CI_REGISTRY_IMAGE/$IMAGE_NAME:latest
+  image: $CI_REGISTRY_IMAGE/$IMAGE_FRONT_NAME:latest
   before_script: []
   script:
     - cd front_exemple
     - node -v
     - npm -v
     - ng --version
+  only:
+    - main
+
+test-back:
+  stage: test_Image
+  image: $CI_REGISTRY_IMAGE/$IMAGE_BACK_NAME:latest
+  before_script: []
+  script:
+    - cd backend-quarkus
+    - mvn -v
+    - java --version
   only:
     - main
