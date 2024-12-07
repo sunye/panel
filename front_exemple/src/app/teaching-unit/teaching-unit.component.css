@@ -39,6 +39,7 @@ h3 {
 
 /*------------------------*/
 
+
 th {
     background-color: #198754;
     color: white;
@@ -95,9 +96,48 @@ h3 {
 }
 
 .table-section {
-    width: 45%; 
+    overflow-x: auto;    /* Pour ajouter un défilement horizontal si le contenu dépasse */
+    width: 45%;
 }
 
+.table-container table {
+    table-layout: auto;  /* Ajuste la largeur des colonnes en fonction du contenu */
+    width: auto;         /* Permet au tableau d'avoir une largeur adaptable */
+    margin: auto;        /* Centre le tableau */
+}
+  
+.table-container th,
+.table-container td {
+    white-space: nowrap;    /* Pour empêcher le texte de s'étaler sur plusieurs lignes */
+    text-align: left;       /* Pour aligner le texte à gauche */
+    padding: 0.5rem;        /* Pour ajouter de l'espace autour du contenu */
+    text-align: center;     /* Centre le texte horizontalement */
+    vertical-align: middle; /* Centre le texte verticalement */
+} 
+
+.table-scroll {
+    overflow-x: scroll;                /* Affiche toujours la barre de défilement horizontale */
+    overflow-y: hidden;                /* Empêche le défilement vertical */
+    white-space: nowrap;               /* Empêche les retours à la ligne dans les cellules */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+.table-scroll::-webkit-scrollbar {
+    height: 8px; /* Taille de la barre de défilement */
+}
+  
+.table-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+  
+.table-scroll::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
 
 
 .btn-custom-submit {
@@ -143,6 +183,11 @@ h3 {
 
 .ng-invalid:not(form) {
     border-left: 5px solid #dc3545;
+}
+
+.login-form label {
+    display: flex;
+    font-weight: bold;
 }
 
 #formFile {
