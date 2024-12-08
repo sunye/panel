@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { User } from '../User';
 
@@ -11,8 +11,12 @@ export class LoginServiceService {
 
   constructor(private _http: HttpClient) { }
 
+  requestHeaders = new HttpHeaders(
+    {"No-Auth":"True"}
+  );
+
   login(user: User) {
-    return this._http.post(this.baseUrl+'/login', user);
+    return this._http.post(this.baseUrl+'/login', user, {headers: this.requestHeaders});
   }
 
   isAuth() {
@@ -20,7 +24,7 @@ export class LoginServiceService {
   }
 
   logout() {
-    localStorage.removeItem('username');
+    localStorage.clear();
   }
 
   register(user: User) {
@@ -51,6 +55,10 @@ export class LoginServiceService {
       }
     }
     return false;
+  }
+
+  public getToken(): string | null {
+    return localStorage.getItem('token');
   }
 
 }

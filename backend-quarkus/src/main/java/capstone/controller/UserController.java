@@ -10,8 +10,13 @@ import capstone.core.teachingunit.TeachingUnit;
 
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
+import capstone.core.util.TokenResponse;
 import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
+import io.quarkus.mailer.Mail;
+import io.quarkus.mailer.Mailer;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -33,12 +38,14 @@ public class UserController {
     private UsersService usersService;
     @Inject
     private UserRoleService userRoleService;
+    @Inject
+    Mailer mailer;
 
     @POST
     @Path("/login")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response login(UserCredentials user) {
+    public Response login(UserCredentials user) throws Exception {
         log.info("login with username: "+user.getUsername());
         UserRole roleStudent = new UserRole("STUDENT");
         userRoleService.saveRole(roleStudent);
@@ -47,7 +54,8 @@ public class UserController {
             Users u = usersService.findByUsername(user.getUsername());
             UserCredentials userCredentials = new UserCredentials(u.getUsername());
             userCredentials.setRoles(u.getRoles());
-            return Response.ok(userCredentials).build();
+            String token = usersService.generateToken(u);
+            return Response.ok().entity(new TokenResponse("Bearer " + token,"3600", u.getRoles(), u.getUsername())).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }
@@ -147,6 +155,7 @@ public class UserController {
     @Path("/updateUserRole")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
+    @RolesAllowed({"ADMIN"})
     public Users updateUserRole(/*@RestPath("user")*/ UpdateRoleUserDTO user) {
         log.info("updateUserRole with username: "+user.getUsername());
         log.info("updateUserRole with roles: "+user.getRoles());
@@ -203,10 +212,20 @@ public class UserController {
         Collection<Users> users = usersService.findAll();
         Collection<UserCredentials> usersCredentials = new ArrayList<>();
         for(Users u : users) {
-            UserCredentials temp = new UserCredentials(u.getUsername(),"","","",u.getRoles());
+            UserCredentials temp = new UserCredentials(u.getUsername(),"","","", u.getRoles());
             usersCredentials.add(temp);
         }
         return usersCredentials;
+    }
+
+    @GET
+    @Path("/sendMail")
+    @Produces(MediaType.APPLICATION_JSON)
+    @RolesAllowed({"STUDENT"})
+    public Response sendEmail(){
+        Mail mail = Mail.withText("mohamed-abdallah.cherif@etu.univ-nantes.fr","Test", "Hello");
+        mailer.send(mail);
+        return Response.ok("Bien envoye").build();
     }
 
 }

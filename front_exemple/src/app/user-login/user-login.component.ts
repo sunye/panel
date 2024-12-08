@@ -30,6 +30,7 @@ export class UserLoginComponent {
       (data: any) => {
         console.log(data);
         localStorage.setItem('username', this.user.username);
+        localStorage.setItem('token', data.token);
         console.log('Roles:', data.roles);
         this.userService.setRoles(data.roles);
         this.router.navigate(['/home']);
