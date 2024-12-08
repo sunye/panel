@@ -2,12 +2,12 @@
   <h2>Création de compte</h2>
   {{ msg }}
   <form class="login-form" (ngSubmit)="onSubmit()" [formGroup]="profileForm">
-    <input type="email" name="username" class="ng-untouched ng-pristine"  placeholder="Pseudo" formControlName="username" name="mail" required>
+    <input type="email" name="username" class="ng-untouched ng-pristine form-control"  placeholder="Nom d'utilisateur" formControlName="username" name="mail" required>
     
-    <input type="password" formControlName="password" placeholder="Mot de passe" required>
-    <input type="password" formControlName="confirmPassword" placeholder="Confirmation du mot de passe" required>
+    <input type="password" formControlName="password" class="ng-untouched ng-pristine form-control" placeholder="Mot de passe" required>
+    <input type="password" formControlName="confirmPassword" class="ng-untouched ng-pristine form-control" placeholder="Confirmation du mot de passe" required>
     <div *ngIf="passwordMatchError" class="alert alert-danger">Les mots de passe doivent être similaires</div>
-    <input type="password" name="token" placeholder="Token" formControlName="token" required>
+    <input type="password" name="token" class="ng-untouched ng-pristine form-control" placeholder="Token" formControlName="token" required>
     <button type="submit" class="btn btn-custom-submit" [disabled]="!profileForm.valid">Créer un compte</button>
   </form>
   <p>Vous avez un compte ? <a routerLink="/login">Cliquez ici </a>pour vous connecter</p>

@@ -58,6 +58,16 @@ h3 {
 }
 
 
+.table-container th,
+.table-container td {
+    white-space: nowrap;    /* Pour empêcher le texte de s'étaler sur plusieurs lignes */
+    text-align: left;       /* Pour aligner le texte à gauche */
+    padding: 0.5rem;        /* Pour ajouter de l'espace autour du contenu */
+    text-align: center;     /* Centre le texte horizontalement */
+    vertical-align: middle; /* Centre le texte verticalement */
+} 
+
+
 
 .btn-custom-submit {
     background-color: #198754; 
@@ -103,6 +113,12 @@ h3 {
 .ng-invalid:not(form) {
     border-left: 5px solid #dc3545;
 }
+
+input.form-control:focus {
+    border-color: #198754; 
+    box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
+}
+
 
 #formFile {
     margin-bottom: 0;

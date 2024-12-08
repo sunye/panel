@@ -11,7 +11,7 @@ import { GitlabApiService } from '../services/gitlab-api.service';
 @Component({
   selector: 'app-teaching-units-management',
   standalone: true,
-  imports: [NgFor],
+  imports: [NgFor, NgIf],
   templateUrl: './teaching-units-management.component.html',
   styleUrl: './teaching-units-management.component.css'
 })

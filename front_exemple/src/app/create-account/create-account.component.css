@@ -1,3 +1,7 @@
+p {
+    margin-top: 5%;
+}
+
 .ng-invalid:not(form) {
     border-left: 5px solid #dc3545;
 }
@@ -28,4 +32,15 @@
 
 .ng-valid[required], .ng-valid.required {
     border-left: 5px solid #198754;
+}
+
+.login-container {
+    padding: 20px; 
+    margin: 10px auto; 
+    width: 400px; 
+}
+
+input.form-control:focus {
+    border-color: #198754; 
+    box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
 }
