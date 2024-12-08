@@ -27,7 +27,7 @@
   <div class="login-container">
     <h2>Créer une Évaluation pratique</h2>
     <form class="login-form" (ngSubmit)="onSubmit()" #LabEvaForm="ngForm">
-      <input type="text" name="name" #name="ngModel" placeholder="Nom" [(ngModel)]="labEvaluation.name" required>
+      <input type="text" name="name" #name="ngModel" placeholder="Nom" class="form-control" [(ngModel)]="labEvaluation.name" required>
       
       <div class="mb-3">
         <label for="dateDebut" class="form-label">Date de début </label>

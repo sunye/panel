@@ -26,8 +26,8 @@
         <a *ngIf="hasRole('ADMIN')" class="btn btn-outline-success" href="/admin">Admin</a>
       </form>
       <form class="d-flex ml-1">
-        <button *ngIf="islogin()" class="btn btn-outline-success" (click)="logout()">Logout</button>
-        <button *ngIf="!islogin()" class="btn btn-outline-success" (click)="login()">Login</button>
+        <button *ngIf="islogin()" class="btn btn-outline-success" (click)="logout()">Se déconnecter</button>
+        <button *ngIf="!islogin()" class="btn btn-outline-success" (click)="login()">Se connecter</button>
       </form>
     </div>
   </div>
