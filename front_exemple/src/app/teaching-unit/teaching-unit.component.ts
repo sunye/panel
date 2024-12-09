@@ -8,7 +8,7 @@ import { switchMap, toArray } from 'rxjs/operators';
 @Component({
   selector: 'app-teaching-unit',
   standalone: true,
-  imports: [NgFor, FormsModule],
+  imports: [NgFor, NgIf, FormsModule],
   templateUrl: './teaching-unit.component.html',
   styleUrl: './teaching-unit.component.css'
 })
@@ -21,6 +21,8 @@ export class TeachingUnitComponent {
     startDate: '',
     endDate: ''
   };
+
+  errorMessage: string = '';
 
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService) { }
 
@@ -39,16 +41,27 @@ export class TeachingUnitComponent {
   }
 
   onSubmit() {
+    const startDate = new Date(this.labEvaluation.startDate);
+    const endDate = new Date(this.labEvaluation.endDate);
     console.log('Lab: ', this.labEvaluation);
-    this.teachingUnitService.addLabEvalution(this.code!, this.labEvaluation).subscribe(
-      data => {
-        console.log(data);
-        this.getAllLabEvaluations(this.code);
-      },
-      error => {
-        console.log(error);
-      }
-    );
+    if (endDate <= startDate) {
+      this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
+    } else {
+      this.errorMessage = ''; // On réinitialiser le message d'erreur
+      this.teachingUnitService.addLabEvalution(this.code!, this.labEvaluation).subscribe(
+        data => {
+          console.log(data);
+          this.getAllLabEvaluations(this.code);
+        },
+        error => {
+          console.log(error);
+        }
+      );
+    }
+  }
+
+  onDateChange() {
+    this.errorMessage = '';
   }
 
   getAllLabEvaluations(code: string | undefined | null): void{

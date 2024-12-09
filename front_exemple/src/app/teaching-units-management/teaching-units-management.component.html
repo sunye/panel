@@ -1,5 +1,5 @@
 <div class="mt-3 table-container">
-    <div class="table-section">
+    <div class="table-section" *ngIf="teachingUnits && teachingUnits.length > 0; else noTeachingUnits">
       <table class="table table-striped">
         <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Unités d'enseignements</caption>
         <thead>
@@ -18,4 +18,13 @@
         </tbody>
       </table>
     </div>
+    <ng-template #noTeachingUnits>
+      <div class="alert alert-secondary center-template" role="alert">
+        <span>
+          Vous n'êtes inscrit dans aucune unité d'enseignement.
+          Veuillez vous inscrire à une unité d'enseignement ou bien en créer une depuis l'onglet 
+          <a href="home" class="alert-link">Accueil</a>.
+        </span>
+      </div>
+    </ng-template>
   </div> 

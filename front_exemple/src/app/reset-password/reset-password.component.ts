@@ -24,6 +24,7 @@ export class ResetPasswordComponent {
     password: '',
     token:''
   };
+  passwordConfirmation: string = '';
 
   constructor(private router: Router, private authService: LoginServiceService){}
 
@@ -54,6 +55,10 @@ export class ResetPasswordComponent {
         }
       }
     )
+  }
+
+  arePasswordsMatching(): boolean {
+    return this.user.password.length > 1 && this.user.password === this.passwordConfirmation;
   }
 
 }
