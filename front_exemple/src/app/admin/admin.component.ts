@@ -33,6 +33,13 @@ export class AdminComponent {
   }
   successMessage: string = '';
 
+  userChange: any = {
+    username: '',
+    password: '',
+    token:''
+  };
+  passwordConfirmation: string = '';
+
   checkUserByUsername() {
     this.userExists = false;
     if(this.user.username) {
@@ -60,6 +67,7 @@ export class AdminComponent {
     const updatedRoles = Array.from(this.selectedRoles);
     this.userSend.username = this.user.username;
     this.userSend.roles = updatedRoles;
+    console.log('UserSend:', this.userSend);
     
     this.adminService.updateUsersRoles(this.userSend).subscribe(
       (data: any) => {
@@ -93,6 +101,33 @@ export class AdminComponent {
       }
     }
     return false;
+  }
+
+  //For changing the password of the user
+
+  submitted = false;
+  msg = '';
+  researchUser(username: string){
+    this.userService.getUser(username).subscribe(
+      (data) => {
+        console.log(data)
+        if(data !== null){
+          this.submitted = true;
+          this.user.username = username;
+          this.msg=''
+        }
+        else{
+          this.msg = 'Veuillez vérifier le nom d\'utilisateur saisi cet utilisateur n\'exite pas'
+        }
+      }
+    )
+  }
+
+  arePasswordsMatching(): boolean {
+    return this.userChange.password.length > 1 && this.user.password === this.passwordConfirmation;
+  }
+
+  onSubmit(){
   }
 
 }

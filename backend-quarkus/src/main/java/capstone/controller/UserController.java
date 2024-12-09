@@ -55,7 +55,7 @@ public class UserController {
             UserCredentials userCredentials = new UserCredentials(u.getUsername());
             userCredentials.setRoles(u.getRoles());
             String token = usersService.generateToken(u);
-            return Response.ok().entity(new TokenResponse("Bearer " + token,"3600", u.getRoles(), u.getUsername())).build();
+            return Response.ok().entity(new TokenResponse(token,"3600", u.getRoles(), u.getUsername())).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }
@@ -165,9 +165,13 @@ public class UserController {
         }
         List<UserRole> roles = new ArrayList<>();
         for (int i = 0; i < user.getRoles().size(); i++) {
+            log.info("All roles: "+ userRoleService.findAll());
+            log.info("find role: "+user.getRoles().get(i));
             UserRole role = userRoleService.findByRole(user.getRoles().get(i));
+            log.info("role find: "+role);
             roles.add(role);
         }
+        log.info("updateUserRole with roles: "+roles);
         return usersService.updateUserRole(u, roles);
     }
 
@@ -221,7 +225,7 @@ public class UserController {
     @GET
     @Path("/sendMail")
     @Produces(MediaType.APPLICATION_JSON)
-    @RolesAllowed({"STUDENT"})
+    @RolesAllowed({"ADMIN"})
     public Response sendEmail(){
         Mail mail = Mail.withText("mohamed-abdallah.cherif@etu.univ-nantes.fr","Test", "Hello");
         mailer.send(mail);

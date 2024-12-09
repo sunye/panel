@@ -22,11 +22,13 @@ export class AuthInterceptor implements HttpInterceptor {
 
 export const authenticationInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next:
     HttpHandlerFn) => {
-        const modifiedReq = req;
-       if(localStorage.getItem('token')){
-        const userToken = localStorage.getItem('token'); 
-        req.clone({
-         headers: req.headers.set('Authorization', `Bearer ${userToken}`),
+        let modifiedReq = req;
+       if(localStorage.getItem('tokenAuth')){
+        const userToken = localStorage.getItem('tokenAuth'); 
+        modifiedReq = req.clone({
+        setHeaders: {
+            Authorization: `Bearer ${userToken}`
+        }
        });
        }
     

@@ -24,6 +24,9 @@ export class LoginServiceService {
   }
 
   logout() {
+    localStorage.removeItem('username');
+    localStorage.removeItem('roles');
+    localStorage.removeItem('tokenAuth');
     localStorage.clear();
   }
 
@@ -58,7 +61,7 @@ export class LoginServiceService {
   }
 
   public getToken(): string | null {
-    return localStorage.getItem('token');
+    return localStorage.getItem('tokenAuth');
   }
 
 }

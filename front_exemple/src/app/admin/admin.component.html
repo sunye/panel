@@ -1,4 +1,4 @@
-<div class="container mt-4">
+<div *ngIf="userService.hasRole('ADMIN'); else nonAdmin" class="container mt-4">
     <ul class="nav nav-tabs" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Modifier un utilisateur</button>
@@ -15,78 +15,110 @@
         </li> -->
       </ul>
       <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
-                <div class="container mt-4">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="card">
-                                <div class="card-header">
-                                    <h4>Recherche d'un utilisateur</h4>
-                                </div>
-                                <div class="card-body">
-                                    <form (ngSubmit)="checkUserByUsername()">
-                                        <div class="form-group">
-                                            <label for="name">Nom d'utilisateur</label>
-                                            <div class="input-group">
-                                                <input type="text" class="form-control" name="name" placeholder="Entrez votre nom d'utilisateur" [(ngModel)]="user.username">
-                                                <button class="btn btn-custom-submit" type="submit"  [disabled]="user.username == ''"> Rechercher</button>
-                                            </div>
+        <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Recherche d'un utilisateur</h4>
+                            </div>
+                            <div class="card-body">
+                                <form (ngSubmit)="checkUserByUsername()">
+                                    <div class="form-group">
+                                        <label for="name">Nom d'utilisateur</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" name="name" placeholder="Entrez votre nom d'utilisateur" [(ngModel)]="user.username">
+                                            <button class="btn btn-custom-submit" type="submit"  [disabled]="user.username == ''"> Rechercher</button>
                                         </div>
-                                    </form>
-                                </div>
+                                    </div>
+                                </form>
                             </div>
                         </div>
-                        <div class="col-md-6" *ngIf="userExists">
-                            <div class="card">
-                                <div class="card-header">
-                                    <h4>Mise à jour des rôles</h4>
-                                </div>
-                                <div class="card-body">
-                                    <form (ngSubmit)="updateRoles()" novalidate>
-                                        <div class="form-group">
-                                            <label for="options">Sélectionner les rôles que vous voulez attribuer à l'utilisateur {{user.username}}</label>
-                                            <div class="d-flex align-items-center">
-                                                <div class="form-check me-3" *ngFor="let r of rolesExistant">
+                    </div>
+                    <div class="col-md-6" *ngIf="userExists">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Mise à jour des rôles</h4>
+                            </div>
+                            <div class="card-body">
+                                <form (ngSubmit)="updateRoles()" novalidate>
+                                    <div class="form-group">
+                                        <label for="options">Sélectionner les rôles que vous voulez attribuer à l'utilisateur {{user.username}}</label>
+                                        <div class="d-flex align-items-center">
+                                            <div class="form-check me-3" *ngFor="let r of rolesExistant">
+                                                <input 
+                                                    *ngIf="matchRole(r); else unchecked"
+                                                    class="form-check-input" 
+                                                    type="checkbox" value="{{r}}" 
+                                                    id="{{r}}" 
+                                                    [value]="r"
+                                                    name="{{r}}"
+                                                    checked
+                                                    (change)="onRoleChange($event, r)"
+                                                    >
+                                                <ng-template #unchecked>
                                                     <input 
-                                                        *ngIf="matchRole(r); else unchecked"
                                                         class="form-check-input" 
-                                                        type="checkbox" value="{{r}}" 
+                                                        type="checkbox" 
+                                                        [value]="r" 
                                                         id="{{r}}" 
-                                                        [value]="r"
                                                         name="{{r}}"
-                                                        checked
                                                         (change)="onRoleChange($event, r)"
-                                                        >
-                                                    <ng-template #unchecked>
-                                                        <input 
-                                                            class="form-check-input" 
-                                                            type="checkbox" 
-                                                            [value]="r" 
-                                                            id="{{r}}" 
-                                                            name="{{r}}"
-                                                            (change)="onRoleChange($event, r)"
-                                                        >
-                                                    </ng-template>
-                                                    <label class="form-check-label" for="{{r}}">{{r}}</label>
-                                                </div>
-                                                <div>
-                                                    <button class="btn btn-outline-success" type="submit">Valider</button>
-                                                </div>
-                                                
+                                                    >
+                                                </ng-template>
+                                                <label class="form-check-label" for="{{r}}">{{r}}</label>
                                             </div>
-                                        </div> 
-                                        <div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">
-                                            {{ successMessage }}
-                                          </div>                                      
-                                    </form>
-                                </div>
+                                            <div>
+                                                <button class="btn btn-outline-success" type="submit">Valider</button>
+                                            </div>
+                                            
+                                        </div>
+                                    </div> 
+                                    <div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">
+                                        {{ successMessage }}
+                                        </div>                                      
+                                </form>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
         <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">...</div>
         <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">...</div>
         <!-- <div class="tab-pane fade" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab" tabindex="0">...</div> -->
       </div>
 </div>
+
+<ng-template class="container mt-4" #nonAdmin>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Changer de Mot passe</h4>
+                </div>
+                <div class="card-body">
+                    <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
+                        <input [hidden]="submitted"  type="email" class="ng-untouched ng-pristine form-control" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="username" required>
+                        <input [hidden]="!submitted" type="email" disabled class="ng-untouched ng-pristine ng-valid form-control" placeholder="Pseudo" name="username_two" [(ngModel)]="user.username" required>
+
+                        <input [hidden]="!submitted" type="password" 
+                                class="ng-untouched ng-pristine form-control" 
+                                placeholder="Nouveau mot de passe" name="password" 
+                                [(ngModel)]="user.password" required>
+                            
+                        <input [hidden]="!submitted" type="password" 
+                                class="ng-untouched ng-pristine form-control" 
+                                placeholder="Confirmation du mot de passe" name="confirmation" 
+                                [(ngModel)]="passwordConfirmation" required>
+                        
+                        <button (click)="researchUser(username)" class="btn btn-custom-submit" [disabled]="!username" [hidden]="submitted">Rechercher l'utilisateur</button>       
+                        
+                        <button class="btn btn-custom-submit" [hidden]="!submitted" [disabled]="!arePasswordsMatching() || !playerForm.form.valid"> Changer de mot passe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

@@ -23,8 +23,8 @@ export const routes: Routes = [
     {path: 'create', component: CreateAccountComponent },
     {path: 'resetPassword', component: ResetPasswordComponent },
     {path: 'forbidden', component: ForbiddenComponent},
-    {path: 'admin', component: AdminComponent, canActivate: [authGuard], data: {roles: ['ADMIN']}},
-    {path: '', redirectTo: '/login', pathMatch: 'full' }, // Redirection vers login de base
+    {path: 'admin', component: AdminComponent, canActivate: [authGuard], data: {roles: ['ADMIN', 'TEACHER', 'STUDENT']}},
+    {path: '', redirectTo: '/home', pathMatch: 'full' }, // Redirection vers home de base
     {path: 'project-monitoring', component: ProjectMonitoringComponent }, // Route dynamique
     {path: 'teaching-unit', component: TeachingUnitComponent }, // Route dynamique
     {path: 'lab-evaluation', component: LabEvaluationComponent }, // Route dynamique
