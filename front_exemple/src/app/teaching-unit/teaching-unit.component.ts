@@ -22,7 +22,7 @@ export class TeachingUnitComponent {
     endDate: ''
   };
 
-  errorMessage: string = '';
+  errorMessage: string | undefined;
 
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService) { }
 
@@ -42,27 +42,30 @@ export class TeachingUnitComponent {
   }
 
   onSubmit() {
+    this.teachingUnitService.addLabEvalution(this.code!, this.labEvaluation).subscribe(
+      data => {
+        console.log(data);
+        this.getAllLabEvaluations(this.code);
+      },
+      error => {
+        console.log(error);
+      }
+    );
+    // Clear les inputs après avoir submit
+    this.labEvaluation = {};
+    this.errorMessage = undefined;
+  }
+
+  onDateChange() {
+    // Check si les dates sont correct
     const startDate = new Date(this.labEvaluation.startDate);
     const endDate = new Date(this.labEvaluation.endDate);
     console.log('Lab: ', this.labEvaluation);
     if (endDate <= startDate) {
       this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
     } else {
-      this.errorMessage = ''; // On réinitialiser le message d'erreur
-      this.teachingUnitService.addLabEvalution(this.code!, this.labEvaluation).subscribe(
-        data => {
-          console.log(data);
-          this.getAllLabEvaluations(this.code);
-        },
-        error => {
-          console.log(error);
-        }
-      );
+    this.errorMessage = undefined;
     }
-  }
-
-  onDateChange() {
-    this.errorMessage = '';
   }
 
   getAllLabEvaluations(code: string | undefined | null): void{

@@ -43,7 +43,7 @@
         {{ errorMessage }}
       </div>
 
-      <button [disabled]="!LabEvaForm.form.valid" class="btn btn-custom-submit">Créer</button>
+      <button [disabled]="!LabEvaForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Créer</button>
     </form>      
   </div>
 </div>
