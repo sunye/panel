@@ -25,18 +25,14 @@ export class UserLoginComponent {
   msg: string = '';
 
   onSubmit() {
-    console.log('User:', this.user);
     this.userService.login(this.user).subscribe(
       (data: any) => {
-        console.log(data);
-        localStorage.setItem('username', data.username);
-        localStorage.setItem('token', data.number);
-        console.log('Roles:', data.roles);
+        localStorage.setItem('username', this.user.username);
+        localStorage.setItem('tokenAuth', data.tokenAuth);
         this.userService.setRoles(data.roles);
         this.router.navigate(['/home']);
       },
       error => {
-        console.log(error);
         this.msg = 'Login failed';
       }
     );

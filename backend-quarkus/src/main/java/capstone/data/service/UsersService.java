@@ -38,4 +38,8 @@ public interface UsersService {
     Users updateUserRole(Users user, List<UserRole> role);
 
     Boolean saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code);
+
+    String generateToken(Users user) throws Exception;
+
+    Boolean changeToken(String username, String token);
 }

@@ -11,14 +11,17 @@ import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
+import io.smallrye.jwt.build.Jwt;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Objects;
+import java.io.IOException;
+import java.security.PrivateKey;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @ApplicationScoped
 @Slf4j
@@ -29,11 +32,16 @@ public class UsersServiceImpl implements UsersService {
     private UserRoleService userRoleService;
     private final TeachingUnitRepository teachingUnitRepository;
 
+    private static String mycle;
+    @Inject
+    @ConfigProperty(name = "jwt.issuer")
+    private String issuer;
+
     /**
      * Constructor of a UserServiceImpl
      * @param usersRepository userRepository field
      */
-    public UsersServiceImpl(UsersRepository usersRepository, TeachingUnitRepository teachingUnitRepository, UserRoleService userRoleService){
+    public UsersServiceImpl(UsersRepository usersRepository, TeachingUnitRepository teachingUnitRepository, UserRoleService userRoleService) {
         this.usersRepository = usersRepository;
         this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
@@ -50,7 +58,6 @@ public class UsersServiceImpl implements UsersService {
             userCred.setNumber("210");
             saveTeacher(userCred);
         }
-
     }
 
 
@@ -238,6 +245,33 @@ public class UsersServiceImpl implements UsersService {
         }
     }
 
+    @Override
+    public String generateToken(Users user) throws Exception {
+        PrivateKey privateKey = Constant.getPrivateKey();
+        Set<String> permissions = Arrays.stream(user.returnRoles())
+                .collect(Collectors.toSet());
+
+        return Jwt.issuer(issuer)
+                .upn(user.getUsername())
+                .groups(permissions)
+                .expiresIn(3600)
+                .sign(privateKey);
+    }
+
+    @Override
+    public Boolean changeToken(String username, String token) {
+        Users user = usersRepository.findByUsername(username);
+        if(user != null ) {
+            if (user instanceof Teacher teacher) {
+                teacher.setToken(token);
+                usersRepository.save(teacher);
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
     @Transactional
     @Override
     public Boolean addUserToTeachingUnit(String username, String code) {
@@ -271,5 +305,6 @@ public class UsersServiceImpl implements UsersService {
             return null;
         }
     }
+
 
 }
