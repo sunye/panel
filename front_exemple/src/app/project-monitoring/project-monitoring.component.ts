@@ -16,7 +16,7 @@ import { forkJoin } from 'rxjs';
 export class ProjectMonitoringComponent implements OnInit {
   projectId!: string;
   projectName!: string;
-  token: string | undefined;
+  token = localStorage.getItem('token');
   pipelines: any;
   pipelinesLink: string | undefined;
   status: string = "";
@@ -32,8 +32,6 @@ export class ProjectMonitoringComponent implements OnInit {
   constructor( private apiService: GitlabApiService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-    // Récupérer le token du user
-    this.token = "glpat-oqQAiB7sZtWuNt3jTc9N"
 
     // Récupérer le paramètre dynamique "id" de l'URL
     this.route.queryParams.subscribe(params => {
@@ -42,7 +40,7 @@ export class ProjectMonitoringComponent implements OnInit {
     });
 
     // Récupérer le nom du projet
-    this.apiService.getProjectData(this.projectId, this.token).subscribe(
+    this.apiService.getProjectData(this.projectId, this.token!).subscribe(
       data => {
         console.log(data)
         this.projectName = data.name
@@ -53,7 +51,7 @@ export class ProjectMonitoringComponent implements OnInit {
     )
 
     // Récupérer les pipelines associé au projet
-    this.apiService.getProjectPipelines(this.projectId, this.token)
+    this.apiService.getProjectPipelines(this.projectId, this.token!)
     .pipe(
       switchMap((response) => {
         // Latest pipe

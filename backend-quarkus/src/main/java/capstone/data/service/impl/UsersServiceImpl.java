@@ -46,7 +46,7 @@ public class UsersServiceImpl implements UsersService {
             UserCredentials userCred = new UserCredentials();
             userCred.setPassword("tient");
             userCred.setUsername("tient");
-            userCred.setToken("tient");
+            userCred.setToken("glpat-oqQAiB7sZtWuNt3jTc9N");
             userCred.setNumber("210");
             saveTeacher(userCred);
         }

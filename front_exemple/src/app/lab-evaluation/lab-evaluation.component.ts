@@ -22,9 +22,7 @@ export class LabEvaluationComponent {
   studentsNotFound: any[] = []
   studentsFoundButNotInList: any[] = []
   projectId: string | undefined;
-  // token: string = "";
-  //temporaire le temps de stocker le token quelque part en front ou back
-  token: string = "glpat-oqQAiB7sZtWuNt3jTc9N";
+  token = localStorage.getItem('token');
   showStudentList: boolean = false;
   showFormGitRef: boolean = false;
   error: string | undefined;
@@ -109,7 +107,7 @@ export class LabEvaluationComponent {
     this.error = undefined;
     this.showStudentList = false;
 
-    this.apiService.getProjectForks(projectId,this.token)
+    this.apiService.getProjectForks(projectId,this.token!)
     .pipe(
       switchMap((forks) => {
         let membersWithUrls = []
@@ -117,7 +115,7 @@ export class LabEvaluationComponent {
           const f = forks[i];
           const fork_url = f['web_url']
           const fork_id = f['id'];
-          const membersRequest = this.apiService.makeGetHttpRequest(f['_links']['members'], this.token).pipe(
+          const membersRequest = this.apiService.makeGetHttpRequest(f['_links']['members'], this.token!).pipe(
             switchMap((members: any[]) => {
               // Pour chaque membre, on crée un couple [membre, webUrl]
               return members.map(member => ({
