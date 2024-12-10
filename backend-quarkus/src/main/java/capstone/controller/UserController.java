@@ -61,7 +61,7 @@ public class UserController {
             }
             userCredentials.setRoles(u.getRoles());
             String token = usersService.generateToken(u);
-            return Response.ok().entity(new TokenResponse(token,"3600", u.getRoles(), u.getUsername())).build();
+            return Response.ok().entity(new TokenResponse(token,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
         }
         return Response.status(Response.Status.UNAUTHORIZED).build();
     }
