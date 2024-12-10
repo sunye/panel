@@ -256,6 +256,20 @@ public class UsersServiceImpl implements UsersService {
                 .sign(privateKey);
     }
 
+    @Override
+    public Boolean changeToken(String username, String token) {
+        Users user = usersRepository.findByUsername(username);
+        if(user != null ) {
+            if (user instanceof Teacher teacher) {
+                teacher.setToken(token);
+                usersRepository.save(teacher);
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
     @Transactional
     @Override
     public Boolean addUserToTeachingUnit(String username, String code) {

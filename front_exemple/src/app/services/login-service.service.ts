@@ -38,6 +38,10 @@ export class LoginServiceService {
     return this._http.put(this.baseUrl+"/newPassword", user);
   }
 
+  updateToken(user: User){
+    return this._http.put(this.baseUrl+"/updateToken", user);
+  }
+
   getUser(username: string){
     return this._http.get(this.baseUrl+'/user/'+username );
   }

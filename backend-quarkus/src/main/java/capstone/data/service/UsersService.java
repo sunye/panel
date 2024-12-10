@@ -40,4 +40,6 @@ public interface UsersService {
     Boolean saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code);
 
     String generateToken(Users user) throws Exception;
+
+    Boolean changeToken(String username, String token);
 }

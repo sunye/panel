@@ -232,4 +232,18 @@ public class UserController {
         return Response.ok("Bien envoye").build();
     }
 
+    @PUT
+    @Path("/updateToken")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    @RolesAllowed({"ADMIN", "TEACHER"})
+    public Response updateToken(UserCredentials user) {
+        log.info("updateToken with username: "+user.getUsername());
+        log.info("updateToken with token: "+user.getToken());
+        if (Boolean.TRUE.equals(usersService.changeToken(user.getUsername(), user.getToken()))) {
+            return Response.ok().build();
+        }
+        return Response.status(Response.Status.UNAUTHORIZED).build();
+    }
+
 }

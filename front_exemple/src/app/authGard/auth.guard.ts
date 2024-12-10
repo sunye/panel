@@ -15,7 +15,6 @@ export const authGuard: CanActivateFn = (route, state) => {
     let roles = userService.getRoles();
     let routeRoles = route.data['roles'] as Array<string>;
     if(routeRoles){
-      console.log('Roles Guard:', roles);
       for(let role of routeRoles){
         for(let r of roles){
           if(r['role'] == role){
