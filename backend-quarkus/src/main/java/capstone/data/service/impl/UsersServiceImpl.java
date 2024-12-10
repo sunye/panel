@@ -220,11 +220,13 @@ public class UsersServiceImpl implements UsersService {
                 // We create a new Student only if he does not have an account
                 Users temp = findByUsername(u.getNumber());
                 if(temp == null) {
+                    // log.info(u.getUsername()+" "+u.getNumber());
                     u.setPassword(DEFAULT_PASSWORD);
-                    u.setUsername(u.getNumber());
+                    // log.info("after: "+u.getUsername()+" "+u.getNumber());
                     saveStudent(u);
-                    addUserToTeachingUnit(u.getNumber(), code);
+                    addUserToTeachingUnit(u.getUsername(), code);
                 } else {
+                    // log.info("temp: "+temp.getUsername()+" "+u.getUsername()+" "+u.getNumber());
                     temp.getTeachingUnits().add(teachingUnit);
                     usersRepository.save(temp);
                 }

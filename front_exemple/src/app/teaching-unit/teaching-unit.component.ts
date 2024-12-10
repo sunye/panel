@@ -27,6 +27,7 @@ export class TeachingUnitComponent {
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService) { }
 
   goToProject(code: string | undefined): void {
+    localStorage.setItem('teachingUnitCode', this.code!);
     this.router.navigate(['/lab-evaluation'], {queryParams: {id: code}});
   }
   

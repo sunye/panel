@@ -140,7 +140,7 @@ export class HomeComponent {
     console.log(this.students)
     console.log("Code: "+this.code)
     console.log("UE: "+this.name)
-    this.students = this.students.map(student => ({ number: student.Identifiant }));
+    this.students = this.students.map(student => ({username: student.Prénom+" "+student.Nom, number: student.Identifiant }));
     console.log(this.students);
 
 

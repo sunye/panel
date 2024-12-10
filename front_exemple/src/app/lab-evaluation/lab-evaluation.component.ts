@@ -6,6 +6,7 @@ import { LabEvaluationService} from '../services/lab-evaluation.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { GitlabApiService } from '../services/gitlab-api.service';
+import { TeachingUnitService } from '../services/teaching-unit.service';
 
 
 @Component({
@@ -29,8 +30,9 @@ export class LabEvaluationComponent {
   error: string | undefined;
   labId: string | null | undefined;
   selectedTable = 0;
+  teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
-  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public apiService: GitlabApiService){ }
+  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService){ }
 
   gitlabProject: any = {
     id: '',
@@ -38,10 +40,25 @@ export class LabEvaluationComponent {
   }
 
   ngOnInit() {
-    //temporaire le temps d'avoir la liste en front
-    this.students = [{"Identifiant":"E200990S","Prénom":"Rayane","Nom":"TABTI"},{"Identifiant":"E206597M","Prénom":"Hugo","Nom":"CHARTIER"}];
+    // Récupération de la liste d'étudiants lié à la teaching unit
+    this.teachingUnitService.getTeachingUnitUsers(this.teachingUnitCode!).subscribe(
+      data => {
+        console.log(data);
+        for(let i=0; i < data.length; i++){
+          if(data[i].number != null){
+            this.students.push(data[i])
+            // console.log(data[i])
+          }
+        }
+        // console.log(this.students)
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
 
-    // Récuperation du l'id du lab-evaluation
+    // Récuperation du l'id du lab-evaluation et du projet git associé
     this.route.queryParams.subscribe(params => {
       this.labId = params['id'];
     });
@@ -120,26 +137,27 @@ export class LabEvaluationComponent {
         // Tableau contenant chaque fork et à l'intérieur y'a un tableau de couple pour chaque membre du fork
         for (let i=0; i < membersWithUrls.length; i++) {
           for (let j=0; j < membersWithUrls[i].length; j++) {
-            const username = membersWithUrls[i][j]['member']['username'];
+            const number = membersWithUrls[i][j]['member']['username'];
             const name = membersWithUrls[i][j]['member']['name'];
             const url = membersWithUrls[i][j]['fork_url'];
             const forkId = membersWithUrls[i][j]['fork_id'];
+            // console.log("oui "+number)
 
             // Check if we find student not in the list given but still in project fork
-            if(this.findStudentId(username, this.students)){
+            if(this.findStudentId(number, this.students)){
               // Ajouter les informations du membre à la liste `studentsFound`
-              this.studentsFound.push({username: username, name: name, url: url, forkId: forkId });
+              this.studentsFound.push({number: number, name: name, url: url, forkId: forkId });
             }else{
               // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
-              this.studentsFoundButNotInList.push({username: username, name: name, url: url, forkId: forkId });
+              this.studentsFoundButNotInList.push({number: number, name: name, url: url, forkId: forkId });
             }
           }
         }
         this.students.forEach(s => {
-          if(!this.findStudentId(s['Identifiant'], this.studentsFound)) {
-            const username = s['Identifiant'];
-            const name = s['Prénom']+" "+s['Nom'];
-            this.studentsNotFound.push({username: username, name: name});
+          if(!this.findStudentId(s.number, this.studentsFound)) {
+            const number = s.number;
+            const name = s.username;
+            this.studentsNotFound.push({number: number, name: name});
           }
         })
         this.showStudentList = true;
@@ -156,13 +174,15 @@ export class LabEvaluationComponent {
     let i = 0;
     let found = false;
     while (!found && i < students.length)  {
-      if(students[i].username != undefined){
-        found = students[i].username == id;
+      // console.log("fdind "+id+" "+students[i].number)
+      if(students[i].number != undefined){
+        found = students[i].number == id;
       }else{
         found = students[i]["Identifiant"] == id;
       }
       i += 1;
     }
+    // console.log(found)
     return found;
   }
 }
