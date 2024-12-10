@@ -2,6 +2,7 @@ package capstone.controller;
 
 
 import capstone.controller.credentials.UpdateRoleUserDTO;
+import capstone.core.user.Teacher;
 import capstone.core.user.UserRole;
 
 import capstone.controller.credentials.TeachingUnitCredentials;
@@ -52,7 +53,12 @@ public class UserController {
 
         if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
             Users u = usersService.findByUsername(user.getUsername());
-            UserCredentials userCredentials = new UserCredentials(u.getUsername());
+            UserCredentials userCredentials;
+            if(u instanceof Teacher){
+                userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getToken());
+            }else{
+                userCredentials = new UserCredentials(u.getUsername());
+            }
             userCredentials.setRoles(u.getRoles());
             String token = usersService.generateToken(u);
             return Response.ok().entity(new TokenResponse(token,"3600", u.getRoles(), u.getUsername())).build();
