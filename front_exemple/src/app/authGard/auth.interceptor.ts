@@ -23,14 +23,16 @@ export class AuthInterceptor implements HttpInterceptor {
 export const authenticationInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next:
     HttpHandlerFn) => {
         let modifiedReq = req;
-       if(localStorage.getItem('tokenAuth')){
-        const userToken = localStorage.getItem('tokenAuth'); 
-        modifiedReq = req.clone({
-        setHeaders: {
-            Authorization: `Bearer ${userToken}`
+        const gitlabUrl = 'https://gitlab.univ-nantes.fr/api/v4';
+        if(!req.url.startsWith(gitlabUrl)){
+            const userToken = localStorage.getItem('tokenAuth'); 
+            modifiedReq = req.clone({
+                setHeaders: {
+                    Authorization: `Bearer ${userToken}`
+                }
+             });
+            return next(modifiedReq);
+        }else{
+            return next(req);
         }
-       });
-       }
-    
-       return next(modifiedReq);
     };
