@@ -20,7 +20,6 @@ export class ProjectMonitoringComponent implements OnInit {
   pipelines: any;
   pipelinesLink: string | undefined;
   status: string = "";
-  // jobs: any[] = [];
   jobsFound: any[] = [];
   titleCommitLinkToLastPipeline: string | undefined;
   commitAuthor: string | undefined;
@@ -36,7 +35,6 @@ export class ProjectMonitoringComponent implements OnInit {
     // Récupérer le paramètre dynamique "id" de l'URL
     this.route.queryParams.subscribe(params => {
       this.projectId = params['id'];
-      console.log('ID du projet:', this.projectId);
     });
 
     // Récupérer le nom du projet
@@ -80,7 +78,6 @@ export class ProjectMonitoringComponent implements OnInit {
             console.log(data)
             this.titleCommitLinkToLastPipeline = data.title;
             this.commitLink = data.web_url;
-            console.log(`Et voilà ${this.titleCommitLinkToLastPipeline}`)
             // Calcul de la durée du pipeline
           },
           error => {
@@ -100,7 +97,6 @@ export class ProjectMonitoringComponent implements OnInit {
         const name = jobs['name'];
         const stage = jobs['stage'];
         const web_url = jobs['web_url']
-        console.log(status+" "+name+" "+stage+" "+web_url)
         this.jobsFound.push({status: status, name: name, stage: stage, url: web_url });
       }
     )

@@ -45,10 +45,8 @@ export class LabEvaluationComponent {
         for(let i=0; i < data.length; i++){
           if(data[i].number != null){
             this.students.push(data[i])
-            // console.log(data[i])
           }
         }
-        // console.log(this.students)
       },
       error => {
         console.log(error);
@@ -139,7 +137,6 @@ export class LabEvaluationComponent {
             const name = membersWithUrls[i][j]['member']['name'];
             const url = membersWithUrls[i][j]['fork_url'];
             const forkId = membersWithUrls[i][j]['fork_id'];
-            // console.log("oui "+number)
 
             // Check if we find student not in the list given but still in project fork
             if(this.findStudentId(number, this.students)){
@@ -172,7 +169,6 @@ export class LabEvaluationComponent {
     let i = 0;
     let found = false;
     while (!found && i < students.length)  {
-      // console.log("fdind "+id+" "+students[i].number)
       if(students[i].number != undefined){
         found = students[i].number == id;
       }else{
@@ -180,7 +176,6 @@ export class LabEvaluationComponent {
       }
       i += 1;
     }
-    // console.log(found)
     return found;
   }
 }

@@ -47,7 +47,10 @@ export class HomeComponent {
   }
 
   ngOnInit() {
-    console.log(localStorage.getItem('username'));
+    this.getAllTeachingUnits();
+  }
+
+  getAllTeachingUnits(){
     this.teachingUnitService.getAllTeachingUnits()
     .pipe(
       switchMap((teachingUnit: any[]) => {
@@ -192,5 +195,7 @@ export class HomeComponent {
   this.selectedFile = null;
   this.uploading = false;
   this.uploadProgress = 0;
+  this.teachingUnits = [];
+  this.getAllTeachingUnits();
   }
 }
