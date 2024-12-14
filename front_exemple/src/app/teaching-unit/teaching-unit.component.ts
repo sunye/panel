@@ -56,10 +56,10 @@ export class TeachingUnitComponent {
     this.errorMessage = undefined;
   }
 
-  onDateChange() {
+  onDateChange(startDateEntry: string, endDateEntry: string) {
     // Check si les dates sont correct
-    const startDate = new Date(this.labEvaluation.startDate);
-    const endDate = new Date(this.labEvaluation.endDate);
+    const startDate = new Date(startDateEntry);
+    const endDate = new Date(endDateEntry);
     console.log('Lab: ', this.labEvaluation);
     if (endDate <= startDate) {
       this.errorMessage = 'La date de fin doit être postérieure à la date de début.';

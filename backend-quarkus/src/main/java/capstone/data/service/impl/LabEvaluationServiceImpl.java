@@ -93,6 +93,29 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
     }
 
     @Override
+    public Boolean updateGitProject(Long id, GitProjectCredentials gitProjectCredentials) {
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        if(labEvaluationOptional.isPresent()) {
+            LabEvaluation labEvaluation = labEvaluationOptional.get();
+            Optional<GitProject> gitProjectOptional = gitProjectRepository.findById(labEvaluation.getGitProject().getId());
+            if(gitProjectOptional.isPresent()){
+                GitProject gitProject = gitProjectOptional.get();
+
+                gitProject.setGitProjectId(gitProjectCredentials.getId());
+                gitProject.setDescription(gitProjectCredentials.getDescription());
+                gitProject.setLabEvaluation(labEvaluation);
+                gitProjectRepository.save(gitProject);
+
+                labEvaluation.setGitProject(gitProject);
+                labEvaluationRepository.save(labEvaluation);
+            }
+            return true;
+        }
+        // TODO: throw exception
+        return false;
+    }
+
+    @Override
     public GitProject getGitProject(Long id) {
         Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
         if(labEvaluationOptional.isPresent()) {
@@ -106,5 +129,11 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
             // TODO: throw exception
             return new GitProject();
         }
+    }
+
+    @Override
+    public LabEvaluation findById(Long id) {
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        return labEvaluationOptional.orElse(null);
     }
 }

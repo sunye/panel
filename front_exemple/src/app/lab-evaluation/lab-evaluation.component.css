@@ -28,6 +28,27 @@ tr:last-child td:first-child {
 tr:last-child td:last-child {
   border-bottom-right-radius: 15px; 
 }
+td.head {
+  background-color: #198754 !important;
+  color: white !important;
+  text-align: center;
+  font-weight: bold;
+  width: 20%;
+}
+
+.param {
+  border-top-right-radius: 7.5px;
+  border-bottom-right-radius: 7.5px;
+  border-top-left-radius: 7.5px;
+  border-bottom-left-radius: 7.5px;
+  float: right;
+}
+
+.bandeau {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0px;
+}
 
 table {
   width: 100%;
@@ -136,4 +157,12 @@ h3 {
   max-width: 470px; 
 }
 
+.login-form label {
+  display: flex;
+  font-weight: bold;
+}
 
+input.form-control:focus {
+  border-color: #198754; 
+  box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
+}

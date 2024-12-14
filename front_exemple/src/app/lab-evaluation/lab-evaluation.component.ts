@@ -27,7 +27,16 @@ export class LabEvaluationComponent {
   showFormGitRef: boolean = false;
   error: string | undefined;
   labId: string | null | undefined;
+  labName  : string | null | undefined;
+  actualLabEvalutation: any = {}
+  tempData: any = {}
+  errorMessage: string | undefined;
+  errorGit: string | undefined
+
+
   selectedTable = 0;
+  selectedForm = 0;
+
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
   constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService){ }
@@ -76,6 +85,20 @@ export class LabEvaluationComponent {
         this.error = error;
       }
     );
+
+    // Récupération des attributs du lab-evaluation
+    this.labEvaluationService.getData(this.labId!).subscribe(
+      data => {
+        console.log(data);
+        if(data != null){
+          this.actualLabEvalutation = {name: data.name, startDate: data.startDate, endDate: data.endDate }
+        } 
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
   }
 
   goToProject(projectId: string | undefined): void {
@@ -84,6 +107,11 @@ export class LabEvaluationComponent {
 
   setProjectReference(){
     this.error = undefined;
+
+    // Modifier la description pour rester consistent avec gitlab
+    this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description);
+
+    // Mettre le projet git renseigné dans le lab evaluation
     this.labEvaluationService.setGitLabProjectReference(this.labId!, this.gitlabProject).subscribe(
       data => {
         console.log(data);
@@ -93,6 +121,7 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        this.showFormGitRef = false;
       }
     );
   }
@@ -158,8 +187,8 @@ export class LabEvaluationComponent {
         this.showStudentList = true;
       },
       (error) => {
-        console.error('Erreur lors de la récupération des forks ou des membres:', error);
-        this.error = 'Erreur lors de la récupération des forks ou des membres:\n'+JSON.stringify(error);
+        console.error(`Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) :`, error);
+        this.error = `Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) : ${JSON.stringify(error)}`;
       }
     );
   }
@@ -177,5 +206,111 @@ export class LabEvaluationComponent {
       i += 1;
     }
     return found;
+  }
+
+  private getProjectDescription(id: string, actualDescription: string){
+    // Modifier la description pour rester consistent avec gitlab
+    this.apiService.getProjectData(id, this.token!).subscribe(
+      data => {
+        console.log(data)
+        if(data.description != null && actualDescription != data.description) {
+          this.gitlabProject.description = data.description;
+        }
+      },
+      error => {
+        console.log(error)
+      }
+    )
+  }
+
+  onDateChange(startDateEntry: string, endDateEntry: string) {
+    // Check si les dates sont correct
+    const startDate = new Date(startDateEntry);
+    const endDate = new Date(endDateEntry);
+    console.log('Lab: ', this.actualLabEvalutation);
+    if (endDate <= startDate) {
+      this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
+    } else {
+    this.errorMessage = undefined;
+    }
+  }
+
+  changeName() {
+    this.labEvaluationService.changeName(this.labId!, this.tempData.name).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualLabEvalutation.name = this.tempData.name;
+          this.tempData.name = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  changeStartDate() {
+    this.labEvaluationService.changeStartDate(this.labId!, this.tempData.startDate).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualLabEvalutation.startDate = this.tempData.startDate;
+          this.tempData.startDate = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  changeEndDate() {
+    this.labEvaluationService.changeEndDate(this.labId!, this.tempData.endDate).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualLabEvalutation.endDate = this.tempData.endDate;
+          this.tempData.endDate = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  changeGitReferenceProject() {
+    let newGitProject : any = {
+      id: this.tempData.id,
+      description: this.tempData.description
+    }
+
+    this.labEvaluationService.changeGitReferenceProject(this.labId!, newGitProject).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.gitlabProject.id = this.tempData.id;
+          this.getProjectDescription(this.gitlabProject.id, this.tempData.description) 
+          this.tempData.description = null;
+          this.tempData.id = null;
+          this.selectedForm = 0;
+          this.selectedTable = 0;
+          this.error = undefined;
+          this.errorGit = undefined;
+          this.getProjectLinkToBaseProject(this.gitlabProject.id);
+        }
+      },
+      error => {
+        console.log(error);
+        this.errorGit = "Error "+error.status+" "+error.statusText;
+      }
+    );
   }
 }
