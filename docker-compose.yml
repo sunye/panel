@@ -1,4 +1,18 @@
 services:
+  db:
+    container_name: test_db
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: test
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - networkCapstone
   angular:
     image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/frontend:latest
     ports:
@@ -8,11 +22,13 @@ services:
     depends_on:
       - quarkus
   quarkus:
-    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/backend:latest
+    image: local/quarkusimg:latest
     ports:
       - 8082:8082
     networks:
       - networkCapstone
+    depends_on:
+      - db
 
 networks:
   networkCapstone:
