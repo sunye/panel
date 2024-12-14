@@ -47,7 +47,10 @@ export class HomeComponent {
   }
 
   ngOnInit() {
-    console.log(localStorage.getItem('username'));
+    this.getAllTeachingUnits();
+  }
+
+  getAllTeachingUnits(){
     this.teachingUnitService.getAllTeachingUnits()
     .pipe(
       switchMap((teachingUnit: any[]) => {
@@ -140,7 +143,7 @@ export class HomeComponent {
     console.log(this.students)
     console.log("Code: "+this.code)
     console.log("UE: "+this.name)
-    this.students = this.students.map(student => ({ number: student.Identifiant }));
+    this.students = this.students.map(student => ({username: student.Prénom+" "+student.Nom, number: student.Identifiant }));
     console.log(this.students);
 
 
@@ -192,5 +195,7 @@ export class HomeComponent {
   this.selectedFile = null;
   this.uploading = false;
   this.uploadProgress = 0;
+  this.teachingUnits = [];
+  this.getAllTeachingUnits();
   }
 }

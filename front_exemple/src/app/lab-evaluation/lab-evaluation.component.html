@@ -64,7 +64,7 @@
             </thead>
             <tbody>
                 <tr *ngFor="let s of studentsFound">
-                <td>{{ s.username }}</td>
+                <td>{{ s.number }}</td>
                 <td>{{ s.name }}</td>
                 <td>   
                     <a [href]="s.url" target="_blank" class="gitlab-link">
@@ -99,7 +99,7 @@
             </thead>
             <tbody>
                 <tr *ngFor="let s of studentsFoundButNotInList">
-                <td>{{ s.username }}</td>
+                <td>{{ s.number }}</td>
                 <td>{{ s.name }}</td>
                 <td>
                     <a [href]="s.url" target="_blank" class="gitlab-link">
@@ -133,7 +133,7 @@
             </thead>
             <tbody>
                 <tr *ngFor="let s of studentsNotFound">
-                <td>{{ s.username }}</td>
+                <td>{{ s.number }}</td>
                 <td>{{ s.name }}</td>
                 </tr>
             </tbody>

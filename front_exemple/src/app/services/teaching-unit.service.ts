@@ -28,5 +28,8 @@ export class TeachingUnitService {
     return this._http.post<boolean>(this.baseUrl+"/teachingUnits/create",teachingUnitCredentials);
   }
 
+  getTeachingUnitUsers(code: string): Observable<any> {
+    return this._http.get<any>(this.baseUrl+"/teachingUnits/"+code+"/users");
+  }
   
 }

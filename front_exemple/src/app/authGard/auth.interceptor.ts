@@ -8,7 +8,6 @@ export class AuthInterceptor implements HttpInterceptor {
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
         const token = localStorage.getItem('token');
-
         if (token) {
             req = req.clone({
                 setHeaders: {
@@ -23,14 +22,20 @@ export class AuthInterceptor implements HttpInterceptor {
 export const authenticationInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next:
     HttpHandlerFn) => {
         let modifiedReq = req;
-       if(localStorage.getItem('tokenAuth')){
-        const userToken = localStorage.getItem('tokenAuth'); 
-        modifiedReq = req.clone({
-        setHeaders: {
-            Authorization: `Bearer ${userToken}`
-        }
-       });
-       }
-    
-       return next(modifiedReq);
+        const gitlabUrl = 'https://gitlab.univ-nantes.fr/api/v4';
+
+        if(localStorage.getItem('tokenAuth')){
+            if(!req.url.startsWith(gitlabUrl)){
+                const userToken = localStorage.getItem('tokenAuth'); 
+                modifiedReq = req.clone({
+                    setHeaders: {
+                        Authorization: `Bearer ${userToken}`
+                    }
+                });
+                return next(modifiedReq);
+            }else{
+                return next(modifiedReq);
+            }
+        };
+        return next(req);
     };

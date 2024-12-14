@@ -16,5 +16,6 @@ public class TokenResponse {
     private String expiresIn;
     private List<UserRole> roles;
     private String username;
+    private String token;
 }
 

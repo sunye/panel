@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Collection;
 import java.util.List;
 
 @NoArgsConstructor
@@ -20,6 +19,11 @@ public class UserCredentials {
     private String token;
     private String number;
     private List<UserRole> roles;
+
+    public UserCredentials(String username, String number) {
+        this.username = username;
+        this.number = number;
+    }
 
     public UserCredentials(String username) {
         this.username = username;
