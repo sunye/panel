@@ -71,5 +71,3 @@ test-back:
     - cd backend-quarkus
     - mvn -v
     - java --version
-  only:
-    - main

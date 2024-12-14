@@ -22,7 +22,7 @@ services:
     depends_on:
       - quarkus
   quarkus:
-    image: local/quarkusimg:latest
+    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/backend:latest
     ports:
       - 8082:8082
     networks:
