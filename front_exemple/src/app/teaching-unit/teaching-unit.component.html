@@ -31,12 +31,12 @@
       
       <div class="mb-3">
         <label for="dateDebut" class="form-label">Date de début </label>
-        <input type="date" id="dateDebut" name="dateDebut" placeholder="Date de début" [(ngModel)]="labEvaluation.startDate" class="form-control" (ngModelChange)="onDateChange()" required>
+        <input type="date" id="dateDebut" name="dateDebut" placeholder="Date de début" [(ngModel)]="labEvaluation.startDate" class="form-control" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
       </div>
 
       <div class="mb-3">
         <label for="dateFin" class="form-label">Date de fin </label>
-        <input type="date" id="dateFin" name="dateFin" placeholder="Date de fin" [(ngModel)]="labEvaluation.endDate" class="form-control" (ngModelChange)="onDateChange()" required>
+        <input type="date" id="dateFin" name="dateFin" placeholder="Date de fin" [(ngModel)]="labEvaluation.endDate" class="form-control" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
       </div>
 
       <div *ngIf="errorMessage" class="alert alert-danger">
