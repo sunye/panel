@@ -40,6 +40,14 @@ public class TeachingUnitController {
         return teachingUnitCredentials;
     }
 
+    @GET
+    @Path("/teachingUnits/{code}")
+    public TeachingUnitCredentials getTeachingUnit(@PathParam("code") String code){
+        log.info("getTeachingUnit by code");
+        TeachingUnit teachingUnit = teachingUnitService.findByCode(code);
+        return new TeachingUnitCredentials(teachingUnit.getCode(), teachingUnit.getName());
+    }
+
     // TODO: update Path : replace /createTeachingUnit with /teachingUnits
     @POST
     @Path("/teachingUnits/create")
