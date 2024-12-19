@@ -1,13 +1,20 @@
 variables:
-  IMAGE_VERSION: 'v1.3'
+  IMAGE_VERSION: 'v1.4'
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
+  BUILD_BDD_IMAGE: 'false'
+  BDD_NAME: 'postgre'
 
 
 stages:
   - lint
   - build
   - test_Image
+
+services:
+  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
+    alias: db
+
 
 lint:
   stage: lint
@@ -16,6 +23,24 @@ lint:
     - cd front_exemple
     - npm install
     - npx eslint src/app/**/*.ts src/app/*.ts
+
+build-bdd:
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    entrypoint: [""]
+  stage: build
+  script:
+    - /kaniko/executor
+        --context "${CI_PROJECT_DIR}/backend-quarkus/src/main/docker"
+        --build-arg http_proxy=$http_proxy
+        --build-arg https_proxy=$https_proxy
+        --build-arg no_proxy=$no_proxy
+        --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/src/main/docker/Dockerfile"
+        --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:${IMAGE_VERSION}"
+        --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:latest"
+  rules:
+    - if: '$BUILD_BDD_IMAGE == "true"'
+
 
 build-front:
   image:
@@ -31,7 +56,9 @@ build-front:
         --dockerfile "${CI_PROJECT_DIR}/front_exemple/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:latest"
-  
+  only:
+    - main
+
 
 build-back:
   image:
@@ -47,7 +74,8 @@ build-back:
         --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:latest"
-
+  only:
+    - main
 
 test-front:
   stage: test_Image
@@ -58,7 +86,8 @@ test-front:
     - node -v
     - npm -v
     - ng --version
-
+  only:
+    - main
 
 test-back:
   stage: test_Image
@@ -68,3 +97,5 @@ test-back:
     - cd backend-quarkus
     - mvn -v
     - java --version
+  only:
+    - main

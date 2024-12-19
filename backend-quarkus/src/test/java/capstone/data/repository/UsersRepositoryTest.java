@@ -30,6 +30,7 @@ class UsersRepositoryTest {
         //CONFIG
         //ACTION
         userRepository.save(user);
+
         userRepository.findByUser(user).setPassword("pass");
 
         //VERIFY
@@ -49,6 +50,7 @@ class UsersRepositoryTest {
         //ACTION
         user = new Student("username-2","pass","");
         userRepository.save(user);
+
         userRepository.findByUser(user).setPassword("pass");
 
         //VERIFY
