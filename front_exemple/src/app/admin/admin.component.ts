@@ -19,8 +19,9 @@ import { NgFor, NgIf } from '@angular/common';
 })
 export class AdminComponent {
 
-  constructor(public router: Router, public userService: LoginServiceService, public adminService: AdminServiceService) { }
+  constructor(public router: Router, public userService: LoginServiceService, public adminService: AdminServiceService) {}
 
+  //For changing the roles of the user only for the admin
   username: string = '';
   user: User = new User();
   userExists: boolean = false;
@@ -33,12 +34,31 @@ export class AdminComponent {
   }
   successMessage: string = '';
 
+  //For changing the password of the user
+  userChange: any = {
+    username: '',
+    password: '',
+    token:''
+  };
+  passwordConfirmation: string = '';
+  passwordActual: string = '';
+  submitted = false;
+  msg = '';
+  token = '';
+
+  ngOnInit(): void {
+    this.userChange.username = localStorage.getItem('username');
+    this.researchUser(this.userChange.username);
+  }
+
+
   checkUserByUsername() {
     this.userExists = false;
     if(this.user.username) {
       this.selectedRoles.clear();
       this.roles = [];
       console.log('User:', this.user);
+      this.successMessage = '';
       this.userService.getUser(this.user.username).subscribe(
         (data: any) => {
           console.log(data);
@@ -57,9 +77,11 @@ export class AdminComponent {
   }
 
   updateRoles() {
+    this.successMessage = '';
     const updatedRoles = Array.from(this.selectedRoles);
     this.userSend.username = this.user.username;
     this.userSend.roles = updatedRoles;
+    console.log('UserSend:', this.userSend);
     
     this.adminService.updateUsersRoles(this.userSend).subscribe(
       (data: any) => {
@@ -93,6 +115,65 @@ export class AdminComponent {
       }
     }
     return false;
+  }
+
+  //For changing the password of the user
+
+  researchUser(username: string){
+    this.userService.getUser(username).subscribe(
+      (data : any) => {
+        console.log(data)
+          this.submitted = true;
+          this.userChange.username = username;
+          this.token = data.token;
+          this.msg=''
+      },
+      error => {
+        console.log(error);
+        this.msg = 'Veuillez vérifier le nom d\'utilisateur saisi cet utilisateur n\'exite pas'
+    }
+  )}
+
+  arePasswordsMatching(): boolean {
+    return this.userChange.password.length > 1 && this.userChange.password === this.passwordConfirmation;
+  }
+
+  areTokenRight(): boolean {
+    return this.token.length > 1 && this.userChange.token !== this.token
+  }
+
+  onSubmitChangePassword(){
+    console.log("Value :", this.userChange);
+    if(this.passwordConfirmation){
+      this.userService.resetUserPassword(this.userChange).subscribe(
+        data => {
+          console.log(data);
+          this.userService.logout();
+          this.router.navigate(['/login']);
+        },
+        error => {
+          console.log(error);
+          this.msg = 'Mot de passe non changé';
+        }
+      );
+    }
+  }
+
+  onSubmitToken(){
+    console.log("value :", this.userChange);
+    if(this.userChange.token){
+      console.log("Submit token");
+      this.userService.updateToken(this.userChange).subscribe(
+        data => {
+          this.msg = 'Token mis à jour';
+          this.token = this.userChange.token;
+          this.userChange.token = '';
+        },
+        error => {
+          console.log(error);
+          this.msg = 'Token non mis à jour';
+        }
+    )}
   }
 
 }

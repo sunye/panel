@@ -23,7 +23,10 @@
       </ul>
       <form class="d-flex" role="search" *ngIf="islogin()">
         <input class="form-control me-2" type="search" placeholder="{{getPseudo()}}" aria-label="Search">
-        <a *ngIf="hasRole('ADMIN')" class="btn btn-outline-success" href="/admin">Admin</a>
+        <a *ngIf="hasRole('ADMIN') else autreUser" class="btn btn-outline-success" href="/admin">Admin</a>
+        <ng-template #autreUser>
+          <a class="btn btn-outline-success" href="/admin">Compte</a>
+          </ng-template>
       </form>
       <form class="d-flex ml-1">
         <button *ngIf="islogin()" class="btn btn-outline-success" (click)="logout()">Se déconnecter</button>

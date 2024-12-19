@@ -6,6 +6,7 @@ import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.controller.credentials.UserCredentials;
 import capstone.core.labevaluation.LabEvaluation;
 import capstone.core.teachingunit.TeachingUnit;
+import capstone.core.user.Student;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.service.TeachingUnitService;
@@ -39,6 +40,14 @@ public class TeachingUnitController {
         return teachingUnitCredentials;
     }
 
+    @GET
+    @Path("/teachingUnits/{code}")
+    public TeachingUnitCredentials getTeachingUnit(@PathParam("code") String code){
+        log.info("getTeachingUnit by code");
+        TeachingUnit teachingUnit = teachingUnitService.findByCode(code);
+        return new TeachingUnitCredentials(teachingUnit.getCode(), teachingUnit.getName());
+    }
+
     // TODO: update Path : replace /createTeachingUnit with /teachingUnits
     @POST
     @Path("/teachingUnits/create")
@@ -64,7 +73,16 @@ public class TeachingUnitController {
         Collection<UserCredentials> usersCredentials = new ArrayList<>();
         for(Users u : users) {
             // Only usernames are entered for security reasons
-            UserCredentials temp = new UserCredentials(u.getUsername());
+            // log.info("getUSers "+u.toString());
+            UserCredentials temp;
+            if(u instanceof Student){
+                temp = new UserCredentials(u.getUsername(), ((Student) u).getNumber());
+                // log.info("temp "+u.getUsername()+" "+((Student) u).getNumber());
+            }else{
+                temp = new UserCredentials(u.getUsername());
+            }
+            // log.info("tempAfter "+u.getUsername());
+
             usersCredentials.add(temp);
         }
         return usersCredentials;

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { User } from '../User';
 // import { LabEvaluation } from '../LabEvalution';
 import { Observable } from 'rxjs';
@@ -25,8 +25,21 @@ export class TeachingUnitService {
   }
 
   createTeachingUnit(teachingUnitCredentials: any):Observable<boolean> {
-    return this._http.post<boolean>(this.baseUrl+"/teachingUnits/create",teachingUnitCredentials);
+    return this._http.post<boolean>(this.baseUrl+"/teachingUnits/create", teachingUnitCredentials);
   }
 
+  getTeachingUnitUsers(code: string): Observable<any> {
+    return this._http.get<any>(this.baseUrl+"/teachingUnits/"+code+"/users");
+  }
+  
+  getData(code: string) {
+    return this._http.get<any>(this.baseUrl+"/teachingUnits/"+code);
+  }
+
+  changeName(code: string, newName: string): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('newName', newName);
+    return this._http.put(this.baseUrl+"/teachingUnits/"+code, null, { params: params });
+  }
   
 }

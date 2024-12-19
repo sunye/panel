@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { switchMap, toArray } from 'rxjs/operators';
+import { UserServiceService } from '../services/user-service.service';
 
 @Component({
   selector: 'app-teaching-unit',
   standalone: true,
-  imports: [NgFor, NgIf, FormsModule],
+  imports: [NgFor, NgIf, FormsModule, CommonModule],
   templateUrl: './teaching-unit.component.html',
   styleUrl: './teaching-unit.component.css'
 })
@@ -22,11 +23,20 @@ export class TeachingUnitComponent {
     endDate: ''
   };
 
-  errorMessage: string = '';
+  
+  selectedTable = 1;
+  selectedForm = 0;
+  actualTeachingUnit: any = {}
+  tempFormData: any = {}
+  teachingUnitStudent: any[] = []
+  errorMessage: string | undefined;
+  error: string | undefined;
 
-  constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService) { }
+
+  constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
 
   goToProject(code: string | undefined): void {
+    localStorage.setItem('teachingUnitCode', this.code!);
     this.router.navigate(['/lab-evaluation'], {queryParams: {id: code}});
   }
   
@@ -37,31 +47,69 @@ export class TeachingUnitComponent {
       this.code = params['id'];
     });
     console.log(this.code);
+    this.getTeachingData(this.code);
     this.getAllLabEvaluations(this.code);
   }
 
+  getTeachingData(code: string | undefined | null){
+    this.teachingUnitService.getData(code!).subscribe(
+      data => {
+        console.log(data);
+        if(data != null){
+          this.actualTeachingUnit = {code: data.code, name: data.name}
+        } 
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+    this.getTeachingUnitUsers(code);
+  }
+
+  getTeachingUnitUsers(code: string | undefined | null){
+    // Récupération de la liste d'étudiants lié à la teaching unit
+    this.teachingUnitService.getTeachingUnitUsers(code!).subscribe(
+      data => {
+        console.log(data);
+        for(let i=0; i < data.length; i++){
+          if(data[i].number != null){
+            this.teachingUnitStudent.push(data[i])
+          }
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
   onSubmit() {
-    const startDate = new Date(this.labEvaluation.startDate);
-    const endDate = new Date(this.labEvaluation.endDate);
+    this.teachingUnitService.addLabEvalution(this.code!, this.labEvaluation).subscribe(
+      data => {
+        console.log(data);
+        this.getAllLabEvaluations(this.code);
+      },
+      error => {
+        console.log(error);
+      }
+    );
+    // Clear les inputs après avoir submit
+    this.labEvaluation = {};
+    this.errorMessage = undefined;
+  }
+
+  onDateChange(startDateEntry: string, endDateEntry: string) {
+    // Check si les dates sont correct
+    const startDate = new Date(startDateEntry);
+    const endDate = new Date(endDateEntry);
     console.log('Lab: ', this.labEvaluation);
     if (endDate <= startDate) {
       this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
     } else {
-      this.errorMessage = ''; // On réinitialiser le message d'erreur
-      this.teachingUnitService.addLabEvalution(this.code!, this.labEvaluation).subscribe(
-        data => {
-          console.log(data);
-          this.getAllLabEvaluations(this.code);
-        },
-        error => {
-          console.log(error);
-        }
-      );
+    this.errorMessage = undefined;
     }
-  }
-
-  onDateChange() {
-    this.errorMessage = '';
   }
 
   getAllLabEvaluations(code: string | undefined | null): void{
@@ -86,5 +134,42 @@ export class TeachingUnitComponent {
         }
       }
     )
+  }
+
+  changeName() {
+    this.teachingUnitService.changeName(this.code!, this.tempFormData.name).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualTeachingUnit.name = this.tempFormData.name;
+          this.tempFormData.name = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  addUserToTeachingUnit(name: string, username: string, number: string){
+    this.userService.createStudentsWithTeachingUnit([{username: username+" "+name.toUpperCase(), number: number }], this.code!).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.tempFormData.nom = null;
+          this.tempFormData.prenom = null;
+          this.tempFormData.number = null;
+          this.selectedForm = 0;
+          this.teachingUnitStudent = [];
+          this.getTeachingUnitUsers(this.code)
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
   }
 }

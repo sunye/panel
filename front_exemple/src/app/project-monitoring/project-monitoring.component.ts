@@ -16,11 +16,10 @@ import { forkJoin } from 'rxjs';
 export class ProjectMonitoringComponent implements OnInit {
   projectId!: string;
   projectName!: string;
-  token: string | undefined;
+  token = localStorage.getItem('token');
   pipelines: any;
   pipelinesLink: string | undefined;
   status: string = "";
-  // jobs: any[] = [];
   jobsFound: any[] = [];
   titleCommitLinkToLastPipeline: string | undefined;
   commitAuthor: string | undefined;
@@ -32,17 +31,14 @@ export class ProjectMonitoringComponent implements OnInit {
   constructor( private apiService: GitlabApiService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-    // Récupérer le token du user
-    this.token = "glpat-oqQAiB7sZtWuNt3jTc9N"
 
     // Récupérer le paramètre dynamique "id" de l'URL
     this.route.queryParams.subscribe(params => {
       this.projectId = params['id'];
-      console.log('ID du projet:', this.projectId);
     });
 
     // Récupérer le nom du projet
-    this.apiService.getProjectData(this.projectId, this.token).subscribe(
+    this.apiService.getProjectData(this.projectId, this.token!).subscribe(
       data => {
         console.log(data)
         this.projectName = data.name
@@ -53,7 +49,7 @@ export class ProjectMonitoringComponent implements OnInit {
     )
 
     // Récupérer les pipelines associé au projet
-    this.apiService.getProjectPipelines(this.projectId, this.token)
+    this.apiService.getProjectPipelines(this.projectId, this.token!)
     .pipe(
       switchMap((response) => {
         // Latest pipe
@@ -82,7 +78,6 @@ export class ProjectMonitoringComponent implements OnInit {
             console.log(data)
             this.titleCommitLinkToLastPipeline = data.title;
             this.commitLink = data.web_url;
-            console.log(`Et voilà ${this.titleCommitLinkToLastPipeline}`)
             // Calcul de la durée du pipeline
           },
           error => {
@@ -102,7 +97,6 @@ export class ProjectMonitoringComponent implements OnInit {
         const name = jobs['name'];
         const stage = jobs['stage'];
         const web_url = jobs['web_url']
-        console.log(status+" "+name+" "+stage+" "+web_url)
         this.jobsFound.push({status: status, name: name, stage: stage, url: web_url });
       }
     )

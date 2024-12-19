@@ -20,6 +20,7 @@ import { forkJoin } from 'rxjs';
 export class HomeComponent {
   
   teachingUnits: any[] = [];
+  userTeachingUnits: any[] = [];
   isButtonCreateTeachingUnitActive: boolean = false;
   code: string = "";
   name: string | undefined;
@@ -47,22 +48,52 @@ export class HomeComponent {
   }
 
   ngOnInit() {
-    console.log(localStorage.getItem('username'));
-    this.teachingUnitService.getAllTeachingUnits()
-    .pipe(
-      switchMap((teachingUnit: any[]) => {
-        return teachingUnit;
-      }),
-      toArray()
-    ).subscribe(
-      (teachingUnit: any[]) => {
-        for (let i=0; i < teachingUnit.length; i++) {
-          const code = teachingUnit[i]['code'];
-          const name = teachingUnit[i]['name'];
-          this.teachingUnits.push({code: code, name: name});
+    this.getAllTeachingUnits();
+  }
+
+  getAllTeachingUnits(){
+    const username = localStorage.getItem('username');
+
+    // Récuperer les teaching units du user pour ne pas les afficher dans la liste global
+    this.userService.getAllTeachingUnit(username!)
+      .pipe(
+        switchMap((teachingUnit: any[]) => {
+          return teachingUnit;
+        }),
+        toArray()
+      ).subscribe(
+        (teachingUnit: any[]) => {
+          for (let i=0; i < teachingUnit.length; i++) {
+            const code = teachingUnit[i]['code'];
+            const name = teachingUnit[i]['name'];
+            this.userTeachingUnits.push({code: code, name: name});
+          }
+          const teachingUnitSet = new Set(this.userTeachingUnits.map(item => `${item.code}-${item.name}`));
+          // Récupérer les teaching units
+          this.teachingUnitService.getAllTeachingUnits()
+          .pipe(
+            switchMap((teachingUnit: any[]) => {
+              return teachingUnit;
+            }),
+            toArray()
+          ).subscribe(
+            (teachingUnit: any[]) => {
+              for (let i = 0; i < teachingUnit.length; i++) {
+                const code = teachingUnit[i]['code'];
+                const name = teachingUnit[i]['name'];
+                const key = `${code}-${name}`; // Créer une clé unique pour chaque unité d'enseignement pour la vérification
+                console.log(teachingUnitSet)
+                console.log(key)
+                if (!teachingUnitSet.has(key)) {
+                  console.log(true);
+                  this.teachingUnits.push({ code: code, name: name });
+                  teachingUnitSet.add(key); // Ajouter la clé au Set
+                }
+              }
+            }
+          )
         }
-      }
-    )
+      )
   }
 
   onFileChange(event: any) {
@@ -140,7 +171,7 @@ export class HomeComponent {
     console.log(this.students)
     console.log("Code: "+this.code)
     console.log("UE: "+this.name)
-    this.students = this.students.map(student => ({ number: student.Identifiant }));
+    this.students = this.students.map(student => ({username: student.Prénom+" "+student.Nom, number: student.Identifiant }));
     console.log(this.students);
 
 
@@ -173,6 +204,7 @@ export class HomeComponent {
           console.log('Ue créée avec succés', result);
           this.resetForm();
           this.successMessage = 'Création de l\'unité d\'enseignement terminée avec succès';
+          this.router.navigate(['//app-teaching-units-management']);
         }
         
       },
@@ -192,5 +224,7 @@ export class HomeComponent {
   this.selectedFile = null;
   this.uploading = false;
   this.uploadProgress = 0;
+  this.teachingUnits = [];
+  this.getAllTeachingUnits();
   }
 }

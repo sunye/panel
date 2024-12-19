@@ -2,9 +2,17 @@ package capstone.core.util;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.jose4j.base64url.internal.apache.commons.codec.binary.Base64;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.security.*;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Constant {
@@ -32,5 +40,33 @@ public final class Constant {
             e.printStackTrace();
         }
         return generatedPassword;
+    }
+
+    public static PrivateKey getPrivateKey() throws Exception {
+        String privateKeyPem = new String(Files.readAllBytes(Paths.get("src/main/resources/privateKey.pem")));
+
+        privateKeyPem = privateKeyPem
+                .replace("-----BEGIN PRIVATE KEY-----", "")
+                .replace("-----END PRIVATE KEY-----", "")
+                .replaceAll("\\s+", "");
+
+        byte[] encodedKey = Base64.decodeBase64(privateKeyPem);
+        PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(encodedKey);
+        KeyFactory kf = KeyFactory.getInstance("RSA");
+        return kf.generatePrivate(keySpec);
+    }
+
+    public static PublicKey getPublicKey() throws Exception {
+        String publicKeyPem = new String(Files.readAllBytes(Paths.get("src/main/resources/privateKey.pem")));
+        publicKeyPem = publicKeyPem
+                .replace("-----BEGIN PUBLIC KEY-----", "")
+                .replace("-----END PUBLIC KEY-----", "")
+                .replaceAll("\\s+", "");
+
+        byte[] decodedKey = Base64.decodeBase64(publicKeyPem);
+        X509EncodedKeySpec keySpec = new X509EncodedKeySpec(decodedKey);
+        KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+        return keyFactory.generatePublic(keySpec);
+
     }
 }

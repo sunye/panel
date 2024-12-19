@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 // import { LabEvaluation } from '../LabEvalution';
 import { Observable } from 'rxjs';
 
@@ -11,11 +11,37 @@ export class LabEvaluationService {
 
   constructor(private _http: HttpClient) { }
 
-  setGitLabProjectReference(labId: string, gitlabProject: any) {
-    return this._http.post(this.baseUrl+labId+"/gitProject", gitlabProject);
+  setGitLabProjectReference(labId: string, gitProject: any) {
+    return this._http.post(this.baseUrl+labId+"/gitProject", gitProject);
   }
 
   getGitLabProjectReference(labId: string) {
     return this._http.get<any>(this.baseUrl+labId+"/gitProject");
+  }
+  
+  getData(labId: string) {
+    return this._http.get<any>(this.baseUrl+labId);
+  }
+
+  changeName(labId: string, newName: string): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('newName', newName);
+    return this._http.put(this.baseUrl+labId, null, { params: params });
+  }
+
+  changeStartDate(labId: string, newStartDate: any): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('newStartDate', newStartDate);
+    return this._http.put(this.baseUrl+labId+"/startDate", null, { params: params });
+  }
+
+  changeEndDate(labId: string, newEndDate: any): Observable<any> {
+    let params = new HttpParams();
+    params = params.append('newEndDate', newEndDate);
+    return this._http.put(this.baseUrl+labId+"/endDate", null, { params: params });
+  }
+
+  changeGitReferenceProject(labId: string, gitProject: any): Observable<any> {
+    return this._http.put(this.baseUrl+labId+"/gitProject", gitProject);
   }
 }

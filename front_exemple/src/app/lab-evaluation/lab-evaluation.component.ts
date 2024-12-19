@@ -6,6 +6,7 @@ import { LabEvaluationService} from '../services/lab-evaluation.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { GitlabApiService } from '../services/gitlab-api.service';
+import { TeachingUnitService } from '../services/teaching-unit.service';
 
 
 @Component({
@@ -21,16 +22,24 @@ export class LabEvaluationComponent {
   studentsNotFound: any[] = []
   studentsFoundButNotInList: any[] = []
   projectId: string | undefined;
-  // token: string = "";
-  //temporaire le temps de stocker le token quelque part en front ou back
-  token: string = "glpat-oqQAiB7sZtWuNt3jTc9N";
+  token = localStorage.getItem('token');
   showStudentList: boolean = false;
   showFormGitRef: boolean = false;
   error: string | undefined;
   labId: string | null | undefined;
-  selectedTable = 0;
+  labName  : string | null | undefined;
+  actualLabEvalutation: any = {}
+  tempData: any = {}
+  errorMessage: string | undefined;
+  errorGit: string | undefined
 
-  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public apiService: GitlabApiService){ }
+
+  selectedTable = 0;
+  selectedForm = 0;
+
+  teachingUnitCode = localStorage.getItem('teachingUnitCode');
+
+  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService){ }
 
   gitlabProject: any = {
     id: '',
@@ -38,10 +47,23 @@ export class LabEvaluationComponent {
   }
 
   ngOnInit() {
-    //temporaire le temps d'avoir la liste en front
-    this.students = [{"Identifiant":"E200990S","Prénom":"Rayane","Nom":"TABTI"},{"Identifiant":"E206597M","Prénom":"Hugo","Nom":"CHARTIER"}];
+    // Récupération de la liste d'étudiants lié à la teaching unit
+    this.teachingUnitService.getTeachingUnitUsers(this.teachingUnitCode!).subscribe(
+      data => {
+        console.log(data);
+        for(let i=0; i < data.length; i++){
+          if(data[i].number != null){
+            this.students.push(data[i])
+          }
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
 
-    // Récuperation du l'id du lab-evaluation
+    // Récuperation du l'id du lab-evaluation et du projet git associé
     this.route.queryParams.subscribe(params => {
       this.labId = params['id'];
     });
@@ -63,6 +85,20 @@ export class LabEvaluationComponent {
         this.error = error;
       }
     );
+
+    // Récupération des attributs du lab-evaluation
+    this.labEvaluationService.getData(this.labId!).subscribe(
+      data => {
+        console.log(data);
+        if(data != null){
+          this.actualLabEvalutation = {name: data.name, startDate: data.startDate, endDate: data.endDate }
+        } 
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
   }
 
   goToProject(projectId: string | undefined): void {
@@ -71,6 +107,11 @@ export class LabEvaluationComponent {
 
   setProjectReference(){
     this.error = undefined;
+
+    // Modifier la description pour rester consistent avec gitlab
+    this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description);
+
+    // Mettre le projet git renseigné dans le lab evaluation
     this.labEvaluationService.setGitLabProjectReference(this.labId!, this.gitlabProject).subscribe(
       data => {
         console.log(data);
@@ -80,6 +121,7 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        this.showFormGitRef = false;
       }
     );
   }
@@ -92,7 +134,7 @@ export class LabEvaluationComponent {
     this.error = undefined;
     this.showStudentList = false;
 
-    this.apiService.getProjectForks(projectId,this.token)
+    this.apiService.getProjectForks(projectId,this.token!)
     .pipe(
       switchMap((forks) => {
         let membersWithUrls = []
@@ -100,7 +142,7 @@ export class LabEvaluationComponent {
           const f = forks[i];
           const fork_url = f['web_url']
           const fork_id = f['id'];
-          const membersRequest = this.apiService.makeGetHttpRequest(f['_links']['members'], this.token).pipe(
+          const membersRequest = this.apiService.makeGetHttpRequest(f['_links']['members'], this.token!).pipe(
             switchMap((members: any[]) => {
               // Pour chaque membre, on crée un couple [membre, webUrl]
               return members.map(member => ({
@@ -120,33 +162,33 @@ export class LabEvaluationComponent {
         // Tableau contenant chaque fork et à l'intérieur y'a un tableau de couple pour chaque membre du fork
         for (let i=0; i < membersWithUrls.length; i++) {
           for (let j=0; j < membersWithUrls[i].length; j++) {
-            const username = membersWithUrls[i][j]['member']['username'];
+            const number = membersWithUrls[i][j]['member']['username'];
             const name = membersWithUrls[i][j]['member']['name'];
             const url = membersWithUrls[i][j]['fork_url'];
             const forkId = membersWithUrls[i][j]['fork_id'];
 
             // Check if we find student not in the list given but still in project fork
-            if(this.findStudentId(username, this.students)){
+            if(this.findStudentId(number, this.students)){
               // Ajouter les informations du membre à la liste `studentsFound`
-              this.studentsFound.push({username: username, name: name, url: url, forkId: forkId });
+              this.studentsFound.push({number: number, name: name, url: url, forkId: forkId });
             }else{
               // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
-              this.studentsFoundButNotInList.push({username: username, name: name, url: url, forkId: forkId });
+              this.studentsFoundButNotInList.push({number: number, name: name, url: url, forkId: forkId });
             }
           }
         }
         this.students.forEach(s => {
-          if(!this.findStudentId(s['Identifiant'], this.studentsFound)) {
-            const username = s['Identifiant'];
-            const name = s['Prénom']+" "+s['Nom'];
-            this.studentsNotFound.push({username: username, name: name});
+          if(!this.findStudentId(s.number, this.studentsFound)) {
+            const number = s.number;
+            const name = s.username;
+            this.studentsNotFound.push({number: number, name: name});
           }
         })
         this.showStudentList = true;
       },
       (error) => {
-        console.error('Erreur lors de la récupération des forks ou des membres:', error);
-        this.error = 'Erreur lors de la récupération des forks ou des membres:\n'+JSON.stringify(error);
+        console.error(`Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) :`, error);
+        this.error = `Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) : ${JSON.stringify(error)}`;
       }
     );
   }
@@ -156,13 +198,119 @@ export class LabEvaluationComponent {
     let i = 0;
     let found = false;
     while (!found && i < students.length)  {
-      if(students[i].username != undefined){
-        found = students[i].username == id;
+      if(students[i].number != undefined){
+        found = students[i].number == id;
       }else{
         found = students[i]["Identifiant"] == id;
       }
       i += 1;
     }
     return found;
+  }
+
+  private getProjectDescription(id: string, actualDescription: string){
+    // Modifier la description pour rester consistent avec gitlab
+    this.apiService.getProjectData(id, this.token!).subscribe(
+      data => {
+        console.log(data)
+        if(data.description != null && actualDescription != data.description) {
+          this.gitlabProject.description = data.description;
+        }
+      },
+      error => {
+        console.log(error)
+      }
+    )
+  }
+
+  onDateChange(startDateEntry: string, endDateEntry: string) {
+    // Check si les dates sont correct
+    const startDate = new Date(startDateEntry);
+    const endDate = new Date(endDateEntry);
+    console.log('Lab: ', this.actualLabEvalutation);
+    if (endDate <= startDate) {
+      this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
+    } else {
+    this.errorMessage = undefined;
+    }
+  }
+
+  changeName() {
+    this.labEvaluationService.changeName(this.labId!, this.tempData.name).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualLabEvalutation.name = this.tempData.name;
+          this.tempData.name = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  changeStartDate() {
+    this.labEvaluationService.changeStartDate(this.labId!, this.tempData.startDate).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualLabEvalutation.startDate = this.tempData.startDate;
+          this.tempData.startDate = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  changeEndDate() {
+    this.labEvaluationService.changeEndDate(this.labId!, this.tempData.endDate).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.actualLabEvalutation.endDate = this.tempData.endDate;
+          this.tempData.endDate = null;
+          this.selectedForm = 0;
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  changeGitReferenceProject() {
+    let newGitProject : any = {
+      id: this.tempData.id,
+      description: this.tempData.description
+    }
+
+    this.labEvaluationService.changeGitReferenceProject(this.labId!, newGitProject).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.gitlabProject.id = this.tempData.id;
+          this.getProjectDescription(this.gitlabProject.id, this.tempData.description) 
+          this.tempData.description = null;
+          this.tempData.id = null;
+          this.selectedForm = 0;
+          this.selectedTable = 0;
+          this.error = undefined;
+          this.errorGit = undefined;
+          this.getProjectLinkToBaseProject(this.gitlabProject.id);
+        }
+      },
+      error => {
+        console.log(error);
+        this.errorGit = "Error "+error.status+" "+error.statusText;
+      }
+    );
   }
 }

@@ -51,4 +51,12 @@ public abstract class Users {
         this.username = username;
         this.password = password;
     }
+
+    public String[] returnRoles(){
+        String[] roles = new String[this.roles.size()];
+        for(int i = 0; i < this.roles.size(); i++){
+            roles[i] = this.roles.get(i).getRole();
+        }
+        return roles;
+    }
 }

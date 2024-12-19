@@ -5,14 +5,15 @@
 Il faut avoir docker et que le daemon soit démarrer, se placer à la racine et lancer :
 [source, sh]
 ----
+docker login docker-registry.univ-nantes.fr
 docker compose up -d
 ----
 
 On peut ensuite aller sur le link:localhost:4200[Frontend]
 
 
-🚨 **Warning:** Ne fonctionne pas encore +
-Communication entre le conteneur du front et du back en cause du dysfonctionnement
+// 🚨 **Warning:** Ne fonctionne pas encore +
+// Communication entre le conteneur du front et du back en cause du dysfonctionnement
 
 
 // ## Lancement du serveur Angular
