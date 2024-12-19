@@ -66,6 +66,28 @@ tr:last-child td:last-child {
     border-bottom-right-radius: 15px; 
 }
 
+.param {
+    border-top-right-radius: 7.5px;
+    border-bottom-right-radius: 7.5px;
+    border-top-left-radius: 7.5px;
+    border-bottom-left-radius: 7.5px;
+    float: right;
+}
+
+td.head {
+    background-color: #198754 !important;
+    color: white !important;
+    text-align: center;
+    font-weight: bold;
+    width: 20%;
+}
+
+.bandeau {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0px;
+}
+
 table {
     width: 50%;
     border-collapse: separate; 
@@ -92,6 +114,7 @@ h3 {
 
 .table-container {
     display: flex;
+    justify-content: space-between;
     gap: 20px;
 }
 
