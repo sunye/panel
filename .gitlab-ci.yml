@@ -2,7 +2,7 @@ variables:
   IMAGE_VERSION: 'v1.4'
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
-  BUILD_BDD_IMAGE: 'false'
+  BUILD_BDD_IMAGE: 'true'
   BDD_NAME: 'mysql'
 
 
