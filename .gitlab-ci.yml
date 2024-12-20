@@ -2,7 +2,7 @@ variables:
   IMAGE_VERSION: 'v1.4'
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
-  BUILD_BDD_IMAGE: 'true'
+  BUILD_BDD_IMAGE: 'false'
   BDD_NAME: 'mysql'
 
 
@@ -11,9 +11,9 @@ stages:
   - build
   - test_Image
 
-# services:
-#   - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
-#     alias: db
+services:
+  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
+    alias: db
 
 
 lint:
