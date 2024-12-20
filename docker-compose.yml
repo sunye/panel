@@ -1,10 +1,10 @@
 services:
   db:
     container_name: test_db
-    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
+    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
     restart: always
     ports:
-      - 3306:3306
+      - 5432:5432
     networks:
       - networkCapstone
   quarkus:
