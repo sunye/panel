@@ -11,9 +11,9 @@ stages:
   - build
   - test_Image
 
-services:
-  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
-    alias: db
+# services:
+#   - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
+#     alias: db
 
 
 lint:
