@@ -3,7 +3,7 @@ variables:
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
   BUILD_BDD_IMAGE: 'false'
-  BDD_NAME: 'postgre'
+  BDD_NAME: 'mysql'
 
 
 stages:
@@ -12,7 +12,7 @@ stages:
   - test_Image
 
 services:
-  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
+  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
     alias: db
 
 
@@ -56,8 +56,7 @@ build-front:
         --dockerfile "${CI_PROJECT_DIR}/front_exemple/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:latest"
-  only:
-    - main
+
 
 
 build-back:
@@ -74,8 +73,7 @@ build-back:
         --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:latest"
-  only:
-    - main
+
 
 test-front:
   stage: test_Image
@@ -86,8 +84,7 @@ test-front:
     - node -v
     - npm -v
     - ng --version
-  only:
-    - main
+
 
 test-back:
   stage: test_Image
@@ -97,5 +94,3 @@ test-back:
     - cd backend-quarkus
     - mvn -v
     - java --version
-  only:
-    - main
