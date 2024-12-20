@@ -1,10 +1,10 @@
 -- Utiliser la base de données `test`
-USE test_db;
+USE test;
 
 -- Créer une table `users` si elle n'existe pas
 CREATE TABLE IF NOT EXISTS `Users` (
      `user_type` varchar(31) NOT NULL,
-     `id` bigint NOT NULL AUTO_INCREMENT,
+     `id` bigint NOT NULL,
      `password` varchar(255) DEFAULT NULL,
      `username` varchar(255) DEFAULT NULL,
      `number` varchar(255) DEFAULT NULL,

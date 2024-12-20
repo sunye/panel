@@ -1,9 +1,10 @@
-FROM postgres:14.15-alpine
+FROM mysql:latest
 
-EXPOSE 5432
+EXPOSE 3306
 
-ENV POSTGRES_USER=root
-ENV POSTGRES_PASSWORD=root
-ENV POSTGRES_DB=test
+ENV MYSQL_ROOT_PASSWORD=root
+ENV MYSQL_DATABASE=test
 
-COPY init_postgre.sql /docker-entrypoint-initdb.d/init.sql
+COPY init_mysql.sql /docker-entrypoint-initdb.d/init.sql
+
+CMD ["mysqld"]

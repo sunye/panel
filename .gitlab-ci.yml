@@ -3,7 +3,7 @@ variables:
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
   BUILD_BDD_IMAGE: 'false'
-  BDD_NAME: 'postgre'
+  BDD_NAME: 'mysql'
 
 
 stages:
@@ -12,7 +12,7 @@ stages:
   - test_Image
 
 services:
-  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
+  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
     alias: db
 
 
@@ -58,7 +58,6 @@ build-front:
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:latest"
   only:
     - main
-
 
 build-back:
   image:
