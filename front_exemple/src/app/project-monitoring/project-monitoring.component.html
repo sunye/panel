@@ -1,5 +1,5 @@
 <h1>Suivi du projet : {{ projectName }}</h1>
-<div class="mt-3 table-container">
+<div *ngIf="status != 'Not setup'" class="mt-3 table-container">
   <p>Dernier pipeline lancé :</p>
   <h3>{{ titleCommitLinkToLastPipeline }}</h3>
   <p>
@@ -80,4 +80,7 @@
       </tbody>
     </table>
   </div>
+</div>
+<div [hidden]="error == undefined" class="alert alert-warning" style="max-width: 100%;">
+  {{ error }}
 </div>
