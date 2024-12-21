@@ -223,4 +223,8 @@ input.form-control:focus {
     margin-bottom: 0;
 }
 
+.selected {
+    background-color: #e6f7ff !important;
+    box-shadow: inset 0 0 10px rgba(79, 138, 255, 0.3) !important;
+}
   

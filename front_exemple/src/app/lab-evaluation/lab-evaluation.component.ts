@@ -166,24 +166,34 @@ export class LabEvaluationComponent {
             const name = membersWithUrls[i][j]['member']['name'];
             const url = membersWithUrls[i][j]['fork_url'];
             const forkId = membersWithUrls[i][j]['fork_id'];
+            let status: any;
 
-            // Check if we find student not in the list given but still in project fork
-            if(this.findStudentId(number, this.students)){
-              // Ajouter les informations du membre à la liste `studentsFound`
-              this.studentsFound.push({number: number, name: name, url: url, forkId: forkId });
-            }else{
-              // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
-              this.studentsFoundButNotInList.push({number: number, name: name, url: url, forkId: forkId });
-            }
+            // Récupérer les pipelines associé au fork pour avoir le status du dernier pipeline
+            this.apiService.getProjectPipelines(forkId, this.token!).subscribe(
+              data => {
+                // Latest pipe, if there is one
+                if(data.length != 0){
+                  status = data[0]['status'];
+                }else{
+                  status = "Not setup"
+                }
+
+                // Check if we find student not in the list given but still in project fork
+                if(this.findStudentId(number, this.students)){
+                  // Ajouter les informations du membre à la liste `studentsFound`
+                  this.studentsFound.push({number: number, name: name, url: url, forkId: forkId, status: status });
+                }else{
+                  // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
+                  this.studentsFoundButNotInList.push({number: number, name: name, url: url, forkId: forkId, status: status });
+                }
+              },
+              error => {
+                console.log(error);
+                this.error = error;
+              }
+            );
           }
         }
-        this.students.forEach(s => {
-          if(!this.findStudentId(s.number, this.studentsFound)) {
-            const number = s.number;
-            const name = s.username;
-            this.studentsNotFound.push({number: number, name: name});
-          }
-        })
         this.showStudentList = true;
       },
       (error) => {
@@ -206,6 +216,17 @@ export class LabEvaluationComponent {
       i += 1;
     }
     return found;
+  }
+
+  public doTheStudentsNotFoundList(){
+    this.studentsNotFound = []
+    this.students.forEach(s => {
+      if(!this.findStudentId(s.number, this.studentsFound)) {
+        const number = s.number;
+        const name = s.username;
+        this.studentsNotFound.push({number: number, name: name});
+      }
+    })
   }
 
   private getProjectDescription(id: string, actualDescription: string){

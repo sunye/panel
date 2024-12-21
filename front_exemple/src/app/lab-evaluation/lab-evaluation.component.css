@@ -166,3 +166,83 @@ input.form-control:focus {
   border-color: #198754; 
   box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
 }
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.6em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 20px;
+  padding-right: 10px;
+  text-decoration: none;
+  color: white !important;
+}
+
+.link {
+text-decoration: none;
+border-radius: 5px;
+background-color: #ececef;
+color: #626168;
+/* background-color: #28272d;
+color: #bfbfc3; */
+padding: 0.1em 0.1em;
+}
+
+.status-badge.success {
+background-color: #0d532a;
+}
+.status-badge.failed {
+background-color: #8d1300;
+}
+.status-badge.skipped {
+background-color: #64646c;
+}
+.status-badge.canceled {
+background-color: #64646c;
+}
+.status-badge.running {
+background-color: #63a6e9;
+}
+.status-badge.created {
+background-color: #64646c;
+}
+.status-badge.Not.setup {
+  background-color: #64646c;
+  width: 80px;
+  }
+
+.status-badge svg {
+width: 1.2em;
+height: 1.2em;
+margin-right: 0.4em;
+border-radius: 10px;
+fill: white;
+padding: 2px;
+stroke-width: 1;
+stroke: white;
+}
+
+.pipelineLogo {
+  background-color: blueviolet;
+}
+
+.pipelineLogo.canceled {
+  background-color: #1f1e24;
+}
+.pipelineLogo.skipped {
+  background-color: #1f1e24;
+}
+.pipelineLogo.failed {
+  background-color: #f77f6c;
+}
+.pipelineLogo.success {
+  background-color: #52b87a;
+}
+.pipelineLogo.running {
+  background-color: #033464;
+}
+.pipelineLogo.created {
+  background-color: #1f1e24;
+  border-color: #1f1e24
+}
