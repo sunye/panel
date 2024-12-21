@@ -110,7 +110,7 @@ export class ProjectMonitoringComponent implements OnInit {
           const name = jobs['name'];
           const stage = jobs['stage'];
           const web_url = jobs['web_url']
-          this.jobsFound.push({status: status, name: name, stage: stage, url: web_url });
+          this.jobsFound.unshift({status: status, name: name, stage: stage, url: web_url });
         }
       }
     )

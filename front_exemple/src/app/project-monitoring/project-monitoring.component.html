@@ -28,7 +28,7 @@
     </svg>
     {{ status === 'success' ? 'Passed' : status.charAt(0).toUpperCase() + status.slice(1) }}
     </a>
-    <strong>{{ pipelineAndCommitAuthor }}</strong> created pipeline for commit 
+    <strong style="margin-right: 2px; margin-left: 2px;">{{ pipelineAndCommitAuthor }}</strong>  created pipeline for commit 
     <a [href]="commitLink" class="link" target="_blank">
       {{ this.pipelines['sha'].slice(0,8) }}
     </a>
