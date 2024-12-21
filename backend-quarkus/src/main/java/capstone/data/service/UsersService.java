@@ -32,6 +32,8 @@ public interface UsersService {
     void flush();
 
     Boolean addUserToTeachingUnit(String username, String code);
+    
+    Boolean suppUserFromTeachingUnit(String username, String code);
 
     Collection<TeachingUnit> getTeachingUnits(String username);
 

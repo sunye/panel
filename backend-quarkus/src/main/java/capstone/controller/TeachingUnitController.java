@@ -94,8 +94,8 @@ public class TeachingUnitController {
     public boolean rename(@PathParam("code") String code, @QueryParam("newName") String newName) {
         log.info("rename with code: " + code + ", newName: " + newName);
         return teachingUnitService.renameTeachingUnit(code,newName);
-
     }
+
     @GET
     @Path("/teachingUnits/{code}/labEvaluations")
     public Collection<LabEvaluationCredentials> getAllLabEvaluations(@PathParam("code") String code) {

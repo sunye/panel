@@ -88,7 +88,7 @@
           </form>      
       </div>
       <div [hidden]="selectedForm != 2" class="login-container">
-          <form class="login-form" (ngSubmit)="addUserToTeachingUnit(tempFormData.prenom, tempFormData.nom , tempFormData.number)" #AddUserForm="ngForm">
+          <form class="login-form" (ngSubmit)="addUserToTeachingUnit(tempFormData.nom, tempFormData.prenom , tempFormData.number)" #AddUserForm="ngForm">
             <label for="id" class="form-label">Identifiant étudiant</label>
             <input type="text" id="id" name="number" #name="ngModel" placeholder="Numéro étudiant" class="form-control" [(ngModel)]="tempFormData.number" required>
            
@@ -114,6 +114,14 @@
         >
           Ajouter
         </button>
+        <button 
+        (click)="suppUserFromTeachingUnit(tempUserSelected.username)"
+        class="btn btn-success param"
+        [ngClass]="{ 'active-button': selectedTable == 2 }" 
+        [disabled]="!tempUserSelected"
+        >
+          Supprimer
+        </button>
       </p>
       <table class="table table-striped">
         <thead>
@@ -123,7 +131,9 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let s of teachingUnitStudent">
+            <tr *ngFor="let s of teachingUnitStudent"
+            [ngClass]="{ 'selected': s === tempUserSelected }"
+            (click)="tempUserSelected == null ? tempUserSelected = s : s == tempUserSelected ? tempUserSelected = null : tempUserSelected = s">
             <td>{{ s.number }}</td>
             <td>{{ s.username }}</td>
             </tr>
