@@ -28,6 +28,7 @@ export class TeachingUnitComponent {
   selectedForm = 0;
   actualTeachingUnit: any = {}
   tempFormData: any = {}
+  tempUserSelected: any = null
   teachingUnitStudent: any[] = []
   errorMessage: string | undefined;
   error: string | undefined;
@@ -164,6 +165,25 @@ export class TeachingUnitComponent {
           this.selectedForm = 0;
           this.teachingUnitStudent = [];
           this.getTeachingUnitUsers(this.code)
+        }
+      },
+      error => {
+        console.log(error);
+        this.error = error;
+      }
+    );
+  }
+
+  suppUserFromTeachingUnit(username: string){
+    this.userService.suppUserFromTeachingUnit(username, this.code!).subscribe(
+      data => {
+        console.log(data);
+        if(data){
+          this.selectedForm = 0;
+          this.teachingUnitStudent = [];
+          this.tempUserSelected = null;
+          this.getTeachingUnitUsers(this.code)
+
         }
       },
       error => {

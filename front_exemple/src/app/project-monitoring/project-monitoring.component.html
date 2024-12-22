@@ -1,5 +1,5 @@
 <h1>Suivi du projet : {{ projectName }}</h1>
-<div class="mt-3 table-container">
+<div *ngIf="status != 'Not setup'" class="mt-3 table-container">
   <p>Dernier pipeline lancé :</p>
   <h3>{{ titleCommitLinkToLastPipeline }}</h3>
   <p>
@@ -28,7 +28,7 @@
     </svg>
     {{ status === 'success' ? 'Passed' : status.charAt(0).toUpperCase() + status.slice(1) }}
     </a>
-    <strong>{{ pipelineAndCommitAuthor }}</strong> created pipeline for commit 
+    <strong style="margin-right: 2px; margin-left: 2px;">{{ pipelineAndCommitAuthor }}</strong>  created pipeline for commit 
     <a [href]="commitLink" class="link" target="_blank">
       {{ this.pipelines['sha'].slice(0,8) }}
     </a>
@@ -80,4 +80,7 @@
       </tbody>
     </table>
   </div>
+</div>
+<div [hidden]="error == undefined" class="alert alert-warning" style="max-width: 100%;">
+  {{ error }}
 </div>

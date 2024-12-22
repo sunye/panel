@@ -192,6 +192,17 @@ public class UserController {
         return b;
     }
 
+    @POST
+    @Path("users/{username}/suppTeachingUnits/{code}")
+    public boolean suppUserFromTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
+        log.info("suppUserFromTeachingUnit with username: "+username+ " and code :"+code);
+        boolean b = usersService.suppUserFromTeachingUnit(username, code);
+        if(!b) {
+            System.out.println("CA VA PAS OU KOI");
+        }
+        return b;
+    }
+
     @GET
     @Path("users/{username}/teachingUnits")
     public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {

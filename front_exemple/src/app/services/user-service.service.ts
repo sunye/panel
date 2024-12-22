@@ -23,4 +23,8 @@ export class UserServiceService {
     return this._http.post<boolean>(this.baseUrl+"/users/registersStudentsWithTeachingUnit?code="+code,users)
   }
 
+  suppUserFromTeachingUnit(username: string, teachingUnit: string): Observable<boolean> {
+    return this._http.post<boolean>(this.baseUrl+"/users/"+username+"/suppTeachingUnits/"+teachingUnit, null);
+  }
+
 }

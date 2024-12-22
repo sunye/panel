@@ -295,6 +295,32 @@ public class UsersServiceImpl implements UsersService {
         return false;
     }
 
+    @Transactional
+    @Override
+    public Boolean suppUserFromTeachingUnit(String username, String code) {
+        Users user = usersRepository.findByUsername(username);
+        TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
+
+        if(user != null && teachingUnit != null) {
+            Collection<Users> users = teachingUnit.getUsers();
+            Collection<TeachingUnit> teachingUnits = user.getTeachingUnits();
+
+            for(Users u : users) {
+                if(u.getUsername().equals(username)) {
+                    users.remove(u);
+                    teachingUnits.remove(teachingUnit);
+                }
+            }
+            teachingUnit.setUsers(users);
+            user.setTeachingUnits(teachingUnits);
+
+            usersRepository.save(user);
+            teachingUnitRepository.save(teachingUnit);
+            return true;
+        }
+        return false;
+    }
+
 
     public Collection<TeachingUnit> getTeachingUnits(String username) {
         Users user = usersRepository.findByUsername(username);
