@@ -53,19 +53,25 @@ public class UserController {
         UserRole roleStudent = new UserRole("STUDENT");
         userRoleService.saveRole(roleStudent);
 
-        if (Boolean.TRUE.equals(usersService.checkPassword(user.getUsername(), user.getPassword()))) {
-            Users u = usersService.findByUsername(user.getUsername());
-            UserCredentials userCredentials;
-            if(u instanceof Teacher){
-                userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getToken());
-            }else{
-                userCredentials = new UserCredentials(u.getUsername());
+        try {
+            Boolean check = usersService.checkPassword(user.getUsername(), user.getPassword());
+            if (Boolean.TRUE.equals(check)) {
+                Users u = usersService.findByUsername(user.getUsername());
+                UserCredentials userCredentials;
+                if(u instanceof Teacher){
+                    userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getToken());
+                }else{
+                    userCredentials = new UserCredentials(u.getUsername());
+                }
+                userCredentials.setRoles(u.getRoles());
+                String token = usersService.generateToken(u);
+                return Response.ok().entity(new TokenResponse(token,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
+            } else {
+                return Response.status(Response.Status.UNAUTHORIZED).build();
             }
-            userCredentials.setRoles(u.getRoles());
-            String token = usersService.generateToken(u);
-            return Response.ok().entity(new TokenResponse(token,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
+        } catch (UserNotFoundException e) {
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
-        return Response.status(Response.Status.UNAUTHORIZED).build();
     }
 
     /**
