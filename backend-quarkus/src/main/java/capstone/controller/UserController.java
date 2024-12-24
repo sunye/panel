@@ -222,25 +222,25 @@ public class UserController {
 
     @POST
     @Path("/{username}/teachingUnits/{code}")
-    public boolean addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
+    public Response addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
         log.info("addUserToTeachingUnit with username: "+username+ " and code :"+code);
 
         try {
             usersService.addUserToTeachingUnit(username, code);
-            //return Response.ok().build();
-            return true;
+            return Response.ok().build();
+            //return true;
         } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
-            //return Response.status(Response.Status.NOT_FOUND)
-            //        .entity("{\"details\":\"User\" }")
-            //        .build();
-            return false;
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"User\" }")
+                    .build();
+            //return false;
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
-            //return Response.status(Response.Status.NOT_FOUND)
-            //        .entity("{\"details\":\"TeachingUnit\" }")
-            //        .build();
-            return false;
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"TeachingUnit\" }")
+                    .build();
+            //return false;
         }
     }
 
@@ -282,16 +282,16 @@ public class UserController {
     @Path("/registersStudentsWithTeachingUnit")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean createStudentsWithTeachingUnit( @QueryParam("code") String code, Collection<UserCredentials> usersCredentials) {
+    public Response createStudentsWithTeachingUnit( @QueryParam("code") String code, Collection<UserCredentials> usersCredentials) {
         log.info("createStudentsWithTeachingUnit with Teaching Unit code: "+code);
         try{
             usersService.saveStudentsWithTeachingUnit(usersCredentials, code);
-            //return Response.ok().build();
-            return true;
+            return Response.ok().build();
+            //return true;
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
-            //return Response.status(Response.Status.NOT_FOUND).build();
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
+            //return false;
         }
     }
 

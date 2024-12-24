@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { UserServiceService } from '../services/user-service.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { TeachingUnitService } from '../services/teaching-unit.service';
-import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
+import { HttpClient, HttpEventType, HttpRequest, HttpResponse } from '@angular/common/http';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { forkJoin } from 'rxjs';
 
@@ -166,54 +166,61 @@ export class HomeComponent {
   }
 
   onSubmit() {
-    let addTeacherSuccesfully = false
-    let registerStudentSuccessfully = false
-    console.log(this.students)
-    console.log("Code: "+this.code)
-    console.log("UE: "+this.name)
-    this.students = this.students.map(student => ({username: student.Prénom+" "+student.Nom, number: student.Identifiant }));
+    let addTeacherSuccesfully = false;
+    let registerStudentSuccessfully = false;
     console.log(this.students);
-
-
-    const teachingUnitCredentials = {code: this.code, name: this.name}
-
+    console.log("Code: " + this.code);
+    console.log("UE: " + this.name);
+  
+    // Préparation des étudiants
+    this.students = this.students.map(student => ({
+      username: student.Prénom + " " + student.Nom,
+      number: student.Identifiant
+    }));
+    console.log(this.students);
+  
+    const teachingUnitCredentials = { code: this.code, name: this.name };
+  
     this.teachingUnitService.createTeachingUnit(teachingUnitCredentials).pipe(
-      switchMap((isCreated) => {
+      switchMap((isCreated: boolean) => {
         if (!isCreated) {
           throw new Error('La création de l\'unité d\'enseignement a échoué.');
         }
-    
+  
         const teacherUsername = localStorage.getItem('username');
         if (!teacherUsername) {
           throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
         }
-    
+  
         const addTeacherCall = this.userService.addUserToTeachingUnit(teacherUsername, this.code);
-        const registerStudentsCall = this.userService.createStudentsWithTeachingUnit(
-          this.students,
-          this.code
-        );
-    
-        return forkJoin([registerStudentsCall, addTeacherCall]);
+        const registerStudentsCall = this.userService.createStudentsWithTeachingUnit(this.students, this.code);
+  
+        return forkJoin([addTeacherCall, registerStudentsCall]);
       })
-    ).subscribe({ 
-      next: (result: [boolean, boolean]) => { 
-        registerStudentSuccessfully = result[0]
-        addTeacherSuccesfully = result[1]
-        if(registerStudentSuccessfully && addTeacherSuccesfully) {
-          console.log('Ue créée avec succés', result);
+    ).subscribe({
+      next: (result: [HttpResponse<any>, HttpResponse<any>]) => {
+        const teacherResponse = result[0];
+        const studentsResponse = result[1];
+  
+        // Vérification des statuts HTTP
+        addTeacherSuccesfully = teacherResponse.status === 200;
+        registerStudentSuccessfully = studentsResponse.status === 200;
+  
+        console.log("Les logs");
+        console.log(addTeacherSuccesfully);
+        console.log(registerStudentSuccessfully);
+  
+        if (addTeacherSuccesfully && registerStudentSuccessfully) {
+          console.log('UE créée avec succès', result);
           this.resetForm();
           this.successMessage = 'Création de l\'unité d\'enseignement terminée avec succès';
           this.router.navigate(['//app-teaching-units-management']);
         }
-        
       },
       error: (error: Error) => {
         console.error('Une erreur s\'est produite :', error.message);
       },
     });
-
-
   }
 
   resetForm() {
