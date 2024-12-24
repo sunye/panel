@@ -13,6 +13,7 @@ import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
 import capstone.data.service.exception.TeachingUnitNotFoundException;
 import capstone.data.service.exception.UserNotFoundException;
+import capstone.data.service.exception.UsernameAlreadyExistsException;
 import io.smallrye.jwt.build.Jwt;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -24,6 +25,8 @@ import org.h2.engine.User;
 import java.security.PrivateKey;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static capstone.data.service.impl.UserRoleServiceImpl.*;
 
 @ApplicationScoped
 @Slf4j
@@ -78,47 +81,39 @@ public class UsersServiceImpl implements UsersService {
     }
 
     @Override
-    public void saveTeacher(UserCredentials user) {
+    public Users saveTeacher(UserCredentials user) throws UsernameAlreadyExistsException {
         if(existsByUsername(user.getUsername())) {
-            return;
+            throw new UsernameAlreadyExistsException(user.getUsername());
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         Users users = new Teacher(user.getUsername(), user.getPassword(), user.getToken());
-        UserRole role = userRoleService.findByRole("TEACHER");
-        UserRole roleADMIN = userRoleService.findByRole("ADMIN");
-        if (roleADMIN == null) {
-            roleADMIN = new UserRole("ADMIN");
-            roleADMIN = userRoleService.saveRole(roleADMIN);
-        }
-        if (role == null) {
-            role = new UserRole("TEACHER");
-            role = userRoleService.saveRole(role);
-        }
+        UserRole role = userRoleService.findByRole(TEACHER_ROLE);
+        UserRole roleADMIN = userRoleService.findByRole(ADMIN_ROLE);
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         roles.add(roleADMIN);
         users.setRoles(roles);
-        usersRepository.save(users);
+        return usersRepository.save(users);
     }
 
     @Override
-    public void saveStudent(UserCredentials user) {
+    public Users saveStudent(UserCredentials user) {
         if(existsByUsername(user.getUsername())) {
-            return;
+            return usersRepository.findByUsername(user.getUsername());
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
         Users users = new Student(user.getUsername(), user.getPassword(), user.getNumber());
-        UserRole role = userRoleService.findByRole("STUDENT");
+        UserRole role = userRoleService.findByRole(STUDENT_ROLE);
         if (role == null) {
-            role = new UserRole("STUDENT");
-            role = userRoleService.saveRole(role);
+            role = new UserRole(STUDENT_ROLE);
+            userRoleService.saveRole(role);
         }
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         users.setRoles(roles);
-        usersRepository.save(users);
+        return usersRepository.save(users);
     }
 
 
@@ -140,7 +135,10 @@ public class UsersServiceImpl implements UsersService {
 
 
     @Override
-    public Users findByUsername(String username) {
+    public Users findByUsername(String username) throws UserNotFoundException {
+        if (!existsByUsername(username)) {
+            throw new UserNotFoundException(username);
+        }
         return usersRepository.findByUsername(username);
     }
 
@@ -169,16 +167,10 @@ public class UsersServiceImpl implements UsersService {
         }
 
         for (UserCredentials u : users) {
-            // We create a new Student only if he does not have an account
-            Users existingUser = findByUsername(u.getNumber());
-            if(existingUser == null) {
-                u.setPassword(DEFAULT_PASSWORD);
-                saveStudent(u);
-                addUserToTeachingUnit(u.getUsername(), code);
-            } else {
-                existingUser.getTeachingUnits().add(teachingUnit);
-                usersRepository.save(existingUser);
-            }
+            u.setPassword(DEFAULT_PASSWORD);
+            Users studentToSave = saveStudent(u);
+            studentToSave.getTeachingUnits().add(teachingUnit);
+            usersRepository.save(studentToSave);
         }
     }
 
@@ -241,28 +233,28 @@ public class UsersServiceImpl implements UsersService {
         Users user = usersRepository.findByUsername(username);
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
 
-        if(user == null) {
+        if (user == null) {
             throw new UserNotFoundException(username);
         }
-        if(teachingUnit == null) {
+        if (teachingUnit == null) {
             throw new TeachingUnitNotFoundException(code);
         }
 
         Collection<Users> users = teachingUnit.getUsers();
         Collection<TeachingUnit> teachingUnits = user.getTeachingUnits();
 
-        for(Users u : users) {
-            if(u.getUsername().equals(username)) {
-                users.remove(u);
-                teachingUnits.remove(teachingUnit);
-            }
-        }
+        users.removeIf(u -> u.getUsername().equals(username));
+        teachingUnits.removeIf(tu -> tu.getCode().equals(code));
+
         teachingUnit.setUsers(users);
         user.setTeachingUnits(teachingUnits);
 
+        // Sauvegarde des modifications
         usersRepository.save(user);
         teachingUnitRepository.save(teachingUnit);
     }
+
+
 
 
     public Collection<TeachingUnit> getTeachingUnits(String username) throws UserNotFoundException{

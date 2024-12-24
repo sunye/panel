@@ -8,6 +8,8 @@ import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.UserRole;
 import capstone.data.service.exception.TeachingUnitNotFoundException;
 import capstone.data.service.exception.UserNotFoundException;
+import capstone.data.service.exception.UsernameAlreadyExistsException;
+import org.h2.engine.User;
 
 import java.util.Collection;
 import java.util.List;
@@ -23,17 +25,21 @@ public interface UsersService {
      */
     Boolean checkPassword(String username, String password);
 
+
     /**
      * Store a teacher in the repository
      * @param user teacher to be stored
+     * @return the saved teacher
+     * @throws UsernameAlreadyExistsException if an account with the same username already exists
      */
-    void saveTeacher(UserCredentials user);
+    Users saveTeacher(UserCredentials user);
 
     /**
      * Store a student in the repository
      * @param user student to be stored
+     * @return the saved student
      */
-    void saveStudent(UserCredentials user);
+    Users saveStudent(UserCredentials user);
 
     /**
      * Retrieve all the users in the repository
@@ -53,6 +59,7 @@ public interface UsersService {
      * Find a user by his username
      * @param username username to be found
      * @return The user found, null if none
+     * @throws UserNotFoundException if username does not correspond to any user
      */
     Users findByUsername(String username);
 
@@ -98,7 +105,7 @@ public interface UsersService {
     void updateUserRole(String username, List<UserRole> roles);
 
     /**
-     * Register several students in a teaching unit
+     * Register several students in a teaching unit and assign them a default password
      * @param users, the students you want to register in the teaching unit
      * @param code, the code of the teaching unit
      * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit

@@ -36,12 +36,16 @@ export class UserLoginComponent {
         this.router.navigate(['/home']);
       },
       error => {
-        if (error.status === 401) {
-          this.msg = 'Erreur : Mot de passe incorrect';
-        } else if (error.status === 404) {
-          this.msg = 'Erreur : Nom d\'utilisateur incorrect';
-        } else {
-          this.msg = `Erreur : ${error.message}`;
+        switch (error.status) {
+          case 401:
+            this.msg = 'Erreur : Mot de passe incorrect';
+            break;
+          case 404:
+            this.msg = 'Erreur : Nom d\'utilisateur incorrect';
+            break;
+          default:
+            this.msg = `Erreur : ${error.message}`;
+            break;
         }
       }
     );

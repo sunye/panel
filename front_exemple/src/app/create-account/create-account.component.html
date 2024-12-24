@@ -1,12 +1,12 @@
 <div class="login-container">
   <h2>Création de compte</h2>
-  {{ msg }}
+  <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
   <form class="login-form" (ngSubmit)="onSubmit()" [formGroup]="profileForm">
     <input type="email" name="username" class="ng-untouched ng-pristine form-control"  placeholder="Nom d'utilisateur" formControlName="username" name="mail" required>
     
     <input type="password" formControlName="password" class="ng-untouched ng-pristine form-control" placeholder="Mot de passe" required>
     <input type="password" formControlName="confirmPassword" class="ng-untouched ng-pristine form-control" placeholder="Confirmation du mot de passe" required>
-    <div *ngIf="passwordMatchError" class="alert alert-danger">Les mots de passe doivent être similaires</div>
+    <div *ngIf="passwordMatchError" class="alert alert-danger">Les mots de passe ne correspondent pas. Veuillez réessayer.</div>
     <input type="password" name="token" class="ng-untouched ng-pristine form-control" placeholder="Token" formControlName="token" required>
     <button type="submit" class="btn btn-custom-submit" [disabled]="!profileForm.valid">Créer un compte</button>
   </form>

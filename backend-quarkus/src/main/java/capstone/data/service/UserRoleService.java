@@ -14,5 +14,5 @@ public interface UserRoleService {
 
     UserRole findByRole(String role);
 
-    UserRole saveRole(UserRole role);
+    void saveRole(UserRole role);
 }
