@@ -8,6 +8,8 @@ import capstone.core.user.Users;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.service.TeachingUnitService;
+import capstone.data.service.exception.TeachingUnitAlreadyExistsException;
+import capstone.data.service.exception.TeachingUnitNotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 
 
@@ -31,14 +33,20 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
         }
     }
     @Override
-    public Boolean isInRepository(String code) {
+    public Boolean exists(String code) {
         return teachingUnitRepository.findByCode(code) != null;
     }
 
+
     @Override
-    public TeachingUnit saveTeachingUnit(TeachingUnitCredentials teachingUnit) {
-        TeachingUnit teachingUnitToSave = new TeachingUnit(teachingUnit.getCode(),teachingUnit.getName());
-        return teachingUnitRepository.save(teachingUnitToSave);
+    public void saveTeachingUnit(TeachingUnitCredentials teachingUnit) throws TeachingUnitAlreadyExistsException {
+        String code = teachingUnit.getCode();
+        String name = teachingUnit.getName();
+        if(exists(code)){
+            throw new TeachingUnitAlreadyExistsException(code);
+        }
+        TeachingUnit teachingUnitToSave = new TeachingUnit(code, name);
+        teachingUnitRepository.save(teachingUnitToSave);
     }
 
     @Override
@@ -47,54 +55,57 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
     }
 
     @Override
-    public TeachingUnit findByCode(String code) {
+    public TeachingUnit findByCode(String code) throws TeachingUnitNotFoundException {
+        if(!exists(code)){
+            throw new TeachingUnitNotFoundException(code);
+        }
         return teachingUnitRepository.findByCode(code);
     }
 
     @Override
-    public Collection<Users> getUsers(String code) {
+    public Collection<Users> getUsers(String code) throws TeachingUnitNotFoundException {
+        if(!exists(code)) {
+            throw new TeachingUnitNotFoundException(code);
+        }
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
-        if(teachingUnit != null) {
-            return teachingUnit.getUsers();
-        }
-        return null;
+        return teachingUnit.getUsers();
     }
 
     @Override
-    public Boolean renameTeachingUnit(String code, String newName) {
+    public void renameTeachingUnit(String code, String newName) throws TeachingUnitNotFoundException {
+        if(!exists(code)) {
+            throw new TeachingUnitNotFoundException(code);
+        }
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
-        if(teachingUnit != null) {
-            teachingUnit.setName(newName);
-            teachingUnitRepository.save(teachingUnit);
-            return true;
-        }
-        return false;
+        teachingUnit.setName(newName);
+        teachingUnitRepository.save(teachingUnit);
     }
 
     @Override
-    public Boolean addLabEvaluation(String code, LabEvaluationCredentials labEvaluationCredentials) {
-        TeachingUnit teachingUnit =  teachingUnitRepository.findByCode(code);
-        if(teachingUnit != null) {
-            LabEvaluation labEvaluation = new LabEvaluation();
-            labEvaluation.setName(labEvaluationCredentials.getName());
-            labEvaluation.setStartDate(labEvaluationCredentials.getStartDate());
-            labEvaluation.setEndDate(labEvaluationCredentials.getEndDate());
-            labEvaluation.setTeachingUnit(teachingUnit);
-
-            labEvaluationRepository.save(labEvaluation);
-            teachingUnit.getLabEvaluations().add(labEvaluation);
-            teachingUnitRepository.save(teachingUnit);
-            return true;
+    public void addLabEvaluation(String code, LabEvaluationCredentials labEvaluationCredentials) throws TeachingUnitNotFoundException {
+        if(!exists(code)) {
+            throw new TeachingUnitNotFoundException(code);
         }
-        return false;
+
+        TeachingUnit teachingUnit =  teachingUnitRepository.findByCode(code);
+        LabEvaluation labEvaluation = new LabEvaluation();
+        labEvaluation.setName(labEvaluationCredentials.getName());
+        labEvaluation.setStartDate(labEvaluationCredentials.getStartDate());
+        labEvaluation.setEndDate(labEvaluationCredentials.getEndDate());
+        labEvaluation.setTeachingUnit(teachingUnit);
+
+        labEvaluationRepository.save(labEvaluation);
+        teachingUnit.getLabEvaluations().add(labEvaluation);
+        teachingUnitRepository.save(teachingUnit);
+
     }
 
     @Override
-    public Collection<LabEvaluation> findAllLabEvaluations(String code) {
-        TeachingUnit teachingUnit =  teachingUnitRepository.findByCode(code);
-        if(teachingUnit != null) {
-            return teachingUnit.getLabEvaluations();
+    public Collection<LabEvaluation> findAllLabEvaluations(String code) throws TeachingUnitNotFoundException {
+        if(! exists(code)) {
+            throw new TeachingUnitNotFoundException(code);
         }
-        return null;
+        TeachingUnit teachingUnit =  teachingUnitRepository.findByCode(code);
+        return teachingUnit.getLabEvaluations();
     }
 }

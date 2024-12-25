@@ -4,13 +4,15 @@ import capstone.core.user.UserRole;
 import capstone.data.repository.UserRoleRepository;
 import capstone.data.service.UserRoleService;
 import capstone.data.service.exception.RoleNotFoundException;
+import jakarta.enterprise.context.ApplicationScoped;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+
+@ApplicationScoped
 @Slf4j
-@Service
 public class UserRoleServiceImpl implements UserRoleService {
 
     private UserRoleRepository userRoleRepository;

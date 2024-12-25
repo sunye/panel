@@ -43,9 +43,9 @@ import static capstone.data.service.impl.UserRoleServiceImpl.TEACHER_ROLE;
 public class UserController {
 
     @Inject
-    private UsersService usersService;
+    UsersService usersService;
     @Inject
-    private UserRoleService userRoleService;
+    UserRoleService userRoleService;
     @Inject
     Mailer mailer;
 

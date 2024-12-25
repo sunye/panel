@@ -5,24 +5,73 @@ import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.core.labevaluation.LabEvaluation;
 import capstone.core.teachingunit.TeachingUnit;
 import capstone.core.user.Users;
+import capstone.data.service.exception.TeachingUnitAlreadyExistsException;
+import capstone.data.service.exception.TeachingUnitNotFoundException;
 
 import java.util.Collection;
 
 public interface TeachingUnitService {
 
-    Boolean isInRepository(String code);
+    /**
+     * Determine whether there is a teaching unit corresponding to the code
+     * @param code, the code of the teaching unit
+     * @return true if there is a teaching unit corresponding to the code, false otherwise
+     */
+    Boolean exists(String code);
 
-    TeachingUnit saveTeachingUnit(TeachingUnitCredentials teachingUnit);
 
+    /**
+     * Create a teaching unit with the given credentials.
+     * @param teachingUnit, the teaching unit credentials
+     * @throws TeachingUnitAlreadyExistsException if there is already a teaching unit corresponding to the given code
+     */
+    void saveTeachingUnit(TeachingUnitCredentials teachingUnit);
+
+    /**
+     * Retrieve all the teaching units in the repository
+     * @return A list composed of the teaching units of the repository
+     */
     Collection<TeachingUnit> findAll();
 
+    /**
+     * Retrieve the teaching units corresponding to the code
+     * @param code, the code of the teaching unit
+     * @return the teaching units corresponding to the code
+     * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit
+     */
     TeachingUnit findByCode(String code);
+
+
+    /**
+     * Retrieve all users present in the teaching unit
+     * @param code, the code f the teaching unit
+     * @return all users present in the teaching unit
+     * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit
+     */
     Collection<Users> getUsers(String code);
 
-    Boolean renameTeachingUnit(String code, String newName);
+    /**
+     * Rename the teaching unit corresponding to the code
+     * @param code, code of the teaching unit
+     * @param newName, new name of the teaching unit
+     * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit
+     */
+    void renameTeachingUnit(String code, String newName);
 
-    Boolean addLabEvaluation(String code, LabEvaluationCredentials labEvaluationCredentials);
+    /**
+     * Add a lab evaluation given its credentials in a teaching unit
+     * @param code, the code of the teaching unit
+     * @param labEvaluationCredentials, credentials of the lab evaluation
+     * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit
+     */
+    void addLabEvaluation(String code, LabEvaluationCredentials labEvaluationCredentials);
 
+    /**
+     * Retrieve all lab evaluations present in the teaching unit
+     * @param code, the code of the teaching unit
+     * @return all lab evaluations present in the teaching unit
+     * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit
+     */
     Collection<LabEvaluation> findAllLabEvaluations(String code);
 
 }

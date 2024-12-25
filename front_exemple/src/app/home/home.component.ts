@@ -29,6 +29,7 @@ export class HomeComponent {
   uploading = false;
   uploadProgress = 0;
   successMessage: string | null = null;
+  errorMessage = ''
 
 
   constructor(
@@ -219,6 +220,7 @@ export class HomeComponent {
       },
       error: (error: Error) => {
         console.error('Une erreur s\'est produite :', error.message);
+        this.errorMessage = 'Il existe déjà une UE ayant ce code. Veuillez en choisir un autre.'
       },
     });
   }

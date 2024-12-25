@@ -10,6 +10,8 @@ import capstone.core.user.Student;
 import capstone.core.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.service.TeachingUnitService;
+import capstone.data.service.exception.TeachingUnitAlreadyExistsException;
+import capstone.data.service.exception.TeachingUnitNotFoundException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -57,9 +59,9 @@ public class TeachingUnitController {
     public boolean createTeachingUnit(TeachingUnitCredentials teachingUnitCredentials){
         log.info("createTeachingUnit with code: "+teachingUnitCredentials.getCode());
         try{
-            TeachingUnit teachingUnitSaved = teachingUnitService.saveTeachingUnit(teachingUnitCredentials);
-            return teachingUnitSaved!=null;
-        }catch(Exception e){
+            teachingUnitService.saveTeachingUnit(teachingUnitCredentials);
+            return true;
+        }catch(TeachingUnitAlreadyExistsException e){
             log.warn(e.getMessage());
             return false;
         }
@@ -93,7 +95,13 @@ public class TeachingUnitController {
     @Produces(MediaType.APPLICATION_JSON)
     public boolean rename(@PathParam("code") String code, @QueryParam("newName") String newName) {
         log.info("rename with code: " + code + ", newName: " + newName);
-        return teachingUnitService.renameTeachingUnit(code,newName);
+        try {
+            teachingUnitService.renameTeachingUnit(code,newName);
+            return true;
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return false;
+        }
     }
 
     @GET
@@ -121,7 +129,13 @@ public class TeachingUnitController {
     @Produces(MediaType.APPLICATION_JSON)
     public boolean addEvaluationToTeachingUnit(@PathParam("code") String code, LabEvaluationCredentials labEvaluationCredentials) {
         log.info("addEvaluationToTeachingUnit with code: " + code);
-        return teachingUnitService.addLabEvaluation(code, labEvaluationCredentials);
+        try {
+            teachingUnitService.addLabEvaluation(code, labEvaluationCredentials);
+            return true;
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return false;
+        }
     }
 
 }
