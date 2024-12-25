@@ -183,8 +183,8 @@ export class HomeComponent {
     const teachingUnitCredentials = { code: this.code, name: this.name };
   
     this.teachingUnitService.createTeachingUnit(teachingUnitCredentials).pipe(
-      switchMap((isCreated: boolean) => {
-        if (!isCreated) {
+      switchMap((response: HttpResponse<any>)=> {
+        if (response.status !== 200) {
           throw new Error('La création de l\'unité d\'enseignement a échoué.');
         }
   
@@ -220,7 +220,7 @@ export class HomeComponent {
       },
       error: (error: Error) => {
         console.error('Une erreur s\'est produite :', error.message);
-        this.errorMessage = 'Il existe déjà une UE ayant ce code. Veuillez en choisir un autre.'
+        this.errorMessage = 'Il existe déjà une UE ayant ce code. Veuillez en choisir un autre.';
       },
     });
   }

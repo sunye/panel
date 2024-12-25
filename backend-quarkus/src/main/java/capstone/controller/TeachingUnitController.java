@@ -15,6 +15,7 @@ import capstone.data.service.exception.TeachingUnitNotFoundException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jboss.resteasy.reactive.ResponseStatus;
@@ -22,7 +23,7 @@ import org.jboss.resteasy.reactive.ResponseStatus;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@Path("/api")
+@Path("/api/teachingUnits")
 @RequiredArgsConstructor
 @Slf4j
 public class TeachingUnitController {
@@ -30,8 +31,8 @@ public class TeachingUnitController {
     private TeachingUnitService teachingUnitService;
 
     @GET
-    @Path("/teachingUnits")
-    public Collection<TeachingUnitCredentials> getTeachingUnits() {
+    @Path("/")
+    public Response getTeachingUnits() {
         log.info("getTeachingUnits");
         Collection<TeachingUnit> teachingUnits = teachingUnitService.findAll();
         Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
@@ -39,103 +40,122 @@ public class TeachingUnitController {
             TeachingUnitCredentials temp = new TeachingUnitCredentials(t.getCode(),t.getName());
             teachingUnitCredentials.add(temp);
         }
-        return teachingUnitCredentials;
+        return Response.ok(teachingUnitCredentials).build();
     }
 
     @GET
-    @Path("/teachingUnits/{code}")
-    public TeachingUnitCredentials getTeachingUnit(@PathParam("code") String code){
+    @Path("/{code}")
+    public Response getTeachingUnit(@PathParam("code") String code){
         log.info("getTeachingUnit by code");
-        TeachingUnit teachingUnit = teachingUnitService.findByCode(code);
-        return new TeachingUnitCredentials(teachingUnit.getCode(), teachingUnit.getName());
+
+        try {
+            TeachingUnit teachingUnit = teachingUnitService.findByCode(code);
+            TeachingUnitCredentials teachingUnitCredentials = new TeachingUnitCredentials(teachingUnit.getCode(), teachingUnit.getName());
+            return Response.ok(teachingUnitCredentials).build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
     }
 
     // TODO: update Path : replace /createTeachingUnit with /teachingUnits
     @POST
-    @Path("/teachingUnits/create")
+    @Path("/create")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
-    public boolean createTeachingUnit(TeachingUnitCredentials teachingUnitCredentials){
+    public Response createTeachingUnit(TeachingUnitCredentials teachingUnitCredentials){
         log.info("createTeachingUnit with code: "+teachingUnitCredentials.getCode());
         try{
             teachingUnitService.saveTeachingUnit(teachingUnitCredentials);
-            return true;
+            return Response.ok().build();
         }catch(TeachingUnitAlreadyExistsException e){
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.CONFLICT).build();
         }
     }
 
+    //TODO: Maybe replace by 2 methods : One to get Students and one to get Teachers
     @GET
-    @Path("/teachingUnits/{code}/users")
-    public Collection<UserCredentials> getUsers(@PathParam("code") String code) {
+    @Path("/{code}/users")
+    public Response getUsers(@PathParam("code") String code) {
         log.info("getUsers with code: "+code);
-        Collection<Users> users = teachingUnitService.getUsers(code);
-        Collection<UserCredentials> usersCredentials = new ArrayList<>();
-        for(Users u : users) {
-            // Only usernames are entered for security reasons
-            // log.info("getUSers "+u.toString());
-            UserCredentials temp;
-            if(u instanceof Student){
-                temp = new UserCredentials(u.getUsername(), ((Student) u).getNumber());
-                // log.info("temp "+u.getUsername()+" "+((Student) u).getNumber());
-            }else{
-                temp = new UserCredentials(u.getUsername());
-            }
-            // log.info("tempAfter "+u.getUsername());
+        try {
+            Collection<Users> users = teachingUnitService.getUsers(code);
+            Collection<UserCredentials> usersCredentials = new ArrayList<>();
+            for(Users u : users) {
+                // Only usernames are entered for security reasons
+                // log.info("getUSers "+u.toString());
+                UserCredentials temp;
+                if(u instanceof Student){
+                    temp = new UserCredentials(u.getUsername(), ((Student) u).getNumber());
+                    // log.info("temp "+u.getUsername()+" "+((Student) u).getNumber());
+                }else{
+                    temp = new UserCredentials(u.getUsername());
+                }
+                // log.info("tempAfter "+u.getUsername());
 
-            usersCredentials.add(temp);
+                usersCredentials.add(temp);
+            }
+            return Response.ok(usersCredentials).build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
-        return usersCredentials;
+
     }
 
     @PUT
-    @Path("/teachingUnits/{code}")
+    @Path("/{code}")
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean rename(@PathParam("code") String code, @QueryParam("newName") String newName) {
+    public Response rename(@PathParam("code") String code, @QueryParam("newName") String newName) {
         log.info("rename with code: " + code + ", newName: " + newName);
         try {
             teachingUnitService.renameTeachingUnit(code,newName);
-            return true;
+            return Response.ok().build();
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
 
     @GET
-    @Path("/teachingUnits/{code}/labEvaluations")
-    public Collection<LabEvaluationCredentials> getAllLabEvaluations(@PathParam("code") String code) {
+    @Path("/{code}/labEvaluations")
+    public Response getAllLabEvaluations(@PathParam("code") String code) {
         log.info("getAllLabEvaluations with code: " + code);
-        Collection<LabEvaluation> labEvaluations = teachingUnitService.findAllLabEvaluations(code);
-        Collection<LabEvaluationCredentials> labEvaluationCredentials = new ArrayList<>();
+        try {
+            Collection<LabEvaluation> labEvaluations = teachingUnitService.findAllLabEvaluations(code);
+            Collection<LabEvaluationCredentials> labEvaluationCredentials = new ArrayList<>();
 
-        for(LabEvaluation le : labEvaluations) {
-            LabEvaluationCredentials temp = new LabEvaluationCredentials();
-            temp.setId(le.getId());
-            temp.setName(le.getName());
-            temp.setStartDate(le.getStartDate());
-            temp.setEndDate(le.getEndDate());
+            for(LabEvaluation le : labEvaluations) {
+                LabEvaluationCredentials temp = new LabEvaluationCredentials();
+                temp.setId(le.getId());
+                temp.setName(le.getName());
+                temp.setStartDate(le.getStartDate());
+                temp.setEndDate(le.getEndDate());
 
-            labEvaluationCredentials.add(temp);
+                labEvaluationCredentials.add(temp);
+            }
+            return Response.ok(labEvaluationCredentials).build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
-        return labEvaluationCredentials;
+
     }
 
     @POST
-    @Path("/teachingUnits/{code}/labEvaluations")
+    @Path("/{code}/labEvaluations")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean addEvaluationToTeachingUnit(@PathParam("code") String code, LabEvaluationCredentials labEvaluationCredentials) {
+    public Response addEvaluationToTeachingUnit(@PathParam("code") String code, LabEvaluationCredentials labEvaluationCredentials) {
         log.info("addEvaluationToTeachingUnit with code: " + code);
         try {
             teachingUnitService.addLabEvaluation(code, labEvaluationCredentials);
-            return true;
+            return Response.ok().build();
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
-
 }
