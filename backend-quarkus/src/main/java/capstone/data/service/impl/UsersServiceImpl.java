@@ -169,7 +169,10 @@ public class UsersServiceImpl implements UsersService {
         for (UserCredentials u : users) {
             u.setPassword(DEFAULT_PASSWORD);
             Users studentToSave = saveStudent(u);
-            studentToSave.getTeachingUnits().add(teachingUnit);
+            if(!studentToSave.getTeachingUnits().contains(teachingUnit)) {
+                studentToSave.getTeachingUnits().add(teachingUnit);
+            }
+
             usersRepository.save(studentToSave);
         }
     }

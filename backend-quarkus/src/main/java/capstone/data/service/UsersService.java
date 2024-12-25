@@ -105,7 +105,8 @@ public interface UsersService {
     void updateUserRole(String username, List<UserRole> roles);
 
     /**
-     * Register several students in a teaching unit and assign them a default password
+     * Register several students in a teaching unit by creating an account
+     * for them (using the student number and a default password) if they don't already have one.
      * @param users, the students you want to register in the teaching unit
      * @param code, the code of the teaching unit
      * @throws TeachingUnitNotFoundException if code does not correspond to any teaching unit

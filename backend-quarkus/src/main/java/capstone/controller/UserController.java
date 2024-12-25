@@ -86,7 +86,7 @@ public class UserController {
      * @return true if the teacher has been stored, false otherwise
      */
     @POST
-    @Path("registersTeacher")
+    @Path("/registersTeacher")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
@@ -309,7 +309,7 @@ public class UserController {
         return usersCredentials;
     }
 
-    //TODO: update path in front
+    //TODO: update path in front (/api/sendMail ==> /api/users/sendMail)
     @GET
     @Path("/sendMail")
     @Produces(MediaType.APPLICATION_JSON)
