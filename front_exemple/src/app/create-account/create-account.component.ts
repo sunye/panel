@@ -38,19 +38,27 @@ export class CreateAccountComponent {
       this.user.password = ''+this.profileForm.value.password;
       this.user.username = ''+this.profileForm.value.username;
       this.user.token = ''+this.profileForm.value.token;
-      console.log(this.user);
+
       this.authService.register(this.user).subscribe(
-        data=>{
-          console.log(data)
-          if(data){
-            this.route.navigate(['/login'])
-            this.user = new User()
-          }else{
-            this.msg="Cet utilisateur existe dejà"
+        (data: any) => {
+          // Navigation vers la page de connexion en cas de succès
+          this.route.navigate(['/login'])
+          this.user = new User()
+        },
+        error => {
+          console.error(error);
+          // Gestion des erreurs en fonction des codes HTTP
+          if (error.status === 409) {
+            this.msg = "Cet utilisateur existe déjà.";
+          } else {
+            this.msg = "Une erreur inattendue s'est produite.";
           }
-        })
-    
+        }
+      );
   }
+
+
+
 
 
   static MatchValidator(source: string, target: string): ValidatorFn {

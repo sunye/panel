@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { LoginServiceService } from '../services/login-service.service';
 import { FormsModule, NgModel } from '@angular/forms';
 import { User } from '../User';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-reset-password',
@@ -10,7 +11,7 @@ import { User } from '../User';
   styleUrl: './reset-password.component.css',
   standalone: true,
   imports: [
-    FormsModule,
+    FormsModule, NgIf
   ]
 })
 export class ResetPasswordComponent {
@@ -29,33 +30,35 @@ export class ResetPasswordComponent {
   constructor(private router: Router, private authService: LoginServiceService){}
 
   onSubmit(){
-    if(this.submitted){
-      console.log("value are here"); 
-      this.authService.resetUserPassword(this.user).subscribe(
-      data=>{
-        console.log("response received")
-        console.log(data)
-        console.log(this.user);
-        this.router.navigate(['/login'])
-      })
-    }
+    console.log("value are here"); 
+    this.authService.resetUserPassword(this.user).subscribe(
+    data=>{
+      console.log("response received")
+      console.log(data)
+      this.router.navigate(['/login'])
+    })
   }
 
   researchUser(username: string){
     this.authService.getUser(username).subscribe(
-      data => {
-        console.log(data)
-        if(data !== null){
-          this.submitted = true;
-          this.user.username = username;
-          this.msg=''
-        }
-        else{
-          this.msg = 'Veuillez vérifier le nom d\'utilisateur saisi cet utilisateur n\'exite pas'
+      (data: any) => {
+        this.submitted = true;
+        this.user.username = username;
+        this.msg=''
+      },
+      error => {
+        switch (error.status) {
+          case 404:
+            this.msg = 'Erreur : Nom d\'utilisateur incorrect';
+            break;
+          default:
+            this.msg = `Erreur : ${error.message}`;
+            break;
         }
       }
     )
   }
+
 
   arePasswordsMatching(): boolean {
     return this.user.password.length > 1 && this.user.password === this.passwordConfirmation;

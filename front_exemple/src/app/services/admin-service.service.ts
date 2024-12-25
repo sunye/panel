@@ -6,7 +6,7 @@ import { User } from '../User';
   providedIn: 'root'
 })
 export class AdminServiceService {
-  baseUrl = 'http://localhost:8082/api';
+  baseUrl = 'http://localhost:8082/api/users';
 
   constructor(private _http: HttpClient) { }
 

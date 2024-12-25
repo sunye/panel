@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { User } from '../User';
 import { Observable } from 'rxjs';
 
@@ -11,16 +11,16 @@ export class UserServiceService {
 
   constructor(private _http: HttpClient) { }
 
-  addUserToTeachingUnit(username: string, teachingUnit: string): Observable<boolean> {
-    return this._http.post<boolean>(this.baseUrl+"/users/"+username+"/teachingUnits/"+teachingUnit, null);
+  addUserToTeachingUnit(username: string, teachingUnit: string): Observable<HttpResponse<any>> {
+    return this._http.post<any>(this.baseUrl+"/users/"+username+"/teachingUnits/"+teachingUnit, null, { observe: 'response' });
   }
 
   getAllTeachingUnit(username: string): Observable<any> {
     return this._http.get<any>(this.baseUrl+"/users/"+username+"/teachingUnits");
   }
 
-  createStudentsWithTeachingUnit(users: any[], code: string): Observable<boolean> {
-    return this._http.post<boolean>(this.baseUrl+"/users/registersStudentsWithTeachingUnit?code="+code,users)
+  createStudentsWithTeachingUnit(users: any[], code: string): Observable<HttpResponse<any>> {
+    return this._http.post<any>(this.baseUrl+"/users/registersStudentsWithTeachingUnit?code="+code,users, { observe: 'response' })
   }
 
   suppUserFromTeachingUnit(username: string, teachingUnit: string): Observable<boolean> {

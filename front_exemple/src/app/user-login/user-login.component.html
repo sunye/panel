@@ -1,6 +1,6 @@
 <div class="login-container">
     <h2>Connexion</h2>
-    {{msg}}
+    <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
     <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
       <input type="email" class="form-control" name="username" #mail="ngModel" placeholder="Nom d'utilisateur" [(ngModel)]="user.username" required>
       <!-- TODO changer Email si c'est pas le truc use pour se connecter avec le password -->

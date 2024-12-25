@@ -44,6 +44,8 @@ export class AdminComponent {
   passwordActual: string = '';
   submitted = false;
   msg = '';
+  errorOnUserSearch = false;
+  errorOnUpdateRoles = false;
   token = '';
 
   ngOnInit(): void {
@@ -67,10 +69,20 @@ export class AdminComponent {
             this.roles.push(role['role']);
           }
           console.log('Roles:', this.roles);
+          //this.msg = ''
         },
         error => {
           console.log("Erreur lors de la récupération de l'utilisateur");
           console.log(error);
+          this.errorOnUserSearch = true
+          switch (error.status) {
+            case 404:
+              this.msg = 'Erreur : Nom d\'utilisateur incorrect';
+              break;
+            default:
+              this.msg = `Erreur : ${error.message}`;
+              break;
+          }
         }
       );
     }
@@ -86,11 +98,28 @@ export class AdminComponent {
     this.adminService.updateUsersRoles(this.userSend).subscribe(
       (data: any) => {
         console.log(data);
-        this.checkUserByUsername();
         this.successMessage = 'Rôles mis à jour avec succès';
+        this.selectedRoles = new Set<string>() ;
       },
       error => {
         console.log(error);
+        if (error.status === 404) {
+          const errorDetails = error.error.details;
+
+          switch (errorDetails) {
+            case "Role":
+              this.msg = 'Erreur : Role incorrect';
+              break;
+            case "User":
+              this.msg = 'Erreur : Nom d\'utilisateur incorrect';
+              break;
+            default:
+              this.msg = 'Erreur : Détails de l\'erreur indisponibles';
+              break;
+          }
+        } else {
+          this.msg = `Erreur inattendue : ${error.message}`;
+        }
       }
     );
   }

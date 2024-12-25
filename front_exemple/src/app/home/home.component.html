@@ -9,6 +9,7 @@
       <div class="mb-3">
         <label for="exampleInputEmail1" class="form-label">Code de l'UE</label>
         <input type="email" class="form-control" id="exampleInputEmail1" name="code" [(ngModel)]="code" required>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage}}</div>
         <label for="exampleInputEmail1" class="form-label">Intitulé de l'UE</label>
         <input type="email" class="form-control" id="exampleInputEmail1" name="name" [(ngModel)]="name" required>
       </div>

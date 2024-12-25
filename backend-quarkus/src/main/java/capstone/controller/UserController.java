@@ -14,9 +14,12 @@ import capstone.core.util.Constant;
 import capstone.core.util.TokenResponse;
 import capstone.data.service.UserRoleService;
 import capstone.data.service.UsersService;
+import capstone.data.service.exception.RoleNotFoundException;
+import capstone.data.service.exception.TeachingUnitNotFoundException;
+import capstone.data.service.exception.UserNotFoundException;
+import capstone.data.service.exception.UsernameAlreadyExistsException;
 import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
-import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -24,21 +27,25 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.h2.engine.User;
 import org.jboss.resteasy.reactive.ResponseStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collection;
 
-@Path("/api")
+import static capstone.data.service.impl.UserRoleServiceImpl.STUDENT_ROLE;
+import static capstone.data.service.impl.UserRoleServiceImpl.TEACHER_ROLE;
+
+@Path("/api/users")
 @RequiredArgsConstructor
 @Slf4j
 public class UserController {
 
     @Inject
-    private UsersService usersService;
+    UsersService usersService;
     @Inject
-    private UserRoleService userRoleService;
+    UserRoleService userRoleService;
     @Inject
     Mailer mailer;
 
@@ -48,22 +55,29 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response login(UserCredentials user) throws Exception {
         log.info("login with username: "+user.getUsername());
-        UserRole roleStudent = new UserRole("STUDENT");
+        UserRole roleStudent = new UserRole(STUDENT_ROLE);
         userRoleService.saveRole(roleStudent);
 
-        if (Boolean.TRUE.equals(usersService.isInRepository(user.getUsername(), user.getPassword()))) {
-            Users u = usersService.findByUsername(user.getUsername());
-            UserCredentials userCredentials;
-            if(u instanceof Teacher){
-                userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getToken());
-            }else{
-                userCredentials = new UserCredentials(u.getUsername());
+        try {
+            Boolean check = usersService.checkPassword(user.getUsername(), user.getPassword());
+            if (Boolean.TRUE.equals(check)) {
+                Users u = usersService.findByUsername(user.getUsername());
+                UserCredentials userCredentials;
+                if(u instanceof Teacher){
+                    userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getToken());
+                }else{
+                    userCredentials = new UserCredentials(u.getUsername());
+                }
+
+                userCredentials.setRoles(u.getRoles());
+                String token = usersService.generateToken(u);
+                return Response.ok().entity(new TokenResponse(token,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
+            } else {
+                return Response.status(Response.Status.UNAUTHORIZED).build();
             }
-            userCredentials.setRoles(u.getRoles());
-            String token = usersService.generateToken(u);
-            return Response.ok().entity(new TokenResponse(token,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
+        } catch (UserNotFoundException e) {
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
-        return Response.status(Response.Status.UNAUTHORIZED).build();
     }
 
     /**
@@ -76,24 +90,23 @@ public class UserController {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
-    public boolean registersTeacher(/*@RestPath("user")*/ UserCredentials user){
-        UserRole role = userRoleService.findByRole("TEACHER");
+    public Response registersTeacher(UserCredentials user){
+        UserRole role = userRoleService.findByRole(TEACHER_ROLE);
         if (role == null) {
-            role = new UserRole("TEACHER");
-            role = userRoleService.saveRole(role);
+            role = new UserRole(TEACHER_ROLE);
+            userRoleService.saveRole(role);
         }
         log.info("register with username: "+user.getUsername());
         try{
-            Users userSaved = usersService.saveTeacher(user);
-            if (userSaved != null) {
-                List<UserRole> roles = new ArrayList<>();
-                roles.add(role);
-                usersService.updateUserRole(userSaved, roles);
-            }
-            return userSaved!=null;
-        }catch(Exception e){
+            usersService.saveTeacher(user);
+            List<UserRole> roles = new ArrayList<>();
+            roles.add(role);
+            usersService.updateUserRole(user.getUsername(), roles);
+
+            return Response.status(Response.Status.CREATED).build();
+        } catch(UsernameAlreadyExistsException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.CONFLICT).build();
         }
     }
 
@@ -107,24 +120,23 @@ public class UserController {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
-    public boolean registersStudent(/*@RestPath("user")*/ UserCredentials user){
-        UserRole role = userRoleService.findByRole("STUDENT");
+    public Response registersStudent(UserCredentials user){
+        UserRole role = userRoleService.findByRole(STUDENT_ROLE);
         if (role == null) {
-            role = new UserRole("STUDENT");
-            role = userRoleService.saveRole(role);
+            role = new UserRole(STUDENT_ROLE);
+            userRoleService.saveRole(role);
         }
         log.info("register with username: "+user.getUsername());
         try{
-            Users userSaved = usersService.saveStudent(user);
-            if (userSaved != null) {
-                List<UserRole> roles = new ArrayList<>();
-                roles.add(role);
-                usersService.updateUserRole(userSaved, roles);
-            }
-            return userSaved!=null;
+            usersService.saveStudent(user);
+            List<UserRole> roles = new ArrayList<>();
+            roles.add(role);
+            usersService.updateUserRole(user.getUsername(), roles);
+            return Response.status(Response.Status.CREATED).build();
+        //TODO: Return status code
         }catch(Exception e){
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
     }
 
@@ -138,9 +150,15 @@ public class UserController {
     @Path("/newPassword")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean newPassword(/*@RestPath("user")*/ UserCredentials user){
+    public Response newPassword(/*@RestPath("user")*/ UserCredentials user){
         log.info("changePassword with username: "+user.getUsername());
-        return usersService.changePassword(user.getUsername(), user.getPassword());
+        try {
+            usersService.changePassword(user.getUsername(), user.getPassword());
+            return Response.status(Response.Status.OK).build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
     }
 
     /**
@@ -149,85 +167,137 @@ public class UserController {
      * @return A user
      */
     @GET
-    @Path("/user/{username}")
+    @Path("/{username}")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Users getUser(/*@RestPath("username")*/ String username){
-        log.info("get user for username: "+username);
-        return usersService.findByUsername(username);
+    public Response getUser(String username){
+        log.info("get user for username: " + username);
+        try {
+            Users user = usersService.findByUsername(username);
+            return Response.ok(user).build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .build();
+        }
     }
 
+    //TODO : POST ==> PUT
     @POST
     @Path("/updateUserRole")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @RolesAllowed({"ADMIN"})
-    public Users updateUserRole(/*@RestPath("user")*/ UpdateRoleUserDTO user) {
+    public Response updateUserRole(/*@RestPath("user")*/ UpdateRoleUserDTO user) {
         log.info("updateUserRole with username: "+user.getUsername());
         log.info("updateUserRole with roles: "+user.getRoles());
-        Users u = usersService.findByUsername(user.getUsername());
-        if (u == null) {
-            return null;
+
+        try {
+            Users u = usersService.findByUsername(user.getUsername());
+            if (u == null) {
+                return null;
+            }
+            List<UserRole> roles = new ArrayList<>();
+            for (int i = 0; i < user.getRoles().size(); i++) {
+                log.info("All roles: "+ userRoleService.findAll());
+                log.info("find role: "+user.getRoles().get(i));
+                UserRole role = userRoleService.findByRole(user.getRoles().get(i));
+                log.info("role find: "+role);
+                roles.add(role);
+            }
+            usersService.updateUserRole(u.getUsername(), roles);
+            return Response.ok().build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"User\" }")
+                    .build();
+        } catch (RoleNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"Role\" }")
+                    .build();
         }
-        List<UserRole> roles = new ArrayList<>();
-        for (int i = 0; i < user.getRoles().size(); i++) {
-            log.info("All roles: "+ userRoleService.findAll());
-            log.info("find role: "+user.getRoles().get(i));
-            UserRole role = userRoleService.findByRole(user.getRoles().get(i));
-            log.info("role find: "+role);
-            roles.add(role);
-        }
-        log.info("updateUserRole with roles: "+roles);
-        return usersService.updateUserRole(u, roles);
     }
 
     @POST
-    @Path("users/{username}/teachingUnits/{code}")
-    public boolean addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
+    @Path("/{username}/teachingUnits/{code}")
+    public Response addUserToTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
         log.info("addUserToTeachingUnit with username: "+username+ " and code :"+code);
-        boolean b = usersService.addUserToTeachingUnit(username, code);
-        if(!b) {
-            System.out.println("CA VA PAS");
+
+        try {
+            usersService.addUserToTeachingUnit(username, code);
+            return Response.ok().build();
+            //return true;
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"User\" }")
+                    .build();
+            //return false;
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"TeachingUnit\" }")
+                    .build();
+            //return false;
         }
-        return b;
     }
 
     @POST
-    @Path("users/{username}/suppTeachingUnits/{code}")
-    public boolean suppUserFromTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
-        log.info("suppUserFromTeachingUnit with username: "+username+ " and code :"+code);
-        boolean b = usersService.suppUserFromTeachingUnit(username, code);
-        if(!b) {
-            System.out.println("CA VA PAS OU KOI");
+    @Path("/{username}/suppTeachingUnits/{code}")
+    public boolean removeUserFromTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
+        log.info("removeUserFromTeachingUnit with username: "+username+ " and code :"+code);
+
+        try {
+            usersService.removeUserFromTeachingUnit(username, code);
+            return true;
+        } catch (UserNotFoundException | TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return false;
         }
-        return b;
     }
 
     @GET
-    @Path("users/{username}/teachingUnits")
+    @Path("/{username}/teachingUnits")
     public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {
         log.info("getTeachingUnits with username: "+username);
-        Collection<TeachingUnit> teachingUnits = usersService.getTeachingUnits(username);
-        Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
-        for(TeachingUnit t : teachingUnits) {
-            TeachingUnitCredentials temp = new TeachingUnitCredentials(t.getCode(),t.getName());
-            teachingUnitCredentials.add(temp);
+
+        try {
+            Collection<TeachingUnit> teachingUnits = usersService.getTeachingUnits(username);
+            Collection<TeachingUnitCredentials> teachingUnitCredentials = new ArrayList<>();
+            for(TeachingUnit t : teachingUnits) {
+                TeachingUnitCredentials temp = new TeachingUnitCredentials(t.getCode(),t.getName());
+                teachingUnitCredentials.add(temp);
+            }
+            return teachingUnitCredentials;
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            //TODO: Send error status code
+            return new ArrayList<>();
         }
-        return teachingUnitCredentials;
     }
 
     @POST
-    @Path("/users/registersStudentsWithTeachingUnit")
+    @Path("/registersStudentsWithTeachingUnit")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean createStudentsWithTeachingUnit( @QueryParam("code") String code, Collection<UserCredentials> usersCredentials) {
+    public Response createStudentsWithTeachingUnit( @QueryParam("code") String code, Collection<UserCredentials> usersCredentials) {
         log.info("createStudentsWithTeachingUnit with Teaching Unit code: "+code);
-        return usersService.saveStudentsWithTeachingUnit(usersCredentials, code);
+        try{
+            usersService.saveStudentsWithTeachingUnit(usersCredentials, code);
+            return Response.ok().build();
+            //return true;
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
+            //return false;
+        }
     }
 
     //TODO: replace this method by 2, 1 for teachers, 1 for students
     @GET
-    @Path("/users")
+    @Path("/")
     public Collection<UserCredentials> getUsers() {
         log.info("getUsers");
         Collection<Users> users = usersService.findAll();
@@ -239,6 +309,7 @@ public class UserController {
         return usersCredentials;
     }
 
+    //TODO: update path in front (/api/sendMail ==> /api/users/sendMail)
     @GET
     @Path("/sendMail")
     @Produces(MediaType.APPLICATION_JSON)
@@ -246,9 +317,10 @@ public class UserController {
     public Response sendEmail(){
         Mail mail = Mail.withText("mohamed-abdallah.cherif@etu.univ-nantes.fr","Test", "Hello");
         mailer.send(mail);
-        return Response.ok("Bien envoye").build();
+        return Response.ok("Bien envoyé").build();
     }
 
+    //TODO: update path in front
     @PUT
     @Path("/updateToken")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -257,10 +329,14 @@ public class UserController {
     public Response updateToken(UserCredentials user) {
         log.info("updateToken with username: "+user.getUsername());
         log.info("updateToken with token: "+user.getToken());
-        if (Boolean.TRUE.equals(usersService.changeToken(user.getUsername(), user.getToken()))) {
+
+        try {
+            usersService.changeToken(user.getUsername(), user.getToken());
             return Response.ok().build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.UNAUTHORIZED).build();
         }
-        return Response.status(Response.Status.UNAUTHORIZED).build();
     }
 
 }

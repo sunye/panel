@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../User';
@@ -7,7 +8,7 @@ import { LoginServiceService } from '../services/login-service.service';
 @Component({
   selector: 'app-user-login',
   standalone: true,
-  imports: [ FormsModule, RouterLink],
+  imports: [ FormsModule, RouterLink, NgIf],
   templateUrl: './user-login.component.html',
   styleUrl: './user-login.component.css'
 })
@@ -35,7 +36,17 @@ export class UserLoginComponent {
         this.router.navigate(['/home']);
       },
       error => {
-        this.msg = 'Login failed';
+        switch (error.status) {
+          case 401:
+            this.msg = 'Erreur : Mot de passe incorrect';
+            break;
+          case 404:
+            this.msg = 'Erreur : Nom d\'utilisateur incorrect';
+            break;
+          default:
+            this.msg = `Erreur : ${error.message}`;
+            break;
+        }
       }
     );
   }

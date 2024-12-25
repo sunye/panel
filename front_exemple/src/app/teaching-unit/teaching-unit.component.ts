@@ -61,7 +61,12 @@ export class TeachingUnitComponent {
         } 
       },
       error => {
-        console.log(error);
+        if (error.status === 404) {
+          console.log("Le code de l'UE est incorrect");
+        } else {
+          console.log("Erreur lors de la récupèration de l'UE "+code);
+        }
+        
         this.error = error;
       }
     );
@@ -80,7 +85,11 @@ export class TeachingUnitComponent {
         }
       },
       error => {
-        console.log(error);
+        if (error.status === 404) {
+          console.log("Le code de l'UE est incorrect");
+        } else {
+          console.log("Erreur lors de la récupèration des utilisateurs présents dans l'UE "+code);
+        }
         this.error = error;
       }
     );
@@ -133,6 +142,14 @@ export class TeachingUnitComponent {
           const endDate = labEvaluation[i]['endDate'];
           this.labEvaluations.push({code: code, name: name, startDate: startDate, endDate: endDate});
         }
+      }, 
+      error => {
+        if (error.status === 404) {
+          console.log("Le code de l'UE est incorrect");
+        } else {
+          console.log("Erreur lors de la récupèration des évaluations pratiques de l'UE "+this.code);
+        }
+        this.error = error;
       }
     )
   }
@@ -148,7 +165,11 @@ export class TeachingUnitComponent {
         }
       },
       error => {
-        console.log(error);
+        if (error.status === 404) {
+          console.log("Le code de l'UE est incorrect");
+        } else {
+          console.log("Erreur lors du renommage de l'UE "+this.code);
+        }
         this.error = error;
       }
     );
@@ -168,7 +189,11 @@ export class TeachingUnitComponent {
         }
       },
       error => {
-        console.log(error);
+        if (error.status === 404) {
+          console.log("Le code de l'UE est incorrect");
+        } else {
+          console.log("Erreur lors de la création de l'évaluation pratique dans l'UE "+this.code);
+        }
         this.error = error;
       }
     );

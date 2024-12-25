@@ -7,7 +7,7 @@ import { User } from '../User';
 })
 export class LoginServiceService {
 
-  baseUrl = 'http://localhost:8082/api';
+  baseUrl = 'http://localhost:8082/api/users';
 
   constructor(private _http: HttpClient) { }
 
@@ -43,7 +43,7 @@ export class LoginServiceService {
   }
 
   getUser(username: string){
-    return this._http.get(this.baseUrl+'/user/'+username );
+    return this._http.get(this.baseUrl+'/'+username );
   }
 
   getRoles(): []{
