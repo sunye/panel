@@ -112,7 +112,7 @@ public class TeachingUnitController {
         log.info("rename with code: " + code + ", newName: " + newName);
         try {
             teachingUnitService.renameTeachingUnit(code,newName);
-            return Response.ok().build();
+            return Response.ok(true).build();
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND).build();

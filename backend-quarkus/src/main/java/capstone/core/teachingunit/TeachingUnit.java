@@ -31,8 +31,8 @@ public class TeachingUnit {
     @ManyToMany(mappedBy = "teachingUnits")
     private Collection<Users> users = new ArrayList<>();
 
-    @OneToMany(mappedBy = "teachingUnit")
-    private Collection<LabEvaluation> labEvaluations;
+    @OneToMany(mappedBy = "teachingUnit", fetch = FetchType.EAGER)
+    private Collection<LabEvaluation> labEvaluations = new ArrayList<>();
 
     public TeachingUnit(String code, String name) {
         this.code = code;
