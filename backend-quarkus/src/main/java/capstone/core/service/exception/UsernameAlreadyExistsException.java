@@ -1,4 +1,4 @@
-package capstone.data.service.exception;
+package capstone.core.service.exception;
 
 public class UsernameAlreadyExistsException extends RuntimeException {
     public UsernameAlreadyExistsException(String username) {

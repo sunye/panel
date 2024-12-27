@@ -1,4 +1,4 @@
-package capstone.data.service.exception;
+package capstone.core.service.exception;
 
 public class NoGitLabProjectConfiguredException extends RuntimeException {
     public NoGitLabProjectConfiguredException (Long id) {

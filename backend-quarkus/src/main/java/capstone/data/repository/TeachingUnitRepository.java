@@ -1,6 +1,6 @@
 package capstone.data.repository;
 
-import capstone.core.teachingunit.TeachingUnit;
+import capstone.core.entity.teachingunit.TeachingUnit;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

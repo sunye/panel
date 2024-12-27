@@ -1,13 +1,13 @@
-package capstone.data.service.impl;
+package capstone.core.service.impl;
 
 import capstone.controller.credentials.GitProjectCredentials;
-import capstone.core.labevaluation.GitProject;
-import capstone.core.labevaluation.LabEvaluation;
+import capstone.core.entity.labevaluation.GitProject;
+import capstone.core.entity.labevaluation.LabEvaluation;
+import capstone.core.service.exception.NoGitLabProjectConfiguredException;
 import capstone.data.repository.GitProjectRepository;
 import capstone.data.repository.LabEvaluationRepository;
-import capstone.data.service.LabEvaluationService;
-import capstone.data.service.exception.LabEvaluationNotFoundException;
-import capstone.data.service.exception.NoGitLabProjectConfiguredException;
+import capstone.core.service.LabEvaluationService;
+import capstone.core.service.exception.LabEvaluationNotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 
 import java.sql.Date;

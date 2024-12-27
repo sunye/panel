@@ -1,6 +1,6 @@
 package capstone.core.util;
 
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;

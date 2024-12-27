@@ -1,12 +1,11 @@
-package capstone.data.service.impl;
+package capstone.core.service.impl;
 
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.UserRole;
 import capstone.data.repository.UserRoleRepository;
-import capstone.data.service.UserRoleService;
-import capstone.data.service.exception.RoleNotFoundException;
+import capstone.core.service.UserRoleService;
+import capstone.core.service.exception.RoleNotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 

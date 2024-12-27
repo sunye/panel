@@ -1,15 +1,14 @@
-package capstone.data.service;
+package capstone.core.service;
 
 
 
 import capstone.controller.credentials.UserCredentials;
-import capstone.core.user.Users;
-import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.UserRole;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
-import capstone.data.service.exception.UserNotFoundException;
-import capstone.data.service.exception.UsernameAlreadyExistsException;
-import org.h2.engine.User;
+import capstone.core.entity.user.Users;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.UserRole;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.exception.UserNotFoundException;
+import capstone.core.service.exception.UsernameAlreadyExistsException;
 
 import java.util.Collection;
 import java.util.List;

@@ -2,11 +2,11 @@ package capstone.controller;
 
 import capstone.controller.credentials.GitProjectCredentials;
 import capstone.controller.credentials.LabEvaluationCredentials;
-import capstone.core.labevaluation.GitProject;
-import capstone.core.labevaluation.LabEvaluation;
-import capstone.data.service.LabEvaluationService;
-import capstone.data.service.exception.LabEvaluationNotFoundException;
-import capstone.data.service.exception.NoGitLabProjectConfiguredException;
+import capstone.core.entity.labevaluation.GitProject;
+import capstone.core.entity.labevaluation.LabEvaluation;
+import capstone.core.service.LabEvaluationService;
+import capstone.core.service.exception.LabEvaluationNotFoundException;
+import capstone.core.service.exception.NoGitLabProjectConfiguredException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;

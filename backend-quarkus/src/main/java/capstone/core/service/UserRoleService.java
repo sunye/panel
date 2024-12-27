@@ -1,6 +1,6 @@
-package capstone.data.service;
+package capstone.core.service;
 
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.UserRole;
 
 import java.util.List;
 

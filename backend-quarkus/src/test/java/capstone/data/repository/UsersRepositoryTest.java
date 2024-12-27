@@ -1,9 +1,9 @@
 package capstone.data.repository;
 
 
-import capstone.core.user.Student;
-import capstone.core.user.Teacher;
-import capstone.core.user.Users;
+import capstone.core.entity.user.Student;
+import capstone.core.entity.user.Teacher;
+import capstone.core.entity.user.Users;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

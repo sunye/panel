@@ -2,22 +2,22 @@ package capstone.controller;
 
 
 import capstone.controller.credentials.UpdateRoleUserDTO;
-import capstone.core.user.Teacher;
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.Teacher;
+import capstone.core.entity.user.UserRole;
 
 import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.controller.credentials.UserCredentials;
-import capstone.core.teachingunit.TeachingUnit;
+import capstone.core.entity.teachingunit.TeachingUnit;
 
-import capstone.core.user.Users;
+import capstone.core.entity.user.Users;
 import capstone.core.util.Constant;
 import capstone.core.util.TokenResponse;
-import capstone.data.service.UserRoleService;
-import capstone.data.service.UsersService;
-import capstone.data.service.exception.RoleNotFoundException;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
-import capstone.data.service.exception.UserNotFoundException;
-import capstone.data.service.exception.UsernameAlreadyExistsException;
+import capstone.core.service.UserRoleService;
+import capstone.core.service.UsersService;
+import capstone.core.service.exception.RoleNotFoundException;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.exception.UserNotFoundException;
+import capstone.core.service.exception.UsernameAlreadyExistsException;
 import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
 import jakarta.annotation.security.RolesAllowed;
@@ -27,15 +27,14 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.h2.engine.User;
 import org.jboss.resteasy.reactive.ResponseStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collection;
 
-import static capstone.data.service.impl.UserRoleServiceImpl.STUDENT_ROLE;
-import static capstone.data.service.impl.UserRoleServiceImpl.TEACHER_ROLE;
+import static capstone.core.service.impl.UserRoleServiceImpl.STUDENT_ROLE;
+import static capstone.core.service.impl.UserRoleServiceImpl.TEACHER_ROLE;
 
 @Path("/api/users")
 @RequiredArgsConstructor

@@ -1,4 +1,4 @@
-package capstone.core.labevaluation;
+package capstone.core.entity.labevaluation;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

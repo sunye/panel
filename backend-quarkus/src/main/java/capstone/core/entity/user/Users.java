@@ -1,6 +1,6 @@
-package capstone.core.user;
+package capstone.core.entity.user;
 
-import capstone.core.teachingunit.TeachingUnit;
+import capstone.core.entity.teachingunit.TeachingUnit;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
