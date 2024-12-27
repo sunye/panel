@@ -72,17 +72,28 @@ export class LabEvaluationComponent {
       data => {
         console.log(data);
         console.log(data.id);
-        if(data.id != null){
-          this.gitlabProject = data;
-          this.getProjectLinkToBaseProject(data.id);
-        }else{
-          this.error = 'Il n\'y a pas de projet gitlab setup veuillez en renseigner un !!!!'
-          this.showFormGitRef = true;
-        }
+        this.gitlabProject = data;
+        this.getProjectsLinkedToBaseProject(data.id);
       },
       error => {
         console.log(error);
-        this.error = error;
+        switch (error.status) {
+          case 404:
+            const errorDetails = error.error.details;
+            if(errorDetails === "LabEvaluations") {
+              console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+              this.error = "Erreur lors de la récupèration du projet gitlab configuré pour cette évaluation"
+            } else {
+              this.error = "Il n\'y a pas de projet gitlab configuré pour cette évaluation, veuillez en renseigner un à l\'aide du formulaire ci-dessous"
+              this.showFormGitRef = true;
+            }
+
+            break;
+          default:
+            console.log("Une erreur inattendue s'est produite.");
+            break;
+        }
+        
       }
     );
 
@@ -97,6 +108,11 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }
@@ -108,7 +124,7 @@ export class LabEvaluationComponent {
   setProjectReference(){
     this.error = undefined;
 
-    // Modifier la description pour rester consistent avec gitlab
+    // Modifier la description pour rester cohérent avec gitlab
     this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description);
 
     // Mettre le projet git renseigné dans le lab evaluation
@@ -116,17 +132,22 @@ export class LabEvaluationComponent {
       data => {
         console.log(data);
         this.showFormGitRef = false;
-        this.getProjectLinkToBaseProject(this.gitlabProject.id);
+        this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
       },
       error => {
         console.log(error);
         this.error = error;
         this.showFormGitRef = false;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }
 
-  getProjectLinkToBaseProject(projectId: string){
+  getProjectsLinkedToBaseProject(projectId: string){
     // Reinit variables
     this.studentsFound = [];
     this.studentsNotFound = [];
@@ -269,6 +290,11 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }
@@ -286,6 +312,17 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        switch (error.status) {
+          case 404:
+            console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+            break;
+          case 400:
+            console.log( "La date de début doit être antérieure à la date de fin");
+            break;
+          default:
+            console.log("Une erreur inattendue s'est produite.");
+            break;
+        }
       }
     );
   }
@@ -303,6 +340,17 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        switch (error.status) {
+          case 404:
+            console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+            break;
+          case 400:
+            console.log( "La date de fin doit être postérieure à la date de début");
+            break;
+          default:
+            console.log("Une erreur inattendue s'est produite.");
+            break;
+        }
       }
     );
   }
@@ -325,12 +373,17 @@ export class LabEvaluationComponent {
           this.selectedTable = 0;
           this.error = undefined;
           this.errorGit = undefined;
-          this.getProjectLinkToBaseProject(this.gitlabProject.id);
+          this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
         }
       },
       error => {
         console.log(error);
         this.errorGit = "Error "+error.status+" "+error.statusText;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }

@@ -10,6 +10,7 @@ import capstone.data.service.exception.NoGitLabProjectConfiguredException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -25,69 +26,70 @@ public class LabEvaluationController {
     @PUT
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean rename(@PathParam("id") Long id, @QueryParam("newName") String newName) {
+    public Response rename(@PathParam("id") Long id, @QueryParam("newName") String newName) {
         log.info("rename with id: " + id + ", newName: " + newName);
         try{
             labEvaluationService.renameLabEvaluation(id, newName);
-            return true;
+            return Response.ok(true).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
+
     @PUT
     @Path("/{id}/startDate")
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean updateStartDate(@PathParam("id") Long id, @QueryParam("newStartDate") String newStartDate) {
+    public Response updateStartDate(@PathParam("id") Long id, @QueryParam("newStartDate") String newStartDate) {
         log.info("updateStartDate with id: " + id + ", newStartDate: " + newStartDate);
         try {
             labEvaluationService.updateLabEvaluationStartDate(id, Date.valueOf(newStartDate));
-            return true;
+            return Response.ok(true).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         } catch (IllegalArgumentException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.BAD_REQUEST).build();
         }
     }
 
     @PUT
     @Path("/{id}/endDate")
     @Produces(MediaType.APPLICATION_JSON)
-    public boolean updateEndDate(@PathParam("id") Long id, @QueryParam("newEndDate") String newEndDate) {
+    public Response updateEndDate(@PathParam("id") Long id, @QueryParam("newEndDate") String newEndDate) {
         log.info("updateEndDate with id: " + id + ", newEndDate: " + newEndDate);
         try {
             labEvaluationService.updateLabEvaluationEndDate(id, Date.valueOf(newEndDate));
-            return true;
+            return Response.ok(true).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         } catch (IllegalArgumentException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.BAD_REQUEST).build();
         }
     }
 
     @GET
     @Path("/{id}/gitProject")
     @Produces(MediaType.APPLICATION_JSON)
-    public GitProjectCredentials getGitProject(@PathParam("id") Long id) {
+    public Response getGitProject(@PathParam("id") Long id) {
         log.info("getGitProject with id: " + id);
         try {
             GitProject gitProject = labEvaluationService.getGitProject(id);
-            if(gitProject == null) {
-                gitProject = new GitProject();
-            }
-            return new GitProjectCredentials(gitProject.getGitProjectId(), gitProject.getDescription());
-
+            GitProjectCredentials git = new GitProjectCredentials(gitProject.getGitProjectId(), gitProject.getDescription());
+            return Response.ok(git).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return null;
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"LabEvaluation\" }")
+                    .build();
         } catch (NoGitLabProjectConfiguredException e) {
             log.warn(e.getMessage());
-            GitProject gitProject = new GitProject();
-            return new GitProjectCredentials(gitProject.getGitProjectId(), gitProject.getDescription());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"GitProject\" }")
+                    .build();
         }
     }
 
@@ -95,14 +97,14 @@ public class LabEvaluationController {
     @Path("/{id}/gitProject")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Boolean addGitProject(@PathParam("id") Long id, GitProjectCredentials gitProjectCredentials) {
+    public Response addGitProject(@PathParam("id") Long id, GitProjectCredentials gitProjectCredentials) {
         log.info("addGitProject with id: " + id + ", git project id: " + gitProjectCredentials.getId() + ", git project description: "+gitProjectCredentials.getDescription());
         try{
             labEvaluationService.addGitProject(id, gitProjectCredentials);
-            return true;
+            return Response.ok(true).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
 
@@ -110,28 +112,29 @@ public class LabEvaluationController {
     @Path("/{id}/gitProject")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Boolean updateGitProject(@PathParam("id") Long id, GitProjectCredentials gitProjectCredentials) {
+    public Response updateGitProject(@PathParam("id") Long id, GitProjectCredentials gitProjectCredentials) {
         log.info("updateGitProject with id: " + id + ", git project id: " + gitProjectCredentials.getId() + ", git project description: "+gitProjectCredentials.getDescription());
         try {
             labEvaluationService.updateGitProject(id, gitProjectCredentials);
-            return true;
+            return Response.ok(true).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
 
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public LabEvaluationCredentials getLabData(@PathParam("id") Long id) {
+    public Response getLabData(@PathParam("id") Long id) {
         log.info("get lab evaluation data for id :"+id);
         try {
             LabEvaluation labEvaluation = labEvaluationService.findById(id);
-            return new LabEvaluationCredentials(labEvaluation.getId(), labEvaluation.getName(), labEvaluation.getStartDate(), labEvaluation.getEndDate());
+            LabEvaluationCredentials lab = new LabEvaluationCredentials(labEvaluation.getId(), labEvaluation.getName(), labEvaluation.getStartDate(), labEvaluation.getEndDate());
+            return Response.ok(lab).build();
         } catch (LabEvaluationNotFoundException e) {
             log.warn(e.getMessage());
-            return null;
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
 }
