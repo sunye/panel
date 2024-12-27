@@ -6,6 +6,8 @@ import capstone.core.labevaluation.LabEvaluation;
 import capstone.data.repository.GitProjectRepository;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.service.LabEvaluationService;
+import capstone.data.service.exception.LabEvaluationNotFoundException;
+import capstone.data.service.exception.NoGitLabProjectConfiguredException;
 import jakarta.enterprise.context.ApplicationScoped;
 
 import java.sql.Date;
@@ -22,118 +24,113 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
         this.gitProjectRepository = gitProjectRepository;
     }
 
-    @Override
-    public Boolean renameLabEvaluation(Long id, String newName) {
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        if(labEvaluationOptional.isPresent()) {
-            LabEvaluation labEvaluation = labEvaluationOptional.get();
-            labEvaluation.setName(newName);
-            labEvaluationRepository.save(labEvaluation);
-            return true;
-        }
-        // TODO: throw exception
-        return false;
+    private Boolean exists(Long id) {
+        return labEvaluationRepository.findById(id).isPresent();
     }
 
     @Override
-    public Boolean updateLabEvaluationStartDate(Long id, Date newStartDate) {
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        if(labEvaluationOptional.isPresent()) {
-            LabEvaluation labEvaluation = labEvaluationOptional.get();
-            Date endDate = labEvaluation.getEndDate();
-            // TODO: throw exception if its the case
-            if(newStartDate.after(endDate)) {
-                return false;
-            } else {
-                labEvaluation.setStartDate(newStartDate);
-                labEvaluationRepository.save(labEvaluation);
-                return true;
-            }
+    public void renameLabEvaluation(Long id, String newName) throws LabEvaluationNotFoundException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
         }
-        // TODO: throw exception
-        return false;
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        labEvaluation.setName(newName);
+        labEvaluationRepository.save(labEvaluation);
+    }
+
+
+    @Override
+    public void updateLabEvaluationStartDate(Long id, Date newStartDate) throws LabEvaluationNotFoundException, IllegalArgumentException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
+        }
+
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        Date endDate = labEvaluation.getEndDate();
+        if(newStartDate.after(endDate)) {
+            throw new IllegalArgumentException("The new start date must be earlier than the end date");
+        }
+
+        labEvaluation.setStartDate(newStartDate);
+        labEvaluationRepository.save(labEvaluation);
+
+    }
+
+
+    @Override
+    public void updateLabEvaluationEndDate(Long id, Date newEndDate) throws LabEvaluationNotFoundException, IllegalArgumentException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
+        }
+
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        Date startDate = labEvaluation.getStartDate();
+        if(newEndDate.before(startDate)) {
+            throw new IllegalArgumentException("The new end date must be later than the start date");
+        }
+
+        labEvaluation.setEndDate(newEndDate);
+        labEvaluationRepository.save(labEvaluation);
     }
 
     @Override
-    public Boolean updateLabEvaluationEndDate(Long id, Date newEndDate) {
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        if(labEvaluationOptional.isPresent()) {
-            LabEvaluation labEvaluation = labEvaluationOptional.get();
-            Date startDate = labEvaluation.getStartDate();
-            // TODO: throw exception if its the case
-            if(newEndDate.before(startDate)) {
-                return false;
-            } else {
-                labEvaluation.setEndDate(newEndDate);
-                labEvaluationRepository.save(labEvaluation);
-                return true;
-            }
+    public void addGitProject(Long id, GitProjectCredentials gitProjectCredentials) throws LabEvaluationNotFoundException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
         }
-        // TODO: throw exception
-        return false;
+
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        GitProject gitProject = new GitProject();
+        gitProject.setGitProjectId(gitProjectCredentials.getId());
+        gitProject.setDescription(gitProjectCredentials.getDescription());
+        gitProject.setLabEvaluation(labEvaluation);
+        gitProjectRepository.save(gitProject);
+
+        labEvaluation.setGitProject(gitProject);
+        labEvaluationRepository.save(labEvaluation);
     }
 
     @Override
-    public Boolean addGitProject(Long id, GitProjectCredentials gitProjectCredentials) {
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        if(labEvaluationOptional.isPresent()) {
-            LabEvaluation labEvaluation = labEvaluationOptional.get();
-            GitProject gitProject = new GitProject();
-            gitProject.setGitProjectId(gitProjectCredentials.getId());
-            gitProject.setDescription(gitProjectCredentials.getDescription());
-            gitProject.setLabEvaluation(labEvaluation);
-            gitProjectRepository.save(gitProject);
-
-            labEvaluation.setGitProject(gitProject);
-            labEvaluationRepository.save(labEvaluation);
-            return true;
+    public void updateGitProject(Long id, GitProjectCredentials gitProjectCredentials) throws LabEvaluationNotFoundException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
         }
-        // TODO: throw exception
-        return false;
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        LabEvaluation labEvaluation = labEvaluationOptional.get();
+
+        GitProject gitProject = labEvaluation.getGitProject();
+        gitProject.setGitProjectId(gitProjectCredentials.getId());
+        gitProject.setDescription(gitProjectCredentials.getDescription());
+        labEvaluation.setGitProject(gitProject);
+
+        labEvaluationRepository.save(labEvaluation);
     }
 
     @Override
-    public Boolean updateGitProject(Long id, GitProjectCredentials gitProjectCredentials) {
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        if(labEvaluationOptional.isPresent()) {
-            LabEvaluation labEvaluation = labEvaluationOptional.get();
-            Optional<GitProject> gitProjectOptional = gitProjectRepository.findById(labEvaluation.getGitProject().getId());
-            if(gitProjectOptional.isPresent()){
-                GitProject gitProject = gitProjectOptional.get();
-
-                gitProject.setGitProjectId(gitProjectCredentials.getId());
-                gitProject.setDescription(gitProjectCredentials.getDescription());
-                gitProject.setLabEvaluation(labEvaluation);
-                gitProjectRepository.save(gitProject);
-
-                labEvaluation.setGitProject(gitProject);
-                labEvaluationRepository.save(labEvaluation);
-            }
-            return true;
+    public GitProject getGitProject(Long id) throws LabEvaluationNotFoundException, NoGitLabProjectConfiguredException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
         }
-        // TODO: throw exception
-        return false;
+
+        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
+        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        GitProject gitProject =  labEvaluation.getGitProject();
+        if(gitProject == null) {
+            throw new NoGitLabProjectConfiguredException(id);
+        }
+        return gitProject;
     }
 
     @Override
-    public GitProject getGitProject(Long id) {
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        if(labEvaluationOptional.isPresent()) {
-            LabEvaluation labEvaluation = labEvaluationOptional.get();
-            if(labEvaluation.getGitProject() == null) {
-                return new GitProject();
-            } else {
-                return labEvaluation.getGitProject();
-            }
-        }else {
-            // TODO: throw exception
-            return new GitProject();
+    public LabEvaluation findById(Long id) throws LabEvaluationNotFoundException {
+        if(!exists(id)) {
+            throw new LabEvaluationNotFoundException(id);
         }
-    }
-
-    @Override
-    public LabEvaluation findById(Long id) {
         Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        return labEvaluationOptional.orElse(null);
+        return labEvaluationOptional.get();
     }
 }
