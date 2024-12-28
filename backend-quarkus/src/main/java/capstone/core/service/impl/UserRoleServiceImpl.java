@@ -35,6 +35,7 @@ public class UserRoleServiceImpl implements UserRoleService {
         return userRoleRepository.findAll();
     }
 
+
     @Override
     public UserRole findByRole(String role) throws RoleNotFoundException {
         UserRole userRole = userRoleRepository.findByRole(role);
@@ -49,7 +50,7 @@ public class UserRoleServiceImpl implements UserRoleService {
     }
 
     @Override
-    public void saveRole(UserRole role) throws RoleNotFoundException {
+    public void saveRole(UserRole role) {
        if(!exists(role.getRole()))
            userRoleRepository.save(role);
     }
