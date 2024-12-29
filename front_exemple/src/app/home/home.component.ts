@@ -30,6 +30,7 @@ export class HomeComponent {
   uploadProgress = 0;
   successMessage: string | null = null;
   errorMessage = ''
+  parseErrorMessage = ''
 
 
   constructor(
@@ -102,11 +103,13 @@ export class HomeComponent {
     this.uploadProgress = 0;
     this.uploading = false;
     this.students.splice(0, this.students.length);
+    this.parseErrorMessage = ''
   }
 
   onUpload() {
     if (this.selectedFile) {
       this.uploading = true;
+      this.parseErrorMessage = ''
       const formData = new FormData();
 
       formData.append('uploads', this.selectedFile);
@@ -147,10 +150,24 @@ export class HomeComponent {
     }
   }
 
+  checkHeader(header: string[]):boolean {
+    const correctNumberOfFields = header.length == 3
+    const expectedFields = ['Identifiant', 'Nom', 'Prénom']
+    const containsAll = header.every(value => expectedFields.includes(value));
+    return correctNumberOfFields && containsAll;
+  }
+
   parseCSV(csv: string): void {
-    const lines = csv.split('\n');
+    this.students = []
+    const lines = csv.split('\n').filter(line => line.trim() !== ''); // Keep only non-empty lines
     const header = lines[0].split(';'); // We assume that the first line contains the headers
 
+    // We check that the header contains the expected fields
+    if(!this.checkHeader(header)) {
+      this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`
+      return;
+    }
+    
     lines.forEach((line) => {
       const values = line.split(';');
       const jsonObject: any = {};
@@ -158,7 +175,7 @@ export class HomeComponent {
       header.forEach((key, index) => {
         jsonObject[key] = values[index]; // We associate each value with its corresponding header
       });
-      // Clear Carriage return in line and push it to the list
+      // Clear carriage return in line and push it to the student list
       this.students.push(
         JSON.parse(JSON.stringify(jsonObject).replaceAll('\\r', ''))
       );
@@ -220,7 +237,7 @@ export class HomeComponent {
       },
       error: (error: Error) => {
         console.error('Une erreur s\'est produite :', error.message);
-        this.errorMessage = 'Il existe déjà une UE ayant ce code. Veuillez en choisir un autre.';
+        this.errorMessage = 'Il existe déjà une UE ayant ce code, veuillez en choisir un autre.';
       },
     });
   }
