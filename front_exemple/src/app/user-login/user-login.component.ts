@@ -24,8 +24,10 @@ export class UserLoginComponent {
   utilisateur: User = new User();
 
   msg: string = '';
+  loading: boolean = false;
 
   onSubmit() {
+    this.loading = true;
     this.userService.login(this.user).subscribe(
       (data: any) => {
         console.log(data)
@@ -34,6 +36,7 @@ export class UserLoginComponent {
         localStorage.setItem('token', data.token);
         this.userService.setRoles(data.roles);
         this.router.navigate(['/home']);
+        this.loading = false; 
       },
       error => {
         switch (error.status) {
@@ -47,6 +50,7 @@ export class UserLoginComponent {
             this.msg = `Erreur : ${error.message}`;
             break;
         }
+        this.loading = false;
       }
     );
   }
