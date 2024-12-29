@@ -36,5 +36,9 @@ export class AppComponent {
     return this.login_service.hasRole(role);
   }
 
+  isActive(route: string): boolean {
+    return this.router.url === route;
+  }
+
 
 }

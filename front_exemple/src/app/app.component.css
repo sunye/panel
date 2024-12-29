@@ -1,0 +1,28 @@
+.navbar .nav-link {
+    position: relative; /* Nécessaire pour la pseudo-classe ::after */
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    color: white;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #198754;
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px; /* Ligne invisible au départ */
+    background-color: #198754;
+    transition: width 0.3s ease;
+}
