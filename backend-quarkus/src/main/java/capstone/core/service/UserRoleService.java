@@ -23,7 +23,7 @@ public interface UserRoleService {
 
 
     /**
-     * Create a role (if it does not already exist )
+     * Create a role (if it does not already exist)
      * @param role, the role name
      */
     void saveRole(UserRole role);
