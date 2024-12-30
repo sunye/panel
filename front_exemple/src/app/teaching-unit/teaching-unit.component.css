@@ -229,4 +229,42 @@ input.form-control:focus {
 }
 
 
+.filter-bar {
+    margin-bottom: 20px;
+}
+  
+.evaluations-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.evaluation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.evaluation-info {
+    flex: 1;
+}
+
+.highlighted-date {
+    font-weight: bold;
+    color: #198754;
+    background-color: rgba(25, 135, 84, 0.1);
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin: 0 5px;
+}
+
+button {
+    margin-left: 10px;
+}
+  
+
+
 

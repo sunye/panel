@@ -33,8 +33,23 @@ export class TeachingUnitComponent {
   errorMessage: string | undefined;
   error: string | undefined;
 
+  filteredLabEvaluations = [...this.labEvaluations];
+  filterQuery = '';
+
 
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
+
+
+  filterLabEvaluations() {
+    if (this.filterQuery.trim()) {
+      this.filteredLabEvaluations = this.labEvaluations.filter(evaluation =>
+        evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase())
+      );
+    } else {
+      // Réinitialiser la liste filtrée quand le filtre est vide
+      this.filteredLabEvaluations = [...this.labEvaluations];
+    }
+  }
 
   goToProject(code: string | undefined): void {
     localStorage.setItem('teachingUnitCode', this.code!);
@@ -142,6 +157,7 @@ export class TeachingUnitComponent {
           const endDate = labEvaluation[i]['endDate'];
           this.labEvaluations.push({code: code, name: name, startDate: startDate, endDate: endDate});
         }
+        this.filterLabEvaluations();
       }, 
       error => {
         if (error.status === 404) {
