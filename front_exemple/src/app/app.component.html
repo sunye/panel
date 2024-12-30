@@ -1,26 +1,25 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark text-white">
   <div class="container-fluid">
-    <a class="navbar-brand text-white" href="/home">Front</a>
+    <a class="navbar-brand text-white" href="/home">Capstone</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link text-white active" aria-current="page" href="/home">Accueil</a>
+          <a class="nav-link text-white" [class.active]="isActive('/home')" aria-current="page" href="/home">Accueil</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white active" href="/ask-api">API Gitlab</a>
+          <a class="nav-link text-white" [class.active]="isActive('/ask-api')" href="/ask-api">API Gitlab</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white active" href="/app-teaching-units-management">Mes Unités d'Enseignement</a>
+          <a class="nav-link text-white" [class.active]="isActive('/app-teaching-units-management')" href="/app-teaching-units-management">Mes Unités d'Enseignement</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white active" href="/project">Gestion de projet GitLab</a>
+          <a class="nav-link text-white" [class.active]="isActive('/project')" href="/project">Gestion de projet GitLab</a>
         </li>
-        
-        
       </ul>
+      
       <form class="d-flex" role="search" *ngIf="islogin()">
         <input class="form-control me-2" type="search" placeholder="{{getPseudo()}}" aria-label="Search">
         <a *ngIf="hasRole('ADMIN') else autreUser" class="btn btn-outline-success" href="/admin">Admin</a>

@@ -33,8 +33,23 @@ export class TeachingUnitComponent {
   errorMessage: string | undefined;
   error: string | undefined;
 
+  filteredLabEvaluations = [...this.labEvaluations];
+  filterQuery = '';
+
 
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
+
+
+  filterLabEvaluations() {
+    if (this.filterQuery.trim()) {
+      this.filteredLabEvaluations = this.labEvaluations.filter(evaluation =>
+        evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase())
+      );
+    } else {
+      // Réinitialiser la liste filtrée quand le filtre est vide
+      this.filteredLabEvaluations = [...this.labEvaluations];
+    }
+  }
 
   goToProject(code: string | undefined): void {
     localStorage.setItem('teachingUnitCode', this.code!);
@@ -118,7 +133,7 @@ export class TeachingUnitComponent {
     if (endDate <= startDate) {
       this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
     } else {
-    this.errorMessage = undefined;
+      this.errorMessage = undefined;
     }
   }
 
@@ -142,6 +157,7 @@ export class TeachingUnitComponent {
           const endDate = labEvaluation[i]['endDate'];
           this.labEvaluations.push({code: code, name: name, startDate: startDate, endDate: endDate});
         }
+        this.filterLabEvaluations();
       }, 
       error => {
         if (error.status === 404) {
@@ -217,4 +233,32 @@ export class TeachingUnitComponent {
       }
     );
   }
+
+  convertDateToText(numerique: string): string {
+    try {
+      // On décompose la date jj-mm-aaaa
+      const [year, month, day] = numerique.split('-').map(Number);
+  
+      // On crée un objet Date (les mois commencent à 0 en JavaScript)
+      const dateObj = new Date(year, month - 1, day);
+  
+      // On vérifie si la date est valide
+      if (isNaN(dateObj.getTime())) {
+        throw new Error("Date invalide");
+      }
+  
+      // Options pour formater la date en français
+      const options: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      };
+  
+      return dateObj.toLocaleDateString('fr-FR', options);
+    } catch (error) {
+      return "Format de date invalide";
+    }
+  }
+  
 }

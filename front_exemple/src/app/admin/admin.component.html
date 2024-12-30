@@ -47,7 +47,7 @@
                                     <div class="form-group">
                                         <label for="options">Sélectionner les rôles que vous voulez attribuer à l'utilisateur {{user.username}}</label>
                                         <div class="d-flex align-items-center">
-                                            <div class="form-check me-3" *ngFor="let r of rolesExistant">
+                                            <div class="form-check me-3" *ngFor="let r of existingRoles">
                                                 <input 
                                                     *ngIf="matchRole(r); else unchecked"
                                                     class="form-check-input" 
@@ -56,7 +56,7 @@
                                                     [value]="r"
                                                     name="{{r}}"
                                                     checked
-                                                    (change)="onRoleChange($event, r)"
+                                                    (change)="onRoleChange($event)"
                                                     >
                                                 <ng-template #unchecked>
                                                     <input 
@@ -65,7 +65,7 @@
                                                         [value]="r" 
                                                         id="{{r}}" 
                                                         name="{{r}}"
-                                                        (change)="onRoleChange($event, r)"
+                                                        (change)="onRoleChange($event)"
                                                     >
                                                 </ng-template>
                                                 <label class="form-check-label" for="{{r}}">{{r}}</label>

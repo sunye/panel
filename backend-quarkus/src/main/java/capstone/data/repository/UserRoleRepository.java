@@ -1,6 +1,6 @@
 package capstone.data.repository;
 
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.UserRole;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRoleRepository extends JpaRepository<UserRole, Long>{

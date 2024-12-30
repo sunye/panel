@@ -1,6 +1,6 @@
 package capstone.data.repository;
 
-import capstone.core.user.Users;
+import capstone.core.entity.user.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
