@@ -1,6 +1,6 @@
 <div>
     <div class="table-button-group">
-        <h2 class="bandeau">{{ actualTeachingUnit.name }}</h2>
+        <h2 class="bandeau">{{actualTeachingUnit.code}} : {{ actualTeachingUnit.name }}</h2>
         <button
         (click)="selectedForm = 0; selectedTable == 1 ? selectedTable = 2 : selectedTable = 1"
         class="btn btn-success param"
@@ -17,7 +17,6 @@
       <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Évaluations Pratiques</caption>
       <thead>
         <tr>
-          <th>Identifiant</th>
           <th>Nom</th>
           <th>Date de début</th>
           <th>Date de fin</th>
@@ -26,10 +25,9 @@
       </thead>
       <tbody>
         <tr *ngFor="let l of labEvaluations">
-          <td>{{ l.code }}</td>
           <td>{{ l.name }}</td>
-          <td>{{ l.startDate }}</td>
-          <td>{{ l.endDate }}</td>
+          <td>{{ convertDateToText(l.startDate) }}</td>
+          <td>{{ convertDateToText(l.endDate) }}</td>
           <td><button (click)="goToProject(l.code)" class="btn btn-outline-success">Voir</button></td>
         </tr>
       </tbody>

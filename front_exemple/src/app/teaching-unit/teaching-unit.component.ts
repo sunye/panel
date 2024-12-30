@@ -118,7 +118,7 @@ export class TeachingUnitComponent {
     if (endDate <= startDate) {
       this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
     } else {
-    this.errorMessage = undefined;
+      this.errorMessage = undefined;
     }
   }
 
@@ -217,4 +217,32 @@ export class TeachingUnitComponent {
       }
     );
   }
+
+  convertDateToText(numerique: string): string {
+    try {
+      // On décompose la date jj-mm-aaaa
+      const [year, month, day] = numerique.split('-').map(Number);
+  
+      // On crée un objet Date (les mois commencent à 0 en JavaScript)
+      const dateObj = new Date(year, month - 1, day);
+  
+      // On vérifie si la date est valide
+      if (isNaN(dateObj.getTime())) {
+        throw new Error("Date invalide");
+      }
+  
+      // Options pour formater la date en français
+      const options: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      };
+  
+      return dateObj.toLocaleDateString('fr-FR', options);
+    } catch (error) {
+      return "Format de date invalide";
+    }
+  }
+  
 }
