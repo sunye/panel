@@ -17,8 +17,8 @@ public class Student extends Users {
     @Column(unique = true)
     private String number;
 
-    public Student(String username, String password, String number) {
-        super(username, password);
+    public Student(String username,String firstname, String lastname, String password, String number) {
+        super(username, firstname, lastname,password);
         this.number = number;
     }
 

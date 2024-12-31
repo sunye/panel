@@ -34,7 +34,7 @@ public interface UsersService {
     Users saveTeacher(UserCredentials user);
 
     /**
-     * Store a student in the repository
+     * Store a student in the repository if he is not already stored and give him STUDENT role
      * @param user student to be stored
      * @return the saved student
      */

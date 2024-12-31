@@ -103,12 +103,8 @@ public class UsersServiceImpl implements UsersService {
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
-        Users users = new Student(user.getUsername(), user.getPassword(), user.getNumber());
+        Users users = new Student(user.getUsername(), user.getFirstname(), user.getLastname(), user.getPassword(), user.getNumber());
         UserRole role = userRoleService.findByRole(UserRoleServiceImpl.STUDENT_ROLE);
-        if (role == null) {
-            role = new UserRole(UserRoleServiceImpl.STUDENT_ROLE);
-            userRoleService.saveRole(role);
-        }
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         users.setRoles(roles);

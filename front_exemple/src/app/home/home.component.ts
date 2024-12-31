@@ -192,7 +192,9 @@ export class HomeComponent {
   
     // Préparation des étudiants
     this.students = this.students.map(student => ({
-      username: student["Prénom"] + " " + student["Nom"],
+      username: student["Identifiant"] ,
+      firstname: student["Prénom"],
+      lastname: student["Nom"],
       number: student["Identifiant"]
     }));
     console.log(this.students);

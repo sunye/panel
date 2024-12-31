@@ -48,7 +48,7 @@ class UsersRepositoryTest {
     void testInsertStudent() {
         //CONFIG
         //ACTION
-        user = new Student("username-2","pass","");
+        user = new Student("username-2","student-firstname","student-lastname","pass","");
         userRepository.save(user);
 
         userRepository.findByUser(user).setPassword("pass");

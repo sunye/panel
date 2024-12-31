@@ -20,7 +20,7 @@ public class Teacher extends Users {
     private String token;
 
     public Teacher(String username, String firstname, String lastname, String password, String token) {
-        super(username,password);
+        super(username,firstname,lastname,password);
         this.token = token;
     }
 }

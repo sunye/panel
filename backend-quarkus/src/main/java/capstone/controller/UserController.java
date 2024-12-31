@@ -103,8 +103,9 @@ public class UserController {
 
     /**
      * Create an account for a user given
-     * @param user student who want to create an account
-     * @return true if the student has been stored, false otherwise
+     * @param user, credentials of a student who want to create an account
+     * @return Response.Status.CREATED if the student has been stored, Response.Status.CONFLICT otherwise
+     * (the username of the teacher is already used)
      */
     @POST
     @Path("/registersStudent")
@@ -112,17 +113,9 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public Response registersStudent(UserCredentials user){
-        UserRole role = userRoleService.findByRole(STUDENT_ROLE);
-        if (role == null) {
-            role = new UserRole(STUDENT_ROLE);
-            userRoleService.saveRole(role);
-        }
         log.info("register with username: "+user.getUsername());
         try{
             usersService.saveStudent(user);
-            List<UserRole> roles = new ArrayList<>();
-            roles.add(role);
-            usersService.updateUserRole(user.getUsername(), roles);
             return Response.status(Response.Status.CREATED).build();
         //TODO: Return status code
         }catch(Exception e){
