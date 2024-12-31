@@ -25,6 +25,8 @@ export class CreateAccountComponent {
   msg: string = '';
   user: any = {
     username: '',
+    firstname: '',
+    lastname: '',
     password: '',
     token:''
   };
@@ -49,7 +51,7 @@ export class CreateAccountComponent {
           console.error(error);
           // Gestion des erreurs en fonction des codes HTTP
           if (error.status === 409) {
-            this.msg = "Cet utilisateur existe déjà.";
+            this.msg = "Cet utilisateur existe déjà, veuillez choisir un autre nom d'utilisateur";
           } else {
             this.msg = "Une erreur inattendue s'est produite.";
           }
@@ -77,6 +79,8 @@ export class CreateAccountComponent {
       password: new FormControl('', [Validators.required]),
       confirmPassword: new FormControl('', [Validators.required]),
       username: new FormControl('', [Validators.required]),
+      firstname: new FormControl('', [Validators.required]),
+      lastname: new FormControl('', [Validators.required]),
       token: new FormControl('', [Validators.required])
 
     },

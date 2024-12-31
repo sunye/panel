@@ -21,7 +21,7 @@ class UsersRepositoryTest {
     private Users user;
     @BeforeEach
     void setUp() {
-        user = new Teacher("username", "password","token");
+        user = new Teacher("username","firstname", "lastname","password","token");
     }
 
     @Test

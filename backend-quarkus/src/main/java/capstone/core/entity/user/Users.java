@@ -24,6 +24,8 @@ public abstract class Users {
     private Long id;
     @Column(unique = true)
     private String username;
+    private String firstname;
+    private String lastname;
     private String password;
 
     @ManyToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
@@ -49,6 +51,13 @@ public abstract class Users {
      */
     public Users(String username, String password){
         this.username = username;
+        this.password = password;
+    }
+
+    public Users(String username, String firstname, String lastname, String password){
+        this.username = username;
+        this.firstname = firstname;
+        this.lastname = lastname;
         this.password = password;
     }
 

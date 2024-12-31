@@ -18,6 +18,6 @@ public class Application {
     @Path("/test")
     @GET
     public Users user(){
-        return new Teacher("cc","toi","token");
+        return new Teacher("username","firstname", "lastname", "password","token");
     }
 }

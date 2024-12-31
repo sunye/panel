@@ -192,8 +192,8 @@ export class HomeComponent {
   
     // Préparation des étudiants
     this.students = this.students.map(student => ({
-      username: student.Prénom + " " + student.Nom,
-      number: student.Identifiant
+      username: student["Prénom"] + " " + student["Nom"],
+      number: student["Identifiant"]
     }));
     console.log(this.students);
   
@@ -243,14 +243,14 @@ export class HomeComponent {
   }
 
   resetForm() {
-  this.isButtonCreateTeachingUnitActive = false;
-  this.code = "";
-  this.name = "";
-  this.students = [];
-  this.selectedFile = null;
-  this.uploading = false;
-  this.uploadProgress = 0;
-  this.teachingUnits = [];
-  this.getAllTeachingUnits();
+    this.isButtonCreateTeachingUnitActive = false;
+    this.code = "";
+    this.name = "";
+    this.students = [];
+    this.selectedFile = null;
+    this.uploading = false;
+    this.uploadProgress = 0;
+    this.teachingUnits = [];
+    this.getAllTeachingUnits();
   }
 }
