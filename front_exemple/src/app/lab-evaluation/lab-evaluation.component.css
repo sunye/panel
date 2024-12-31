@@ -246,3 +246,7 @@ stroke: white;
   background-color: #1f1e24;
   border-color: #1f1e24
 }
+
+.not-setup {
+  cursor: pointer;
+}

@@ -12,14 +12,14 @@
     <hr />
 </div>
 <div [hidden]="error == undefined" class="alert alert-warning" style="max-width: 100%;">
-    {{ error }}
+  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i> {{ error }}
 </div>
 <div *ngIf="showFormGitRef" class="login-container">
     <h2>Ajouter un projet Git de référence</h2>
     <form class="login-form" (ngSubmit)="setProjectReference()" #GitProjectRefForm="ngForm">
       <input type="text" name="id" #name="ngModel" placeholder="Id" [(ngModel)]="gitlabProject.id" required>
       <input type="text" name="description" placeholder="Description" [(ngModel)]="gitlabProject.description" required>
-      <button [disabled]="!GitProjectRefForm.form.valid" >Ajouter</button>
+      <button [disabled]="!GitProjectRefForm.form.valid" class="btn btn-custom-submit" >Ajouter</button>
     </form>      
 </div>
 <div *ngIf="gitlabProject.id != '' && !showFormGitRef">
@@ -93,7 +93,7 @@
                     </a>
                 </td>
                 <td>
-                  <a [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
+                  <a class="not-setup" [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
                     <svg *ngIf="s.status != 'Not setup'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', s.status]">
                       <path
                         *ngIf="s.status === 'success'"
@@ -150,7 +150,7 @@
                     </a>
                 </td>
                 <td>
-                  <a [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
+                  <a class="not-setup"[ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
                     <svg *ngIf="s.status != 'Not setup'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', s.status]">
                       <path
                         *ngIf="s.status === 'success'"
