@@ -34,21 +34,47 @@ export class TeachingUnitComponent {
   error: string | undefined;
 
   filteredLabEvaluations = [...this.labEvaluations];
+  selectedStatus: string = ''; // Value of selected label (expired, current, future)
   filterQuery = '';
 
 
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
 
 
+  // Fonction qui va filtrer la liste des évaluations
   filterLabEvaluations() {
-    if (this.filterQuery.trim()) {
-      this.filteredLabEvaluations = this.labEvaluations.filter(evaluation =>
-        evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase())
-      );
-    } else {
-      // Réinitialiser la liste filtrée quand le filtre est vide
-      this.filteredLabEvaluations = [...this.labEvaluations];
+    this.filteredLabEvaluations = this.labEvaluations.filter(evaluation => {
+      const matchesName = evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+      const matchesStatus = this.selectedStatus ? this.isStatusMatching(evaluation) : true;
+      return matchesName && matchesStatus;
+    });
+  }
+
+  // Fonction pour filtrer selon l'étiquette sélectionnée
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.filterLabEvaluations();
+  }
+
+  // Fonction pour vérifier si l'évaluation correspond à l'étiquette sélectionnée
+  isStatusMatching(evaluation: any): boolean {
+    const currentDate = new Date();
+    switch (this.selectedStatus) {
+      case 'expired':
+        return new Date(evaluation.endDate) < currentDate;
+      case 'ongoing':
+        return new Date(evaluation.startDate) <= currentDate && new Date(evaluation.endDate) >= currentDate;
+      case 'upcoming':
+        return new Date(evaluation.startDate) > currentDate;
+      default:
+        return true;
     }
+  }
+
+   // Méthode pour réinitialiser le filtre d'étiquette
+   clearStatusFilter() {
+    this.selectedStatus = '';
+    this.filterLabEvaluations();
   }
 
   goToProject(code: string | undefined): void {
@@ -259,6 +285,25 @@ export class TeachingUnitComponent {
     } catch (error) {
       return "Format de date invalide";
     }
+  }
+
+  isExpired(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const end = new Date(endDate);
+    return end < today;
+  }
+
+  isOngoing(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    return start <= today && end >= today;
+  }
+
+  isUpcoming(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const start = new Date(startDate);
+    return start > today;
   }
   
 }

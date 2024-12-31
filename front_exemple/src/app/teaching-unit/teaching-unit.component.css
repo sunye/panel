@@ -255,7 +255,8 @@ input.form-control:focus {
 .highlighted-date {
     font-weight: bold;
     color: #198754;
-    background-color: rgba(25, 135, 84, 0.1);
+    /*background-color: rgba(25, 135, 84, 0.1);*/
+    background-color: rgba(0, 255, 0, 0.2);
     padding: 2px 5px;
     border-radius: 3px;
     margin: 0 5px;
@@ -263,8 +264,67 @@ input.form-control:focus {
 
 button {
     margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+.evaluation-item {
+    background-color: white; 
+    transition: background-color 0.3s ease;
+  }
+  
+.evaluation-item:hover {
+    background-color: #f0f0f0;
 }
   
 
+.evaluation-status {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacement entre l'icône et le texte */
+}
+  
+
+.bi-clock-fill {
+    margin-right: 8px; 
+}
+
+
+.text-danger .highlighted-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px; 
+    background-color: rgba(255, 0, 0, 0.2); 
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2); 
+}
+
+.text-success .highlighted-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: rgba(0, 255, 0, 0.2);; 
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+.text-info .highlighted-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: rgba(0, 123, 255, 0.1);
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+  
+
+  
+  
+
+
+  
+  
+  
 
 

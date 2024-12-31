@@ -20,7 +20,38 @@
       placeholder="Filtrer par nom" 
       [(ngModel)]="filterQuery" 
       (ngModelChange)="filterLabEvaluations()">
+
+      
+    <div class="label-filters mt-3" [hidden]="selectedTable == 2">
+      <button 
+        class="btn btn-outline-danger me-2" 
+        (click)="filterByStatus('expired')"
+        [ngClass]="{ 'active-button': selectedStatus === 'expired' }">
+        Expirée
+      </button>
+      <button 
+        class="btn btn-outline-success me-2" 
+        (click)="filterByStatus('ongoing')"
+        [ngClass]="{ 'active-button': selectedStatus === 'ongoing' }">
+        En cours
+      </button>
+      <button 
+        class="btn btn-outline-info"
+        (click)="filterByStatus('upcoming')"
+        [ngClass]="{ 'active-button': selectedStatus === 'upcoming' }">
+        À venir
+      </button>    
+
+      <button 
+        class="btn btn-outline-secondary" 
+        (click)="clearStatusFilter()" 
+        *ngIf="selectedStatus">
+        <i class="bi bi-x-circle"></i> <span >Annuler</span>
+      </button>
+    </div>
+    
   </div>
+  
   
   <div [hidden]="selectedTable == 2"*ngIf="labEvaluations.length === 0; else filteredResults">
     <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
@@ -42,22 +73,31 @@
   
   <ng-template #evaluationsList>
     <div [hidden]="selectedTable == 2" *ngIf="filteredLabEvaluations.length > 0">
-      <div *ngFor="let evaluation of filteredLabEvaluations" class="evaluation-item">
+      <div *ngFor="let evaluation of filteredLabEvaluations" class="evaluation-item" (click)="goToProject(evaluation.code)" style="cursor: pointer;">
         <div class="evaluation-info">
           <h5>{{ evaluation.name }}</h5>
           <p class="text-muted">
             du <span class="highlighted-date"> {{ convertDateToText(evaluation.startDate) }}</span> 
             au <span class="highlighted-date"> {{ convertDateToText(evaluation.endDate) }}</span>
           </p>
+         
+          <div *ngIf="isExpired(evaluation.startDate, evaluation.endDate)" class="evaluation-status text-danger">
+            <span class="highlighted-item"> <i class="bi bi-clock-fill"></i> Expirée</span>
         </div>
-        <button class="btn btn-outline-success" (click)="goToProject(evaluation.code)">
-          Voir
-        </button>
+        
+        <div *ngIf="isOngoing(evaluation.startDate, evaluation.endDate)" class="evaluation-status text-success">
+            <span class="highlighted-item"> <i class="bi bi-clock-fill"></i> En cours</span>
+        </div>
+        
+        <div *ngIf="isUpcoming(evaluation.startDate, evaluation.endDate)" class="evaluation-status text-info">
+            <span class="highlighted-item"> <i class="bi bi-clock-fill"></i> À venir</span>
+        </div>
+        
+          
+        </div>
       </div>
     </div>
-  </ng-template>
-  
-  
+  </ng-template>  
   
   
   <div [hidden]="selectedTable != 1" class="login-container">
