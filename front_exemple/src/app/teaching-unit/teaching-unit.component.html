@@ -116,7 +116,7 @@
         </button>
         <button 
         (click)="suppUserFromTeachingUnit(tempUserSelected.username)"
-        class="btn btn-success param"
+        class="btn btn-success param mr-1"
         [ngClass]="{ 'active-button': selectedTable == 2 }" 
         [disabled]="!tempUserSelected"
         >
@@ -128,6 +128,7 @@
             <tr>
             <th style="width: 30%">Identifiant</th>
             <th style="width: 40%">Nom</th>
+            <th style="width: 30%">Action</th>
             </tr>
         </thead>
         <tbody>
@@ -136,9 +137,45 @@
             (click)="tempUserSelected == null ? tempUserSelected = s : s == tempUserSelected ? tempUserSelected = null : tempUserSelected = s">
             <td>{{ s.number }}</td>
             <td>{{ s.username }}</td>
+            <td>
+              <button type="button" (click)="getStudentData(s.username)" data-toggle="modal" data-target="#exampleModal" title="Update Student">
+                <i class="bi bi-box-arrow-in-down-left" data-toggle="modal" data-target="#exampleModal"></i>
+              </button>
+              <button class="ml-1" (click)="suppUserFromTeachingUnit(s.username)" onclick="return confirm('Are you sure you want to delete this student?');" type="button" title="Delete Student">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
             </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modifier les infos de l'étudiant</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="updateUserData(updateForm)" #UpdateUser="ngForm">
+          <label for="id" class="form-label">Identifiant étudiant</label>
+          <input type="text" readonly id="id" name="number" #name="ngModel" placeholder="Numéro étudiant" class="form-control" [(ngModel)]="updateForm.number" required>
+          <label for="name" class="form-label">Username</label>
+          <input type="text" id="name" name="name" #name="ngModel" placeholder="Nom" class="form-control" [(ngModel)]="updateForm.username" required>
+          <button [disabled]="!UpdateUser.valid" class="btn btn-custom-submit mt-2" data-dismiss="modal">Modifier</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+      </div>
     </div>
   </div>
 </div>

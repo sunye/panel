@@ -32,6 +32,7 @@ export class TeachingUnitComponent {
   teachingUnitStudent: any[] = []
   errorMessage: string | undefined;
   error: string | undefined;
+  updateForm: any = {};
 
 
   constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
@@ -217,4 +218,30 @@ export class TeachingUnitComponent {
       }
     );
   }
+
+
+  updateUserData(updateForm: any){
+    console.log(updateForm.username, updateForm.number);
+    // this.userService.updateUserData(username, number).subscribe(
+    //   (data:any) => {
+    //     console.log(data);
+    //       this.tempFormData.username = null;
+    //       this.tempFormData.number = null;
+    //       this.selectedForm = 0;
+    //       this.teachingUnitStudent = [];
+    //       this.getTeachingUnitUsers(this.code)
+    //     },
+    // );
+  }
+
+  getStudentData(username: string){
+    console.log(username);
+    this.teachingUnitStudent.forEach(student => {
+      if(student.username == username){
+        this.updateForm.username = student.username;
+        this.updateForm.number = student.number; 
+      }
+    });
+  }
+
 }

@@ -54,10 +54,10 @@ public class UsersServiceImpl implements UsersService {
         }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
 
-        if (usersRepository.findByUsername("tient") == null) {
+        if (usersRepository.findByUsername("admin") == null) {
             UserCredentials userCred = new UserCredentials();
-            userCred.setPassword("tient");
-            userCred.setUsername("tient");
+            userCred.setPassword("admin");
+            userCred.setUsername("admin");
             userCred.setToken("glpat-oqQAiB7sZtWuNt3jTc9N");
             userCred.setNumber("210");
             saveTeacher(userCred);
