@@ -303,7 +303,7 @@ export class TeachingUnitComponent {
   }
 
   suppUserFromTeachingUnit(username: string){
-    this.userService.suppUserFromTeachingUnit(username, this.code!).subscribe(
+    this.userService.removeUserFromTeachingUnit(username, this.code!).subscribe(
       data => {
         console.log(data);
         if(data){
