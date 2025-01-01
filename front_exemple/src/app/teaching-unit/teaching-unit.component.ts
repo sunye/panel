@@ -30,17 +30,18 @@ export class TeachingUnitComponent {
   tempFormData: any = {}
   tempUserSelected: any = null
   teachingUnitStudent: any[] = []
+  
   errorMessage: string | undefined;
   error: string | undefined;
 
   filteredLabEvaluations = [...this.labEvaluations];
-  selectedStatus: string = ''; // Value of selected label (expired, current, future)
+  selectedStatus: string = ''; // Value of selected label (expired, current, up comming)
   filterQuery = '';
 
-  currentPage: number = 1; // Page actuelle
-  itemsPerPage: number = 5; // Nombre d'éléments par page
-  totalItems: number = 0; // Nombre total d'éléments
-  totalPages: number = 0; // Nombre total de pages
+  currentPage: number = 1; 
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
   displayedEvaluations:any[] = []
 
 
@@ -48,7 +49,7 @@ export class TeachingUnitComponent {
 
   ngOnInit() {
     this.labEvaluations = [];
-    // Récuperation du l'id du teaching unit
+    // Retrieve teaching unit id
     this.route.queryParams.subscribe(params => {
       this.code = params['id'];
     });
@@ -61,10 +62,10 @@ export class TeachingUnitComponent {
     this.updatePagedEvaluations();
   }
 
-  // Filter evaluation list 
+  // Filter lab evaluation list 
   filterLabEvaluations() {
     this.filteredLabEvaluations = this.labEvaluations.filter(evaluation => {
-      const matchesName = evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+      const matchesName   = evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase());
       const matchesStatus = this.selectedStatus ? this.isStatusMatching(evaluation) : true;
       return matchesName && matchesStatus;
     });
@@ -97,17 +98,49 @@ export class TeachingUnitComponent {
 
   // Check if the evaluation corresponds to the selected label
   isStatusMatching(evaluation: any): boolean {
-    const currentDate = new Date();
+    //const currentDate = new Date();
     switch (this.selectedStatus) {
       case 'expired':
-        return new Date(evaluation.endDate) < currentDate;
+        return this.isExpired(evaluation.startDate, evaluation.endDate);
+        //return new Date(evaluation.endDate) < currentDate;
       case 'ongoing':
-        return new Date(evaluation.startDate) <= currentDate && new Date(evaluation.endDate) >= currentDate;
+        return this.isOngoing(evaluation.startDate, evaluation.endDate);
+        //return new Date(evaluation.startDate) <= currentDate && new Date(evaluation.endDate) >= currentDate;
       case 'upcoming':
-        return new Date(evaluation.startDate) > currentDate;
+        return this.isUpcoming(evaluation.startDate, evaluation.endDate);
+        //return new Date(evaluation.startDate) > currentDate;
       default:
         return true;
     }
+  }
+
+  isExpired(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const end = new Date(endDate);
+
+    today.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    return end < today;
+  }
+
+  isOngoing(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    today.setHours(0, 0, 0, 0);
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    return start <= today && end >= today;
+  }
+
+  isUpcoming(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const start = new Date(startDate);
+
+    today.setHours(0, 0, 0, 0);
+    start.setHours(0, 0, 0, 0);
+    return start > today;
   }
 
    // Reset label filter
@@ -313,25 +346,6 @@ export class TeachingUnitComponent {
     } catch (error) {
       return "Format de date invalide";
     }
-  }
-
-  isExpired(startDate: string, endDate: string): boolean {
-    const today = new Date();
-    const end = new Date(endDate);
-    return end < today;
-  }
-
-  isOngoing(startDate: string, endDate: string): boolean {
-    const today = new Date();
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    return start <= today && end >= today;
-  }
-
-  isUpcoming(startDate: string, endDate: string): boolean {
-    const today = new Date();
-    const start = new Date(startDate);
-    return start > today;
   }
   
 }

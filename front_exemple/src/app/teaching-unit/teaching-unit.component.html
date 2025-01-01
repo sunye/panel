@@ -46,8 +46,9 @@
       class="btn btn-outline-secondary" 
       (click)="clearStatusFilter()" 
       *ngIf="selectedStatus">
-      <i class="bi bi-x-circle"></i> <span >Annuler</span>
-    </button>
+      <i class="bi bi-x-circle"></i> <span class="ms-1">Annuler</span>
+</button>
+
   </div>
   
 </div>
@@ -95,11 +96,11 @@
       </div>
     </div>
     <div class="pagination" *ngIf="totalPages > 1">
-      <button class="btn btn-outline-primary" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
-      <button class="btn btn-outline-primary" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
+      <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
+      <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
       <span class="page-number"><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span>
-      <button class="btn btn-outline-primary" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
-      <button class="btn btn-outline-primary" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
+      <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
+      <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
     </div>
   </div>
 </ng-template>  
