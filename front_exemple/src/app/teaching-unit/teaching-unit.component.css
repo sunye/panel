@@ -246,6 +246,8 @@ input.form-control:focus {
     border: 1px solid #ddd;
     margin-bottom: 10px;
     border-radius: 5px;
+    background-color: white; 
+    transition: background-color 0.3s ease;
 }
 
 .evaluation-info {
@@ -266,11 +268,6 @@ button {
     margin-left: 10px;
     margin-bottom: 10px;
 }
-
-.evaluation-item {
-    background-color: white; 
-    transition: background-color 0.3s ease;
-  }
   
 .evaluation-item:hover {
     background-color: #f0f0f0;
