@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UserServiceService } from '../services/user-service.service';
@@ -8,12 +8,13 @@ import { TeachingUnitService } from '../services/teaching-unit.service';
 import { HttpClient, HttpEventType, HttpRequest, HttpResponse } from '@angular/common/http';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { forkJoin } from 'rxjs';
+import { AppComponent } from '../app.component';
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgFor, NgIf, FormsModule],
+  imports: [NgFor, NgIf, FormsModule, CommonModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -48,7 +49,8 @@ export class HomeComponent {
     public router: Router, public userService: UserServiceService, 
     public teachingUnitService : TeachingUnitService,
     private http: HttpClient,
-    private apiService: GitlabApiService)
+    private apiService: GitlabApiService,
+    public appComponent: AppComponent)
     { }
 
 
@@ -218,7 +220,7 @@ export class HomeComponent {
   parseCSV(csv: string): void {
     this.students = []
     const lines = csv.split('\n').filter(line => line.trim() !== ''); // Keep only non-empty lines
-    const header = lines[0].split(';'); // We assume that the first line contains the headers
+    const header: string[] = JSON.parse(JSON.stringify(lines[0]).replaceAll('\\r', "")).split(';'); // We assume that the first line contains the headers
 
     if(!this.checkHeader(header)) {
       this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`

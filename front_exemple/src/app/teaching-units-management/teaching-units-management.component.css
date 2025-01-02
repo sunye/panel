@@ -123,6 +123,13 @@ input.form-control:focus {
     margin: auto; 
 }
 
+.caption.dark {
+    color: var(--color);
+}
+
+.caption.bright {
+    color: var(--color);
+}
 
 .teaching-unit-item {
     display: flex;
@@ -136,6 +143,10 @@ input.form-control:focus {
 
 .teaching-unit-item:hover {
     background-color: #f0f0f0;
+}
+
+.teaching-unit-item.dark:hover {
+    background-color: var(--background-color-input);
 }
 
 .teaching-unit-name {

@@ -250,3 +250,39 @@ input.form-control:focus {
 .not-setup {
   cursor: pointer;
 }
+
+.login-container.dark {
+  color:  var(--color);
+  background-color: var(--background-color);
+  box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.form-control.dark {
+  color: var(--color);
+  background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+  color: var(--color);
+}
+
+.h2.dark {
+  color: var(--color);
+}
+
+.evaluation-item.dark {
+  color: var(--color);
+  background-color: var(--background-color-input);
+}
+
+.text-muted.dark {
+  color: var(--color) !important;
+}
+
+.caption.dark {
+  color: var(--color);
+}
+
+.caption.bright {
+  color: var(--color);
+}

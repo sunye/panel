@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { UserServiceService } from '../services/user-service.service';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-teaching-unit',
@@ -45,7 +46,7 @@ export class TeachingUnitComponent {
   displayedEvaluations:any[] = []
 
 
-  constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
+  constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService, public appComponent: AppComponent) { }
 
   ngOnInit() {
     this.labEvaluations = [];

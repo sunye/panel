@@ -7,6 +7,7 @@ import { switchMap, toArray } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { TeachingUnitService } from '../services/teaching-unit.service';
+import { AppComponent } from '../app.component';
 
 
 @Component({
@@ -39,7 +40,7 @@ export class LabEvaluationComponent {
 
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
-  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService){ }
+  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService, public appComponent: AppComponent){ }
 
   gitlabProject: any = {
     id: '',

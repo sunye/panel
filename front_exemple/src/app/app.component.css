@@ -26,3 +26,33 @@
     background-color: #198754;
     transition: width 0.3s ease;
 }
+
+.page-section.dark {
+    background-color: var(--background-color);
+    color: var(--color);
+}
+
+.Not.setup {
+    background-color: #64646c;
+    display: flex;
+    border-radius: 20px;
+    width: 34.4px;
+    height: 34.4px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.4em;
+    padding: 8px;
+    aspect-ratio: 1;
+
+}
+
+.status-badge svg {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: 0.4em;
+    border-radius: 10px;
+    fill: white;
+    padding: 2px;
+    stroke-width: 1;
+    stroke: white;
+}
