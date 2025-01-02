@@ -47,7 +47,7 @@ public class UsersServiceImpl implements UsersService {
         this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
         if (usersRepository.findByUsername("test") == null) {
-            usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
+            usersRepository.save(new Teacher("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "token"));
         }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
 
@@ -84,13 +84,15 @@ public class UsersServiceImpl implements UsersService {
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
-        Users users = new Teacher(user.getUsername(), user.getPassword(), user.getToken());
+        Users users = new Teacher(user.getUsername(), user.getFirstname(), user.getLastname(), user.getPassword(), user.getToken());
+
         UserRole role = userRoleService.findByRole(UserRoleServiceImpl.TEACHER_ROLE);
         UserRole roleADMIN = userRoleService.findByRole(UserRoleServiceImpl.ADMIN_ROLE);
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         roles.add(roleADMIN);
         users.setRoles(roles);
+
         return usersRepository.save(users);
     }
 
@@ -101,12 +103,8 @@ public class UsersServiceImpl implements UsersService {
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
-        Users users = new Student(user.getUsername(), user.getPassword(), user.getNumber());
+        Users users = new Student(user.getUsername(), user.getFirstname(), user.getLastname(), user.getPassword(), user.getNumber());
         UserRole role = userRoleService.findByRole(UserRoleServiceImpl.STUDENT_ROLE);
-        if (role == null) {
-            role = new UserRole(UserRoleServiceImpl.STUDENT_ROLE);
-            userRoleService.saveRole(role);
-        }
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         users.setRoles(roles);

@@ -36,7 +36,7 @@ export class TeachingUnitsManagementComponent {
         if (!username) {
           throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
         }
-      this.userService.getAllTeachingUnit(username)
+      this.userService.getAllTeachingUnits(username)
       .pipe(
         switchMap((teachingUnit: any[]) => {
           return teachingUnit;

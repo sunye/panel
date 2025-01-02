@@ -26,15 +26,15 @@ public interface UsersService {
 
 
     /**
-     * Store a teacher in the repository
-     * @param user teacher to be stored
+     * Store a teacher in the repository and give him ADMIN and TEACHER role
+     * @param user, credentials of the teacher to be stored
      * @return the saved teacher
      * @throws UsernameAlreadyExistsException if an account with the same username already exists
      */
     Users saveTeacher(UserCredentials user);
 
     /**
-     * Store a student in the repository
+     * Store a student in the repository if he is not already stored and give him STUDENT role
      * @param user student to be stored
      * @return the saved student
      */

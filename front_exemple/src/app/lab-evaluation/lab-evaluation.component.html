@@ -12,14 +12,14 @@
     <hr />
 </div>
 <div [hidden]="error == undefined" class="alert alert-warning" style="max-width: 100%;">
-    {{ error }}
+  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i> {{ error }}
 </div>
 <div *ngIf="showFormGitRef" class="login-container">
     <h2>Ajouter un projet Git de référence</h2>
     <form class="login-form" (ngSubmit)="setProjectReference()" #GitProjectRefForm="ngForm">
       <input type="text" name="id" #name="ngModel" placeholder="Id" [(ngModel)]="gitlabProject.id" required>
       <input type="text" name="description" placeholder="Description" [(ngModel)]="gitlabProject.description" required>
-      <button [disabled]="!GitProjectRefForm.form.valid" >Ajouter</button>
+      <button [disabled]="!GitProjectRefForm.form.valid" class="btn btn-custom-submit" >Ajouter</button>
     </form>      
 </div>
 <div *ngIf="gitlabProject.id != '' && !showFormGitRef">
@@ -65,7 +65,13 @@
     <div class="mt-3 table-container">
         <div [hidden]="selectedTable != 1" class="table-section">
             <table class="table table-striped">
-            <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet ont été trouvées</caption>
+            <caption style="caption-side:top; ">
+              <div class="d-flex justify-content-center">
+                <div class="alert alert-info" role="alert">
+                  <strong>Étudiants dont les bifurcations du projet initial ont été trouvées :</strong> les étudiants sont inscrits à l'UE et ont bien créé une bifurcation (ou bien ils y apparaissent)  du projet initial
+                </div>
+              </div>
+            </caption>
             <thead>
                 <tr>
                 <th style="width: 20%">Identifiant</th>
@@ -93,7 +99,7 @@
                     </a>
                 </td>
                 <td>
-                  <a [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
+                  <a class="not-setup" [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
                     <svg *ngIf="s.status != 'Not setup'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', s.status]">
                       <path
                         *ngIf="s.status === 'success'"
@@ -122,7 +128,16 @@
 
         <div [hidden]="selectedTable != 2" class="table-section">
             <table class="table table-striped">
-            <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet ont été trouvées mais qui n'apparaissent pas dans la liste</caption>
+            <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;"></caption>
+            <caption style="caption-side:top; ">
+              <div class="d-flex justify-content-center">
+                <div class="alert alert-warning" role="alert">
+                  <strong>Étudiants dont les bifurcations du projet initial ont été trouvées :</strong> les étudiants ont créé une bifurcation du projet initial (ou bien ils y apparaissent) mais ne devraient pas y être (ils ne sont pas inscrit à l'UE).
+                  <br><br><Strong>Attention</Strong> : la recherche de bifurcation est réalisée à l'aide du nom d'utilisateur gitlab. 
+                  Si celui-ci n'est pas l'identifiant de l'étudiant (c'est à dire que le compte gitlab utilisé n'est pas celui fournit par l'établissement) il n'est pas possible de vérifier que l'étudiant est inscrit à l'UE.
+                </div>
+              </div>
+            </caption>
             <thead>
                 <tr>
                 <th style="width: 20%">Identifiant</th>
@@ -150,7 +165,7 @@
                     </a>
                 </td>
                 <td>
-                  <a [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
+                  <a class="not-setup"[ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
                     <svg *ngIf="s.status != 'Not setup'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', s.status]">
                       <path
                         *ngIf="s.status === 'success'"
@@ -180,7 +195,13 @@
 
         <div [hidden]="selectedTable != 3" class="table-section">
             <table class="table table-striped">
-            <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dont les bifurcations de votre projet n'ont pas été trouvées</caption>
+            <caption style="caption-side:top; ">
+              <div class="d-flex justify-content-center">
+                <div class="alert alert-danger" role="alert">
+                  <strong>Étudiants dont les bifurcations du projet initial n'ont pas été trouvées :</strong> les étudiants sont inscrits à l'UE mais n'ont pas créé une bifurcation du projet initial (ou bien ils n'apparaissent dans aucune bifurcation)
+                </div>
+              </div>
+            </caption>
             <thead>
                 <tr>
                 <th style="width: 20%">Identifiant</th>

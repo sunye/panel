@@ -29,7 +29,7 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
         this.teachingUnitRepository = teachingUnitRepository;
         this.labEvaluationRepository = labEvaluationRepository;
         for (int i = 1 ; i <= 5 ; i++) {
-            teachingUnitRepository.save(new TeachingUnit("X2272"+i,"intitulé"+i));
+            teachingUnitRepository.save(new TeachingUnit("X2272"+i,"Intitulé de l'UE X2272"+i));
         }
     }
     @Override

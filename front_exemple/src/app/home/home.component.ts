@@ -21,6 +21,16 @@ export class HomeComponent {
   
   teachingUnits: any[] = [];
   userTeachingUnits: any[] = [];
+  filteredTeachingUnits = [...this.teachingUnits];
+  filterQuery = '';
+  filterType: 'name' | 'code' = 'name'; // By default, filter by name
+
+  currentPage: number = 1; 
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
+  displayedTeachingUnits:any[] = []
+
   isButtonCreateTeachingUnitActive: boolean = false;
   code: string = "";
   name: string | undefined;
@@ -28,6 +38,7 @@ export class HomeComponent {
   selectedFile: any;
   uploading = false;
   uploadProgress = 0;
+
   successMessage: string | null = null;
   errorMessage = ''
   parseErrorMessage = ''
@@ -40,8 +51,16 @@ export class HomeComponent {
     private apiService: GitlabApiService)
     { }
 
+
+  ngOnInit() {
+    this.getAllTeachingUnits();
+    this.totalItems = this.filteredTeachingUnits.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePaginationData();
+  }
+
   toggleActive(): void {
-    this.isButtonCreateTeachingUnitActive = !this.isButtonCreateTeachingUnitActive; // Change la valeur du booléen
+    this.isButtonCreateTeachingUnitActive = !this.isButtonCreateTeachingUnitActive;
     this.successMessage = null;
   }
 
@@ -49,15 +68,13 @@ export class HomeComponent {
     this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
   }
 
-  ngOnInit() {
-    this.getAllTeachingUnits();
-  }
+  
 
   getAllTeachingUnits(){
     const username = localStorage.getItem('username');
 
-    // Récuperer les teaching units du user pour ne pas les afficher dans la liste global
-    this.userService.getAllTeachingUnit(username!)
+    // Retrieve the user's teaching units to avoid displaying them (we want to display only the teaching units in which he is not registered)
+    this.userService.getAllTeachingUnits(username!)
       .pipe(
         switchMap((teachingUnit: any[]) => {
           return teachingUnit;
@@ -71,7 +88,7 @@ export class HomeComponent {
             this.userTeachingUnits.push({code: code, name: name});
           }
           const teachingUnitSet = new Set(this.userTeachingUnits.map(item => `${item.code}-${item.name}`));
-          // Récupérer les teaching units
+          // All teaching units
           this.teachingUnitService.getAllTeachingUnits()
           .pipe(
             switchMap((teachingUnit: any[]) => {
@@ -83,20 +100,59 @@ export class HomeComponent {
               for (let i = 0; i < teachingUnit.length; i++) {
                 const code = teachingUnit[i]['code'];
                 const name = teachingUnit[i]['name'];
-                const key = `${code}-${name}`; // Créer une clé unique pour chaque unité d'enseignement pour la vérification
+                const key = `${code}-${name}`; // Create a unique key for each teaching unit for verification purposes
                 console.log(teachingUnitSet)
                 console.log(key)
                 if (!teachingUnitSet.has(key)) {
                   console.log(true);
                   this.teachingUnits.push({ code: code, name: name });
-                  teachingUnitSet.add(key); // Ajouter la clé au Set
+                  //teachingUnitSet.add(key);
                 }
               }
+              this.filteredTeachingUnits = [...this.teachingUnits];
+              this.updatePaginationData();
+              console.log(this.filteredTeachingUnits)
+              console.log(this.displayedTeachingUnits)
             }
           )
         }
       )
   }
+
+
+  // Filter teaching units list 
+  filterTeachingUnits() {
+    this.filteredTeachingUnits = this.teachingUnits.filter(teachingUnit => {
+      if (this.filterType === 'name') {
+        return teachingUnit.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+      } else if (this.filterType === 'code') {
+        return teachingUnit.code.toLowerCase().includes(this.filterQuery.toLowerCase());
+      }
+      return false;
+    });
+
+    this.updatePaginationData();
+  }
+
+  updatePaginationData() {
+    this.totalItems = this.filteredTeachingUnits.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePagedTeachingUnits();
+  }
+
+  updatePagedTeachingUnits() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.displayedTeachingUnits = this.filteredTeachingUnits.slice(startIndex, endIndex);
+  }  
+
+  changePage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagedTeachingUnits();
+    }
+  }
+
 
   onFileChange(event: any) {
     this.selectedFile = event.target.files[0];
@@ -150,10 +206,12 @@ export class HomeComponent {
     }
   }
 
+  // Check that the header contains the expected fields
   checkHeader(header: string[]):boolean {
     const correctNumberOfFields = header.length == 3
     const expectedFields = ['Identifiant', 'Nom', 'Prénom']
     const containsAll = header.every(value => expectedFields.includes(value));
+    
     return correctNumberOfFields && containsAll;
   }
 
@@ -162,7 +220,6 @@ export class HomeComponent {
     const lines = csv.split('\n').filter(line => line.trim() !== ''); // Keep only non-empty lines
     const header = lines[0].split(';'); // We assume that the first line contains the headers
 
-    // We check that the header contains the expected fields
     if(!this.checkHeader(header)) {
       this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`
       return;
@@ -190,15 +247,18 @@ export class HomeComponent {
     console.log("Code: " + this.code);
     console.log("UE: " + this.name);
   
-    // Préparation des étudiants
+    // Create a JSON object for each student to send it to the backend
     this.students = this.students.map(student => ({
-      username: student.Prénom + " " + student.Nom,
-      number: student.Identifiant
+      username: student["Identifiant"] ,
+      firstname: student["Prénom"],
+      lastname: student["Nom"],
+      number: student["Identifiant"]
     }));
     console.log(this.students);
   
     const teachingUnitCredentials = { code: this.code, name: this.name };
   
+    // Firstly we create the teaching unit
     this.teachingUnitService.createTeachingUnit(teachingUnitCredentials).pipe(
       switchMap((response: HttpResponse<any>)=> {
         if (response.status !== 200) {
@@ -210,6 +270,7 @@ export class HomeComponent {
           throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
         }
   
+        // Secondly we add the teacher and register the students to the teaching unit
         const addTeacherCall = this.userService.addUserToTeachingUnit(teacherUsername, this.code);
         const registerStudentsCall = this.userService.createStudentsWithTeachingUnit(this.students, this.code);
   
@@ -220,13 +281,9 @@ export class HomeComponent {
         const teacherResponse = result[0];
         const studentsResponse = result[1];
   
-        // Vérification des statuts HTTP
+        // HTTP status check
         addTeacherSuccesfully = teacherResponse.status === 200;
         registerStudentSuccessfully = studentsResponse.status === 200;
-  
-        console.log("Les logs");
-        console.log(addTeacherSuccesfully);
-        console.log(registerStudentSuccessfully);
   
         if (addTeacherSuccesfully && registerStudentSuccessfully) {
           console.log('UE créée avec succès', result);
@@ -243,14 +300,14 @@ export class HomeComponent {
   }
 
   resetForm() {
-  this.isButtonCreateTeachingUnitActive = false;
-  this.code = "";
-  this.name = "";
-  this.students = [];
-  this.selectedFile = null;
-  this.uploading = false;
-  this.uploadProgress = 0;
-  this.teachingUnits = [];
-  this.getAllTeachingUnits();
+    this.isButtonCreateTeachingUnitActive = false;
+    this.code = "";
+    this.name = "";
+    this.students = [];
+    this.selectedFile = null;
+    this.uploading = false;
+    this.uploadProgress = 0;
+    this.teachingUnits = [];
+    this.getAllTeachingUnits();
   }
 }

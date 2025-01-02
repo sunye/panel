@@ -80,9 +80,10 @@ public class UserController {
     }
 
     /**
-     * Create an account for a user given
-     * @param user teacher who want to create an account
-     * @return true if the teacher has been stored, false otherwise
+     * Create an account for a given teacher
+     * @param user, credentials of a teacher who want to create an account
+     * @return Response.Status.CREATED if the teacher has been stored, Response.Status.CONFLICT otherwise
+     * (the username of the teacher is already used)
      */
     @POST
     @Path("/registersTeacher")
@@ -90,18 +91,9 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public Response registersTeacher(UserCredentials user){
-        UserRole role = userRoleService.findByRole(TEACHER_ROLE);
-        if (role == null) {
-            role = new UserRole(TEACHER_ROLE);
-            userRoleService.saveRole(role);
-        }
         log.info("register with username: "+user.getUsername());
         try{
             usersService.saveTeacher(user);
-            List<UserRole> roles = new ArrayList<>();
-            roles.add(role);
-            usersService.updateUserRole(user.getUsername(), roles);
-
             return Response.status(Response.Status.CREATED).build();
         } catch(UsernameAlreadyExistsException e) {
             log.warn(e.getMessage());
@@ -111,8 +103,9 @@ public class UserController {
 
     /**
      * Create an account for a user given
-     * @param user student who want to create an account
-     * @return true if the student has been stored, false otherwise
+     * @param user, credentials of a student who want to create an account
+     * @return Response.Status.CREATED if the student has been stored, Response.Status.CONFLICT otherwise
+     * (the username of the teacher is already used)
      */
     @POST
     @Path("/registersStudent")
@@ -120,17 +113,9 @@ public class UserController {
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(Constant.HTTP_CREATED)
     public Response registersStudent(UserCredentials user){
-        UserRole role = userRoleService.findByRole(STUDENT_ROLE);
-        if (role == null) {
-            role = new UserRole(STUDENT_ROLE);
-            userRoleService.saveRole(role);
-        }
         log.info("register with username: "+user.getUsername());
         try{
             usersService.saveStudent(user);
-            List<UserRole> roles = new ArrayList<>();
-            roles.add(role);
-            usersService.updateUserRole(user.getUsername(), roles);
             return Response.status(Response.Status.CREATED).build();
         //TODO: Return status code
         }catch(Exception e){
@@ -193,9 +178,6 @@ public class UserController {
 
         try {
             Users u = usersService.findByUsername(user.getUsername());
-            if (u == null) {
-                return null;
-            }
             List<UserRole> roles = new ArrayList<>();
             for (int i = 0; i < user.getRoles().size(); i++) {
                 log.info("All roles: "+ userRoleService.findAll());
@@ -257,6 +239,7 @@ public class UserController {
         }
     }
 
+    //TODO: send RESPONSE
     @GET
     @Path("/{username}/teachingUnits")
     public Collection<TeachingUnitCredentials> getTeachingUnits(@PathParam("username") String username) {
@@ -294,7 +277,7 @@ public class UserController {
         }
     }
 
-    //TODO: replace this method by 2, 1 for teachers, 1 for students
+    //TODO: replace this method by 2, 1 for teachers, 1 for students (ou bien la garder et rajouter les 2)
     @GET
     @Path("/")
     public Collection<UserCredentials> getUsers() {
@@ -302,7 +285,7 @@ public class UserController {
         Collection<Users> users = usersService.findAll();
         Collection<UserCredentials> usersCredentials = new ArrayList<>();
         for(Users u : users) {
-            UserCredentials temp = new UserCredentials(u.getUsername(),"","","", u.getRoles());
+            UserCredentials temp = new UserCredentials(u.getUsername(),"","","","","", u.getRoles());
             usersCredentials.add(temp);
         }
         return usersCredentials;

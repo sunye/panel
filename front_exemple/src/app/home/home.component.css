@@ -125,5 +125,50 @@ input.form-control:focus {
 }
 
 
+.evaluations-list {
+    display: flex;
+    flex-direction: column;
+}
 
+.evaluation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.teaching-unit-name {
+    margin: 0;
+    overflow-wrap: break-word;
+    white-space: normal;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
   
+.evaluation-item > button {
+    margin-left: 40px;
+}
+
+.btn-outline-success:not(:disabled):not(.disabled).active, .btn-outline-success:not(:disabled):not(.disabled):active, .show>.btn-outline-success.dropdown-toggle {
+    color: #fff;
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.filter-bar {
+    margin-top: 10px;
+}
+
+.page-number {
+    margin-left: 10px;
+    margin-left: 10px;
+    padding-top: 10px;
+}
+
+.pagination > button {
+    margin-left: 10px;
+    margin-bottom: 10px;
+}

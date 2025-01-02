@@ -149,9 +149,9 @@ export class LabEvaluationComponent {
 
   getProjectsLinkedToBaseProject(projectId: string){
     // Reinit variables
-    this.studentsFound = [];
-    this.studentsNotFound = [];
-    this.studentsFoundButNotInList = [];
+    this.studentsFound = [];              // students found who are in the list
+    this.studentsNotFound = [];           // students who are in the list but not found
+    this.studentsFoundButNotInList = [];  // students found who are not in the list
     this.error = undefined;
     this.showStudentList = false;
 
@@ -189,7 +189,7 @@ export class LabEvaluationComponent {
             const forkId = membersWithUrls[i][j]['fork_id'];
             let status: any;
 
-            // Récupérer les pipelines associé au fork pour avoir le status du dernier pipeline
+            // Récupération les pipelines associé au fork pour avoir le status du dernier pipeline
             this.apiService.getProjectPipelines(forkId, this.token!).subscribe(
               data => {
                 // Latest pipe, if there is one
@@ -201,10 +201,10 @@ export class LabEvaluationComponent {
 
                 // Check if we find student not in the list given but still in project fork
                 if(this.findStudentId(number, this.students)){
-                  // Ajouter les informations du membre à la liste `studentsFound`
+                  // Ajout des informations du membre à la liste studentsFound
                   this.studentsFound.push({number: number, name: name, url: url, forkId: forkId, status: status });
                 }else{
-                  // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
+                  // Ajout des informations du membre à la liste studentsFoundButNotInList
                   this.studentsFoundButNotInList.push({number: number, name: name, url: url, forkId: forkId, status: status });
                 }
               },
@@ -218,8 +218,8 @@ export class LabEvaluationComponent {
         this.showStudentList = true;
       },
       (error) => {
-        console.error(`Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) :`, error);
-        this.error = `Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) : ${JSON.stringify(error)}`;
+        console.error(`Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrect (token ou id invalide) :`, error);
+        this.error = `Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrect (token ou id invalide) : ${JSON.stringify(error)}`;
       }
     );
   }
@@ -244,7 +244,8 @@ export class LabEvaluationComponent {
     this.students.forEach(s => {
       if(!this.findStudentId(s.number, this.studentsFound)) {
         const number = s.number;
-        const name = s.username;
+        console.log(s)
+        const name = s.firstname + " " + s.lastname;
         this.studentsNotFound.push({number: number, name: name});
       }
     })

@@ -19,8 +19,8 @@ public class Teacher extends Users {
     @Column(unique = true)
     private String token;
 
-    public Teacher(String username, String password, String token) {
-        super(username,password);
+    public Teacher(String username, String firstname, String lastname, String password, String token) {
+        super(username,firstname,lastname,password);
         this.token = token;
     }
 }

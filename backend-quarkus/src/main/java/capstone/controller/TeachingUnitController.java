@@ -84,16 +84,15 @@ public class TeachingUnitController {
             Collection<Users> users = teachingUnitService.getUsers(code);
             Collection<UserCredentials> usersCredentials = new ArrayList<>();
             for(Users u : users) {
-                // Only usernames are entered for security reasons
-                // log.info("getUSers "+u.toString());
+                // Only usernames, firstname and lastname are entered for security reasons
                 UserCredentials temp;
+                temp = new UserCredentials();
+                temp.setUsername(u.getUsername());
+                temp.setFirstname(u.getFirstname());
+                temp.setLastname(u.getLastname());
                 if(u instanceof Student){
-                    temp = new UserCredentials(u.getUsername(), ((Student) u).getNumber());
-                    // log.info("temp "+u.getUsername()+" "+((Student) u).getNumber());
-                }else{
-                    temp = new UserCredentials(u.getUsername());
+                    temp.setNumber(((Student) u).getNumber());
                 }
-                // log.info("tempAfter "+u.getUsername());
 
                 usersCredentials.add(temp);
             }
