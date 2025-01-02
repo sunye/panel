@@ -1,5 +1,5 @@
-<div class="login-container">
-    <h2>Connexion</h2>
+<div class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
+    <h2 [ngClass]="['h2', appComponent.colorMode]">Connexion</h2>
     <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
 
     <!-- Affichage du spinner de chargement quand 'loading' est true -->
@@ -9,10 +9,10 @@
     </div>
 
     <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
-      <input type="email" class="form-control" name="username" #mail="ngModel" placeholder="Nom d'utilisateur" [(ngModel)]="user.username" required>
+      <input type="email" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" name="username" #mail="ngModel" placeholder="Nom d'utilisateur" [(ngModel)]="user.username" required>
       <!-- TODO changer Email si c'est pas le truc use pour se connecter avec le password -->
       <div [hidden]="mail.valid || mail.pristine" class="alert alert-danger">Nom d'utilisateur requis</div>
-      <input  type="password" class="form-control" name="password" placeholder="Mot de passe" [(ngModel)]="user.password" required>
+      <input  type="password" [ngClass]="['form-control', appComponent.colorMode]" class="form-control" name="password" placeholder="Mot de passe" [(ngModel)]="user.password" required>
       <button type="submit"   class="btn btn-custom-submit" [disabled]="!playerForm.form.valid">Se Connecter</button>
     </form>
     <p>Pas de compte ? <a routerLink="/create">Cliquez ici </a>pour créer votre compte</p>

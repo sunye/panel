@@ -22,9 +22,8 @@
       </div>
     </div>
     <div class="table-section" *ngIf="teachingUnits && teachingUnits.length > 0; else noTeachingUnits">
-
       <div #teachingUnitsList>
-        <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item" (click)="goToProject(teachingUnit.code)" style="cursor: pointer;">
+        <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item" [ngClass]="['teaching-unit-item', appComponent.colorMode]" (click)="goToProject(teachingUnit.code)" style="cursor: pointer;">
           <div class="teaching-unit-info">
             <h5>{{ teachingUnit.code }} </h5>
             <p class="text-muted teaching-unit-name" style="max-width : 350px">{{ teachingUnit.name }}</p>
@@ -39,7 +38,6 @@
           <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
         </div>
       </div>
-      
     </div>
 
     <ng-template #noTeachingUnits>

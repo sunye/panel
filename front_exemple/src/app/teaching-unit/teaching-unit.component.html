@@ -17,7 +17,8 @@
   <div class="filter-bar" [hidden]="selectedTable == 2">
     <input 
       type="text" 
-      class="form-control" 
+      class="form-control"
+      [ngClass]="['form-control', appComponent.colorMode]"
       placeholder="Filtrer par nom" 
       [(ngModel)]="filterQuery" 
       (ngModelChange)="filterLabEvaluations()">
@@ -73,10 +74,10 @@
 
   <ng-template #evaluationsList>
     <div [hidden]="selectedTable == 2" *ngIf="filteredLabEvaluations.length > 0">
-      <div *ngFor="let evaluation of displayedEvaluations" class="evaluation-item" (click)="goToProject(evaluation.code)" style="cursor: pointer;">
+      <div *ngFor="let evaluation of displayedEvaluations" class="evaluation-item" [ngClass]="['evaluation-item', appComponent.colorMode]" (click)="goToProject(evaluation.code)" style="cursor: pointer;">
         <div class="evaluation-info">
           <h5>{{ evaluation.name }}</h5>
-          <p class="text-muted">
+          <p class="text-muted" [ngClass]="['text-muted', appComponent.colorMode]">
             du <span class="highlighted-date"> {{ convertDateToText(evaluation.startDate) }}</span> 
             au <span class="highlighted-date"> {{ convertDateToText(evaluation.endDate) }}</span>
           </p>
@@ -105,19 +106,19 @@
   </ng-template>  
 
 
-  <div [hidden]="selectedTable != 1" class="login-container">
-    <h2>Créer une Évaluation pratique</h2>
+  <div [hidden]="selectedTable != 1" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
+    <h2 [ngClass]="['h2', appComponent.colorMode]">Créer une Évaluation pratique</h2>
     <form class="login-form" (ngSubmit)="onSubmit()" #LabEvaForm="ngForm">
-      <input type="text" name="name" #name="ngModel" placeholder="Nom" class="form-control" [(ngModel)]="labEvaluation.name" required>
+      <input type="text" name="name" #name="ngModel" placeholder="Nom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="labEvaluation.name" required>
       
       <div class="mb-3">
         <label for="dateDebut" class="form-label">Date de début </label>
-        <input type="date" id="dateDebut" name="dateDebut" placeholder="Date de début" [(ngModel)]="labEvaluation.startDate" class="form-control" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
+        <input type="date" id="dateDebut" name="dateDebut" placeholder="Date de début" [(ngModel)]="labEvaluation.startDate" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
       </div>
 
       <div class="mb-3">
         <label for="dateFin" class="form-label">Date de fin </label>
-        <input type="date" id="dateFin" name="dateFin" placeholder="Date de fin" [(ngModel)]="labEvaluation.endDate" class="form-control" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
+        <input type="date" id="dateFin" name="dateFin" placeholder="Date de fin" [(ngModel)]="labEvaluation.endDate" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
       </div>
 
       <div *ngIf="errorMessage" class="alert alert-danger">
@@ -130,21 +131,21 @@
   <div [hidden]="selectedTable != 2" class="table-container" style="width: 100%;">  
     <div class="table-section" style="flex: 2" style="width: 25%;">
         <table class="table table-striped">
-            <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;">Information de l'unité d'enseignement</caption>
+            <caption style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Information de l'unité d'enseignement</caption>
             <tbody>
             <tr>
                 <td class="head" style="color: white">Nom</td>                    
                 <td>{{ actualTeachingUnit.name }}</td>
-                <td><button (click)="selectedForm = 1" class="btn btn-outline-success">Changer le nom</button></td>
+                <td><button (click)="selectedForm = 1" class="btn btn-outline-success changer">Changer le nom</button></td>
             </tr>
             </tbody>
         </table>
     </div>
     <div>
-      <div [hidden]="selectedForm != 1" class="login-container">
+      <div [hidden]="selectedForm != 1" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
           <form class="login-form" (ngSubmit)="changeName()" #ChangeNameForm="ngForm">
             <label for="id" class="form-label">Nouveau nom </label>
-            <input type="text" id="id" name="name" #name="ngModel" placeholder="Nom" class="form-control" [(ngModel)]="tempFormData.name" required>
+            <input type="text" id="id" name="name" #name="ngModel" placeholder="Nom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempFormData.name" required>
           
             <div *ngIf="error" class="alert alert-danger">
               {{ error }}
@@ -172,7 +173,7 @@
     </div>
   </div>
   <div class="table-section" style="width: 45%;">
-    <p style="caption-side:top; text-align: center; font-weight: bold; color: black;">Étudiants dans l'UE 
+    <p style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Étudiants dans l'UE 
       <button 
       (click)="selectedForm = 2"
       class="btn btn-success param"

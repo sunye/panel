@@ -72,3 +72,23 @@ input.form-control:focus {
 .spinner-container p {
     margin-left: 10px;
 }
+
+
+.login-container.dark {
+    color:  var(--color);
+    background-color: var(--background-color);
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.form-control.dark {
+    color: var(--color);
+    background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+    color: var(--color);
+}
+
+.h2.dark {
+    color: var(--color);
+}

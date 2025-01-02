@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UserServiceService } from '../services/user-service.service';
@@ -7,11 +7,12 @@ import { switchMap, toArray } from 'rxjs/operators';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
 import { GitlabApiService } from '../services/gitlab-api.service';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-teaching-units-management',
   standalone: true,
-  imports: [NgFor, NgIf, FormsModule],
+  imports: [NgFor, NgIf, CommonModule, FormsModule],
   templateUrl: './teaching-units-management.component.html',
   styleUrl: './teaching-units-management.component.css'
 })
@@ -32,7 +33,8 @@ export class TeachingUnitsManagementComponent {
     public userService: UserServiceService, 
     public teachingUnitService : TeachingUnitService,
     private http: HttpClient,
-    private apiService: GitlabApiService)
+    private apiService: GitlabApiService,
+    public appComponent: AppComponent)
     { }
 
     goToProject(code: string | undefined): void {

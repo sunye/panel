@@ -168,3 +168,21 @@ input.form-control:focus {
     margin-left: 10px;
     margin-bottom: 10px;
 }
+
+.card.dark {
+    color:  var(--color);
+    background-color: var(--background-color);
+}
+
+.card-header.dark {
+    background-color: var(--background-color-input);
+}
+
+.form-control.dark {
+    color: var(--color);
+    background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+    color: var(--color);
+}

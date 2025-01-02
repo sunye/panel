@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-project-monitoring',
@@ -29,7 +30,7 @@ export class ProjectMonitoringComponent implements OnInit {
   error: string | undefined;
 
 
-  constructor( private apiService: GitlabApiService, private route: ActivatedRoute) {}
+  constructor( private apiService: GitlabApiService, private route: ActivatedRoute, public appComponent: AppComponent) {}
 
   ngOnInit(): void {
 

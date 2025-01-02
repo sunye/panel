@@ -1,20 +1,21 @@
 import { Component } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../User';
 import { LoginServiceService } from '../services/login-service.service';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-user-login',
   standalone: true,
-  imports: [ FormsModule, RouterLink, NgIf],
+  imports: [ FormsModule, RouterLink, NgIf, CommonModule],
   templateUrl: './user-login.component.html',
   styleUrl: './user-login.component.css'
 })
 export class UserLoginComponent {
 
-  constructor(public router: Router, public userService: LoginServiceService) { }
+  constructor(public router: Router, public userService: LoginServiceService, public appComponent: AppComponent) { }
 
   user: any = {
     username: '',
