@@ -99,7 +99,7 @@
     </div>
   </div>
   
-  <div #teachingUnitsList>
+  <div #teachingUnitsList *ngIf="filteredTeachingUnits.length > 0; else filteredResults">
     <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item">
       <div class="teaching-unit-info">
         <h5>{{ teachingUnit.code }} </h5>
@@ -115,12 +115,18 @@
       <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
     </div>    
   </div>
+  <ng-template #filteredResults>
+    <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
+      <i class="bi bi-filter-circle-fill me-2" style="font-size: 1.2rem;"></i>
+      Aucune UE ne correspond à votre recherche.
+    </div>
+</ng-template>
 </div> 
 
 <ng-template #noTeachingUnits>
   <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted w-50">
     <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i>
-    Aucune UE n'a encore été créée,
-    veuillez en créer une à l'aide du boutton ci-dessus.
+    Aucune unité d'enseignement n'a encore été créée,
+    veuillez en créer une à l'aide du bouton ci-dessus.
   </div>
 </ng-template>

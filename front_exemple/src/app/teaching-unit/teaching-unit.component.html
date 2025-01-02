@@ -173,7 +173,7 @@
     </div>
   </div>
   <div class="table-section" style="width: 45%;">
-    <p style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Étudiants dans l'UE 
+    <p style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Étudiants inscrits à l'UE 
       <button 
       (click)="selectedForm = 2"
       class="btn btn-success param"
@@ -202,7 +202,7 @@
           [ngClass]="{ 'selected': s === tempUserSelected }"
           (click)="tempUserSelected == null ? tempUserSelected = s : s == tempUserSelected ? tempUserSelected = null : tempUserSelected = s">
           <td>{{ s.number }}</td>
-          <td>{{ s.username }}</td>
+          <td>{{ s.firstname }} {{s.lastname}}</td>
           </tr>
       </tbody>
     </table>

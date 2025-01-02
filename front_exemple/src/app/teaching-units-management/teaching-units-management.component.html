@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="table-section" *ngIf="teachingUnits && teachingUnits.length > 0; else noTeachingUnits">
-      <div #teachingUnitsList>
+      <div #teachingUnitsList *ngIf="filteredTeachingUnits.length > 0; else filteredResults">
         <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item" [ngClass]="['teaching-unit-item', appComponent.colorMode]" (click)="goToProject(teachingUnit.code)" style="cursor: pointer;">
           <div class="teaching-unit-info">
             <h5>{{ teachingUnit.code }} </h5>
@@ -38,6 +38,12 @@
           <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
         </div>
       </div>
+      <ng-template #filteredResults>
+            <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
+              <i class="bi bi-filter-circle-fill me-2" style="font-size: 1.2rem;"></i>
+              Aucune UE ne correspond à votre recherche.
+            </div>
+      </ng-template>
     </div>
 
     <ng-template #noTeachingUnits>
