@@ -11,12 +11,15 @@ import { GitlabApiService } from '../services/gitlab-api.service';
 @Component({
   selector: 'app-teaching-units-management',
   standalone: true,
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf, FormsModule],
   templateUrl: './teaching-units-management.component.html',
   styleUrl: './teaching-units-management.component.css'
 })
 export class TeachingUnitsManagementComponent {
   teachingUnits: any[] = [];
+  filteredTeachingUnits = [...this.teachingUnits];
+  filterQuery = '';
+  filterType: 'name' | 'code' = 'name'; // By default, filter by name
 
   constructor(
     public router: Router, 
@@ -49,8 +52,22 @@ export class TeachingUnitsManagementComponent {
             const name = teachingUnit[i]['name'];
             this.teachingUnits.push({code: code, name: name});
           }
+          this.filteredTeachingUnits = [...this.teachingUnits];
         }
       )
     }
 
+    // Filter teaching units list 
+  filterTeachingUnits() {
+    this.filteredTeachingUnits = this.teachingUnits.filter(teachingUnit => {
+      if (this.filterType === 'name') {
+        return teachingUnit.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+      } else if (this.filterType === 'code') {
+        return teachingUnit.code.toLowerCase().includes(this.filterQuery.toLowerCase());
+      }
+      return false;
+    });
+
+    //this.updatePaginationData();
+  }
 }
