@@ -165,9 +165,13 @@ input.form-control:focus {
     flex-direction: column;
 }
 
+.page-number {
+    margin-left: 10px;
+    margin-left: 10px;
+    padding-top: 10px;
+}
 
-  
-  
-
-
-  
+.pagination > button {
+    margin-left: 10px;
+    margin-bottom: 10px;
+}

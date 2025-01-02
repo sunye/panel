@@ -24,12 +24,19 @@
     <div class="table-section" *ngIf="teachingUnits && teachingUnits.length > 0; else noTeachingUnits">
 
       <div #teachingUnitsList>
-        <div *ngFor="let teachingUnit of filteredTeachingUnits" class="teaching-unit-item" (click)="goToProject(teachingUnit.code)" style="cursor: pointer;">
+        <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item" (click)="goToProject(teachingUnit.code)" style="cursor: pointer;">
           <div class="teaching-unit-info">
             <h5>{{ teachingUnit.code }} </h5>
             <p class="text-muted teaching-unit-name" style="max-width : 350px">{{ teachingUnit.name }}</p>
           </div>
           <button (click)="goToProject(teachingUnit.code)" class="btn btn-outline-success">Se désinscrire</button>
+        </div>
+        <div class="pagination" *ngIf="totalPages > 1">
+          <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
+          <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
+          <span class="page-number"><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span>
+          <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
+          <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
         </div>
       </div>
       

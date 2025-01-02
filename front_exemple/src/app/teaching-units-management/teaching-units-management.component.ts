@@ -21,6 +21,12 @@ export class TeachingUnitsManagementComponent {
   filterQuery = '';
   filterType: 'name' | 'code' = 'name'; // By default, filter by name
 
+  currentPage: number = 1; 
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
+  displayedTeachingUnits:any[] = []
+
   constructor(
     public router: Router, 
     public userService: UserServiceService, 
@@ -53,8 +59,12 @@ export class TeachingUnitsManagementComponent {
             this.teachingUnits.push({code: code, name: name});
           }
           this.filteredTeachingUnits = [...this.teachingUnits];
+          this.updatePaginationData();
         }
       )
+      this.totalItems = this.filteredTeachingUnits.length;
+      this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+      this.updatePaginationData();
     }
 
     // Filter teaching units list 
@@ -68,6 +78,25 @@ export class TeachingUnitsManagementComponent {
       return false;
     });
 
-    //this.updatePaginationData();
+    this.updatePaginationData();
+  }
+
+  updatePaginationData() {
+    this.totalItems = this.filteredTeachingUnits.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePagedTeachingUnits();
+  }
+
+  updatePagedTeachingUnits() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.displayedTeachingUnits = this.filteredTeachingUnits.slice(startIndex, endIndex);
+  }
+
+  changePage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagedTeachingUnits();
+    }
   }
 }
