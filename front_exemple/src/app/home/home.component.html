@@ -98,9 +98,9 @@
     </div>
   </div>
   
-  <div #evaluationsList>
-    <div *ngFor="let teachingUnit of displayedTeachingUnits" class="evaluation-item">
-      <div class="evaluation-info">
+  <div #teachingUnitsList>
+    <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item">
+      <div class="teaching-unit-info">
         <h5>{{ teachingUnit.code }} </h5>
         <p class="text-muted teaching-unit-name" style="max-width : 400px">{{ teachingUnit.name }}</p>
       </div>

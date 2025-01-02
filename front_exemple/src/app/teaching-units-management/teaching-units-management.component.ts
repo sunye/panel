@@ -11,12 +11,21 @@ import { GitlabApiService } from '../services/gitlab-api.service';
 @Component({
   selector: 'app-teaching-units-management',
   standalone: true,
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf, FormsModule],
   templateUrl: './teaching-units-management.component.html',
   styleUrl: './teaching-units-management.component.css'
 })
 export class TeachingUnitsManagementComponent {
   teachingUnits: any[] = [];
+  filteredTeachingUnits = [...this.teachingUnits];
+  filterQuery = '';
+  filterType: 'name' | 'code' = 'name'; // By default, filter by name
+
+  currentPage: number = 1; 
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
+  displayedTeachingUnits:any[] = []
 
   constructor(
     public router: Router, 
@@ -49,8 +58,45 @@ export class TeachingUnitsManagementComponent {
             const name = teachingUnit[i]['name'];
             this.teachingUnits.push({code: code, name: name});
           }
+          this.filteredTeachingUnits = [...this.teachingUnits];
+          this.updatePaginationData();
         }
       )
+      this.totalItems = this.filteredTeachingUnits.length;
+      this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+      this.updatePaginationData();
     }
 
+    // Filter teaching units list 
+  filterTeachingUnits() {
+    this.filteredTeachingUnits = this.teachingUnits.filter(teachingUnit => {
+      if (this.filterType === 'name') {
+        return teachingUnit.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+      } else if (this.filterType === 'code') {
+        return teachingUnit.code.toLowerCase().includes(this.filterQuery.toLowerCase());
+      }
+      return false;
+    });
+
+    this.updatePaginationData();
+  }
+
+  updatePaginationData() {
+    this.totalItems = this.filteredTeachingUnits.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePagedTeachingUnits();
+  }
+
+  updatePagedTeachingUnits() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.displayedTeachingUnits = this.filteredTeachingUnits.slice(startIndex, endIndex);
+  }
+
+  changePage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagedTeachingUnits();
+    }
+  }
 }

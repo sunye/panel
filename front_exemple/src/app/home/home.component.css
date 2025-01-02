@@ -125,12 +125,8 @@ input.form-control:focus {
 }
 
 
-.evaluations-list {
-    display: flex;
-    flex-direction: column;
-}
 
-.evaluation-item {
+.teaching-unit-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -148,7 +144,7 @@ input.form-control:focus {
     word-break: break-word;
 }
   
-.evaluation-item > button {
+.teaching-unit-item > button {
     margin-left: 40px;
 }
 
