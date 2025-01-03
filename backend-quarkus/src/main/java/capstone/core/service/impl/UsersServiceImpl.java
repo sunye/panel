@@ -155,7 +155,6 @@ public class UsersServiceImpl implements UsersService {
     @Transactional
     @Override
     public void saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code) throws TeachingUnitNotFoundException {
-        //TODO: Au niveau du front envoyer un bon userCredentials ==> pour l'instant ils ont u username = NOM Prénom
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
         if(teachingUnit == null) {
             throw new TeachingUnitNotFoundException(code);
