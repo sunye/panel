@@ -37,3 +37,30 @@ input.form-control:focus {
     box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
 }
 
+.form-control.dark {
+    color: var(--color);
+    background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+    color: var(--color);
+}
+
+.card.dark {
+    color:  var(--color);
+    background-color: var(--background-color);
+}
+
+.card-header.dark {
+    background-color: var(--background-color-input);
+}
+
+.nav-link.dark.active {
+    background-color: var(--background-color);
+    color: var(--admin-text-color);
+    border-bottom: 0;
+}
+
+.nav-link.dark:hover {
+    border-bottom: 0;
+}

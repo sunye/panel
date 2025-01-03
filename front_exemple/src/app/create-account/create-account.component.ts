@@ -3,7 +3,8 @@ import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModu
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../User';
 import { LoginServiceService } from '../services/login-service.service';
-import { NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-create-account',
@@ -14,12 +15,13 @@ import { NgIf } from '@angular/common';
     FormsModule, 
     RouterLink,
     NgIf,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    CommonModule
   ]
 })
 export class CreateAccountComponent {
 
-  constructor(private route: Router, private authService: LoginServiceService){}
+  constructor(private route: Router, private authService: LoginServiceService, public appComponent: AppComponent){}
 
   // user: User = new User();
   msg: string = '';

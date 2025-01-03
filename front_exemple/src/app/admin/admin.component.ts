@@ -4,7 +4,8 @@ import { LoginServiceService } from '../services/login-service.service';
 import { AdminServiceService } from '../services/admin-service.service';
 import { User } from '../User';
 import { FormsModule } from '@angular/forms';
-import { NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-admin',
@@ -12,14 +13,15 @@ import { NgFor, NgIf } from '@angular/common';
   imports: [
     FormsModule,
     NgIf,
-    NgFor
+    NgFor,
+    CommonModule
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
 export class AdminComponent {
 
-  constructor(public router: Router, public userService: LoginServiceService, public adminService: AdminServiceService) {}
+  constructor(public router: Router, public userService: LoginServiceService, public adminService: AdminServiceService, public appComponent: AppComponent) {}
 
   //For changing the roles of the user only for the admin
   username: string = '';
