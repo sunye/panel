@@ -231,13 +231,25 @@ button.btn.btn-outline-success.changer {
     margin-left: 0px;
     margin-bottom: 0px;
 }
+button.btn.btn-outline-danger.me-2{
+    margin-bottom: 10px;
+}
 button.btn.btn-outline-success.me-2 {
     margin-left: 0px;
-    margin-bottom: 0px;
+    margin-bottom: 10px;
+}
+button.btn.btn-outline-secondary {
+    margin-bottom: 10px;
+}
+button.btn.btn-outline-info {
+    margin-bottom: 10px;
 }
   
 .evaluation-item:hover {
     background-color: #f0f0f0;
+}
+.evaluation-item.dark:hover {
+    background-color: var(--background-color-input);
 }
   
 
@@ -307,7 +319,7 @@ button.btn.btn-outline-success.me-2 {
 
 .evaluation-item.dark {
     color: var(--color);
-    background-color: var(--background-color-input);
+    background-color: var(--background-color);
 }
 
 .text-muted.dark {
