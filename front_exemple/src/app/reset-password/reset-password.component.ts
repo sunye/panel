@@ -3,7 +3,8 @@ import { Router } from '@angular/router';
 import { LoginServiceService } from '../services/login-service.service';
 import { FormsModule, NgModel } from '@angular/forms';
 import { User } from '../User';
-import { NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-reset-password',
@@ -11,7 +12,7 @@ import { NgIf } from '@angular/common';
   styleUrl: './reset-password.component.css',
   standalone: true,
   imports: [
-    FormsModule, NgIf
+    FormsModule, NgIf, CommonModule
   ]
 })
 export class ResetPasswordComponent {
@@ -27,7 +28,7 @@ export class ResetPasswordComponent {
   };
   passwordConfirmation: string = '';
 
-  constructor(private router: Router, private authService: LoginServiceService){}
+  constructor(private router: Router, private authService: LoginServiceService, public appComponent: AppComponent){}
 
   onSubmit(){
     console.log("value are here"); 
