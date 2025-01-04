@@ -1,4 +1,8 @@
-<div *ngIf="sessionEndMsg" class="alert alert-danger">{{sessionEndMsg}}</div>
+<div class="alert-container">
+  <div *ngIf="sessionEndMsg" class="alert alert-danger custom-alert">
+    {{ sessionEndMsg }}
+  </div>
+</div>
 
 <div class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
     <h2 [ngClass]="['h2', appComponent.colorMode]">Connexion</h2>

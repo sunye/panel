@@ -92,3 +92,19 @@ input.form-control:focus {
 .h2.dark {
     color: var(--color);
 }
+
+.alert-container {
+    width: 100%; 
+    text-align: center; 
+}
+  
+.custom-alert {
+    display: inline-block;
+    text-align: center;
+}
+  
+
+  
+
+
+  
