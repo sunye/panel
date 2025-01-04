@@ -168,6 +168,13 @@ p {
   align-items: center;
 }
 
+.bandeau {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0px;
+}
+
+
 .caption.dark {
   color: var(--color);
 }
@@ -179,3 +186,4 @@ p {
 .d.dark {
   fill: var(--color)
 }
+
