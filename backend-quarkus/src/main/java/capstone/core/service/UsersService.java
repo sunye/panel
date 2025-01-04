@@ -6,9 +6,9 @@ import capstone.controller.credentials.UserCredentials;
 import capstone.core.entity.user.Users;
 import capstone.core.entity.teachingunit.TeachingUnit;
 import capstone.core.entity.user.UserRole;
-import capstone.core.service.exception.TeachingUnitNotFoundException;
-import capstone.core.service.exception.UserNotFoundException;
-import capstone.core.service.exception.UsernameAlreadyExistsException;
+import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
+import capstone.core.service.exception.user.UserNotFoundException;
+import capstone.core.service.exception.user.UsernameAlreadyExistsException;
 
 import java.util.Collection;
 import java.util.List;

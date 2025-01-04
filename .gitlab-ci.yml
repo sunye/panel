@@ -1,9 +1,9 @@
 variables:
-  IMAGE_VERSION: 'v1.4'
+  IMAGE_VERSION: 'v1.5'
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
   BUILD_BDD_IMAGE: 'false'
-  BDD_NAME: 'mysql'
+  BDD_NAME: 'postgre'
 
 
 stages:
@@ -12,7 +12,7 @@ stages:
   - test_Image
 
 services:
-  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_mysql:latest
+  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
     alias: db
 
 

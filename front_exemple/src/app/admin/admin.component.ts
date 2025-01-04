@@ -45,6 +45,7 @@ export class AdminComponent {
   passwordActual: string = '';
   submitted = false;
   msg = '';
+  tokenMsg = '';
   errorOnUserSearch = false;
   errorOnUpdateRoles = false;
   token = '';
@@ -52,6 +53,7 @@ export class AdminComponent {
   ngOnInit(): void {
     this.userChange.username = localStorage.getItem('username');
     this.researchUser(this.userChange.username);
+    this.token = localStorage.getItem('gitlabToken')!
   }
 
 
@@ -157,12 +159,11 @@ export class AdminComponent {
         console.log(data)
           this.submitted = true;
           this.userChange.username = username;
-          this.token = data.token;
           this.msg=''
       },
       error => {
         console.log(error);
-        this.msg = 'Veuillez vérifier le nom d\'utilisateur saisi cet utilisateur n\'exite pas'
+        this.msg = 'Veuillez vérifier le nom d\'utilisateur saisi si cet utilisateur n\'exite pas'
     }
   )}
 
@@ -193,17 +194,19 @@ export class AdminComponent {
 
   onSubmitToken(){
     console.log("value :", this.userChange);
+    this.tokenMsg = '';
     if(this.userChange.token){
       console.log("Submit token");
       this.userService.updateToken(this.userChange).subscribe(
         data => {
-          this.msg = 'Token mis à jour';
+          this.tokenMsg = 'Token mis à jour';
           this.token = this.userChange.token;
           this.userChange.token = '';
+          localStorage.setItem('gitlabToken', this.token)
         },
         error => {
           console.log(error);
-          this.msg = 'Token non mis à jour';
+          this.tokenMsg = 'Token non mis à jour';
         }
     )}
   }

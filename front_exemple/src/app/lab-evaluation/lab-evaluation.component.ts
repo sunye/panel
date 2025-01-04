@@ -23,12 +23,10 @@ export class LabEvaluationComponent {
   studentsFound: any[] = []
   studentsNotFound: any[] = []
   studentsFoundButNotInList: any[] = []
-
-  projectId: string | undefined = '';
+  projectId: string | undefined;
   projectChoice: string = 'input'; // 'input' ou 'search'
   projectDescription: string = '';
-
-  token = localStorage.getItem('token');
+  token = localStorage.getItem('gitlabToken');
   showStudentList: boolean = false;
   showFormGitRef: boolean = false;
   error: string | undefined;
@@ -59,7 +57,7 @@ export class LabEvaluationComponent {
 
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
-  currentPage: number = 1; 
+  currentPage: number = 1;
   itemsPerPage: number = 5; // Number of items per page
   totalItems: number = 0;   // Total number of items
   totalPages: number = 0;   // Total number of pages
@@ -67,7 +65,7 @@ export class LabEvaluationComponent {
 
   constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService, public appComponent: AppComponent, private serviceApi: GitlabApiService){ }
 
-  
+
 
   ngOnInit() {
     this.gitlabUser.token = this.token!;
@@ -117,7 +115,7 @@ export class LabEvaluationComponent {
             console.log("Une erreur inattendue s'est produite.");
             break;
         }
-        
+
       }
     );
 
@@ -127,7 +125,7 @@ export class LabEvaluationComponent {
         console.log(data);
         if(data != null){
           this.actualLabEvalutation = {name: data.name, startDate: data.startDate, endDate: data.endDate }
-        } 
+        }
       },
       error => {
         console.log(error);
@@ -153,7 +151,7 @@ export class LabEvaluationComponent {
         return this.serviceApi.getUserMembershipProjects(this.gitlabUser);
       })
     );
-    
+
 
     observable.subscribe(
       (response) => {
@@ -220,8 +218,8 @@ export class LabEvaluationComponent {
   searchByDescription() {
     this.loading = true;
     this.result = [];
-    
-    for(let i=0; i< this.data.length; i++){      
+
+    for(let i=0; i< this.data.length; i++){
       if(this.data[i]["description"] != null && this.data[i]["description"].toUpperCase().includes(this.projectDescription?.toUpperCase())){
           this.result.push(this.data[i]);
       }
@@ -229,7 +227,7 @@ export class LabEvaluationComponent {
         this.result.push(this.data[i]);
       }
 
-    } 
+    }
 
     this.loading = false;
     this.description = true;
@@ -487,7 +485,7 @@ export class LabEvaluationComponent {
         console.log(data);
         if(data){
           this.gitlabProject.id = this.tempData.id;
-          this.getProjectDescription(this.gitlabProject.id, this.tempData.description) 
+          this.getProjectDescription(this.gitlabProject.id, this.tempData.description)
           this.tempData.description = null;
           this.tempData.id = null;
           this.selectedForm = 0;

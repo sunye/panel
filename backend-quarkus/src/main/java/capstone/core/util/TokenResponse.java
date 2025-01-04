@@ -12,10 +12,10 @@ import java.util.List;
 @Setter
 public class TokenResponse {
 
-    private String tokenAuth;
+    private String jwtToken;
     private String expiresIn;
     private List<UserRole> roles;
     private String username;
-    private String token;
+    private String gitlabToken;
 }
 

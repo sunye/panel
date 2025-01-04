@@ -33,8 +33,8 @@ export class UserLoginComponent {
       (data: any) => {
         console.log(data)
         localStorage.setItem('username', data.username);
-        localStorage.setItem('tokenAuth', data.tokenAuth);
-        localStorage.setItem('token', data.token);
+        localStorage.setItem('jwtToken', data.jwtToken);
+        localStorage.setItem('gitlabToken', data.gitlabToken);
         this.userService.setRoles(data.roles);
         this.router.navigate(['/home']);
         this.loading = false; 
