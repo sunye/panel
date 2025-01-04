@@ -98,12 +98,12 @@ export class AdminComponent {
     this.userSend.username = this.user.username;
     this.userSend.roles = updatedRoles;
     console.log('UserSend:', this.userSend);
-    
+
     this.adminService.updateUsersRoles(this.userSend).subscribe(
       (data: any) => {
         console.log(data);
+        this.userService.setRoles(data.roles);
         this.successMessage = 'Rôles mis à jour avec succès';
-        this.selectedRoles = new Set<string>() ;
       },
       error => {
         console.log(error);
