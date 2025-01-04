@@ -24,10 +24,12 @@ export class LoginServiceService {
   }
 
   logout() {
+    let colorMode = localStorage.getItem('colorMode');
     localStorage.removeItem('username');
     localStorage.removeItem('roles');
-    localStorage.removeItem('tokenAuth');
+    localStorage.removeItem('jwtToken');
     localStorage.clear();
+    localStorage.setItem('colorMode', colorMode!)
   }
 
   register(user: User) {
@@ -65,7 +67,7 @@ export class LoginServiceService {
   }
 
   public getToken(): string | null {
-    return localStorage.getItem('tokenAuth');
+    return localStorage.getItem('jwtToken');
   }
 
 }

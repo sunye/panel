@@ -1,4 +1,4 @@
-package capstone.core.service.exception;
+package capstone.core.service.exception.teachingunit;
 
 public class TeachingUnitAlreadyExistsException extends RuntimeException {
     public TeachingUnitAlreadyExistsException(String code) {

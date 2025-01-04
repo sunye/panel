@@ -15,9 +15,9 @@ import capstone.core.util.TokenResponse;
 import capstone.core.service.UserRoleService;
 import capstone.core.service.UsersService;
 import capstone.core.service.exception.RoleNotFoundException;
-import capstone.core.service.exception.TeachingUnitNotFoundException;
-import capstone.core.service.exception.UserNotFoundException;
-import capstone.core.service.exception.UsernameAlreadyExistsException;
+import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
+import capstone.core.service.exception.user.UserNotFoundException;
+import capstone.core.service.exception.user.UsernameAlreadyExistsException;
 import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
 import jakarta.annotation.security.RolesAllowed;
@@ -69,8 +69,8 @@ public class UserController {
                 }
 
                 userCredentials.setRoles(u.getRoles());
-                String token = usersService.generateToken(u);
-                return Response.ok().entity(new TokenResponse(token,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
+                String jwtToken = usersService.generateToken(u);
+                return Response.ok().entity(new TokenResponse(jwtToken,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
             } else {
                 return Response.status(Response.Status.UNAUTHORIZED).build();
             }
@@ -158,7 +158,7 @@ public class UserController {
         log.info("get user for username: " + username);
         try {
             Users user = usersService.findByUsername(username);
-            return Response.ok(user).build();
+            return Response.ok(new UserCredentials(user.getUsername(), user.getRoles())).build();
         } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND)

@@ -23,7 +23,7 @@ export class LabEvaluationComponent {
   studentsNotFound: any[] = []
   studentsFoundButNotInList: any[] = []
   projectId: string | undefined;
-  token = localStorage.getItem('token');
+  token = localStorage.getItem('gitlabToken');
   showStudentList: boolean = false;
   showFormGitRef: boolean = false;
   error: string | undefined;

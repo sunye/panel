@@ -7,7 +7,7 @@ import { Observable } from "rxjs";
 export class AuthInterceptor implements HttpInterceptor {
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
-        const token = localStorage.getItem('token');
+        const token = localStorage.getItem('gitlabToken');
         if (token) {
             req = req.clone({
                 setHeaders: {
@@ -24,9 +24,9 @@ export const authenticationInterceptor: HttpInterceptorFn = (req: HttpRequest<un
         let modifiedReq = req;
         const gitlabUrl = 'https://gitlab.univ-nantes.fr/api/v4';
 
-        if(localStorage.getItem('tokenAuth')){
+        if(localStorage.getItem('jwtToken')){
             if(!req.url.startsWith(gitlabUrl)){
-                const userToken = localStorage.getItem('tokenAuth'); 
+                const userToken = localStorage.getItem('jwtToken'); 
                 modifiedReq = req.clone({
                     setHeaders: {
                         Authorization: `Bearer ${userToken}`

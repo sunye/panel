@@ -2,7 +2,7 @@ variables:
   IMAGE_VERSION: 'v1.5'
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
-  BUILD_BDD_IMAGE: 'true'
+  BUILD_BDD_IMAGE: 'false'
   BDD_NAME: 'postgre'
 
 
