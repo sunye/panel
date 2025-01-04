@@ -15,7 +15,11 @@ import { AppComponent } from '../app.component';
 })
 export class UserLoginComponent {
 
-  constructor(public router: Router, public userService: LoginServiceService, public appComponent: AppComponent) { }
+  constructor(public router: Router, public userService: LoginServiceService, public appComponent: AppComponent) { 
+    if(!!localStorage.getItem('endSession')){
+      this.sessionEndMsg = localStorage.getItem('endSession')!;
+    }
+  }
 
   user: any = {
     username: '',
@@ -25,6 +29,8 @@ export class UserLoginComponent {
   utilisateur: User = new User();
 
   msg: string = '';
+  sessionEndMsg: string = '';
+
   loading: boolean = false;
 
   onSubmit() {
@@ -35,9 +41,16 @@ export class UserLoginComponent {
         localStorage.setItem('username', data.username);
         localStorage.setItem('jwtToken', data.jwtToken);
         localStorage.setItem('gitlabToken', data.gitlabToken);
+
+        localStorage.setItem('expirationDate', data.expiresIn);
+        let dateInSecond = new Date()
+        dateInSecond.setSeconds(new Date().getSeconds() + parseInt(localStorage.getItem('expirationDate')!))
+        localStorage.setItem('dateOnLogin', dateInSecond.getTime().toString())
+
         this.userService.setRoles(data.roles);
         this.router.navigate(['/home']);
         this.loading = false; 
+        this.sessionEndMsg = '';
       },
       error => {
         switch (error.status) {
