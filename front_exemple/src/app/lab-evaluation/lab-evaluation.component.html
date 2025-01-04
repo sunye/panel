@@ -2,7 +2,7 @@
     <div class="table-button-group">
         <h2 class="bandeau">{{ actualLabEvalutation.name }}</h2>
         <button
-        (click)="selectedTable = 4"
+        (click)="selectedTableHandling()"
         class="btn btn-success param"
         [ngClass]="{ 'active-button': selectedTable == 4 }"
         >

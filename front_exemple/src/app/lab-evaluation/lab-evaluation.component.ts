@@ -36,6 +36,8 @@ export class LabEvaluationComponent {
 
 
   selectedTable = 0;
+  lastSelectedTable = 0;
+
   selectedForm = 0;
 
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
@@ -388,5 +390,14 @@ export class LabEvaluationComponent {
         }
       }
     );
+  }
+
+  selectedTableHandling(){
+    if(this.selectedTable != 4){
+      this.lastSelectedTable = this.selectedTable;
+      this.selectedTable = 4;
+    }else{
+      this.selectedTable = this.lastSelectedTable;
+    }
   }
 }

@@ -9,6 +9,7 @@ import { HttpClient, HttpEventType, HttpRequest, HttpResponse } from '@angular/c
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { forkJoin } from 'rxjs';
 import { AppComponent } from '../app.component';
+import { User } from '../User';
 
 
 @Component({
@@ -43,7 +44,9 @@ export class HomeComponent {
   successMessage: string | null = null;
   errorMessage = ''
   parseErrorMessage = ''
+  tokenMessage = ''
 
+  user: User = new User();
 
   constructor(
     public router: Router, public userService: UserServiceService, 
@@ -59,6 +62,7 @@ export class HomeComponent {
     this.totalItems = this.filteredTeachingUnits.length;
     this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
     this.updatePaginationData();
+    this.checkTokenValidity()
   }
 
   toggleActive(): void {
@@ -69,8 +73,6 @@ export class HomeComponent {
   goToProject(code: string | undefined): void {
     this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
   }
-
-  
 
   getAllTeachingUnits(){
     const username = localStorage.getItem('username');
@@ -311,5 +313,24 @@ export class HomeComponent {
     this.uploadProgress = 0;
     this.teachingUnits = [];
     this.getAllTeachingUnits();
+  }
+
+  checkTokenValidity(){
+    this.apiService.getUserData(localStorage.getItem('gitlabToken')!).subscribe(
+      data => {
+        console.log(data)
+        this.tokenMessage = '';
+      },
+      error => {
+        if (error.status === 401) {
+          console.log("Le token est invalide où expiré");
+          this.tokenMessage = "Attention, le token gitlab est expiré, ou invalide"
+        } else {
+          console.log("Erreur lors du check du token"+error.status);
+          this.tokenMessage = "Erreur lors du check du token"+error.status
+        }
+      }
+    );
+    
   }
 }
