@@ -59,6 +59,12 @@ export class LabEvaluationComponent {
 
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
+  currentPage: number = 1; 
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
+  displayedProjects:any[] = []
+
   constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService, public appComponent: AppComponent, private serviceApi: GitlabApiService){ }
 
   
@@ -152,7 +158,12 @@ export class LabEvaluationComponent {
     observable.subscribe(
       (response) => {
       this.data = response;
+
       this.filteredGitlabProjects = [...this.data];
+      this.totalItems = this.filteredGitlabProjects.length;
+      this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+      this.updatePaginationData();
+
       console.log(this.data.length+" data length")
       this.loading = false;
       },
@@ -163,6 +174,7 @@ export class LabEvaluationComponent {
       }
     );
   }
+
 
   filterGitlabProjects() {
     this.filteredGitlabProjects = this.data.filter(project => {
@@ -181,9 +193,28 @@ export class LabEvaluationComponent {
       }
       return false;
     });
-    console.log("taille", this.filterGitlabProjects.length)
+    console.log("taille", this.filteredGitlabProjects.length)
 
-    //this.updatePaginationData();
+    this.updatePaginationData();
+  }
+
+  updatePaginationData() {
+    this.totalItems = this.filteredGitlabProjects.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePagedProjects();
+  }
+
+  updatePagedProjects() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.displayedProjects = this.filteredGitlabProjects.slice(startIndex, endIndex);
+  }
+
+  changePage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagedProjects();
+    }
   }
 
   searchByDescription() {

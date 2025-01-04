@@ -44,9 +44,9 @@ export class TeachingUnitsManagementComponent {
     ngOnInit() {
       console.log(localStorage.getItem('username'));
       const username = localStorage.getItem('username');
-        if (!username) {
-          throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
-        }
+      if (!username) {
+        throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
+      }
       this.userService.getAllTeachingUnits(username)
       .pipe(
         switchMap((teachingUnit: any[]) => {

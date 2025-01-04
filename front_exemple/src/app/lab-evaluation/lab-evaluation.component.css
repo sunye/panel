@@ -383,3 +383,14 @@ input.form-control:focus {
 .card-title.text-info {
   color: #198754 !important;
 }
+
+.page-number {
+  margin-left: 10px;
+  margin-left: 10px;
+  padding-top: 10px;
+}
+
+.pagination > button {
+  margin-left: 10px;
+  margin-bottom: 10px;
+}

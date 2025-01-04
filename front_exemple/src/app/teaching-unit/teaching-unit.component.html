@@ -27,23 +27,27 @@
     <div class="label-filters mt-3" [hidden]="selectedTable == 2">
       <button 
         class="btn btn-outline-danger me-2" 
+        [class.active]="selectedStatus === 'expired'"
         (click)="filterByStatus('expired')"
         [ngClass]="{ 'active-button': selectedStatus === 'expired' }">
         Expirée
       </button>
       <button 
-        class="btn btn-outline-success me-2" 
+        class="btn btn-outline-success me-2"
+        [class.active]="selectedStatus === 'ongoing'"
         (click)="filterByStatus('ongoing')"
         [ngClass]="{ 'active-button': selectedStatus === 'ongoing' }">
         En cours
       </button>
       <button 
         class="btn btn-outline-info"
+        [class.active]="selectedStatus === 'upcoming'"
         (click)="filterByStatus('upcoming')"
         [ngClass]="{ 'active-button': selectedStatus === 'upcoming' }">
         À venir
       </button>    
-
+    </div>
+    <div class="filter-bar" [hidden]="selectedTable == 2">
       <button 
         class="btn btn-outline-secondary" 
         (click)="clearStatusFilter()" 
