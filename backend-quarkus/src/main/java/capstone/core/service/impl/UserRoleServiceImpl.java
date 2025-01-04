@@ -23,11 +23,11 @@ public class UserRoleServiceImpl implements UserRoleService {
     public UserRoleServiceImpl(UserRoleRepository userRoleRepository){
         this.userRoleRepository = userRoleRepository;
         UserRole role = new UserRole(TEACHER_ROLE);
-        userRoleRepository.save(role);
+        saveRole(role);
         role = new UserRole(STUDENT_ROLE);
-        userRoleRepository.save(role);
+        saveRole(role);
         role = new UserRole(ADMIN_ROLE);
-        userRoleRepository.save(role);
+        saveRole(role);
     }
 
     @Override
