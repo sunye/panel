@@ -33,9 +33,9 @@
       </a>
       <form class="d-flex" style="align-items: center;" role="search" *ngIf="islogin()">
         <input class="form-control me-2" type="search" placeholder="{{getPseudo()}}" aria-label="Search">
-        <a *ngIf="hasRole('ADMIN') else autreUser" class="btn btn-outline-success" href="/admin">Admin</a>
+        <button *ngIf="hasRole('ADMIN') else autreUser" class="btn btn-outline-success" (click)="goToAdmin()">Admin</button>
         <ng-template #autreUser>
-          <a class="btn btn-outline-success" href="/admin">Compte</a>
+          <button class="btn btn-outline-success" (click)="goToAdmin()">Compte</button>
           </ng-template>
       </form>
       <form class="d-flex ml-1">

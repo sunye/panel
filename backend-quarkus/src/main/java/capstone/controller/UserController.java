@@ -187,7 +187,7 @@ public class UserController {
                 roles.add(role);
             }
             usersService.updateUserRole(u.getUsername(), roles);
-            return Response.ok().build();
+            return Response.ok(new UserCredentials(u.getUsername(), u.getRoles())).build();
         } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND)

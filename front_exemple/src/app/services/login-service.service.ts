@@ -8,28 +8,42 @@ import { User } from '../User';
 export class LoginServiceService {
 
   baseUrl = 'http://localhost:8082/api/users';
+  date: Date | undefined = undefined;
 
-  constructor(private _http: HttpClient) { }
+  constructor(private _http: HttpClient) { 
+    if(!!localStorage.getItem('username')){
+      this.date = new Date(parseInt(localStorage.getItem('dateOnLogin')!));
+    }
+  }
 
   requestHeaders = new HttpHeaders(
     {"No-Auth":"True"}
   );
 
   login(user: User) {
+    this.date = new Date();
     return this._http.post(this.baseUrl+'/login', user, {headers: this.requestHeaders});
   }
 
   isAuth() {
-    return !!localStorage.getItem('username');
+    if(this.date != undefined){
+      if(!!localStorage.getItem('expirationDate')){
+        this.date.setSeconds(new Date().getSeconds() + parseInt(localStorage.getItem('expirationDate')!));
+        localStorage.removeItem('expirationDate');
+      }  
+      return !!localStorage.getItem('username') && this.date > new Date()
+    }
+    return !!localStorage.getItem('username')
   }
 
   logout() {
     let colorMode = localStorage.getItem('colorMode');
+    this.date = undefined;
     localStorage.removeItem('username');
     localStorage.removeItem('roles');
     localStorage.removeItem('jwtToken');
     localStorage.clear();
-    localStorage.setItem('colorMode', colorMode!)
+    localStorage.setItem('colorMode', colorMode!);
   }
 
   register(user: User) {

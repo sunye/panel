@@ -18,13 +18,29 @@ export class AppComponent {
     this.colorMode = this.checkThemeColor()
   }
 
+  ngOnInit(): void {
+    setInterval(this.islogin, parseInt(localStorage.getItem('expirationDate')!)*1000)
+  }
+
   logout() {
     this.login_service.logout();
     this.router.navigate(['/login']);
   }
 
   islogin() {
-    return this.login_service.isAuth();
+    if(this.login_service != undefined){
+      if(this.login_service.isAuth()){
+        return true;
+      }else if(!!localStorage.getItem('username')){
+        this.logout()
+        localStorage.setItem('endSession', 'La session à expirée veuillez vous reconnecter');
+        return false;
+      }else{
+        return false;
+      }
+    }else{
+      return true;
+    }
   }
 
   public getPseudo() {
@@ -41,6 +57,10 @@ export class AppComponent {
 
   isActive(route: string): boolean {
     return this.router.url === route;
+  }
+
+  public goToAdmin(){
+    this.router.navigate(['/admin']);
   }
 
   changeColorMode(){
@@ -61,7 +81,6 @@ export class AppComponent {
 
   checkThemeColor() : string {
     let color;
-
     if(this.islogin()){
       color = localStorage.getItem('colorMode')!;
       if(color == "dark"){
