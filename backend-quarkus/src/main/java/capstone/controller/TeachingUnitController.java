@@ -4,14 +4,14 @@ package capstone.controller;
 import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.controller.credentials.UserCredentials;
-import capstone.core.labevaluation.LabEvaluation;
-import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.Student;
-import capstone.core.user.Users;
+import capstone.core.entity.labevaluation.LabEvaluation;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.Student;
+import capstone.core.entity.user.Users;
 import capstone.core.util.Constant;
-import capstone.data.service.TeachingUnitService;
-import capstone.data.service.exception.TeachingUnitAlreadyExistsException;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.TeachingUnitService;
+import capstone.core.service.exception.TeachingUnitAlreadyExistsException;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -84,16 +84,15 @@ public class TeachingUnitController {
             Collection<Users> users = teachingUnitService.getUsers(code);
             Collection<UserCredentials> usersCredentials = new ArrayList<>();
             for(Users u : users) {
-                // Only usernames are entered for security reasons
-                // log.info("getUSers "+u.toString());
+                // Only usernames, firstname and lastname are entered for security reasons
                 UserCredentials temp;
+                temp = new UserCredentials();
+                temp.setUsername(u.getUsername());
+                temp.setFirstname(u.getFirstname());
+                temp.setLastname(u.getLastname());
                 if(u instanceof Student){
-                    temp = new UserCredentials(u.getUsername(), ((Student) u).getNumber());
-                    // log.info("temp "+u.getUsername()+" "+((Student) u).getNumber());
-                }else{
-                    temp = new UserCredentials(u.getUsername());
+                    temp.setNumber(((Student) u).getNumber());
                 }
-                // log.info("tempAfter "+u.getUsername());
 
                 usersCredentials.add(temp);
             }
@@ -112,7 +111,7 @@ public class TeachingUnitController {
         log.info("rename with code: " + code + ", newName: " + newName);
         try {
             teachingUnitService.renameTeachingUnit(code,newName);
-            return Response.ok().build();
+            return Response.ok(true).build();
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND).build();

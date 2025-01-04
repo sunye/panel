@@ -90,7 +90,8 @@ td {
 
 .duration {
   margin-left: 2px;
-  margin-right: 2px;}
+  margin-right: 2px;
+}
 
 td {
   text-align: center; /* Centre le contenu dans la cellule */
@@ -155,7 +156,6 @@ table {
 }
 
 h3 {
-  /* text-align: center; */
   margin-bottom: 10px;
 }
 
@@ -167,3 +167,23 @@ p {
   display: flex;
   align-items: center;
 }
+
+.bandeau {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0px;
+}
+
+
+.caption.dark {
+  color: var(--color);
+}
+
+.caption.bright {
+  color: var(--color);
+}
+
+.d.dark {
+  fill: var(--color)
+}
+

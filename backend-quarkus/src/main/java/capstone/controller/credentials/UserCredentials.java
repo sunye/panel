@@ -1,7 +1,7 @@
 package capstone.controller.credentials;
 
 
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,6 +15,8 @@ import java.util.List;
 @AllArgsConstructor
 public class UserCredentials {
     private String username;
+    private String firstname;
+    private String lastname;
     private String password;
     private String token;
     private String number;
@@ -23,6 +25,16 @@ public class UserCredentials {
     public UserCredentials(String username, String number) {
         this.username = username;
         this.number = number;
+    }
+
+    public UserCredentials(String username, List<UserRole> roles) {
+        this.username = username;
+        this.number = "";
+        this.firstname = "";
+        this.lastname = "";
+        this.token = "";
+        this.password = "";
+        this.roles = roles;
     }
 
     public UserCredentials(String username) {

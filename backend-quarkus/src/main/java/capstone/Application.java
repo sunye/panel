@@ -1,7 +1,7 @@
 package capstone;
 
-import capstone.core.user.Teacher;
-import capstone.core.user.Users;
+import capstone.core.entity.user.Teacher;
+import capstone.core.entity.user.Users;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -18,6 +18,6 @@ public class Application {
     @Path("/test")
     @GET
     public Users user(){
-        return new Teacher("cc","toi","token");
+        return new Teacher("username","firstname", "lastname", "password","token");
     }
 }

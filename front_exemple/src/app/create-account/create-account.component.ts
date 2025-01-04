@@ -3,7 +3,8 @@ import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModu
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../User';
 import { LoginServiceService } from '../services/login-service.service';
-import { NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-create-account',
@@ -14,17 +15,20 @@ import { NgIf } from '@angular/common';
     FormsModule, 
     RouterLink,
     NgIf,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    CommonModule
   ]
 })
 export class CreateAccountComponent {
 
-  constructor(private route: Router, private authService: LoginServiceService){}
+  constructor(private route: Router, private authService: LoginServiceService, public appComponent: AppComponent){}
 
   // user: User = new User();
   msg: string = '';
   user: any = {
     username: '',
+    firstname: '',
+    lastname: '',
     password: '',
     token:''
   };
@@ -49,7 +53,7 @@ export class CreateAccountComponent {
           console.error(error);
           // Gestion des erreurs en fonction des codes HTTP
           if (error.status === 409) {
-            this.msg = "Cet utilisateur existe déjà.";
+            this.msg = "Cet utilisateur existe déjà, veuillez choisir un autre nom d'utilisateur";
           } else {
             this.msg = "Une erreur inattendue s'est produite.";
           }
@@ -77,6 +81,8 @@ export class CreateAccountComponent {
       password: new FormControl('', [Validators.required]),
       confirmPassword: new FormControl('', [Validators.required]),
       username: new FormControl('', [Validators.required]),
+      firstname: new FormControl('', [Validators.required]),
+      lastname: new FormControl('', [Validators.required]),
       token: new FormControl('', [Validators.required])
 
     },

@@ -1,32 +1,29 @@
-package capstone.data.service.impl;
+package capstone.core.service.impl;
 
 import capstone.controller.credentials.UserCredentials;
-import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.Student;
-import capstone.core.user.Teacher;
-import capstone.core.user.UserRole;
-import capstone.core.user.Users;
+import capstone.core.service.UserRoleService;
+import capstone.core.service.UsersService;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.exception.UserNotFoundException;
+import capstone.core.service.exception.UsernameAlreadyExistsException;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.Student;
+import capstone.core.entity.user.Teacher;
+import capstone.core.entity.user.UserRole;
+import capstone.core.entity.user.Users;
 import capstone.core.util.Constant;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
-import capstone.data.service.UserRoleService;
-import capstone.data.service.UsersService;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
-import capstone.data.service.exception.UserNotFoundException;
-import capstone.data.service.exception.UsernameAlreadyExistsException;
 import io.smallrye.jwt.build.Jwt;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-import org.h2.engine.User;
 
 import java.security.PrivateKey;
 import java.util.*;
 import java.util.stream.Collectors;
-
-import static capstone.data.service.impl.UserRoleServiceImpl.*;
 
 @ApplicationScoped
 @Slf4j
@@ -50,7 +47,7 @@ public class UsersServiceImpl implements UsersService {
         this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
         if (usersRepository.findByUsername("test") == null) {
-            usersRepository.save(new Teacher("test", Constant.getSHA512SecurePassword("test"), "token"));
+            usersRepository.save(new Teacher("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "token"));
         }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
 
@@ -87,13 +84,15 @@ public class UsersServiceImpl implements UsersService {
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
-        Users users = new Teacher(user.getUsername(), user.getPassword(), user.getToken());
-        UserRole role = userRoleService.findByRole(TEACHER_ROLE);
-        UserRole roleADMIN = userRoleService.findByRole(ADMIN_ROLE);
+        Users users = new Teacher(user.getUsername(), user.getFirstname(), user.getLastname(), user.getPassword(), user.getToken());
+
+        UserRole role = userRoleService.findByRole(UserRoleServiceImpl.TEACHER_ROLE);
+        UserRole roleADMIN = userRoleService.findByRole(UserRoleServiceImpl.ADMIN_ROLE);
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         roles.add(roleADMIN);
         users.setRoles(roles);
+
         return usersRepository.save(users);
     }
 
@@ -104,12 +103,8 @@ public class UsersServiceImpl implements UsersService {
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
-        Users users = new Student(user.getUsername(), user.getPassword(), user.getNumber());
-        UserRole role = userRoleService.findByRole(STUDENT_ROLE);
-        if (role == null) {
-            role = new UserRole(STUDENT_ROLE);
-            userRoleService.saveRole(role);
-        }
+        Users users = new Student(user.getUsername(), user.getFirstname(), user.getLastname(), user.getPassword(), user.getNumber());
+        UserRole role = userRoleService.findByRole(UserRoleServiceImpl.STUDENT_ROLE);
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         users.setRoles(roles);
@@ -160,7 +155,6 @@ public class UsersServiceImpl implements UsersService {
     @Transactional
     @Override
     public void saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code) throws TeachingUnitNotFoundException {
-        //TODO: Au niveau du front envoyer un bon userCredentials ==> pour l'instant ils ont u username = NOM Prénom
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
         if(teachingUnit == null) {
             throw new TeachingUnitNotFoundException(code);

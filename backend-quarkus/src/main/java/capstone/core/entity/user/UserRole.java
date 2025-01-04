@@ -1,4 +1,4 @@
-package capstone.core.user;
+package capstone.core.entity.user;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

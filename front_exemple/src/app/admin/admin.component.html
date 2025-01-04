@@ -1,13 +1,13 @@
 <div *ngIf="userService.hasRole('ADMIN'); else nonAdmin" class="container mt-4">
-    <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <ul class="nav nav-tabs" [ngClass]="['nav-tabs', appComponent.colorMode]" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Modifier un utilisateur</button>
+          <button class="nav-link active" [ngClass]="['nav-link', appComponent.colorMode]" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Modifier un utilisateur</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Modifier Mot de passe</button>
+          <button class="nav-link" [ngClass]="['nav-link', appComponent.colorMode]" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Modifier Mot de passe</button>
         </li>
         <li class="nav-item" role="presentation" *ngIf="userService.hasRole('TEACHER')">
-          <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Modifier token</button>
+          <button class="nav-link" [ngClass]="['nav-link', appComponent.colorMode]" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Modifier token</button>
         </li>
 
         <!-- <li class="nav-item" role="presentation">
@@ -19,8 +19,8 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-header">
+                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
+                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
                                 <h4>Recherche d'un utilisateur</h4>
                             </div>
                             <div class="card-body">
@@ -28,7 +28,7 @@
                                     <div class="form-group">
                                         <label for="name">Nom d'utilisateur</label>
                                         <div class="input-group">
-                                            <input type="text" class="form-control" name="name" placeholder="Entrez votre nom d'utilisateur" [(ngModel)]="user.username">
+                                            <input type="text" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" name="name" placeholder="Entrez votre nom d'utilisateur" [(ngModel)]="user.username">
                                             <button class="btn btn-custom-submit" type="submit"  [disabled]="user.username == ''"> Rechercher</button>
                                         </div>
                                     </div>
@@ -38,8 +38,8 @@
                         </div>
                     </div>
                     <div class="col-md-6" *ngIf="userExists">
-                        <div class="card">
-                            <div class="card-header">
+                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
+                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
                                 <h4>Mise à jour des rôles</h4>
                             </div>
                             <div class="card-body">
@@ -47,7 +47,7 @@
                                     <div class="form-group">
                                         <label for="options">Sélectionner les rôles que vous voulez attribuer à l'utilisateur {{user.username}}</label>
                                         <div class="d-flex align-items-center">
-                                            <div class="form-check me-3" *ngFor="let r of rolesExistant">
+                                            <div class="form-check me-3" *ngFor="let r of existingRoles">
                                                 <input 
                                                     *ngIf="matchRole(r); else unchecked"
                                                     class="form-check-input" 
@@ -56,7 +56,7 @@
                                                     [value]="r"
                                                     name="{{r}}"
                                                     checked
-                                                    (change)="onRoleChange($event, r)"
+                                                    (change)="onRoleChange($event)"
                                                     >
                                                 <ng-template #unchecked>
                                                     <input 
@@ -65,7 +65,7 @@
                                                         [value]="r" 
                                                         id="{{r}}" 
                                                         name="{{r}}"
-                                                        (change)="onRoleChange($event, r)"
+                                                        (change)="onRoleChange($event)"
                                                     >
                                                 </ng-template>
                                                 <label class="form-check-label" for="{{r}}">{{r}}</label>
@@ -90,26 +90,29 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-header">
+                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
+                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
                                 <h4>Changer de Mot passe</h4>
                             </div>
                             <div class="card-body">
                                 <form class="login-form" (ngSubmit)="onSubmitChangePassword()" #playerForm="ngForm">
-                                    <input type="email" class="ng-untouched ng-pristine form-control" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="userChange.username" readonly>
+                                    <input type="email" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="userChange.username" readonly>
             
                                     <input type="password" 
-                                            class="ng-untouched ng-pristine form-control" 
+                                            class="ng-untouched ng-pristine form-control"
+                                            [ngClass]="['form-control', appComponent.colorMode]"
                                             placeholder="Mot de passe actuel" name="passwordActuel" 
                                             [(ngModel)]="passwordActual" required>
             
                                     <input type="password" 
-                                            class="ng-untouched ng-pristine form-control" 
+                                            class="ng-untouched ng-pristine form-control"
+                                            [ngClass]="['form-control', appComponent.colorMode]"
                                             placeholder="Nouveau mot de passe" name="password" 
                                             [(ngModel)]="userChange.password" required>
                                         
                                     <input type="password" 
-                                            class="ng-untouched ng-pristine form-control" 
+                                            class="ng-untouched ng-pristine form-control"
+                                            [ngClass]="['form-control', appComponent.colorMode]"
                                             placeholder="Confirmation du mot de passe" name="confirmation" 
                                             [(ngModel)]="passwordConfirmation" required>
                                     
@@ -127,19 +130,21 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col-md-6" *ngIf="userService.hasRole('TEACHER')">
-                        <div class="card">
-                            <div class="card-header">
+                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
+                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
                                 <h4>Changer de Token</h4>
                             </div>
                             <div class="card-body">
                                 <form class="login-form" (ngSubmit)="onSubmitToken()" #tokenForm="ngForm">
             
                                     <textarea class="ng-untouched ng-pristine form-control" 
+                                            [ngClass]="['form-control', appComponent.colorMode]"
                                             placeholder="Token actuel" name="tokenActuel" rows="3" cols="50"
                                             [(ngModel)]="token" readonly>
                                     </textarea>
             
-                                    <textarea class="ng-untouched ng-pristine form-control mt-2" 
+                                    <textarea class="ng-untouched ng-pristine form-control mt-2"
+                                            [ngClass]="['form-control', appComponent.colorMode]"
                                             placeholder="Nouveau token" name="token" rows="3" cols="50"
                                             [(ngModel)]="userChange.token" required>
                                     </textarea>
@@ -162,26 +167,29 @@
 <ng-template class="container mt-4" #nonAdmin>
     <div class="row">
         <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">
+            <div class="card" [ngClass]="['card', appComponent.colorMode]">
+                <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
                     <h4>Changer de Mot passe</h4>
                 </div>
                 <div class="card-body">
                     <form class="login-form" (ngSubmit)="onSubmitChangePassword()" #playerForm="ngForm">
-                        <input type="email" class="ng-untouched ng-pristine form-control" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="userChange.username" readonly>
+                        <input type="email" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="userChange.username" readonly>
 
                         <input type="password" 
-                                class="ng-untouched ng-pristine form-control" 
+                                class="ng-untouched ng-pristine form-control"
+                                [ngClass]="['form-control', appComponent.colorMode]"
                                 placeholder="Mot de passe actuel" name="passwordActuel" 
                                 [(ngModel)]="passwordActual" required>
 
                         <input type="password" 
-                                class="ng-untouched ng-pristine form-control" 
+                                class="ng-untouched ng-pristine form-control"
+                                [ngClass]="['form-control', appComponent.colorMode]"
                                 placeholder="Nouveau mot de passe" name="password" 
                                 [(ngModel)]="userChange.password" required>
                             
                         <input type="password" 
-                                class="ng-untouched ng-pristine form-control" 
+                                class="ng-untouched ng-pristine form-control"
+                                [ngClass]="['form-control', appComponent.colorMode]"
                                 placeholder="Confirmation du mot de passe" name="confirmation" 
                                 [(ngModel)]="passwordConfirmation" required>
                         
@@ -193,19 +201,21 @@
             </div>
         </div>
         <div class="col-md-6" *ngIf="userService.hasRole('TEACHER')">
-            <div class="card">
-                <div class="card-header">
+            <div class="card" [ngClass]="['card', appComponent.colorMode]">
+                <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
                     <h4>Changer de Token</h4>
                 </div>
                 <div class="card-body">
                     <form class="login-form" (ngSubmit)="onSubmitToken()" #tokenForm="ngForm">
 
-                        <textarea class="ng-untouched ng-pristine form-control" 
+                        <textarea class="ng-untouched ng-pristine form-control"
+                                [ngClass]="['form-control', appComponent.colorMode]"
                                 placeholder="Token actuel" name="tokenActuel" rows="3" cols="50"
                                 [(ngModel)]="token" readonly>
                         </textarea>
 
-                        <textarea class="ng-untouched ng-pristine form-control mt-2" 
+                        <textarea class="ng-untouched ng-pristine form-control mt-2"
+                                [ngClass]="['form-control', appComponent.colorMode]" 
                                 placeholder="Nouveau token" name="token" rows="3" cols="50"
                                 [(ngModel)]="userChange.token" required>
                         </textarea>

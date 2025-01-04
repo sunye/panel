@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { UserServiceService } from '../services/user-service.service';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-teaching-unit',
@@ -30,27 +31,128 @@ export class TeachingUnitComponent {
   tempFormData: any = {}
   tempUserSelected: any = null
   teachingUnitStudent: any[] = []
+  
   errorMessage: string | undefined;
   error: string | undefined;
-  updateForm: any = {};
+
+  filteredLabEvaluations = [...this.labEvaluations];
+  selectedStatus: string = ''; // Value of selected label (expired, current, up comming)
+  filterQuery = '';
+
+  currentPage: number = 1; 
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
+  displayedEvaluations:any[] = []
 
 
-  constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService) { }
+  constructor(public router: Router, private route: ActivatedRoute, public teachingUnitService: TeachingUnitService, public userService: UserServiceService, public appComponent: AppComponent) { }
 
-  goToProject(code: string | undefined): void {
-    localStorage.setItem('teachingUnitCode', this.code!);
-    this.router.navigate(['/lab-evaluation'], {queryParams: {id: code}});
-  }
-  
   ngOnInit() {
     this.labEvaluations = [];
-    // Récuperation du l'id du teaching unit
+    // Retrieve teaching unit id
     this.route.queryParams.subscribe(params => {
       this.code = params['id'];
     });
     console.log(this.code);
     this.getTeachingData(this.code);
     this.getAllLabEvaluations(this.code);
+
+    this.totalItems = this.filteredLabEvaluations.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePagedEvaluations();
+  }
+
+  // Filter lab evaluation list 
+  filterLabEvaluations() {
+    this.filteredLabEvaluations = this.labEvaluations.filter(evaluation => {
+      const matchesName   = evaluation.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+      const matchesStatus = this.selectedStatus ? this.isStatusMatching(evaluation) : true;
+      return matchesName && matchesStatus;
+    });
+
+    // Compute total number of elements and pages after filtering
+    this.totalItems = this.filteredLabEvaluations.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.currentPage = 1;
+    this.updatePagedEvaluations(); 
+  }
+
+  updatePagedEvaluations() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.displayedEvaluations = this.filteredLabEvaluations.slice(startIndex, endIndex);
+  }
+
+  changePage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagedEvaluations();
+    }
+  }
+
+  // Filter by selected label
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.filterLabEvaluations();
+  }
+
+  // Check if the evaluation corresponds to the selected label
+  isStatusMatching(evaluation: any): boolean {
+    //const currentDate = new Date();
+    switch (this.selectedStatus) {
+      case 'expired':
+        return this.isExpired(evaluation.startDate, evaluation.endDate);
+        //return new Date(evaluation.endDate) < currentDate;
+      case 'ongoing':
+        return this.isOngoing(evaluation.startDate, evaluation.endDate);
+        //return new Date(evaluation.startDate) <= currentDate && new Date(evaluation.endDate) >= currentDate;
+      case 'upcoming':
+        return this.isUpcoming(evaluation.startDate, evaluation.endDate);
+        //return new Date(evaluation.startDate) > currentDate;
+      default:
+        return true;
+    }
+  }
+
+  isExpired(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const end = new Date(endDate);
+
+    today.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    return end < today;
+  }
+
+  isOngoing(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    today.setHours(0, 0, 0, 0);
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    return start <= today && end >= today;
+  }
+
+  isUpcoming(startDate: string, endDate: string): boolean {
+    const today = new Date();
+    const start = new Date(startDate);
+
+    today.setHours(0, 0, 0, 0);
+    start.setHours(0, 0, 0, 0);
+    return start > today;
+  }
+
+   // Reset label filter
+   clearStatusFilter() {
+    this.selectedStatus = '';
+    this.filterLabEvaluations();
+  }
+
+  goToProject(code: string | undefined): void {
+    localStorage.setItem('teachingUnitCode', this.code!);
+    this.router.navigate(['/lab-evaluation'], {queryParams: {id: code}});
   }
 
   getTeachingData(code: string | undefined | null){
@@ -75,7 +177,7 @@ export class TeachingUnitComponent {
   }
 
   getTeachingUnitUsers(code: string | undefined | null){
-    // Récupération de la liste d'étudiants lié à la teaching unit
+    // Retrieve the list of students linked to the teaching unit
     this.teachingUnitService.getTeachingUnitUsers(code!).subscribe(
       data => {
         console.log(data);
@@ -106,20 +208,20 @@ export class TeachingUnitComponent {
         console.log(error);
       }
     );
-    // Clear les inputs après avoir submit
+    // Clear inputs after submit
     this.labEvaluation = {};
     this.errorMessage = undefined;
   }
 
   onDateChange(startDateEntry: string, endDateEntry: string) {
-    // Check si les dates sont correct
+    // Check if the dates are correct
     const startDate = new Date(startDateEntry);
     const endDate = new Date(endDateEntry);
     console.log('Lab: ', this.labEvaluation);
     if (endDate <= startDate) {
       this.errorMessage = 'La date de fin doit être postérieure à la date de début.';
     } else {
-    this.errorMessage = undefined;
+      this.errorMessage = undefined;
     }
   }
 
@@ -143,6 +245,7 @@ export class TeachingUnitComponent {
           const endDate = labEvaluation[i]['endDate'];
           this.labEvaluations.push({code: code, name: name, startDate: startDate, endDate: endDate});
         }
+        this.filterLabEvaluations();
       }, 
       error => {
         if (error.status === 404) {
@@ -201,7 +304,7 @@ export class TeachingUnitComponent {
   }
 
   suppUserFromTeachingUnit(username: string){
-    this.userService.suppUserFromTeachingUnit(username, this.code!).subscribe(
+    this.userService.removeUserFromTeachingUnit(username, this.code!).subscribe(
       data => {
         console.log(data);
         if(data){
@@ -219,29 +322,31 @@ export class TeachingUnitComponent {
     );
   }
 
-
-  updateUserData(updateForm: any){
-    console.log(updateForm.username, updateForm.number);
-    // this.userService.updateUserData(username, number).subscribe(
-    //   (data:any) => {
-    //     console.log(data);
-    //       this.tempFormData.username = null;
-    //       this.tempFormData.number = null;
-    //       this.selectedForm = 0;
-    //       this.teachingUnitStudent = [];
-    //       this.getTeachingUnitUsers(this.code)
-    //     },
-    // );
-  }
-
-  getStudentData(username: string){
-    console.log(username);
-    this.teachingUnitStudent.forEach(student => {
-      if(student.username == username){
-        this.updateForm.username = student.username;
-        this.updateForm.number = student.number; 
+  convertDateToText(numerique: string): string {
+    try {
+      // We decompose the yyyy-mm-dd date
+      const [year, month, day] = numerique.split('-').map(Number);
+  
+      // Create a Date object
+      const dateObj = new Date(year, month - 1, day);
+  
+      // Check that the date is valid
+      if (isNaN(dateObj.getTime())) {
+        throw new Error("Date invalide");
       }
-    });
+  
+      // Options for formatting the date in French
+      const options: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      };
+  
+      return dateObj.toLocaleDateString('fr-FR', options);
+    } catch (error) {
+      return "Format de date invalide";
+    }
   }
 
 }

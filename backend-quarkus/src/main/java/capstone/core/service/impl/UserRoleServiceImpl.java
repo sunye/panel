@@ -1,12 +1,11 @@
-package capstone.data.service.impl;
+package capstone.core.service.impl;
 
-import capstone.core.user.UserRole;
+import capstone.core.entity.user.UserRole;
 import capstone.data.repository.UserRoleRepository;
-import capstone.data.service.UserRoleService;
-import capstone.data.service.exception.RoleNotFoundException;
+import capstone.core.service.UserRoleService;
+import capstone.core.service.exception.RoleNotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
@@ -36,6 +35,7 @@ public class UserRoleServiceImpl implements UserRoleService {
         return userRoleRepository.findAll();
     }
 
+
     @Override
     public UserRole findByRole(String role) throws RoleNotFoundException {
         UserRole userRole = userRoleRepository.findByRole(role);
@@ -50,7 +50,7 @@ public class UserRoleServiceImpl implements UserRoleService {
     }
 
     @Override
-    public void saveRole(UserRole role) throws RoleNotFoundException {
+    public void saveRole(UserRole role) {
        if(!exists(role.getRole()))
            userRoleRepository.save(role);
     }

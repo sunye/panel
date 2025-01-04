@@ -1,15 +1,15 @@
-package capstone.data.service.impl;
+package capstone.core.service.impl;
 
 import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.controller.credentials.TeachingUnitCredentials;
-import capstone.core.labevaluation.LabEvaluation;
-import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.Users;
+import capstone.core.entity.labevaluation.LabEvaluation;
+import capstone.core.service.TeachingUnitService;
+import capstone.core.service.exception.TeachingUnitAlreadyExistsException;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.Users;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
-import capstone.data.service.TeachingUnitService;
-import capstone.data.service.exception.TeachingUnitAlreadyExistsException;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 
 
@@ -29,7 +29,7 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
         this.teachingUnitRepository = teachingUnitRepository;
         this.labEvaluationRepository = labEvaluationRepository;
         for (int i = 1 ; i <= 5 ; i++) {
-            teachingUnitRepository.save(new TeachingUnit("X2272"+i,"intitulé"+i));
+            teachingUnitRepository.save(new TeachingUnit("X2272"+i,"Intitulé de l'UE X2272"+i));
         }
     }
     @Override

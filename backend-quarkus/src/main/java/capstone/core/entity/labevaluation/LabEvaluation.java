@@ -1,6 +1,6 @@
-package capstone.core.labevaluation;
+package capstone.core.entity.labevaluation;
 
-import capstone.core.teachingunit.TeachingUnit;
+import capstone.core.entity.teachingunit.TeachingUnit;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -180,47 +180,47 @@ input.form-control:focus {
 }
 
 .link {
-text-decoration: none;
-border-radius: 5px;
-background-color: #ececef;
-color: #626168;
-/* background-color: #28272d;
-color: #bfbfc3; */
-padding: 0.1em 0.1em;
+  text-decoration: none;
+  border-radius: 5px;
+  background-color: #ececef;
+  color: #626168;
+  /* background-color: #28272d;
+  color: #bfbfc3; */
+  padding: 0.1em 0.1em;
 }
 
 .status-badge.success {
-background-color: #0d532a;
+  background-color: #0d532a;
 }
 .status-badge.failed {
-background-color: #8d1300;
+  background-color: #8d1300;
 }
 .status-badge.skipped {
-background-color: #64646c;
+  background-color: #64646c;
 }
 .status-badge.canceled {
-background-color: #64646c;
+  background-color: #64646c;
 }
 .status-badge.running {
-background-color: #63a6e9;
+  background-color: #63a6e9;
 }
 .status-badge.created {
-background-color: #64646c;
+  background-color: #64646c;
 }
 .status-badge.Not.setup {
   background-color: #64646c;
   width: 80px;
-  }
+}
 
 .status-badge svg {
-width: 1.2em;
-height: 1.2em;
-margin-right: 0.4em;
-border-radius: 10px;
-fill: white;
-padding: 2px;
-stroke-width: 1;
-stroke: white;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.4em;
+  border-radius: 10px;
+  fill: white;
+  padding: 2px;
+  stroke-width: 1;
+  stroke: white;
 }
 
 .pipelineLogo {
@@ -246,3 +246,44 @@ stroke: white;
   background-color: #1f1e24;
   border-color: #1f1e24
 }
+
+.not-setup {
+  cursor: pointer;
+}
+
+.login-container.dark {
+  color:  var(--color);
+  background-color: var(--background-color);
+  box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.form-control.dark {
+  color: var(--color);
+  background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+  color: var(--color);
+}
+
+.h2.dark {
+  color: var(--color);
+}
+
+.evaluation-item.dark {
+  color: var(--color);
+  background-color: var(--background-color-input);
+}
+
+.text-muted.dark {
+  color: var(--color) !important;
+}
+
+.caption.dark {
+  color: var(--color);
+}
+
+.caption.bright {
+  color: var(--color);
+}
+

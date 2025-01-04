@@ -1,4 +1,4 @@
-package capstone.data.service.exception;
+package capstone.core.service.exception;
 
 public class RoleNotFoundException extends RuntimeException{
     public RoleNotFoundException(String roleName) {

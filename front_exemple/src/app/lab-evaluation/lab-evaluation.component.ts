@@ -7,6 +7,7 @@ import { switchMap, toArray } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { TeachingUnitService } from '../services/teaching-unit.service';
+import { AppComponent } from '../app.component';
 
 
 @Component({
@@ -39,7 +40,7 @@ export class LabEvaluationComponent {
 
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
-  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService){ }
+  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService, public appComponent: AppComponent){ }
 
   gitlabProject: any = {
     id: '',
@@ -72,17 +73,28 @@ export class LabEvaluationComponent {
       data => {
         console.log(data);
         console.log(data.id);
-        if(data.id != null){
-          this.gitlabProject = data;
-          this.getProjectLinkToBaseProject(data.id);
-        }else{
-          this.error = 'Il n\'y a pas de projet gitlab setup veuillez en renseigner un !!!!'
-          this.showFormGitRef = true;
-        }
+        this.gitlabProject = data;
+        this.getProjectsLinkedToBaseProject(data.id);
       },
       error => {
         console.log(error);
-        this.error = error;
+        switch (error.status) {
+          case 404:
+            const errorDetails = error.error.details;
+            if(errorDetails === "LabEvaluations") {
+              console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+              this.error = "Erreur lors de la récupèration du projet gitlab configuré pour cette évaluation"
+            } else {
+              this.error = "Il n\'y a pas de projet gitlab configuré pour cette évaluation, veuillez en renseigner un à l\'aide du formulaire ci-dessous"
+              this.showFormGitRef = true;
+            }
+
+            break;
+          default:
+            console.log("Une erreur inattendue s'est produite.");
+            break;
+        }
+        
       }
     );
 
@@ -97,6 +109,11 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }
@@ -108,7 +125,7 @@ export class LabEvaluationComponent {
   setProjectReference(){
     this.error = undefined;
 
-    // Modifier la description pour rester consistent avec gitlab
+    // Modifier la description pour rester cohérent avec gitlab
     this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description);
 
     // Mettre le projet git renseigné dans le lab evaluation
@@ -116,21 +133,26 @@ export class LabEvaluationComponent {
       data => {
         console.log(data);
         this.showFormGitRef = false;
-        this.getProjectLinkToBaseProject(this.gitlabProject.id);
+        this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
       },
       error => {
         console.log(error);
         this.error = error;
         this.showFormGitRef = false;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }
 
-  getProjectLinkToBaseProject(projectId: string){
+  getProjectsLinkedToBaseProject(projectId: string){
     // Reinit variables
-    this.studentsFound = [];
-    this.studentsNotFound = [];
-    this.studentsFoundButNotInList = [];
+    this.studentsFound = [];              // students found who are in the list
+    this.studentsNotFound = [];           // students who are in the list but not found
+    this.studentsFoundButNotInList = [];  // students found who are not in the list
     this.error = undefined;
     this.showStudentList = false;
 
@@ -168,7 +190,7 @@ export class LabEvaluationComponent {
             const forkId = membersWithUrls[i][j]['fork_id'];
             let status: any;
 
-            // Récupérer les pipelines associé au fork pour avoir le status du dernier pipeline
+            // Récupération les pipelines associé au fork pour avoir le status du dernier pipeline
             this.apiService.getProjectPipelines(forkId, this.token!).subscribe(
               data => {
                 // Latest pipe, if there is one
@@ -180,10 +202,10 @@ export class LabEvaluationComponent {
 
                 // Check if we find student not in the list given but still in project fork
                 if(this.findStudentId(number, this.students)){
-                  // Ajouter les informations du membre à la liste `studentsFound`
+                  // Ajout des informations du membre à la liste studentsFound
                   this.studentsFound.push({number: number, name: name, url: url, forkId: forkId, status: status });
                 }else{
-                  // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
+                  // Ajout des informations du membre à la liste studentsFoundButNotInList
                   this.studentsFoundButNotInList.push({number: number, name: name, url: url, forkId: forkId, status: status });
                 }
               },
@@ -197,8 +219,8 @@ export class LabEvaluationComponent {
         this.showStudentList = true;
       },
       (error) => {
-        console.error(`Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) :`, error);
-        this.error = `Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrectc (token ou id invalide) : ${JSON.stringify(error)}`;
+        console.error(`Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrect (token ou id invalide) :`, error);
+        this.error = `Erreur lors de la récupération des forks ou des membres, le projet renseigné est peut être incorrect (token ou id invalide) : ${JSON.stringify(error)}`;
       }
     );
   }
@@ -223,7 +245,8 @@ export class LabEvaluationComponent {
     this.students.forEach(s => {
       if(!this.findStudentId(s.number, this.studentsFound)) {
         const number = s.number;
-        const name = s.username;
+        console.log(s)
+        const name = s.firstname + " " + s.lastname;
         this.studentsNotFound.push({number: number, name: name});
       }
     })
@@ -269,6 +292,11 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }
@@ -286,6 +314,17 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        switch (error.status) {
+          case 404:
+            console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+            break;
+          case 400:
+            console.log( "La date de début doit être antérieure à la date de fin");
+            break;
+          default:
+            console.log("Une erreur inattendue s'est produite.");
+            break;
+        }
       }
     );
   }
@@ -303,6 +342,17 @@ export class LabEvaluationComponent {
       error => {
         console.log(error);
         this.error = error;
+        switch (error.status) {
+          case 404:
+            console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+            break;
+          case 400:
+            console.log( "La date de fin doit être postérieure à la date de début");
+            break;
+          default:
+            console.log("Une erreur inattendue s'est produite.");
+            break;
+        }
       }
     );
   }
@@ -325,12 +375,17 @@ export class LabEvaluationComponent {
           this.selectedTable = 0;
           this.error = undefined;
           this.errorGit = undefined;
-          this.getProjectLinkToBaseProject(this.gitlabProject.id);
+          this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
         }
       },
       error => {
         console.log(error);
         this.errorGit = "Error "+error.status+" "+error.statusText;
+        if (error.status === 404) {
+          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+        } else {
+          console.log("Une erreur inattendue s'est produite.");
+        }
       }
     );
   }

@@ -1,9 +1,9 @@
 package capstone.data.repository;
 
 
-import capstone.core.user.Student;
-import capstone.core.user.Teacher;
-import capstone.core.user.Users;
+import capstone.core.entity.user.Student;
+import capstone.core.entity.user.Teacher;
+import capstone.core.entity.user.Users;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -21,7 +21,7 @@ class UsersRepositoryTest {
     private Users user;
     @BeforeEach
     void setUp() {
-        user = new Teacher("username", "password","token");
+        user = new Teacher("username","firstname", "lastname","password","token");
     }
 
     @Test
@@ -48,7 +48,7 @@ class UsersRepositoryTest {
     void testInsertStudent() {
         //CONFIG
         //ACTION
-        user = new Student("username-2","pass","");
+        user = new Student("username-2","student-firstname","student-lastname","pass","");
         userRepository.save(user);
 
         userRepository.findByUser(user).setPassword("pass");

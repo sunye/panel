@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+    --background-color: white;
+    --color: black;
+    --background-color-input: #282828;
+    --shadow-color: rgba(255, 255, 255, 0.5);
+    --admin-text-color: #15967d;
+  }
+
+.flex-grow-1 {
+    background-color: var(--background-color);
+    color: var(--color)
+}

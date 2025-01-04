@@ -1,15 +1,14 @@
-package capstone.data.service;
+package capstone.core.service;
 
 
 
 import capstone.controller.credentials.UserCredentials;
-import capstone.core.user.Users;
-import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.UserRole;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
-import capstone.data.service.exception.UserNotFoundException;
-import capstone.data.service.exception.UsernameAlreadyExistsException;
-import org.h2.engine.User;
+import capstone.core.entity.user.Users;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.UserRole;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.exception.UserNotFoundException;
+import capstone.core.service.exception.UsernameAlreadyExistsException;
 
 import java.util.Collection;
 import java.util.List;
@@ -27,15 +26,15 @@ public interface UsersService {
 
 
     /**
-     * Store a teacher in the repository
-     * @param user teacher to be stored
+     * Store a teacher in the repository and give him ADMIN and TEACHER role
+     * @param user, credentials of the teacher to be stored
      * @return the saved teacher
      * @throws UsernameAlreadyExistsException if an account with the same username already exists
      */
     Users saveTeacher(UserCredentials user);
 
     /**
-     * Store a student in the repository
+     * Store a student in the repository if he is not already stored and give him STUDENT role
      * @param user student to be stored
      * @return the saved student
      */

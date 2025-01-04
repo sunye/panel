@@ -1,12 +1,12 @@
-package capstone.data.service;
+package capstone.core.service;
 
 import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.controller.credentials.TeachingUnitCredentials;
-import capstone.core.labevaluation.LabEvaluation;
-import capstone.core.teachingunit.TeachingUnit;
-import capstone.core.user.Users;
-import capstone.data.service.exception.TeachingUnitAlreadyExistsException;
-import capstone.data.service.exception.TeachingUnitNotFoundException;
+import capstone.core.entity.labevaluation.LabEvaluation;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.Users;
+import capstone.core.service.exception.TeachingUnitAlreadyExistsException;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
 
 import java.util.Collection;
 

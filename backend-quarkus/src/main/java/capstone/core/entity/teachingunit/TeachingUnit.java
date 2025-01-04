@@ -1,8 +1,7 @@
-package capstone.core.teachingunit;
+package capstone.core.entity.teachingunit;
 
-import capstone.core.labevaluation.LabEvaluation;
-import capstone.core.user.Student;
-import capstone.core.user.Users;
+import capstone.core.entity.labevaluation.LabEvaluation;
+import capstone.core.entity.user.Users;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -31,8 +30,8 @@ public class TeachingUnit {
     @ManyToMany(mappedBy = "teachingUnits")
     private Collection<Users> users = new ArrayList<>();
 
-    @OneToMany(mappedBy = "teachingUnit")
-    private Collection<LabEvaluation> labEvaluations;
+    @OneToMany(mappedBy = "teachingUnit", fetch = FetchType.EAGER)
+    private Collection<LabEvaluation> labEvaluations = new ArrayList<>();
 
     public TeachingUnit(String code, String name) {
         this.code = code;

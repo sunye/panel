@@ -4,7 +4,8 @@ import { LoginServiceService } from '../services/login-service.service';
 import { AdminServiceService } from '../services/admin-service.service';
 import { User } from '../User';
 import { FormsModule } from '@angular/forms';
-import { NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { AppComponent } from '../app.component';
 
 @Component({
   selector: 'app-admin',
@@ -12,21 +13,21 @@ import { NgFor, NgIf } from '@angular/common';
   imports: [
     FormsModule,
     NgIf,
-    NgFor
+    NgFor,
+    CommonModule
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
 export class AdminComponent {
 
-  constructor(public router: Router, public userService: LoginServiceService, public adminService: AdminServiceService) {}
+  constructor(public router: Router, public userService: LoginServiceService, public adminService: AdminServiceService, public appComponent: AppComponent) {}
 
   //For changing the roles of the user only for the admin
   username: string = '';
   user: User = new User();
   userExists: boolean = false;
-  roles: string[] = [];
-  rolesExistant: string[] = ['ADMIN', 'TEACHER', 'STUDENT'];
+  existingRoles: string[] = ['ADMIN', 'TEACHER', 'STUDENT'];
   selectedRoles = new Set<string>();
   userSend: any = {
     username: '',
@@ -58,17 +59,18 @@ export class AdminComponent {
     this.userExists = false;
     if(this.user.username) {
       this.selectedRoles.clear();
-      this.roles = [];
+      this.selectedRoles = new Set<string>()
       console.log('User:', this.user);
       this.successMessage = '';
       this.userService.getUser(this.user.username).subscribe(
         (data: any) => {
           console.log(data);
+          this.msg = ''
           this.userExists = true;
           for(let role of data.roles) {
-            this.roles.push(role['role']);
+            this.selectedRoles.add(role['role']);
           }
-          console.log('Roles:', this.roles);
+          console.log('Roles:', this.selectedRoles);
           //this.msg = ''
         },
         error => {
@@ -124,21 +126,22 @@ export class AdminComponent {
     );
   }
 
-  onRoleChange(event: Event, role: string) {
+  onRoleChange(event: Event) {
+    console.log("Je passe E")
     const checkbox = event.target as HTMLInputElement;
-    for (let r of this.roles) {
-      this.selectedRoles.add(r);
-    }
     if (checkbox.checked) {
-        this.selectedRoles.add(role); // Ajouter le rôle si coché
+      // Ajouter le rôle s'il est coché
+      this.selectedRoles.add(checkbox.value);
     } else {
-        this.selectedRoles.delete(role); // Supprimer le rôle si décoché
+      // Supprimer le rôle s'il est décoché
+      this.selectedRoles.delete(checkbox.value);
     }
-    console.log(this.selectedRoles); // Afficher les rôles sélectionnés
-}
+    console.log(Array.from(this.selectedRoles)); // Afficher les rôles sélectionnés
+  }
+  
 
   matchRole(role: string): boolean {
-    for(let r of this.roles) {
+    for(let r of this.selectedRoles) {
       if(r === role) {
         return true;
       }

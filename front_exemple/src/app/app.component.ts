@@ -1,19 +1,22 @@
 import { Component } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { LoginServiceService } from './services/login-service.service';
-import { NgIf } from '@angular/common';
+import { NgIf, CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgIf],
+  imports: [RouterOutlet, NgIf, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'front_app';
+  colorMode = ''
 
-  constructor(private login_service: LoginServiceService, private router: Router) { }
+  constructor(private login_service: LoginServiceService, private router: Router) { 
+    this.colorMode = this.checkThemeColor()
+  }
 
   logout() {
     this.login_service.logout();
@@ -36,5 +39,50 @@ export class AppComponent {
     return this.login_service.hasRole(role);
   }
 
+  isActive(route: string): boolean {
+    return this.router.url === route;
+  }
 
+  changeColorMode(){
+    if(this.colorMode == "bright"){
+      this.colorMode = "dark"
+      localStorage.setItem('colorMode', 'dark')
+      document.documentElement.style.setProperty('--background-color', "#0f0f0f");
+      document.documentElement.style.setProperty('--color', "white");
+      document.documentElement.style.setProperty('--bs-border-color-translucent', "white" )
+    }else{
+      this.colorMode = "bright"
+      localStorage.setItem('colorMode', 'bright')
+      document.documentElement.style.setProperty('--background-color', "white");
+      document.documentElement.style.setProperty('--color', "black");
+      document.documentElement.style.setProperty('--bs-border-color-translucent', "rgba(0, 0, 0, 0.175)" )
+    }
+  }
+
+  checkThemeColor() : string {
+    let color;
+
+    if(this.islogin()){
+      color = localStorage.getItem('colorMode')!;
+      if(color == "dark"){
+        document.documentElement.style.setProperty('--background-color', "#0f0f0f");
+        document.documentElement.style.setProperty('--color', "white");
+        document.documentElement.style.setProperty('--bs-border-color-translucent', "white" )
+      }
+    }else{
+      if(window.matchMedia('(prefers-color-scheme: dark)').matches){
+        color = "dark";
+        document.documentElement.style.setProperty('--background-color', "#0f0f0f");
+        document.documentElement.style.setProperty('--color', "white");
+        document.documentElement.style.setProperty('--bs-border-color-translucent', "white" )
+      }else{
+        color = "bright"
+        document.documentElement.style.setProperty('--background-color', "white");
+        document.documentElement.style.setProperty('--color', "black");
+        document.documentElement.style.setProperty('--bs-border-color-translucent', "rgba(0, 0, 0, 0.175)" )
+      }
+      localStorage.setItem('colorMode', color);
+    }
+    return color
+  }
 }
