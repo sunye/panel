@@ -30,6 +30,7 @@ export class TeachingUnitComponent {
   actualTeachingUnit: any = {}
   tempFormData: any = {}
   tempUserSelected: any = null
+  hoveredUser: any = null
   teachingUnitStudent: any[] = []
   
   errorMessage: string | undefined;
@@ -310,6 +311,7 @@ export class TeachingUnitComponent {
         this.selectedForm = 0;
         this.teachingUnitStudent = [];
         this.tempUserSelected = null;
+        this.hoveredUser = null;
         this.getTeachingUnitUsers(this.code)
       },
       error => {
