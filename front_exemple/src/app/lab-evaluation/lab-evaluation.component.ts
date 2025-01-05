@@ -52,6 +52,8 @@ export class LabEvaluationComponent {
   filterType: 'name' | 'description' = 'description'; // By default, filter by description
 
   selectedTable = 0;
+  lastSelectedTable = 0;
+
   selectedForm = 0;
   loading: boolean = false;
 
@@ -505,5 +507,14 @@ export class LabEvaluationComponent {
         }
       }
     );
+  }
+
+  selectedTableHandling(){
+    if(this.selectedTable != 4){
+      this.lastSelectedTable = this.selectedTable;
+      this.selectedTable = 4;
+    }else{
+      this.selectedTable = this.lastSelectedTable;
+    }
   }
 }

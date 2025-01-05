@@ -9,6 +9,7 @@ import { HttpClient, HttpEventType, HttpRequest, HttpResponse } from '@angular/c
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { forkJoin } from 'rxjs';
 import { AppComponent } from '../app.component';
+import { User } from '../User';
 
 
 @Component({
@@ -19,14 +20,14 @@ import { AppComponent } from '../app.component';
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
-  
+
   teachingUnits: any[] = [];
   userTeachingUnits: any[] = [];
   filteredTeachingUnits = [...this.teachingUnits];
   filterQuery = '';
   filterType: 'name' | 'code' = 'name'; // By default, filter by name
 
-  currentPage: number = 1; 
+  currentPage: number = 1;
   itemsPerPage: number = 5; // Number of items per page
   totalItems: number = 0;   // Total number of items
   totalPages: number = 0;   // Total number of pages
@@ -43,13 +44,14 @@ export class HomeComponent {
   successMessage: string | null = null;
   errorMessage = ''
   parseErrorMessage = ''
-
   successRegistrationMessage = ''
   errorRegistrationMessage = ''
+  tokenMessage = ''
 
+  user: User = new User();
 
   constructor(
-    public router: Router, public userService: UserServiceService, 
+    public router: Router, public userService: UserServiceService,
     public teachingUnitService : TeachingUnitService,
     private http: HttpClient,
     private apiService: GitlabApiService,
@@ -62,6 +64,7 @@ export class HomeComponent {
     this.totalItems = this.filteredTeachingUnits.length;
     this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
     this.updatePaginationData();
+    this.checkTokenValidity()
   }
 
   toggleActive(): void {
@@ -74,8 +77,6 @@ export class HomeComponent {
   goToProject(code: string | undefined): void {
     this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
   }
-
-  
 
   getAllTeachingUnits(){
     const username = localStorage.getItem('username');
@@ -127,7 +128,7 @@ export class HomeComponent {
   }
 
 
-  // Filter teaching units list 
+  // Filter teaching units list
   filterTeachingUnits() {
     this.filteredTeachingUnits = this.teachingUnits.filter(teachingUnit => {
       if (this.filterType === 'name') {
@@ -151,7 +152,7 @@ export class HomeComponent {
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
     this.displayedTeachingUnits = this.filteredTeachingUnits.slice(startIndex, endIndex);
-  }  
+  }
 
   changePage(page: number) {
     if (page >= 1 && page <= this.totalPages) {
@@ -218,7 +219,7 @@ export class HomeComponent {
     const correctNumberOfFields = header.length == 3
     const expectedFields = ['Identifiant', 'Nom', 'Prénom']
     const containsAll = header.every(value => expectedFields.includes(value));
-    
+
     return correctNumberOfFields && containsAll;
   }
 
@@ -231,7 +232,7 @@ export class HomeComponent {
       this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`
       return;
     }
-    
+
     lines.forEach((line) => {
       const values = line.split(';');
       const jsonObject: any = {};
@@ -253,7 +254,7 @@ export class HomeComponent {
     console.log(this.students);
     console.log("Code: " + this.code);
     console.log("UE: " + this.name);
-  
+
     // Create a JSON object for each student to send it to the backend
     this.students = this.students.map(student => ({
       username: student["Identifiant"] ,
@@ -262,36 +263,36 @@ export class HomeComponent {
       number: student["Identifiant"]
     }));
     console.log(this.students);
-  
+
     const teachingUnitCredentials = { code: this.code, name: this.name };
-  
+
     // Firstly we create the teaching unit
     this.teachingUnitService.createTeachingUnit(teachingUnitCredentials).pipe(
       switchMap((response: HttpResponse<any>)=> {
         if (response.status !== 200) {
           throw new Error('La création de l\'unité d\'enseignement a échoué.');
         }
-  
+
         const teacherUsername = localStorage.getItem('username');
         if (!teacherUsername) {
           throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
         }
-  
+
         // Secondly we add the teacher and register the students to the teaching unit
         const addTeacherCall = this.userService.addUserToTeachingUnit(teacherUsername, this.code);
         const registerStudentsCall = this.userService.createStudentsWithTeachingUnit(this.students, this.code);
-  
+
         return forkJoin([addTeacherCall, registerStudentsCall]);
       })
     ).subscribe({
       next: (result: [HttpResponse<any>, HttpResponse<any>]) => {
         const teacherResponse = result[0];
         const studentsResponse = result[1];
-  
+
         // HTTP status check
         addTeacherSuccesfully = teacherResponse.status === 200;
         registerStudentSuccessfully = studentsResponse.status === 200;
-  
+
         if (addTeacherSuccesfully && registerStudentSuccessfully) {
           console.log('UE créée avec succès', result);
           this.resetForm();
@@ -307,7 +308,7 @@ export class HomeComponent {
   }
 
 
-  
+
   registerUserToTeachingUnit(code: string){
     const username = localStorage.getItem('username');
     this.userService.addUserToTeachingUnit(username!, code).subscribe(
@@ -351,5 +352,24 @@ export class HomeComponent {
     this.uploadProgress = 0;
     this.teachingUnits = [];
     this.getAllTeachingUnits();
+  }
+
+  checkTokenValidity(){
+    this.apiService.getUserData(localStorage.getItem('gitlabToken')!).subscribe(
+      data => {
+        console.log(data)
+        this.tokenMessage = '';
+      },
+      error => {
+        if (error.status === 401) {
+          console.log("Le token est invalide où expiré");
+          this.tokenMessage = "Attention, le token gitlab est expiré, ou invalide"
+        } else {
+          console.log("Erreur lors du check du token"+error.status);
+          this.tokenMessage = "Erreur lors du check du token"+error.status
+        }
+      }
+    );
+
   }
 }

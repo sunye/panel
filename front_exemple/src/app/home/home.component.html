@@ -1,6 +1,13 @@
+<div style="width: 100%; text-align: center;">
+  <div *ngIf="tokenMessage" class="alert alert-danger" style="display: inline-block;text-align: center;" role="alert">
+    {{ tokenMessage }}
+  </div>
+</div>
+
 <button *ngIf="!isButtonCreateTeachingUnitActive" (click)="toggleActive()" type="submit" class="btn btn-success d-flex align-items-center mb-3" >
   <i class="bi bi-plus-circle me-2"></i> Créer une nouvelle UE
 </button>
+
 <div *ngIf="isButtonCreateTeachingUnitActive" class="card" [ngClass]="['card', appComponent.colorMode]">
   <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
     Créer une nouvelle UE
