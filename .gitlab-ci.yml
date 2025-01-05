@@ -1,19 +1,31 @@
+image: maven:3-openjdk-18-slim
+
 variables:
   IMAGE_VERSION: 'v1.5'
   IMAGE_FRONT_NAME: 'frontend'
   IMAGE_BACK_NAME: 'backend'
   BUILD_BDD_IMAGE: 'false'
   BDD_NAME: 'postgre'
+  MAVEN_OPTS: "-Dhttps.proxyHost=proxy-serveur.univ-nantes.prive -Dhttps.proxyPort=3128 -Dmaven.repo.local=.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
+
 
 
 stages:
   - lint
+  - unit-test
   - build
   - test_Image
+  - deploy
 
 services:
   - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
     alias: db
+
+cache:
+  paths:
+    - backend-quarkus/.m2/repository
+
 
 
 lint:
@@ -23,6 +35,26 @@ lint:
     - cd front_exemple
     - npm install
     - npx eslint src/app/**/*.ts src/app/*.ts
+
+unit-test-mvn:
+  stage: unit-test
+  script:
+    - cd backend-quarkus
+    - mvn $MAVEN_CLI_OPTS test
+
+coverage-jacoco:
+  stage: unit-test
+  needs:
+    - unit-test-mvn
+  script:
+    - cd backend-quarkus
+    - mvn clean jacoco:prepare-agent package jacoco:report
+  artifacts:
+    when: always
+    paths:
+      - backend-quarkus/target/site
+
+
 
 build-bdd:
   image:
@@ -40,7 +72,6 @@ build-bdd:
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:latest"
   rules:
     - if: '$BUILD_BDD_IMAGE == "true"'
-
 
 build-front:
   image:
@@ -76,6 +107,8 @@ build-back:
   only:
     - main
 
+
+
 test-front:
   stage: test_Image
   image: $CI_REGISTRY_IMAGE/$IMAGE_FRONT_NAME:latest
@@ -96,5 +129,25 @@ test-back:
     - cd backend-quarkus
     - mvn -v
     - java --version
+  only:
+    - main
+
+
+
+pages:
+  stage: deploy
+  needs:
+    - unit-test-mvn
+    - coverage-jacoco
+    - build-back
+    - test-back
+  interruptible: true
+  script:
+    - rm -rf public
+    - mkdir public
+    - mv backend-quarkus/target/site/jacoco/* public
+  artifacts:
+    paths:
+      - public
   only:
     - main
