@@ -15,7 +15,6 @@ public class GitProject {
     @Id
     @GeneratedValue
     private Long id;
-    @Column(unique = true)
     private Integer gitProjectId;
 
     private String description;
