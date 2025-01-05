@@ -33,7 +33,7 @@ export class AppComponent {
         return true;
       }else if(!!localStorage.getItem('username')){
         this.logout()
-        localStorage.setItem('endSession', 'La session à expirée veuillez vous reconnecter');
+        localStorage.setItem('endSession', 'La session a expiré, veuillez vous reconnecter.');
         return false;
       }else{
         return false;

@@ -11,6 +11,9 @@
   </div>
   <hr />
 </div>
+<div *ngIf="!teachingUnitStudent || (teachingUnitStudent && teachingUnitStudent.length == 0)" class="alert alert-warning" style="max-width: 100%;">
+  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i> Aucun étudiant n'est inscrit à l'UE, allez dans paramètre pour en ajouter
+</div>
 
 <div class="mt-3 table-container">
 
@@ -27,23 +30,27 @@
     <div class="label-filters mt-3" [hidden]="selectedTable == 2">
       <button 
         class="btn btn-outline-danger me-2" 
+        [class.active]="selectedStatus === 'expired'"
         (click)="filterByStatus('expired')"
         [ngClass]="{ 'active-button': selectedStatus === 'expired' }">
         Expirée
       </button>
       <button 
-        class="btn btn-outline-success me-2" 
+        class="btn btn-outline-success me-2"
+        [class.active]="selectedStatus === 'ongoing'"
         (click)="filterByStatus('ongoing')"
         [ngClass]="{ 'active-button': selectedStatus === 'ongoing' }">
         En cours
       </button>
       <button 
         class="btn btn-outline-info"
+        [class.active]="selectedStatus === 'upcoming'"
         (click)="filterByStatus('upcoming')"
         [ngClass]="{ 'active-button': selectedStatus === 'upcoming' }">
         À venir
       </button>    
-
+    </div>
+    <div class="filter-bar" [hidden]="selectedTable == 2">
       <button 
         class="btn btn-outline-secondary" 
         (click)="clearStatusFilter()" 
@@ -155,7 +162,7 @@
           </form>      
       </div>
     <div [hidden]="selectedForm != 2" class="login-container">
-        <form class="login-form" (ngSubmit)="addUserToTeachingUnit(tempFormData.nom, tempFormData.prenom , tempFormData.number)" #AddUserForm="ngForm">
+        <form class="login-form" (ngSubmit)="addUserToTeachingUnit(tempFormData.prenom, tempFormData.nom , tempFormData.number,tempFormData.number)" #AddUserForm="ngForm">
           <label for="id" class="form-label">Identifiant étudiant</label>
           <input type="text" id="id" name="number" #name="ngModel" placeholder="Numéro étudiant" class="form-control" [(ngModel)]="tempFormData.number" required>
          
@@ -182,7 +189,7 @@
         Ajouter
       </button>
       <button 
-      (click)="suppUserFromTeachingUnit(tempUserSelected.username)"
+      (click)="removeUserFromTeachingUnit(tempUserSelected.username)"
       class="btn btn-success param"
       [ngClass]="{ 'active-button': selectedTable == 2 }" 
       [disabled]="!tempUserSelected"

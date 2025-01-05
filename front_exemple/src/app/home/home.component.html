@@ -104,6 +104,18 @@
         [(ngModel)]="filterQuery" 
         (ngModelChange)="filterTeachingUnits()">
     </div>
+
+    <div *ngIf="successRegistrationMessage" class="d-flex justify-content-center" style="margin-top: 10px;">
+      <div class="alert alert-success" role="alert">
+        {{successRegistrationMessage}}
+      </div>
+    </div>
+
+    <div *ngIf="errorRegistrationMessage" class="d-flex justify-content-center" style="margin-top: 10px;">
+      <div class="alert alert-danger" role="alert">
+        {{errorRegistrationMessage}}
+      </div>
+    </div>
   </div>
   
   <div #teachingUnitsList *ngIf="filteredTeachingUnits.length > 0; else filteredResults">
@@ -112,7 +124,7 @@
         <h5>{{ teachingUnit.code }} </h5>
         <p class="text-muted teaching-unit-name" style="max-width : 400px">{{ teachingUnit.name }}</p>
       </div>
-      <button (click)="goToProject(teachingUnit.code)" class="btn btn-outline-success">S'inscrire</button>
+      <button (click)="registerUserToTeachingUnit(teachingUnit.code)" class="btn btn-outline-success">S'inscrire</button>
     </div>
     <div class="pagination" *ngIf="totalPages > 1">
       <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
@@ -131,9 +143,12 @@
 </div> 
 
 <ng-template #noTeachingUnits>
-  <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted w-50">
+  <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted w-50" style="margin-top: 10px;">
     <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i>
-    Aucune unité d'enseignement n'a encore été créée,
-    veuillez en créer une à l'aide du bouton ci-dessus.
+    Aucune UE n'a encore été créée ou bien vous êtes déjà inscrit à toutes les UE disponibles.
+    <br>
+    Vous pouvez consulter ces dernières à partir de l'onglet <a href="app-teaching-units-management" class="alert-link">Mes Unités d'Enseignement</a>.
+    <br>
+    Vous pouvez aussi créer une nouvelle UE à partir du bouton "Créer une nouvelle UE" ci-dessus.
   </div>
 </ng-template>

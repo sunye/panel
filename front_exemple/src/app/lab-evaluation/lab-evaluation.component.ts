@@ -8,6 +8,7 @@ import { forkJoin } from 'rxjs';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { AppComponent } from '../app.component';
+import { User } from '../User';
 
 
 @Component({
@@ -23,6 +24,8 @@ export class LabEvaluationComponent {
   studentsNotFound: any[] = []
   studentsFoundButNotInList: any[] = []
   projectId: string | undefined;
+  projectChoice: string = 'input'; // 'input' ou 'search'
+  projectDescription: string = '';
   token = localStorage.getItem('gitlabToken');
   showStudentList: boolean = false;
   showFormGitRef: boolean = false;
@@ -34,22 +37,40 @@ export class LabEvaluationComponent {
   errorMessage: string | undefined;
   errorGit: string | undefined
 
+  gitlabProject: any = {
+    id: '',
+    name: '',
+    description: ''
+  }
+  gitlabUser: User = new User();
+  data: any[] = []
+  result : any = []
+  description: boolean = false;
+
+  filteredGitlabProjects = [...this.data];
+  filterQuery = '';
+  filterType: 'name' | 'description' = 'description'; // By default, filter by description
 
   selectedTable = 0;
   lastSelectedTable = 0;
 
   selectedForm = 0;
+  loading: boolean = false;
 
   teachingUnitCode = localStorage.getItem('teachingUnitCode');
 
-  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService, public appComponent: AppComponent){ }
+  currentPage: number = 1;
+  itemsPerPage: number = 5; // Number of items per page
+  totalItems: number = 0;   // Total number of items
+  totalPages: number = 0;   // Total number of pages
+  displayedProjects:any[] = []
 
-  gitlabProject: any = {
-    id: '',
-    description: ''
-  }
+  constructor(public router: Router, private route: ActivatedRoute, public labEvaluationService: LabEvaluationService, public teachingUnitService: TeachingUnitService , public apiService: GitlabApiService, public appComponent: AppComponent, private serviceApi: GitlabApiService){ }
+
+
 
   ngOnInit() {
+    this.gitlabUser.token = this.token!;
     // Récupération de la liste d'étudiants lié à la teaching unit
     this.teachingUnitService.getTeachingUnitUsers(this.teachingUnitCode!).subscribe(
       data => {
@@ -96,7 +117,7 @@ export class LabEvaluationComponent {
             console.log("Une erreur inattendue s'est produite.");
             break;
         }
-        
+
       }
     );
 
@@ -106,7 +127,7 @@ export class LabEvaluationComponent {
         console.log(data);
         if(data != null){
           this.actualLabEvalutation = {name: data.name, startDate: data.startDate, endDate: data.endDate }
-        } 
+        }
       },
       error => {
         console.log(error);
@@ -120,6 +141,101 @@ export class LabEvaluationComponent {
     );
   }
 
+  onSubmit() {
+    this.loading = true;
+    console.log("Token", this.gitlabUser.token)
+    let observable = null;
+    // First we get the user id
+    observable = this.serviceApi.getUserIdByUsername(this.gitlabUser).pipe(
+      switchMap((response) => {
+        this.gitlabUser.id = response[0]["id"];
+        // Then we get the projects
+        return this.serviceApi.getUserMembershipProjects(this.gitlabUser);
+      })
+    );
+
+
+    observable.subscribe(
+      (response) => {
+      this.data = response;
+
+      this.filteredGitlabProjects = [...this.data];
+      this.totalItems = this.filteredGitlabProjects.length;
+      this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+      this.updatePaginationData();
+
+      console.log(this.data.length+" data length")
+      this.loading = false;
+      },
+      (error) => {
+        console.log('Error ',error);
+        //this.error = 'Erreur lors de la récupération des données';
+        this.loading = false;
+      }
+    );
+  }
+
+
+  filterGitlabProjects() {
+    this.filteredGitlabProjects = this.data.filter(project => {
+      if (this.filterType === 'name') {
+        if(project["name"] != null) {
+          return project["name"].toLowerCase().includes(this.filterQuery.toLowerCase());
+        } else {
+          return this.filterQuery == '';
+        }
+      } else if (this.filterType === 'description') {
+        if(project["description"] != null) {
+          return project["description"].toLowerCase().includes(this.filterQuery.toLowerCase());
+        } else {
+          return this.filterQuery == '';
+        }
+      }
+      return false;
+    });
+    console.log("taille", this.filteredGitlabProjects.length)
+
+    this.updatePaginationData();
+  }
+
+  updatePaginationData() {
+    this.totalItems = this.filteredGitlabProjects.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePagedProjects();
+  }
+
+  updatePagedProjects() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.displayedProjects = this.filteredGitlabProjects.slice(startIndex, endIndex);
+  }
+
+  changePage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagedProjects();
+    }
+  }
+
+  searchByDescription() {
+    this.loading = true;
+    this.result = [];
+
+    for(let i=0; i< this.data.length; i++){
+      if(this.data[i]["description"] != null && this.data[i]["description"].toUpperCase().includes(this.projectDescription?.toUpperCase())){
+          this.result.push(this.data[i]);
+      }
+      if(this.data[i]["description"] == null && this.projectDescription == "") {
+        this.result.push(this.data[i]);
+      }
+
+    }
+
+    this.loading = false;
+    this.description = true;
+    console.log(this.result.length+" resu length")
+  }
+
   goToProject(projectId: string | undefined): void {
     this.router.navigate(['/project-monitoring'], {queryParams: {id: projectId}});
   }
@@ -128,6 +244,7 @@ export class LabEvaluationComponent {
     this.error = undefined;
 
     // Modifier la description pour rester cohérent avec gitlab
+
     this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description);
 
     // Mettre le projet git renseigné dans le lab evaluation
@@ -255,7 +372,7 @@ export class LabEvaluationComponent {
   }
 
   private getProjectDescription(id: string, actualDescription: string){
-    // Modifier la description pour rester consistent avec gitlab
+    // Modifier la description pour rester cohérent avec gitlab
     this.apiService.getProjectData(id, this.token!).subscribe(
       data => {
         console.log(data)
@@ -370,7 +487,7 @@ export class LabEvaluationComponent {
         console.log(data);
         if(data){
           this.gitlabProject.id = this.tempData.id;
-          this.getProjectDescription(this.gitlabProject.id, this.tempData.description) 
+          this.getProjectDescription(this.gitlabProject.id, this.tempData.description)
           this.tempData.description = null;
           this.tempData.id = null;
           this.selectedForm = 0;
