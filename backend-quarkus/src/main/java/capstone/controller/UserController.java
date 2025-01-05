@@ -209,33 +209,37 @@ public class UserController {
         try {
             usersService.addUserToTeachingUnit(username, code);
             return Response.ok().build();
-            //return true;
         } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND)
                     .entity("{\"details\":\"User\" }")
                     .build();
-            //return false;
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND)
                     .entity("{\"details\":\"TeachingUnit\" }")
                     .build();
-            //return false;
         }
     }
 
     @POST
     @Path("/{username}/suppTeachingUnits/{code}")
-    public boolean removeUserFromTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
+    public Response removeUserFromTeachingUnit(@PathParam("username") String username, @PathParam("code") String code) {
         log.info("removeUserFromTeachingUnit with username: "+username+ " and code :"+code);
 
         try {
             usersService.removeUserFromTeachingUnit(username, code);
-            return true;
-        } catch (UserNotFoundException | TeachingUnitNotFoundException e) {
+            return Response.ok().build();
+        } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
-            return false;
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"User\" }")
+                    .build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"TeachingUnit\" }")
+                    .build();
         }
     }
 

@@ -44,6 +44,9 @@ export class HomeComponent {
   errorMessage = ''
   parseErrorMessage = ''
 
+  successRegistrationMessage = ''
+  errorRegistrationMessage = ''
+
 
   constructor(
     public router: Router, public userService: UserServiceService, 
@@ -64,6 +67,8 @@ export class HomeComponent {
   toggleActive(): void {
     this.isButtonCreateTeachingUnitActive = !this.isButtonCreateTeachingUnitActive;
     this.successMessage = null;
+    this.successRegistrationMessage = ''
+    this.errorRegistrationMessage = ''
   }
 
   goToProject(code: string | undefined): void {
@@ -300,6 +305,41 @@ export class HomeComponent {
       },
     });
   }
+
+
+  
+  registerUserToTeachingUnit(code: string){
+    const username = localStorage.getItem('username');
+    this.userService.addUserToTeachingUnit(username!, code).subscribe(
+      data => {
+        console.log(data);
+        this.successRegistrationMessage = `Inscription à l'UE ${code} réalisée avec succès`
+        this.teachingUnits = [];
+        this.userTeachingUnits = [];
+        this.getAllTeachingUnits();
+      },
+      error => {
+        if (error.status === 404) {
+          const errorDetails = error.error.details;
+
+          switch (errorDetails) {
+            case "User":
+              this.errorRegistrationMessage = `Erreur : Nom d'utilisateur (${localStorage.getItem('username')}) incorrect`;
+              break;
+            case "TeachingUnit":
+              this.errorRegistrationMessage = `Erreur : Code (${code}) de l'UE incorrect`;
+              break;
+            default:
+              this.errorRegistrationMessage = `Erreur : Détails de l\'erreur indisponibles`;
+              break;
+          }
+        } else {
+          this.errorRegistrationMessage = `Erreur inattendue : ${error.message}`;
+        }
+      }
+    );
+  }
+
 
   resetForm() {
     this.isButtonCreateTeachingUnitActive = false;
