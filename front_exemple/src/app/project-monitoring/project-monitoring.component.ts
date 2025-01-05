@@ -30,6 +30,7 @@ export class ProjectMonitoringComponent implements OnInit {
   error: string | undefined;
 
 
+
   constructor( private apiService: GitlabApiService, private route: ActivatedRoute, public appComponent: AppComponent) {}
 
   ngOnInit(): void {
