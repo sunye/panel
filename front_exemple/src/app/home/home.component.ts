@@ -39,7 +39,7 @@ export class HomeComponent {
   students: any[] = [];
   selectedFile: any;
   uploading = false;
-  uploadProgress = 0;
+  successUploadMessage = ''
 
   successMessage: string | null = null;
   errorMessage = ''
@@ -164,46 +164,16 @@ export class HomeComponent {
 
   onFileChange(event: any) {
     this.selectedFile = event.target.files[0];
-    this.uploadProgress = 0;
     this.uploading = false;
     this.students.splice(0, this.students.length);
     this.parseErrorMessage = ''
+    this.successUploadMessage = ''
   }
 
   onUpload() {
     if (this.selectedFile) {
       this.uploading = true;
       this.parseErrorMessage = ''
-      const formData = new FormData();
-
-      formData.append('uploads', this.selectedFile);
-
-      const req = new HttpRequest(
-        'POST',
-        'http://localhost:8082/uploads/track-progress',
-        formData,
-        {
-          reportProgress: true,
-        }
-      );
-
-      this.http.request(req).subscribe({
-        next: (event) => {
-          if (event.type === HttpEventType.UploadProgress) {
-            if (event.total) {
-              this.uploadProgress = Math.round(
-                (event.loaded / event.total) * 100
-              ); // Calculate percentage growth
-            }
-          } else if (event.type === HttpEventType.Response) {
-            console.log('Fichier téléchargé avec succès:', event.body);
-          }
-        },
-        error: (error) => {
-          console.error("Erreur lors de l'upload:", error);
-          this.uploading = false;
-        },
-      });
 
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -226,10 +196,20 @@ export class HomeComponent {
   parseCSV(csv: string): void {
     this.students = []
     const lines = csv.split('\n').filter(line => line.trim() !== ''); // Keep only non-empty lines
-    const header: string[] = JSON.parse(JSON.stringify(lines[0]).replaceAll('\\r', "")).split(';'); // We assume that the first line contains the headers
+    let header: string[] = []
+    
+    try {
+      header = JSON.parse(JSON.stringify(lines[0]).replaceAll('\\r', "")).split(';'); // We assume that the first line contains the headers
+    } catch (error) {
+        console.log(error);
+        this.uploading = false;
+        this.parseErrorMessage =  `An error occurred: ${error instanceof Error ? error.message : String(error)}`;
+        return;
+    }
 
     if(!this.checkHeader(header)) {
       this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`
+      this.uploading = false;
       return;
     }
 
@@ -246,6 +226,8 @@ export class HomeComponent {
       );
     });
     this.students.shift(); // Remove header line
+    this.uploading = false;
+    this.successUploadMessage = 'Fichier téléversé avec succès'
   }
 
   onSubmit() {
@@ -349,7 +331,6 @@ export class HomeComponent {
     this.students = [];
     this.selectedFile = null;
     this.uploading = false;
-    this.uploadProgress = 0;
     this.teachingUnits = [];
     this.getAllTeachingUnits();
   }
@@ -362,11 +343,11 @@ export class HomeComponent {
       },
       error => {
         if (error.status === 401) {
-          console.log("Le token est invalide où expiré");
-          this.tokenMessage = "Attention, le token gitlab est expiré, ou invalide"
+          console.log("Le token est invalide ou expiré");
+          this.tokenMessage = "Attention, le token gitlab est expiré ou invalide, veuillez le changer."
         } else {
           console.log("Erreur lors du check du token"+error.status);
-          this.tokenMessage = "Erreur lors du check du token"+error.status
+          this.tokenMessage = "Erreur lors de la vérification token"+error.status
         }
       }
     );
