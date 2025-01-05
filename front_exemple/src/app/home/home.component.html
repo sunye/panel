@@ -59,7 +59,7 @@
         </div>
       </div>
       <div class="d-flex w-100">
-        <button type="submit" class="btn btn-custom-submit" [disabled]="!userForm.valid || parseErrorMessage">
+        <button type="submit" class="btn btn-custom-submit" [disabled]="!userForm.valid || parseErrorMessage || !successUploadMessage">
           <i class="bi bi-check-circle me-2"></i> Soumettre
         </button>
         <button type="button" (click)="toggleActive()" class="btn btn-custom-cancel ms-2">
