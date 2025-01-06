@@ -30,6 +30,11 @@ public class UserRoleServiceImpl implements UserRoleService {
         saveRole(role);
     }
 
+
+    private Boolean exists(String roleName) {
+        return userRoleRepository.findByRole(roleName) != null;
+    }
+
     @Override
     public List<UserRole> findAll() {
         return userRoleRepository.findAll();
@@ -38,15 +43,10 @@ public class UserRoleServiceImpl implements UserRoleService {
 
     @Override
     public UserRole findByRole(String role) throws RoleNotFoundException {
-        UserRole userRole = userRoleRepository.findByRole(role);
-        if(userRole == null) {
+        if(!exists(role)) {
             throw new RoleNotFoundException(role);
         }
         return userRoleRepository.findByRole(role);
-    }
-
-    private Boolean exists(String roleName) {
-        return userRoleRepository.findByRole(roleName) != null;
     }
 
     @Override

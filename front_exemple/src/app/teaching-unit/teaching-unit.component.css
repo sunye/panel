@@ -91,8 +91,8 @@ h3 {
 .table-container th,
 .table-container td {
     white-space: nowrap;    /* Pour empêcher le texte de s'étaler sur plusieurs lignes */
-    text-align: left;       /* Pour aligner le texte à gauche */
-    padding: 0.5rem;        /* Pour ajouter de l'espace autour du contenu */
+    text-align: left;       
+    padding: 0.5rem;        
     text-align: center;     /* Centre le texte horizontalement */
     vertical-align: middle; /* Centre le texte verticalement */
 } 
@@ -183,13 +183,13 @@ input.form-control:focus {
 }
 
 .selected {
-    background-color: var(--bs-success-color, #198754) !important;
+    background-color: var(--bs-success-color, #3CD688) !important;
     color: white;
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
   
 .hovered {
-    background-color: #198754;
+    background-color: #3CD688;
     color: white;
     transition: background-color 0.3s ease;
 }
