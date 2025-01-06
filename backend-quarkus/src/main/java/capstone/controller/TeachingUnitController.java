@@ -160,4 +160,24 @@ public class TeachingUnitController {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
+
+    @GET
+    @Path("/getTeacherWithToken/{code}")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getTeacherWithToken(@PathParam("code") String code) {
+        log.info("getTeacherWithToken with code: " + code);
+        try {
+            Collection<Users> users = teachingUnitService.getUsers(code);
+            for(Users u : users) {
+                if(u instanceof Teacher teacher) {
+                    return Response.ok(new UserCredentials("","","","",teacher.getToken(),"",null)).build();
+                }
+            }
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        return Response.status(Response.Status.NOT_FOUND).build();
+    }
 }

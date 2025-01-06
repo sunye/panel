@@ -48,7 +48,7 @@ public class UsersServiceImpl implements UsersService {
         this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
         if (usersRepository.findByUsername("test") == null) {
-            usersRepository.save(new Teacher("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "token"));
+            usersRepository.save(new Student("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "EX3ODI"));
         }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
         addUserToTeachingUnit("test", "X22720");

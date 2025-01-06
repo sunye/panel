@@ -60,19 +60,6 @@
           />
         </div>
       </div>
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="projectDescription" class="form-label"
-            >Description du projet</label
-          >
-          <input
-            id="projectDescription"
-            [(ngModel)]="gitlabProject.description"
-            name="projectDescription"
-            class="form-control"
-          />
-        </div>
-      </div>
       <button
         [disabled]="!GitProjectRefForm.form.valid"
         type="submit"
@@ -734,21 +721,6 @@
               [(ngModel)]="tempData.id"
               required
             />
-            <label for="description" class="form-label"
-              >Nouvelle description
-            </label>
-            <input
-              type="text"
-              id="description"
-              name="description"
-              #name="ngModel"
-              placeholder="Description"
-              class="form-control"
-              [ngClass]="['form-control', appComponent.colorMode]"
-              [(ngModel)]="tempData.description"
-              required
-            />
-
             <div *ngIf="errorGit" class="alert alert-danger">
               {{ errorGit }}
             </div>

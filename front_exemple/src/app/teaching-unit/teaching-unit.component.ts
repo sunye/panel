@@ -68,6 +68,7 @@ export class TeachingUnitComponent {
     this.totalItems = this.filteredLabEvaluations.length;
     this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
     this.updatePagedEvaluations();
+    this.getTeacherWithToken(this.code);
   }
 
   // Filter lab evaluation list
@@ -166,7 +167,19 @@ export class TeachingUnitComponent {
 
   goToProject(code: string | undefined): void {
     localStorage.setItem('teachingUnitCode', this.code!);
+
     this.router.navigate(['/lab-evaluation'], { queryParams: { id: code } });
+  }
+
+  getTeacherWithToken(code: string | undefined | null) {
+    this.teachingUnitService.getTeacherWithToken(code!).subscribe(
+      (data) => {
+        localStorage.setItem('gitlabToken', data['token']);
+      },
+      (error) => {
+        console.log(error);
+      }
+    );
   }
 
   getTeachingData(code: string | undefined | null) {
