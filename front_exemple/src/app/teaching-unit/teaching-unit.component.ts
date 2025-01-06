@@ -30,6 +30,7 @@ export class TeachingUnitComponent {
   actualTeachingUnit: any = {}
   tempFormData: any = {}
   tempUserSelected: any = null
+  hoveredUser: any = null
   teachingUnitStudent: any[] = []
   
   errorMessage: string | undefined;
@@ -279,8 +280,8 @@ export class TeachingUnitComponent {
     );
   }
 
-  addUserToTeachingUnit(name: string, username: string, number: string){
-    this.userService.createStudentsWithTeachingUnit([{username: username+" "+name.toUpperCase(), number: number }], this.code!).subscribe(
+  addUserToTeachingUnit(firstname: string, lastname: string, username: string, number: string){
+    this.userService.createStudentsWithTeachingUnit([{username: username,firstname : firstname, lastname : lastname, number: number}], this.code!).subscribe(
       data => {
         console.log(data);
         if(data){
@@ -303,17 +304,15 @@ export class TeachingUnitComponent {
     );
   }
 
-  suppUserFromTeachingUnit(username: string){
+  removeUserFromTeachingUnit(username: string){
     this.userService.removeUserFromTeachingUnit(username, this.code!).subscribe(
       data => {
         console.log(data);
-        if(data){
-          this.selectedForm = 0;
-          this.teachingUnitStudent = [];
-          this.tempUserSelected = null;
-          this.getTeachingUnitUsers(this.code)
-
-        }
+        this.selectedForm = 0;
+        this.teachingUnitStudent = [];
+        this.tempUserSelected = null;
+        this.hoveredUser = null;
+        this.getTeachingUnitUsers(this.code)
       },
       error => {
         console.log(error);

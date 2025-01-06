@@ -141,14 +141,6 @@ input.form-control:focus {
     border-radius: 5px;
 }
 
-.teaching-unit-item:hover {
-    background-color: #f0f0f0;
-}
-
-.teaching-unit-item.dark:hover {
-    background-color: var(--background-color-input);
-}
-
 .teaching-unit-name {
     margin: 0;
     overflow-wrap: break-word;

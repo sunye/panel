@@ -151,8 +151,8 @@
                                     
                                     <button class="btn btn-custom-submit mt-2" [disabled]="!areTokenRight() || !tokenForm.form.valid"> Changer de token</button>
                                 </form>
-                                <div *ngIf="msg" class="alert alert-success mt-3" role="alert">
-                                    {{ msg }}
+                                <div *ngIf="tokenMsg" class="alert alert-success mt-3" role="alert">
+                                    {{ tokenMsg }}
                                 </div> 
                             </div>
                         </div>
@@ -222,8 +222,8 @@
                         
                         <button class="btn btn-custom-submit mt-2" [disabled]="!areTokenRight() || !tokenForm.form.valid"> Changer de token</button>
                     </form>
-                    <div *ngIf="msg" class="alert alert-success mt-3" role="alert">
-                        {{ msg }}
+                    <div *ngIf="tokenMsg" class="alert alert-success mt-3" role="alert">
+                        {{ tokenMsg }}
                     </div> 
                 </div>
             </div>

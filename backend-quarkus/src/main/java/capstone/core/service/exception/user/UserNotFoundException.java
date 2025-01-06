@@ -1,4 +1,4 @@
-package capstone.core.service.exception;
+package capstone.core.service.exception.user;
 
 public class UserNotFoundException extends RuntimeException{
     public UserNotFoundException(String username) {

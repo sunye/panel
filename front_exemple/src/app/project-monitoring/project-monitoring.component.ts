@@ -17,7 +17,7 @@ import { AppComponent } from '../app.component';
 export class ProjectMonitoringComponent implements OnInit {
   projectId!: string;
   projectName!: string;
-  token = localStorage.getItem('token');
+  token = localStorage.getItem('gitlabToken');
   pipelines: any;
   pipelinesLink: string | undefined;
   status: string = "";
@@ -28,6 +28,7 @@ export class ProjectMonitoringComponent implements OnInit {
   pipelineAndCommitAuthor: string | undefined;
   duration: string | undefined;
   error: string | undefined;
+
 
 
   constructor( private apiService: GitlabApiService, private route: ActivatedRoute, public appComponent: AppComponent) {}

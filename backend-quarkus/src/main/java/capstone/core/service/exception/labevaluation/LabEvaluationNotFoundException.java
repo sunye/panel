@@ -1,4 +1,4 @@
-package capstone.core.service.exception;
+package capstone.core.service.exception.labevaluation;
 
 public class LabEvaluationNotFoundException extends RuntimeException {
     public LabEvaluationNotFoundException (Long id) {

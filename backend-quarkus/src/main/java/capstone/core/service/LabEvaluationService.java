@@ -3,8 +3,8 @@ package capstone.core.service;
 import capstone.controller.credentials.GitProjectCredentials;
 import capstone.core.entity.labevaluation.GitProject;
 import capstone.core.entity.labevaluation.LabEvaluation;
-import capstone.core.service.exception.NoGitLabProjectConfiguredException;
-import capstone.core.service.exception.LabEvaluationNotFoundException;
+import capstone.core.service.exception.labevaluation.NoGitLabProjectConfiguredException;
+import capstone.core.service.exception.labevaluation.LabEvaluationNotFoundException;
 
 import java.sql.Date;
 

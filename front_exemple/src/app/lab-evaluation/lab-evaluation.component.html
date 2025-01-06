@@ -2,7 +2,7 @@
     <div class="table-button-group">
         <h2 class="bandeau">{{ actualLabEvalutation.name }}</h2>
         <button
-        (click)="selectedTable = 4"
+        (click)="selectedTableHandling()"
         class="btn btn-success param"
         [ngClass]="{ 'active-button': selectedTable == 4 }"
         >
@@ -14,14 +14,120 @@
 <div [hidden]="error == undefined" class="alert alert-warning" style="max-width: 100%;">
   <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i> {{ error }}
 </div>
-<div *ngIf="showFormGitRef" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-    <h2 [ngClass]="['h2', appComponent.colorMode]">Ajouter un projet Git de référence</h2>
-    <form class="login-form" (ngSubmit)="setProjectReference()" #GitProjectRefForm="ngForm">
-      <input type="text" name="id" #name="ngModel" placeholder="Id" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="gitlabProject.id" required>
-      <input type="text" name="description" placeholder="Description" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="gitlabProject.description" required>
-      <button [disabled]="!GitProjectRefForm.form.valid" class="btn btn-custom-submit" >Ajouter</button>
-    </form>      
+<div *ngIf="showFormGitRef" class="container mt-4">
+  <div class="form-check form-check-inline">
+    <input type="radio" class="form-check-input" name="projectChoice" [(ngModel)]="projectChoice" value="input" id="inputChoice">
+    <label class="form-check-label" for="inputChoice">Saisir l'ID du projet GitLab</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input type="radio" class="form-check-input" name="projectChoice" [(ngModel)]="projectChoice" value="search" id="searchChoice">
+    <label class="form-check-label" for="searchChoice">Rechercher parmi vos projets</label>
+  </div>
+
+  <!-- Formulaire pour saisir l'ID du projet -->
+  <div *ngIf="projectChoice === 'input'" class="mt-4">
+    <form (ngSubmit)="setProjectReference()" #GitProjectRefForm="ngForm">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="projectId" class="form-label">ID du projet GitLab</label>
+          <input id="projectId" [(ngModel)]="gitlabProject.id" name="projectId" class="form-control" required />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="projectDescription" class="form-label">Description du projet</label>
+          <input id="projectDescription" [(ngModel)]="gitlabProject.description" name="projectDescription" class="form-control" required />
+        </div>
+      </div>
+      <button [disabled]="!GitProjectRefForm.form.valid" type="submit" class="btn btn-custom-submit">Soumettre</button>
+    </form>
+  </div>
+
+  <!-- Formulaire pour rechercher les projets gitLab -->
+  <div *ngIf="projectChoice === 'search'" class="mt-4">
+    <form (ngSubmit)="onSubmit()" #GitUserRefForm="ngForm">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="gitlabUsername" class="form-label">Nom d'utilisateur GitLab</label>
+          <input id="gitlabUsername" [(ngModel)]="gitlabUser.username" name="gitlabUsername" class="form-control" required />
+        </div>
+      </div>
+      <button [disabled]="!GitUserRefForm.form.valid" type="submit" class="btn btn-custom-submit">Soumettre</button>
+    </form>
+    <div *ngIf="loading" class="spinner-container">
+      <div class="spinner"></div>
+      <p>Chargement des données...</p>
+    </div>
+
+    <div class="mt-3 table-container">
+      <div *ngIf="data && data.length > 0 &&!loading" class="filter-container">
+        <button 
+          (click)="filterType = 'name'; filterGitlabProjects()" 
+          class="btn btn-outline-success me-2"
+          [class.active]="filterType === 'name'">
+          Filtrer par nom
+        </button>
+        <button 
+          (click)="filterType = 'description'; filterGitlabProjects()" 
+          class="btn btn-outline-success"
+          [class.active]="filterType === 'description'">
+          Filtrer par description
+        </button>
+        <div class="filter-bar">
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Filtrer par {{ filterType === 'name' ? 'Nom de projet' : 'Description de projet' }}" 
+            [(ngModel)]="filterQuery" 
+            (ngModelChange)="filterGitlabProjects()">
+        </div>
+
+        <div *ngIf="gitlabProject.id != ''" class="project-container">
+          <div class="project-details">
+            <h2>Projet sélectionné</h2>
+            <p class="project-name">{{ gitlabProject.name }} ({{gitlabProject.id}})</p>
+          </div>
+          <button class="btn btn-custom-submit" (click)="setProjectReference()">
+            Confirmer
+          </button>
+        </div>
+      </div>
+      <div class="project-section" *ngIf="data && data.length > 0">
+        <h4 class="card-title text-info">
+          <i class="bi bi-search me-2"></i>Sélectionnez un projet
+        </h4>
+        <br>
+        <div #projectsList *ngIf="filteredGitlabProjects.length > 0; else filteredResults">
+          <div *ngFor="let project of displayedProjects" class="project-item" [ngClass]="['project-item', appComponent.colorMode]" (click)="gitlabProject.id = project.id; gitlabProject.description = project.description; gitlabProject.name = project.name " style="cursor: pointer;">
+            <div class="project-info">
+              <h5>{{project.name}} : {{ project.id }} </h5>
+              <p class="text-muted" style="max-width: 350px">
+                {{ project['description'] ? project['description'] : 'Aucune description' }}
+              </p>
+            </div>
+          </div>
+          <div class="pagination" *ngIf="totalPages > 1">
+            <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
+            <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
+            <span class="page-number"><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span>
+            <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
+            <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
+          </div>
+        </div>
+        <ng-template #filteredResults>
+              <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
+                <i class="bi bi-filter-circle-fill me-2" style="font-size: 1.2rem;"></i>
+                Aucun projet ne correspond à votre recherche.
+              </div>
+        </ng-template>
+      </div>
+
+    </div>
+  </div>
 </div>
+
+
+
 <div *ngIf="gitlabProject.id != '' && !showFormGitRef">
     <div *ngIf="error == undefined">
         <div class="table-button-group">
@@ -256,7 +362,7 @@
                       {{ error }}
                     </div>
               
-                    <button [disabled]="!ChangeNameForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Changer</button>
+                    <button [disabled]="!ChangeNameForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
                   </form>      
               </div>
               <div [hidden]="selectedForm != 2" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
@@ -270,7 +376,7 @@
                       {{ errorMessage }}
                     </div>
               
-                    <button [disabled]="!ChangeStartDate.valid || errorMessage!=undefined" class="btn btn-custom-submit">Changer</button>
+                    <button [disabled]="!ChangeStartDate.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
                   </form>      
               </div>
               <div [hidden]="selectedForm != 3" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
@@ -284,7 +390,7 @@
                       {{ errorMessage }}
                     </div>
               
-                    <button [disabled]="!ChangeEndDate.valid || errorMessage!=undefined" class="btn btn-custom-submit">Changer</button>
+                    <button [disabled]="!ChangeEndDate.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
                   </form>      
               </div>
               <div [hidden]="selectedForm != 4" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
@@ -298,7 +404,7 @@
                       {{ errorGit }}
                     </div>
               
-                    <button [disabled]="!ChangeGitProject.valid || errorMessage!=undefined" class="btn btn-custom-submit">Changer</button>
+                    <button [disabled]="!ChangeGitProject.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
                   </form>      
               </div>
             </div>

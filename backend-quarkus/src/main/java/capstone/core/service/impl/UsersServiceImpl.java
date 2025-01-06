@@ -3,9 +3,9 @@ package capstone.core.service.impl;
 import capstone.controller.credentials.UserCredentials;
 import capstone.core.service.UserRoleService;
 import capstone.core.service.UsersService;
-import capstone.core.service.exception.TeachingUnitNotFoundException;
-import capstone.core.service.exception.UserNotFoundException;
-import capstone.core.service.exception.UsernameAlreadyExistsException;
+import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
+import capstone.core.service.exception.user.UserNotFoundException;
+import capstone.core.service.exception.user.UsernameAlreadyExistsException;
 import capstone.core.entity.teachingunit.TeachingUnit;
 import capstone.core.entity.user.Student;
 import capstone.core.entity.user.Teacher;
@@ -31,7 +31,8 @@ public class UsersServiceImpl implements UsersService {
 
     public static final String DEFAULT_PASSWORD = "default-password";
     private final UsersRepository usersRepository;
-    private UserRoleService userRoleService;
+    private final UserRoleService userRoleService;
+
     private final TeachingUnitRepository teachingUnitRepository;
 
     @Inject
@@ -65,7 +66,6 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Boolean checkPassword(String username, String password) throws UserNotFoundException {
-        // TODO: Throw exception if username doesnt exists
         Users userFind = findByUsername(username);
         if(userFind == null) {
             throw new UserNotFoundException(username);

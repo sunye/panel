@@ -5,8 +5,8 @@ import capstone.controller.credentials.TeachingUnitCredentials;
 import capstone.core.entity.labevaluation.LabEvaluation;
 import capstone.core.entity.teachingunit.TeachingUnit;
 import capstone.core.entity.user.Users;
-import capstone.core.service.exception.TeachingUnitAlreadyExistsException;
-import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.exception.teachingunit.TeachingUnitAlreadyExistsException;
+import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
 
 import java.util.Collection;
 

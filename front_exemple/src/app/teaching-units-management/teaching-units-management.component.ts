@@ -28,6 +28,9 @@ export class TeachingUnitsManagementComponent {
   totalPages: number = 0;   // Total number of pages
   displayedTeachingUnits:any[] = []
 
+  successUnregistrationMessage = '';
+  errorUnregistrationMessage = '';
+
   constructor(
     public router: Router, 
     public userService: UserServiceService, 
@@ -35,39 +38,44 @@ export class TeachingUnitsManagementComponent {
     private http: HttpClient,
     private apiService: GitlabApiService,
     public appComponent: AppComponent)
-    { }
+  { }
 
-    goToProject(code: string | undefined): void {
-      this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
-    }
+  goToProject(code: string | undefined): void {
+    this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
+  }
   
-    ngOnInit() {
-      console.log(localStorage.getItem('username'));
-      const username = localStorage.getItem('username');
-        if (!username) {
-          throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
-        }
-      this.userService.getAllTeachingUnits(username)
-      .pipe(
-        switchMap((teachingUnit: any[]) => {
-          return teachingUnit;
-        }),
-        toArray()
-      ).subscribe(
-        (teachingUnit: any[]) => {
-          for (let i=0; i < teachingUnit.length; i++) {
-            const code = teachingUnit[i]['code'];
-            const name = teachingUnit[i]['name'];
-            this.teachingUnits.push({code: code, name: name});
-          }
-          this.filteredTeachingUnits = [...this.teachingUnits];
-          this.updatePaginationData();
-        }
-      )
-      this.totalItems = this.filteredTeachingUnits.length;
-      this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
-      this.updatePaginationData();
+  ngOnInit() {
+    console.log(localStorage.getItem('username'));
+    const username = localStorage.getItem('username');
+    if (!username) {
+      throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
     }
+    this.getAllTeachingUnits(username);
+    this.totalItems = this.filteredTeachingUnits.length;
+    this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+    this.updatePaginationData();
+  }
+
+  getAllTeachingUnits(username: string) {
+    this.userService.getAllTeachingUnits(username)
+    .pipe(
+      switchMap((teachingUnit: any[]) => {
+        return teachingUnit;
+      }),
+      toArray()
+    ).subscribe(
+      (teachingUnit: any[]) => {
+        for (let i=0; i < teachingUnit.length; i++) {
+          const code = teachingUnit[i]['code'];
+          const name = teachingUnit[i]['name'];
+          this.teachingUnits.push({code: code, name: name});
+        }
+        this.filteredTeachingUnits = [...this.teachingUnits];
+        this.updatePaginationData();
+      }
+    )
+
+  }
 
     // Filter teaching units list 
   filterTeachingUnits() {
@@ -100,5 +108,36 @@ export class TeachingUnitsManagementComponent {
       this.currentPage = page;
       this.updatePagedTeachingUnits();
     }
+  }
+
+  unregisterUserFromTeachingUnit(code: string){
+    const username = localStorage.getItem('username');
+    this.userService.removeUserFromTeachingUnit(username!, code).subscribe(
+      data => {
+        console.log(data);
+        this.successUnregistrationMessage = `Désinscription de l'UE ${code} réalisée avec succès`
+        this.teachingUnits = [];
+        this.getAllTeachingUnits(username!);
+      },
+      error => {
+        if (error.status === 404) {
+          const errorDetails = error.error.details;
+
+          switch (errorDetails) {
+            case "User":
+              this.errorUnregistrationMessage = `Erreur : Nom d'utilisateur (${localStorage.getItem('username')}) incorrect`;
+              break;
+            case "TeachingUnit":
+              this.errorUnregistrationMessage = `Erreur : Code (${code}) de l'UE incorrect`;
+              break;
+            default:
+              this.errorUnregistrationMessage = `Erreur : Détails de l\'erreur indisponibles`;
+              break;
+          }
+        } else {
+          this.errorUnregistrationMessage = `Erreur inattendue : ${error.message}`;
+        }
+      }
+    );
   }
 }

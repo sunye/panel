@@ -20,7 +20,7 @@
         </li>
       </ul>
       
-      <a class="Not setup" (click)="changeColorMode()">
+      <a class="Not setup" (click)="changeColorMode()" style="cursor: pointer;">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-brightness-high-fill" viewBox="0 0 16 16">
           <path 
           *ngIf="colorMode === 'bright'"
@@ -33,9 +33,9 @@
       </a>
       <form class="d-flex" style="align-items: center;" role="search" *ngIf="islogin()">
         <input class="form-control me-2" type="search" placeholder="{{getPseudo()}}" aria-label="Search">
-        <a *ngIf="hasRole('ADMIN') else autreUser" class="btn btn-outline-success" href="/admin">Admin</a>
+        <button *ngIf="hasRole('ADMIN') else autreUser" class="btn btn-outline-success" (click)="goToAdmin()">Admin</button>
         <ng-template #autreUser>
-          <a class="btn btn-outline-success" href="/admin">Compte</a>
+          <button class="btn btn-outline-success" (click)="goToAdmin()">Compte</button>
           </ng-template>
       </form>
       <form class="d-flex ml-1">

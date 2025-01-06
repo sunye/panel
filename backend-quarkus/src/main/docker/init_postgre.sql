@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS UserRole (
 INSERT INTO UserRole (role) VALUES
 ('ADMIN'),
 ('STUDENT'),
-('TEACHER');
+('TEACHER')
+ON CONFLICT (role) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS users_roles (
   user_id bigint NOT NULL,
