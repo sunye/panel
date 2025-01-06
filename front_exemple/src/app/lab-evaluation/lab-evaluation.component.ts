@@ -376,14 +376,26 @@ export class LabEvaluationComponent {
     this.apiService.getProjectData(id, this.token!).subscribe(
       data => {
         console.log(data)
-        if(data.description != null && actualDescription != data.description) {
+        if(actualDescription != data.description) {
+          if(data.description == ""){
+            this.gitlabProject.description = null;
+          }
           this.gitlabProject.description = data.description;
         }
       },
       error => {
         console.log(error)
+        this.errorGit = "Error "+error.status+" "+error.statusText;
+          if (error.status === 404) {
+            console.log( "Aucun de vos projet gitlab ne correspond à l'identifiant : "+id);
+            this.errorGit = "Aucun de vos projet gitlab ne correspond à l'identifiant : "+id;
+
+          } else {
+            console.log("Une erreur inattendue s'est produite.");
+          }
       }
     )
+    
   }
 
   onDateChange(startDateEntry: string, endDateEntry: string) {
@@ -477,36 +489,88 @@ export class LabEvaluationComponent {
   }
 
   changeGitReferenceProject() {
-    let newGitProject : any = {
-      id: this.tempData.id,
-      description: this.tempData.description
-    }
-
-    this.labEvaluationService.changeGitReferenceProject(this.labId!, newGitProject).subscribe(
-      data => {
-        console.log(data);
-        if(data){
-          this.gitlabProject.id = this.tempData.id;
-          this.getProjectDescription(this.gitlabProject.id, this.tempData.description)
-          this.tempData.description = null;
-          this.tempData.id = null;
-          this.selectedForm = 0;
-          this.selectedTable = 0;
-          this.error = undefined;
-          this.errorGit = undefined;
-          this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
-        }
-      },
-      error => {
-        console.log(error);
-        this.errorGit = "Error "+error.status+" "+error.statusText;
-        if (error.status === 404) {
-          console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
-        } else {
-          console.log("Une erreur inattendue s'est produite.");
-        }
+    this.tempData.description = this.gitlabProject.description;
+    this.getProjectDescription(this.tempData.id, this.gitlabProject.description)
+    if(this.tempData.description != this.gitlabProject.description){
+      let newGitProject : any = {
+        id: this.tempData.id,
+        description: this.gitlabProject.description
       }
-    );
+      console.log(newGitProject.description)
+      this.labEvaluationService.changeGitReferenceProject(this.labId!, newGitProject).subscribe(
+        data => {
+          console.log(data);
+          if(data){
+            this.gitlabProject.id = this.tempData.id;
+            this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description)
+            this.tempData.id = null;
+            this.selectedForm = 0;
+            this.selectedTable = 0;
+            this.error = undefined;
+            this.errorGit = undefined;
+            this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
+          }
+        },
+        error => {
+          console.log(error);
+          this.errorGit = "Error "+error.status+" "+error.statusText;
+          if (error.status === 404) {
+            console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+          } else {
+            console.log("Une erreur inattendue s'est produite.");
+          }
+        }
+      );
+    }else{
+      this.apiService.getProjectData(this.tempData.id, this.token!).subscribe(
+        data => {
+          console.log(data)
+          if(this.gitlabProject.description != data.description) {
+            this.gitlabProject.description = data.description;
+          }
+          let newGitProject : any = {
+            id: this.tempData.id,
+            description: this.gitlabProject.description
+          }
+          this.labEvaluationService.changeGitReferenceProject(this.labId!, newGitProject).subscribe(
+            data => {
+              console.log(data);
+              if(data){
+                this.gitlabProject.id = this.tempData.id;
+                this.getProjectDescription(this.gitlabProject.id, this.gitlabProject.description)
+                // this.tempData.description = null;
+                this.tempData.id = null;
+                this.selectedForm = 0;
+                this.selectedTable = 0;
+                this.error = undefined;
+                this.errorGit = undefined;
+                this.getProjectsLinkedToBaseProject(this.gitlabProject.id);
+              }
+            },
+            error => {
+              console.log(error);
+              this.errorGit = "Error "+error.status+" "+error.statusText;
+              if (error.status === 404) {
+                console.log( "Aucune évaluation pratique ne correspond à l'identifiant : "+this.labId);
+              } else {
+                console.log("Une erreur inattendue s'est produite.");
+              }
+            }
+          );
+        },
+        error => {
+          console.log(error)
+          this.errorGit = "Error "+error.status+" "+error.statusText;
+          if (error.status === 404) {
+            console.log( "Aucun de vos projet gitlab ne correspond à l'identifiant : "+this.tempData.id);
+            this.errorGit = "Aucun de vos projet gitlab ne correspond à l'identifiant : "+this.tempData.id;
+
+          } else {
+            console.log("Une erreur inattendue s'est produite.");
+          }
+        }
+      )
+    }
   }
 
   selectedTableHandling(){

@@ -106,6 +106,7 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
         gitProject.setGitProjectId(gitProjectCredentials.getId());
         gitProject.setDescription(gitProjectCredentials.getDescription());
         labEvaluation.setGitProject(gitProject);
+        gitProjectRepository.save(gitProject);
 
         labEvaluationRepository.save(labEvaluation);
     }
