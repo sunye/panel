@@ -187,17 +187,17 @@
             <button [disabled]="!ChangeNameForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Changer</button>
           </form>      
       </div>
-    <div [hidden]="selectedForm != 2" class="login-container">
+    <div [hidden]="selectedForm != 2" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
         <p class="alert alert-info">Inscrit un étudiant à la liste. Si l'étudiant n'existe pas un compte est créé avec le mot de passe par défaut</p>
         <form class="login-form" (ngSubmit)="addUserToTeachingUnit(tempFormData.prenom, tempFormData.nom , tempFormData.number,tempFormData.number)" #AddUserForm="ngForm">
           <label for="id" class="form-label">Numéro étudiant</label>
-          <input type="text" id="id" name="number" #name="ngModel" placeholder="Numéro étudiant" class="form-control" [(ngModel)]="tempFormData.number" required>
+          <input type="text" id="id" name="number" #name="ngModel" placeholder="Numéro étudiant" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempFormData.number" required>
          
           <label for="name" class="form-label">Nom</label>
-          <input type="text" id="name" name="name" #name="ngModel" placeholder="Nom" class="form-control" [(ngModel)]="tempFormData.nom" required>
+          <input type="text" id="name" name="name" #name="ngModel" placeholder="Nom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempFormData.nom" required>
 
           <label for="username" class="form-label">Prénom</label>
-          <input type="text" id="username" name="username" #name="ngModel" placeholder="Prénom" class="form-control" [(ngModel)]="tempFormData.prenom" required>
+          <input type="text" id="username" name="username" #name="ngModel" placeholder="Prénom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempFormData.prenom" required>
           <div *ngIf="error" class="alert alert-danger">
             {{ error }}
           </div>
