@@ -102,7 +102,9 @@ export class AdminComponent {
     this.adminService.updateUsersRoles(this.userSend).subscribe(
       (data: any) => {
         console.log(data);
-        this.userService.setRoles(data.roles);
+        if(localStorage.getItem('username') == this.userSend.username){
+          this.userService.setRoles(data.roles);
+        }
         this.successMessage = 'Rôles mis à jour avec succès';
       },
       error => {
