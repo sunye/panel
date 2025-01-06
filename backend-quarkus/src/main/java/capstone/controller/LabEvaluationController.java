@@ -16,6 +16,10 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.sql.Date;
 
+/**
+ * REST Controller for managing lab evaluations.
+ * Provides endpoints to create, update, and retrieve lab evaluations and their associated Git projects.
+ */
 @Path("/api/labEvaluations")
 @RequiredArgsConstructor
 @Slf4j
@@ -23,6 +27,15 @@ public class LabEvaluationController {
     @Inject
     private LabEvaluationService labEvaluationService;
 
+
+    /**
+     * Renames a lab evaluation based on the provided ID and new name.
+     *
+     * @param id the ID of the lab evaluation to rename.
+     * @param newName the new name for the lab evaluation.
+     * @return a {@link Response} with status 200 if the renaming was successful,
+     *         or 404 if the lab evaluation does not exist.
+     */
     @PUT
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
@@ -37,6 +50,16 @@ public class LabEvaluationController {
         }
     }
 
+
+    /**
+     * Updates the start date of a lab evaluation.
+     *
+     * @param id the ID of the lab evaluation to update.
+     * @param newStartDate the new start date in {@link String} format (yyyy-MM-dd).
+     * @return a {@link Response} with status 200 if the update was successful,
+     *         or 404 if the lab evaluation does not exist,
+     *         or 400 if the date format is invalid or if the new start date is later than the current end date.
+     */
     @PUT
     @Path("/{id}/startDate")
     @Produces(MediaType.APPLICATION_JSON)
@@ -54,6 +77,15 @@ public class LabEvaluationController {
         }
     }
 
+    /**
+     * Updates the end date of a lab evaluation.
+     *
+     * @param id the ID of the lab evaluation to update.
+     * @param newEndDate the new end date in {@link String} format (yyyy-MM-dd).
+     * @return a {@link Response} with status 200 if the update was successful,
+     *         or 404 if the lab evaluation does not exist,
+     *         or 400 if the date format is invalid or the new end date is earlier than the current start date.
+     */
     @PUT
     @Path("/{id}/endDate")
     @Produces(MediaType.APPLICATION_JSON)
@@ -71,6 +103,14 @@ public class LabEvaluationController {
         }
     }
 
+
+    /**
+     * Retrieves the associated Git project for a specific lab evaluation.
+     *
+     * @param id the ID of the lab evaluation.
+     * @return a {@link Response} containing a {@link GitProjectCredentials} object if found,
+     *         or 404 status with details if no Git project or lab evaluation is found.
+     */
     @GET
     @Path("/{id}/gitProject")
     @Produces(MediaType.APPLICATION_JSON)
@@ -93,6 +133,14 @@ public class LabEvaluationController {
         }
     }
 
+    /**
+     * Associates a new Git project with a lab evaluation.
+     *
+     * @param id the ID of the lab evaluation.
+     * @param gitProjectCredentials the details of the Git project to associate.
+     * @return a {@link Response} with status 200 if the Git project was successfully added,
+     *         or 404 if the lab evaluation does not exist.
+     */
     @POST
     @Path("/{id}/gitProject")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -108,6 +156,14 @@ public class LabEvaluationController {
         }
     }
 
+    /**
+     * Updates an existing Git project associated with a lab evaluation.
+     *
+     * @param id the ID of the lab evaluation.
+     * @param gitProjectCredentials the updated details of the Git project.
+     * @return a {@link Response} with status 200 if the Git project was successfully updated,
+     *         or 404 if the lab evaluation does not exist.
+     */
     @PUT
     @Path("/{id}/gitProject")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -123,6 +179,13 @@ public class LabEvaluationController {
         }
     }
 
+    /**
+     * Retrieves the data of a specific lab evaluation.
+     *
+     * @param id the ID of the lab evaluation to retrieve.
+     * @return a {@link Response} containing the lab evaluation details in {@link LabEvaluationCredentials},
+     *         or 404 if the lab evaluation is not found.
+     */
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
