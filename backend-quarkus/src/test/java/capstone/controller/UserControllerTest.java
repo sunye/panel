@@ -13,6 +13,8 @@ import capstone.core.service.UsersService;
 import capstone.core.service.exception.RoleNotFoundException;
 import capstone.core.service.exception.TeachingUnitNotFoundException;
 import capstone.core.service.exception.UserNotFoundException;
+import capstone.core.service.exception.UsernameAlreadyExistsException;
+import capstone.core.util.TokenResponse;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,6 +29,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+
 
 @QuarkusTest
 public class UserControllerTest {
@@ -47,6 +50,7 @@ public class UserControllerTest {
     private Collection<UserCredentials> usersCredentials;
     private TeachingUnit teachingUnit1;
     private TeachingUnit teachingUnit2;
+    UserCredentials userCredentials1;
 
     @BeforeEach
     public void setUp() {
@@ -69,7 +73,8 @@ public class UserControllerTest {
         user2.setRoles(roles);
 
         usersCredentials = new ArrayList<>();
-        usersCredentials.add(new UserCredentials("user1", "", "", "", "", "", new ArrayList<>()));
+        userCredentials1 = new UserCredentials("user1", "", "", "", "", "", new ArrayList<>());
+        usersCredentials.add(userCredentials1);
         usersCredentials.add(new UserCredentials("user2", "", "", "", "", "", new ArrayList<>()));
 
         teachingUnit1 = new TeachingUnit();
@@ -355,6 +360,225 @@ public class UserControllerTest {
         assertEquals(false, result);
 
         verify(usersService).removeUserFromTeachingUnit("test", "code");
+    }
+
+    @Test
+    void testSaveStudent_success_WhenStudentNoExist(){
+
+        Response response = userController.registersStudent(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.CREATED.getStatusCode(), response.getStatus());
+
+        verify(usersService).saveStudent(userCredentials1);
+    }
+
+    @Test
+    void testSaveStudent_ThrowException_WhenSaveFail(){
+
+        when(usersService.saveStudent(userCredentials1)).thenThrow(new UsernameAlreadyExistsException("Username already exists"));
+
+        Response response = userController.registersStudent(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.INTERNAL_SERVER_ERROR.getStatusCode(), response.getStatus());
+
+        verify(usersService).saveStudent(userCredentials1);
+    }
+
+    @Test
+    void testSaveTeacher_success_WhenTeacherNoExist(){
+
+        Response response = userController.registersTeacher(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.CREATED.getStatusCode(), response.getStatus());
+
+        verify(usersService).saveTeacher(userCredentials1);
+    }
+
+    @Test
+    void testSaveTeacher_ThrowException_WhenSaveFail(){
+        when(usersService.saveTeacher(userCredentials1)).thenThrow(new UsernameAlreadyExistsException("Username already exists"));
+
+        Response response = userController.registersTeacher(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.CONFLICT.getStatusCode(), response.getStatus());
+
+        verify(usersService).saveTeacher(userCredentials1);
+    }
+
+    @Test
+    void testNewPassword_Success_WhenUserExists() {
+        userCredentials1.setPassword("testPassword");
+        Response response = userController.newPassword(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        verify(usersService).changePassword("user1", "testPassword");
+
+    }
+
+    @Test
+    void testNewPassword_ThrowException_WhenUserNotExists() {
+        userCredentials1.setPassword("testPassword");
+        doThrow(new UserNotFoundException("User not found")).when(usersService).changePassword(userCredentials1.getUsername(), userCredentials1.getPassword());
+
+        Response response = userController.newPassword(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+
+        verify(usersService).changePassword("user1", "testPassword");
+
+    }
+
+    @Test
+    void testLogin_Success_WhenUserIsStudent() throws Exception {
+        userCredentials1.setPassword("password");
+        userCredentials1.setUsername("Test1");
+        user1.setPassword("password");
+        UserRole role_student = new UserRole("STUDENT");
+        user1.setRoles(List.of(role_student));
+        when(usersService.checkPassword("Test1", "password")).thenReturn(true);
+        when(usersService.findByUsername("Test1")).thenReturn(user1);
+        when(usersService.generateToken(user1)).thenReturn("generatedToken");
+
+        Response response = userController.login(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+        TokenResponse tokenResponse = (TokenResponse) response.getEntity();
+        assertNotNull(tokenResponse);
+
+        assertEquals("generatedToken", tokenResponse.getTokenAuth());
+        assertEquals("3600", tokenResponse.getExpiresIn());
+        assertEquals(user1.getRoles(), tokenResponse.getRoles());
+        assertEquals("STUDENT", user1.getRoles().get(0).getRole());
+        assertEquals(user1.getUsername(), tokenResponse.getUsername());
+
+        verify(usersService).checkPassword("Test1", "password");
+        verify(usersService).findByUsername("Test1");
+        verify(usersService).generateToken(user1);
+
+    }
+
+    @Test
+    void testLogin_Success_WhenUserIsTEACHER() throws Exception{
+        userCredentials1.setPassword("password");
+        userCredentials1.setUsername("Test1");
+        UserRole role_teacher = new UserRole("TEACHER");
+        user.setRoles(List.of(role_teacher));
+        when(usersService.checkPassword("Test1", "password")).thenReturn(true);
+        when(usersService.findByUsername("Test1")).thenReturn(user);
+        when(usersService.generateToken(user)).thenReturn("generatedToken");
+
+        Response response = userController.login(userCredentials1);
+
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+        TokenResponse tokenResponse = (TokenResponse) response.getEntity();
+        assertNotNull(tokenResponse);
+
+        assertEquals("generatedToken", tokenResponse.getTokenAuth());
+        assertEquals("3600", tokenResponse.getExpiresIn());
+        assertEquals(user.getRoles(), tokenResponse.getRoles());
+        assertEquals("TEACHER", user.getRoles().get(0).getRole());
+        assertEquals(user.getUsername(), tokenResponse.getUsername());
+
+        verify(usersService).checkPassword("Test1", "password");
+        verify(usersService).findByUsername("Test1");
+        verify(usersService).generateToken(user);
+
+    }
+
+    @Test
+    public void testLogin_Unauthorized_WhenBadPassword() throws Exception {
+        userCredentials1.setPassword("wrongPassword");
+        userCredentials1.setUsername("testUser");
+        when(usersService.checkPassword("testUser", "wrongPassword")).thenReturn(false);
+
+        Response response = userController.login(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.UNAUTHORIZED.getStatusCode(), response.getStatus());
+
+        verify(usersService).checkPassword("testUser", "wrongPassword");
+    }
+
+
+    @Test
+    void testLogin_ThrowException_WhenUserNotFound() throws Exception {
+        userCredentials1.setPassword("password");
+        userCredentials1.setUsername("BadUser");
+        //when(usersService.checkPassword("BadUser", "password")).thenThrow(new UserNotFoundException("User not found"));
+
+        doThrow(new UserNotFoundException("User not found")).when(usersService).checkPassword("BadUser", "password");
+
+        Response response = userController.login(userCredentials1);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+
+        verify(usersService).checkPassword("BadUser", "password");
+    }
+
+
+    @Test
+    void testLogin_ThrowException_WhenTokenGenerationWrong() throws Exception {
+        userCredentials1.setPassword("password");
+        userCredentials1.setUsername("Test1");
+        when(usersService.checkPassword("Test1", "password")).thenReturn(true);
+        when(usersService.findByUsername("Test1")).thenReturn(user1);
+        when(usersService.generateToken(user1)).thenThrow(new RuntimeException("Token generation failed"));
+
+        assertThrows(Exception.class, () -> {
+            userController.login(userCredentials1);
+        });
+
+        verify(usersService).checkPassword("Test1", "password");
+        verify(usersService).findByUsername("Test1");
+        verify(usersService).generateToken(user1);
+    }
+
+
+    @Test
+    void testAddUserToTeachingUnit_Success_WhenAllGood(){
+        doNothing().when(usersService).addUserToTeachingUnit("test", "code");
+
+        Response response = userController.addUserToTeachingUnit("test", "code");
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        verify(usersService).addUserToTeachingUnit("test", "code");
+    }
+
+    @Test
+    void testAddUserToTeachingUnit_ThrowException_WhenUserNotFound() throws Exception {
+        doThrow(new UserNotFoundException("User not found")).when(usersService).addUserToTeachingUnit("BadUser", "code");
+
+        Response response = userController.addUserToTeachingUnit("BadUser", "code");
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+        assertEquals("{\"details\":\"User\" }", response.getEntity());
+
+        verify(usersService).addUserToTeachingUnit("BadUser", "code");
+    }
+
+    @Test
+    void testAddUserToTeachingUnit_TeachingUnitNotFound() {
+        doThrow(new TeachingUnitNotFoundException("Teaching unit not found")).when(usersService).addUserToTeachingUnit("test", "BadCode");
+
+        Response response = userController.addUserToTeachingUnit("test", "BadCode");
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+        assertEquals("{\"details\":\"TeachingUnit\" }", response.getEntity());
+
+        verify(usersService).addUserToTeachingUnit("test", "BadCode");
     }
 
 }
