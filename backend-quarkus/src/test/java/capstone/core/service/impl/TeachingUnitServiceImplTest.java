@@ -1,4 +1,4 @@
-package capstone.core;
+package capstone.core.service.impl;
 
 import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.controller.credentials.TeachingUnitCredentials;

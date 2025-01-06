@@ -1,4 +1,4 @@
-package capstone.core;
+package capstone.core.service.impl;
 
 import capstone.core.entity.user.Teacher;
 import capstone.core.entity.user.Users;
