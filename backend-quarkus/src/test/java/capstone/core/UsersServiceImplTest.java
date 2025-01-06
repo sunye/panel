@@ -3,6 +3,7 @@ package capstone.core;
 import capstone.core.entity.user.Teacher;
 import capstone.core.entity.user.Users;
 import capstone.core.service.UserRoleService;
+import capstone.core.service.exception.user.UserNotFoundException;
 import capstone.core.service.impl.UsersServiceImpl;
 import capstone.core.util.Constant;
 import capstone.data.repository.TeachingUnitRepository;
@@ -15,8 +16,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class UsersServiceImplTest {
     @Mock
@@ -49,7 +50,29 @@ public class UsersServiceImplTest {
         assertTrue(result);
     }
 
+    @Test
+    void testCheckPassword_ReturnFalse_WhenInvalidPassword() {
+        String username = "testUser";
+        String password = "password";
+        String hashedPassword = Constant.getSHA512SecurePassword(password);
+        Users user = new Teacher(username, "Test", "User", hashedPassword, "token");
+        when(usersRepository.findByUsername(username)).thenReturn(user);
 
+        Boolean result = usersService.checkPassword(username, "invalidPassword");
+        assertFalse(result);
+    }
+
+    @Test
+    void testCheckPassword_ThrowException_WhenUserNotFound() {
+
+        String username = "BadUser";
+
+        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+
+        assertThrows(UserNotFoundException.class, () -> {
+            usersService.checkPassword(username, "password");
+        });
+    }
 
 
 

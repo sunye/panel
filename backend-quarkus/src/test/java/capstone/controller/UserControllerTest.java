@@ -11,9 +11,9 @@ import capstone.core.entity.user.Users;
 import capstone.core.service.UserRoleService;
 import capstone.core.service.UsersService;
 import capstone.core.service.exception.RoleNotFoundException;
-import capstone.core.service.exception.TeachingUnitNotFoundException;
-import capstone.core.service.exception.UserNotFoundException;
-import capstone.core.service.exception.UsernameAlreadyExistsException;
+import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
+import capstone.core.service.exception.user.UserNotFoundException;
+import capstone.core.service.exception.user.UsernameAlreadyExistsException;
 import capstone.core.util.TokenResponse;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.Response;
@@ -94,7 +94,8 @@ public class UserControllerTest {
 
         assertNotNull(response);
         assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
-        assertEquals(user, response.getEntity());
+        assertNotNull(response.getEntity());
+        assertInstanceOf(UserCredentials.class, response.getEntity());
 
         verify(usersService).findByUsername("testUser");
     }
@@ -330,10 +331,10 @@ public class UserControllerTest {
     void testRemoveUserFromTeachingUnit_Success_WhenNoThrow(){
         doNothing().when(usersService).removeUserFromTeachingUnit("test", "code");
 
-        Boolean result = userController.removeUserFromTeachingUnit("test", "code");
+        Response result = userController.removeUserFromTeachingUnit("test", "code");
 
         assertNotNull(result);
-        assertEquals(true, result);
+        assertEquals(Response.Status.OK.getStatusCode(), result.getStatus());
 
         verify(usersService).removeUserFromTeachingUnit("test", "code");
     }
@@ -342,10 +343,10 @@ public class UserControllerTest {
     void testRemoveUserFromTeachingUnit_ThrowException_WhenUsernameNotFound(){
         doThrow(new UserNotFoundException("User not found")).when(usersService).removeUserFromTeachingUnit("tien", "code");
 
-        Boolean result = userController.removeUserFromTeachingUnit("tien", "code");
+        Response result = userController.removeUserFromTeachingUnit("tien", "code");
 
         assertNotNull(result);
-        assertEquals(false, result);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), result.getStatus());
 
         verify(usersService).removeUserFromTeachingUnit("tien", "code");
     }
@@ -354,10 +355,10 @@ public class UserControllerTest {
     void testRemoveUserFromTeachingUnit_ThrowException_WhenTeachingUnitNotFound(){
         doThrow(new TeachingUnitNotFoundException("Teaching unit not found")).when(usersService).removeUserFromTeachingUnit("test", "code");
 
-        Boolean result = userController.removeUserFromTeachingUnit("test", "code");
+        Response result = userController.removeUserFromTeachingUnit("test", "code");
 
         assertNotNull(result);
-        assertEquals(false, result);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), result.getStatus());
 
         verify(usersService).removeUserFromTeachingUnit("test", "code");
     }
@@ -453,7 +454,7 @@ public class UserControllerTest {
         TokenResponse tokenResponse = (TokenResponse) response.getEntity();
         assertNotNull(tokenResponse);
 
-        assertEquals("generatedToken", tokenResponse.getTokenAuth());
+        assertEquals("generatedToken", tokenResponse.getJwtToken());
         assertEquals("3600", tokenResponse.getExpiresIn());
         assertEquals(user1.getRoles(), tokenResponse.getRoles());
         assertEquals("STUDENT", user1.getRoles().get(0).getRole());
@@ -481,7 +482,7 @@ public class UserControllerTest {
         TokenResponse tokenResponse = (TokenResponse) response.getEntity();
         assertNotNull(tokenResponse);
 
-        assertEquals("generatedToken", tokenResponse.getTokenAuth());
+        assertEquals("generatedToken", tokenResponse.getJwtToken());
         assertEquals("3600", tokenResponse.getExpiresIn());
         assertEquals(user.getRoles(), tokenResponse.getRoles());
         assertEquals("TEACHER", user.getRoles().get(0).getRole());
