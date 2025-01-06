@@ -14,14 +14,10 @@ import { AppComponent } from '../app.component';
   styleUrl: './user-login.component.css',
 })
 export class UserLoginComponent {
-  constructor(
-    public router: Router,
-    public userService: LoginServiceService,
-    public appComponent: AppComponent,
-    public loginService: LoginServiceService
-  ) {
-    if (!!localStorage.getItem('endSession')) {
-      this.sessionEndMsg = localStorage.getItem('endSession')!;
+
+  constructor(public router: Router, public userService: LoginServiceService, public appComponent: AppComponent) { 
+    if(!!sessionStorage.getItem('endSession')){
+      this.sessionEndMsg = sessionStorage.getItem('endSession')!;
     }
   }
 
@@ -55,14 +51,6 @@ export class UserLoginComponent {
         localStorage.setItem('dateOnLogin', dateInSecond.getTime().toString());
 
         this.userService.setRoles(data.roles);
-        console.log(this.loginService.hasRole('STUDENT'));
-        if (
-          this.loginService.hasRole('STUDENT') &&
-          (!this.loginService.hasRole('TEACHER') ||
-            !this.loginService.hasRole('ADMIN'))
-        ) {
-          this.router.navigate(['/app-teaching-units-management']);
-        } else this.router.navigate(['/home']);
         this.loading = false;
         this.sessionEndMsg = '';
       },
