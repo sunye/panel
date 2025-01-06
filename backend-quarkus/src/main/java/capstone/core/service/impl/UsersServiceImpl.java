@@ -31,7 +31,8 @@ public class UsersServiceImpl implements UsersService {
 
     public static final String DEFAULT_PASSWORD = "default-password";
     private final UsersRepository usersRepository;
-    private UserRoleService userRoleService;
+    private final UserRoleService userRoleService;
+
     private final TeachingUnitRepository teachingUnitRepository;
 
     @Inject
