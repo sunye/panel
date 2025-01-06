@@ -48,6 +48,8 @@ public class UsersServiceImplTest {
         Boolean result = usersService.checkPassword(username, password);
 
         assertTrue(result);
+
+        verify(usersRepository, times(1)).findByUsername(username);
     }
 
     @Test
@@ -60,6 +62,8 @@ public class UsersServiceImplTest {
 
         Boolean result = usersService.checkPassword(username, "invalidPassword");
         assertFalse(result);
+
+        verify(usersRepository, times(1)).findByUsername(username);
     }
 
     @Test
@@ -72,6 +76,8 @@ public class UsersServiceImplTest {
         assertThrows(UserNotFoundException.class, () -> {
             usersService.checkPassword(username, "password");
         });
+
+        verify(usersRepository, times(1)).findByUsername(username);
     }
 
 

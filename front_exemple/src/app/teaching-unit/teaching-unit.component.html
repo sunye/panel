@@ -1,97 +1,128 @@
 <div>
-  <div class="table-button-group">
-      <h2 class="bandeau" style="max-width: 700px; word-wrap: break-word;">{{actualTeachingUnit.code}} : {{ actualTeachingUnit.name }}</h2>
-      <button
-        (click)="selectedForm = 0; selectedTable == 1 ? selectedTable = 2 : selectedTable = 1"
-        class="btn btn-success param"
-        [ngClass]="{ 'active-button': selectedTable == 2 }"
-      >
-        Paramètres
-      </button>
-      <button 
+  <div class="table-button-group" *ngIf="!isStudent()">
+    <h2 class="bandeau" style="max-width: 700px; word-wrap: break-word">
+      {{ actualTeachingUnit.code }} : {{ actualTeachingUnit.name }}
+    </h2>
+    <button
+      (click)="
+        selectedForm = 0;
+        selectedTable == 1 ? (selectedTable = 2) : (selectedTable = 1)
+      "
+      class="btn btn-success param"
+      [ngClass]="{ 'active-button': selectedTable == 2 }"
+    >
+      Paramètres
+    </button>
+    <button
       [hidden]="selectedTable == 1"
       (click)="selectedForm = 2"
       class="btn btn-success param"
       [ngClass]="{ 'active-button': selectedTable == 2 }"
-      style="margin-right: 5px;"
-      >
-        Ajouter un étudiant
-      </button>
-      <button 
+      style="margin-right: 5px"
+    >
+      Ajouter un étudiant
+    </button>
+    <button
       [hidden]="selectedTable == 1"
       (click)="removeUserFromTeachingUnit(tempUserSelected.username)"
       class="btn btn-success param"
-      [ngClass]="{ 'active-button': selectedTable == 2 }" 
+      [ngClass]="{ 'active-button': selectedTable == 2 }"
       [disabled]="!tempUserSelected"
-      style="margin-right: 5px;"
-      >
-        Retirer un étudiant
-      </button>
+      style="margin-right: 5px"
+    >
+      Retirer un étudiant
+    </button>
   </div>
   <hr />
 </div>
-<div *ngIf="!teachingUnitStudent || (teachingUnitStudent && teachingUnitStudent.length == 0)" class="alert alert-warning" style="max-width: 100%;">
-  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i> Aucun étudiant n'est inscrit à l'UE, allez dans paramètre pour en ajouter
+<div
+  *ngIf="
+    !teachingUnitStudent ||
+    (teachingUnitStudent && teachingUnitStudent.length == 0) ||
+    !isStudent()
+  "
+  class="alert alert-warning"
+  style="max-width: 100%"
+>
+  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem"></i>
+  Aucun étudiant n'est inscrit à l'UE, allez dans paramètre pour en ajouter
 </div>
 
 <div class="mt-3 table-container">
-
   <div class="filter-bar" [hidden]="selectedTable == 2">
-    <input 
-      type="text" 
+    <input
+      type="text"
       class="form-control"
       [ngClass]="['form-control', appComponent.colorMode]"
-      placeholder="Filtrer par nom" 
-      [(ngModel)]="filterQuery" 
-      (ngModelChange)="filterLabEvaluations()">
+      placeholder="Filtrer par nom"
+      [(ngModel)]="filterQuery"
+      (ngModelChange)="filterLabEvaluations()"
+    />
 
-      
     <div class="label-filters mt-3" [hidden]="selectedTable == 2">
-      <button 
-        class="btn btn-outline-danger me-2" 
+      <button
+        class="btn btn-outline-danger me-2"
         [class.active]="selectedStatus === 'expired'"
         (click)="filterByStatus('expired')"
-        [ngClass]="{ 'active-button': selectedStatus === 'expired' }">
+        [ngClass]="{ 'active-button': selectedStatus === 'expired' }"
+      >
         Expirée
       </button>
-      <button 
+      <button
         class="btn btn-outline-success me-2"
         [class.active]="selectedStatus === 'ongoing'"
         (click)="filterByStatus('ongoing')"
-        [ngClass]="{ 'active-button': selectedStatus === 'ongoing' }">
+        [ngClass]="{ 'active-button': selectedStatus === 'ongoing' }"
+      >
         En cours
       </button>
-      <button 
+      <button
         class="btn btn-outline-info"
         [class.active]="selectedStatus === 'upcoming'"
         (click)="filterByStatus('upcoming')"
-        [ngClass]="{ 'active-button': selectedStatus === 'upcoming' }">
+        [ngClass]="{ 'active-button': selectedStatus === 'upcoming' }"
+      >
         À venir
-      </button>    
+      </button>
     </div>
     <div class="filter-bar" [hidden]="selectedTable == 2">
-      <button 
-        class="btn btn-outline-secondary" 
-        (click)="clearStatusFilter()" 
-        *ngIf="selectedStatus">
+      <button
+        class="btn btn-outline-secondary"
+        (click)="clearStatusFilter()"
+        *ngIf="selectedStatus"
+      >
         <i class="bi bi-x-circle"></i> <span class="ms-1">Annuler</span>
       </button>
     </div>
   </div>
 
-
-  <div [hidden]="selectedTable == 2" *ngIf="labEvaluations.length === 0; else filteredResults">
-    <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
-      <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i>
-      Aucune évaluation n'a encore été créée, veuillez en créer à l'aide du formulaire ci-contre
+  <div
+    [hidden]="selectedTable == 2"
+    *ngIf="labEvaluations.length === 0; else filteredResults"
+  >
+    <div
+      *ngIf="!isStudent()"
+      class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted"
+    >
+      <i
+        class="bi bi-exclamation-circle-fill me-2"
+        style="font-size: 1.2rem"
+      ></i>
+      Aucune évaluation n'a encore été créée, veuillez en créer à l'aide du
+      formulaire ci-contre
     </div>
   </div>
 
   <ng-template #filteredResults>
     <div [hidden]="selectedTable == 2">
       <div *ngIf="filteredLabEvaluations.length === 0; else evaluationsList">
-        <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
-          <i class="bi bi-filter-circle-fill me-2" style="font-size: 1.2rem;"></i>
+        <div
+          class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted"
+        >
+          <i
+            class="bi bi-filter-circle-fill me-2"
+            style="font-size: 1.2rem"
+          ></i>
           Aucune évaluation ne correspond à votre recherche.
         </div>
       </div>
@@ -99,134 +130,337 @@
   </ng-template>
 
   <ng-template #evaluationsList>
-    <div [hidden]="selectedTable == 2" *ngIf="filteredLabEvaluations.length > 0">
-      <div *ngFor="let evaluation of displayedEvaluations" class="evaluation-item" [ngClass]="['evaluation-item', appComponent.colorMode]" (click)="goToProject(evaluation.code)" style="cursor: pointer;">
+    <div
+      [hidden]="selectedTable == 2"
+      *ngIf="filteredLabEvaluations.length > 0"
+    >
+      <div
+        *ngFor="let evaluation of displayedEvaluations"
+        class="evaluation-item"
+        [ngClass]="['evaluation-item', appComponent.colorMode]"
+        (click)="goToProject(evaluation.code)"
+        style="cursor: pointer"
+      >
         <div class="evaluation-info">
           <h5>{{ evaluation.name }}</h5>
-          <p class="text-muted" [ngClass]="['text-muted', appComponent.colorMode]">
-            du <span class="highlighted-date"> {{ convertDateToText(evaluation.startDate) }}</span> 
-            au <span class="highlighted-date"> {{ convertDateToText(evaluation.endDate) }}</span>
+          <p
+            class="text-muted"
+            [ngClass]="['text-muted', appComponent.colorMode]"
+          >
+            du
+            <span class="highlighted-date">
+              {{ convertDateToText(evaluation.startDate) }}</span
+            >
+            au
+            <span class="highlighted-date">
+              {{ convertDateToText(evaluation.endDate) }}</span
+            >
           </p>
-        
-          <div *ngIf="isExpired(evaluation.startDate, evaluation.endDate)" class="evaluation-status text-danger">
-            <span class="highlighted-item"> <i class="bi bi-clock-fill"></i> Expirée</span>
+
+          <div
+            *ngIf="isExpired(evaluation.startDate, evaluation.endDate)"
+            class="evaluation-status text-danger"
+          >
+            <span class="highlighted-item">
+              <i class="bi bi-clock-fill"></i> Expirée</span
+            >
           </div>
-          
-          <div *ngIf="isOngoing(evaluation.startDate, evaluation.endDate)" class="evaluation-status text-success">
-              <span class="highlighted-item"> <i class="bi bi-clock-fill"></i> En cours</span>
+
+          <div
+            *ngIf="isOngoing(evaluation.startDate, evaluation.endDate)"
+            class="evaluation-status text-success"
+          >
+            <span class="highlighted-item">
+              <i class="bi bi-clock-fill"></i> En cours</span
+            >
           </div>
-          
-          <div *ngIf="isUpcoming(evaluation.startDate, evaluation.endDate)" class="evaluation-status text-info">
-              <span class="highlighted-item"> <i class="bi bi-clock-fill"></i> À venir</span>
+
+          <div
+            *ngIf="isUpcoming(evaluation.startDate, evaluation.endDate)"
+            class="evaluation-status text-info"
+          >
+            <span class="highlighted-item">
+              <i class="bi bi-clock-fill"></i> À venir</span
+            >
           </div>
         </div>
       </div>
       <div class="pagination" *ngIf="totalPages > 1">
-        <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
-        <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
-        <span class="page-number"><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span>
-        <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
-        <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
+        <button
+          class="btn btn-outline-success"
+          [disabled]="currentPage === 1"
+          (click)="changePage(1)"
+        >
+          Première
+        </button>
+        <button
+          class="btn btn-outline-success"
+          [disabled]="currentPage === 1"
+          (click)="changePage(currentPage - 1)"
+        >
+          Précédente
+        </button>
+        <span class="page-number"
+          ><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span
+        >
+        <button
+          class="btn btn-outline-success"
+          [disabled]="currentPage === totalPages"
+          (click)="changePage(currentPage + 1)"
+        >
+          Suivante
+        </button>
+        <button
+          class="btn btn-outline-success"
+          [disabled]="currentPage === totalPages"
+          (click)="changePage(totalPages)"
+        >
+          Dernière
+        </button>
       </div>
     </div>
-  </ng-template>  
+  </ng-template>
 
-
-  <div [hidden]="selectedTable != 1" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-    <h2 [ngClass]="['h2', appComponent.colorMode]">Créer une Évaluation pratique</h2>
+  <div
+    [hidden]="selectedTable != 1"
+    *ngIf="!isStudent()"
+    class="login-container"
+    [ngClass]="['login-container', appComponent.colorMode]"
+  >
+    <h2 [ngClass]="['h2', appComponent.colorMode]">
+      Créer une Évaluation pratique
+    </h2>
     <form class="login-form" (ngSubmit)="onSubmit()" #LabEvaForm="ngForm">
-      <input type="text" name="name" #name="ngModel" placeholder="Nom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="labEvaluation.name" required>
-      
+      <input
+        type="text"
+        name="name"
+        #name="ngModel"
+        placeholder="Nom"
+        class="form-control"
+        [ngClass]="['form-control', appComponent.colorMode]"
+        [(ngModel)]="labEvaluation.name"
+        required
+      />
+
       <div class="mb-3">
         <label for="dateDebut" class="form-label">Date de début </label>
-        <input type="date" id="dateDebut" name="dateDebut" placeholder="Date de début" [(ngModel)]="labEvaluation.startDate" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
+        <input
+          type="date"
+          id="dateDebut"
+          name="dateDebut"
+          placeholder="Date de début"
+          [(ngModel)]="labEvaluation.startDate"
+          class="form-control"
+          [ngClass]="['form-control', appComponent.colorMode]"
+          (ngModelChange)="
+            onDateChange(labEvaluation.startDate, labEvaluation.endDate)
+          "
+          required
+        />
       </div>
 
       <div class="mb-3">
         <label for="dateFin" class="form-label">Date de fin </label>
-        <input type="date" id="dateFin" name="dateFin" placeholder="Date de fin" [(ngModel)]="labEvaluation.endDate" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" (ngModelChange)="onDateChange(labEvaluation.startDate, labEvaluation.endDate)" required>
+        <input
+          type="date"
+          id="dateFin"
+          name="dateFin"
+          placeholder="Date de fin"
+          [(ngModel)]="labEvaluation.endDate"
+          class="form-control"
+          [ngClass]="['form-control', appComponent.colorMode]"
+          (ngModelChange)="
+            onDateChange(labEvaluation.startDate, labEvaluation.endDate)
+          "
+          required
+        />
       </div>
 
       <div *ngIf="errorMessage" class="alert alert-danger">
         {{ errorMessage }}
       </div>
 
-      <button [disabled]="!LabEvaForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Créer</button>
-    </form>      
+      <button
+        [disabled]="!LabEvaForm.valid || errorMessage != undefined"
+        class="btn btn-custom-submit"
+      >
+        Créer
+      </button>
+    </form>
   </div>
-  <div [hidden]="selectedTable != 2" class="table-container" style="width: 100%;">  
-    <div class="table-section" style="flex: 2" style="width: 40%;">
-        <table class="table table-striped">
-            <caption style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Information de l'unité d'enseignement</caption>
-            <thead>
-              <tr>
-                <th style="width: 40%">Nom</th>
-                <th style="width: 40%"></th>
-              </tr>
-            </thead>
-            <tbody>
-                <tr>
-                  <td>{{ actualTeachingUnit.name }}</td>
-                  <td><button (click)="selectedForm = 1" class="btn btn-outline-success changer">Changer le nom</button></td>
-                </tr>
-            </tbody>
-
-            
-        </table>
+  <div
+    [hidden]="selectedTable != 2"
+    class="table-container"
+    style="width: 100%"
+  >
+    <div class="table-section" style="flex: 2" style="width: 40%">
+      <table class="table table-striped">
+        <caption
+          style="caption-side: top; text-align: center; font-weight: bold"
+          [ngClass]="['caption', appComponent.colorMode]"
+        >
+          Information de l'unité d'enseignement
+        </caption>
+        <thead>
+          <tr>
+            <th style="width: 40%">Nom</th>
+            <th style="width: 40%"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ actualTeachingUnit.name }}</td>
+            <td>
+              <button
+                (click)="selectedForm = 1"
+                class="btn btn-outline-success changer"
+              >
+                Changer le nom
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
     <div>
-      <div [hidden]="selectedForm != 1" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-          <form class="login-form" (ngSubmit)="changeName()" #ChangeNameForm="ngForm">
-            <label for="id" class="form-label">Nouveau nom </label>
-            <input type="text" id="id" name="name" #name="ngModel" placeholder="Nom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempFormData.name" required>
-          
-            <div *ngIf="error" class="alert alert-danger">
-              {{ error }}
-            </div>
-      
-            <button [disabled]="!ChangeNameForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Changer</button>
-          </form>      
-      </div>
-    <div [hidden]="selectedForm != 2" class="login-container">
-        <p class="alert alert-info">Inscrit un étudiant à la liste. Si l'étudiant n'existe pas un compte est créé avec le mot de passe par défaut</p>
-        <form class="login-form" (ngSubmit)="addUserToTeachingUnit(tempFormData.prenom, tempFormData.nom , tempFormData.number,tempFormData.number)" #AddUserForm="ngForm">
-          <label for="id" class="form-label">Numéro étudiant</label>
-          <input type="text" id="id" name="number" #name="ngModel" placeholder="Numéro étudiant" class="form-control" [(ngModel)]="tempFormData.number" required>
-         
-          <label for="name" class="form-label">Nom</label>
-          <input type="text" id="name" name="name" #name="ngModel" placeholder="Nom" class="form-control" [(ngModel)]="tempFormData.nom" required>
+      <div
+        [hidden]="selectedForm != 1"
+        class="login-container"
+        [ngClass]="['login-container', appComponent.colorMode]"
+      >
+        <form
+          class="login-form"
+          (ngSubmit)="changeName()"
+          #ChangeNameForm="ngForm"
+        >
+          <label for="id" class="form-label">Nouveau nom </label>
+          <input
+            type="text"
+            id="id"
+            name="name"
+            #name="ngModel"
+            placeholder="Nom"
+            class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
+            [(ngModel)]="tempFormData.name"
+            required
+          />
 
-          <label for="username" class="form-label">Prénom</label>
-          <input type="text" id="username" name="username" #name="ngModel" placeholder="Prénom" class="form-control" [(ngModel)]="tempFormData.prenom" required>
           <div *ngIf="error" class="alert alert-danger">
             {{ error }}
           </div>
-    
-          <button [disabled]="!AddUserForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Ajouter</button>
-        </form>      
+
+          <button
+            [disabled]="!ChangeNameForm.valid || errorMessage != undefined"
+            class="btn btn-custom-submit"
+          >
+            Changer
+          </button>
+        </form>
+      </div>
+      <div [hidden]="selectedForm != 2" class="login-container">
+        <p class="alert alert-info">
+          Inscrit un étudiant à la liste. Si l'étudiant n'existe pas un compte
+          est créé avec le mot de passe par défaut
+        </p>
+        <form
+          class="login-form"
+          (ngSubmit)="
+            addUserToTeachingUnit(
+              tempFormData.prenom,
+              tempFormData.nom,
+              tempFormData.number,
+              tempFormData.number
+            )
+          "
+          #AddUserForm="ngForm"
+        >
+          <label for="id" class="form-label">Numéro étudiant</label>
+          <input
+            type="text"
+            id="id"
+            name="number"
+            #name="ngModel"
+            placeholder="Numéro étudiant"
+            class="form-control"
+            [(ngModel)]="tempFormData.number"
+            required
+          />
+
+          <label for="name" class="form-label">Nom</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            #name="ngModel"
+            placeholder="Nom"
+            class="form-control"
+            [(ngModel)]="tempFormData.nom"
+            required
+          />
+
+          <label for="username" class="form-label">Prénom</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            #name="ngModel"
+            placeholder="Prénom"
+            class="form-control"
+            [(ngModel)]="tempFormData.prenom"
+            required
+          />
+          <div *ngIf="error" class="alert alert-danger">
+            {{ error }}
+          </div>
+
+          <button
+            [disabled]="!AddUserForm.valid || errorMessage != undefined"
+            class="btn btn-custom-submit"
+          >
+            Ajouter
+          </button>
+        </form>
+      </div>
     </div>
-  </div>
-  <div class="table-section" style="width: 45%;">
-    <p style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Étudiants inscrits à l'UE <br> (Sélectionner un étudiant pour pouvoir le retirer)</p>
-    <table class="table">
-      <thead>
+    <div class="table-section" style="width: 45%">
+      <p
+        style="caption-side: top; text-align: center; font-weight: bold"
+        [ngClass]="['caption', appComponent.colorMode]"
+      >
+        Étudiants inscrits à l'UE <br />
+        (Sélectionner un étudiant pour pouvoir le retirer)
+      </p>
+      <table class="table">
+        <thead>
           <tr>
-          <th style="width: 30%">Identifiant</th>
-          <th style="width: 40%">Nom</th>
+            <th style="width: 30%">Identifiant</th>
+            <th style="width: 40%">Nom</th>
           </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let s of teachingUnitStudent"
-            [ngClass]="{ 'selected': s === tempUserSelected, 'hovered': s === hoveredUser }"
-            (click)="tempUserSelected == null ? tempUserSelected = s : s == tempUserSelected ? tempUserSelected = null : tempUserSelected = s"
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let s of teachingUnitStudent"
+            [ngClass]="{
+              selected: s === tempUserSelected,
+              hovered: s === hoveredUser
+            }"
+            (click)="
+              tempUserSelected == null
+                ? (tempUserSelected = s)
+                : s == tempUserSelected
+                ? (tempUserSelected = null)
+                : (tempUserSelected = s)
+            "
             (mouseenter)="hoveredUser = s"
             (mouseleave)="hoveredUser = null"
-            style="cursor: pointer;">
-          <td>{{ s.number }}</td>
-          <td>{{ s.firstname }} {{s.lastname}}</td>
-        </tr>
-      </tbody>      
-    </table>
+            style="cursor: pointer"
+          >
+            <td>{{ s.number }}</td>
+            <td>{{ s.firstname }} {{ s.lastname }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
 </div>

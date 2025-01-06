@@ -51,6 +51,7 @@ public class UsersServiceImpl implements UsersService {
             usersRepository.save(new Teacher("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "token"));
         }        
         teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
+        addUserToTeachingUnit("test", "X22720");
 
         if (usersRepository.findByUsername("admin") == null) {
             UserCredentials userCred = new UserCredentials();
