@@ -42,7 +42,7 @@ export const authGuard: CanActivateFn = (route, state) => {
         return false;
       }
     }
-
+    
   }else{
     router.navigate(['/login']);
     return false;

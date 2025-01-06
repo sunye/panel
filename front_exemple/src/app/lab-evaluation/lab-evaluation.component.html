@@ -1,27 +1,48 @@
-<div>
-    <div class="table-button-group">
-        <h2 class="bandeau">{{ actualLabEvalutation.name }}</h2>
-        <button
-        (click)="selectedTableHandling()"
-        class="btn btn-success param"
-        [ngClass]="{ 'active-button': selectedTable == 4 }"
-        >
-          Paramètres
-        </button>
-    </div>
-    <hr />
+<div class="table-button-group" *ngIf="!isStudent()">
+  <h2 class="bandeau">{{ actualLabEvalutation.name }}</h2>
+  <button
+    (click)="selectedTableHandling()"
+    class="btn btn-success param"
+    [ngClass]="{ 'active-button': selectedTable == 4 }"
+  >
+    Paramètres
+  </button>
 </div>
-<div [hidden]="error == undefined" class="alert alert-warning" style="max-width: 100%;">
-  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i> {{ error }}
+<hr />
+<div
+  [hidden]="error == undefined"
+  class="alert alert-warning"
+  style="max-width: 100%"
+>
+  <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem"></i>
+  {{ error }}
 </div>
 <div *ngIf="showFormGitRef" class="container mt-4">
   <div class="form-check form-check-inline">
-    <input type="radio" class="form-check-input" name="projectChoice" [(ngModel)]="projectChoice" value="input" id="inputChoice">
-    <label class="form-check-label" for="inputChoice">Saisir l'ID du projet GitLab</label>
+    <input
+      type="radio"
+      class="form-check-input"
+      name="projectChoice"
+      [(ngModel)]="projectChoice"
+      value="input"
+      id="inputChoice"
+    />
+    <label class="form-check-label" for="inputChoice"
+      >Saisir l'ID du projet GitLab</label
+    >
   </div>
   <div class="form-check form-check-inline">
-    <input type="radio" class="form-check-input" name="projectChoice" [(ngModel)]="projectChoice" value="search" id="searchChoice">
-    <label class="form-check-label" for="searchChoice">Rechercher parmi vos projets</label>
+    <input
+      type="radio"
+      class="form-check-input"
+      name="projectChoice"
+      [(ngModel)]="projectChoice"
+      value="search"
+      id="searchChoice"
+    />
+    <label class="form-check-label" for="searchChoice"
+      >Rechercher parmi vos projets</label
+    >
   </div>
 
   <!-- Formulaire pour saisir l'ID du projet -->
@@ -30,10 +51,22 @@
       <div class="row mb-3">
         <div class="col-md-6">
           <label for="projectId" class="form-label">ID du projet GitLab</label>
-          <input id="projectId" [(ngModel)]="gitlabProject.id" name="projectId" class="form-control" required />
+          <input
+            id="projectId"
+            [(ngModel)]="gitlabProject.id"
+            name="projectId"
+            class="form-control"
+            required
+          />
         </div>
       </div>
-      <button [disabled]="!GitProjectRefForm.form.valid" type="submit" class="btn btn-custom-submit">Soumettre</button>
+      <button
+        [disabled]="!GitProjectRefForm.form.valid"
+        type="submit"
+        class="btn btn-custom-submit"
+      >
+        Soumettre
+      </button>
     </form>
   </div>
 
@@ -42,11 +75,25 @@
     <form (ngSubmit)="onSubmit()" #GitUserRefForm="ngForm">
       <div class="row mb-3">
         <div class="col-md-6">
-          <label for="gitlabUsername" class="form-label">Nom d'utilisateur GitLab</label>
-          <input id="gitlabUsername" [(ngModel)]="gitlabUser.username" name="gitlabUsername" class="form-control" required />
+          <label for="gitlabUsername" class="form-label"
+            >Nom d'utilisateur GitLab</label
+          >
+          <input
+            id="gitlabUsername"
+            [(ngModel)]="gitlabUser.username"
+            name="gitlabUsername"
+            class="form-control"
+            required
+          />
         </div>
       </div>
-      <button [disabled]="!GitUserRefForm.form.valid" type="submit" class="btn btn-custom-submit">Soumettre</button>
+      <button
+        [disabled]="!GitUserRefForm.form.valid"
+        type="submit"
+        class="btn btn-custom-submit"
+      >
+        Soumettre
+      </button>
     </form>
     <div *ngIf="loading" class="spinner-container">
       <div class="spinner"></div>
@@ -54,32 +101,39 @@
     </div>
 
     <div class="mt-3 table-container">
-      <div *ngIf="data && data.length > 0 &&!loading" class="filter-container">
-        <button 
-          (click)="filterType = 'name'; filterGitlabProjects()" 
+      <div *ngIf="data && data.length > 0 && !loading" class="filter-container">
+        <button
+          (click)="filterType = 'name'; filterGitlabProjects()"
           class="btn btn-outline-success me-2"
-          [class.active]="filterType === 'name'">
+          [class.active]="filterType === 'name'"
+        >
           Filtrer par nom
         </button>
-        <button 
-          (click)="filterType = 'description'; filterGitlabProjects()" 
+        <button
+          (click)="filterType = 'description'; filterGitlabProjects()"
           class="btn btn-outline-success"
-          [class.active]="filterType === 'description'">
+          [class.active]="filterType === 'description'"
+        >
           Filtrer par description
         </button>
         <div class="filter-bar">
-          <input 
-            type="text" 
-            class="form-control" 
-            placeholder="Filtrer par {{ filterType === 'name' ? 'Nom de projet' : 'Description de projet' }}" 
-            [(ngModel)]="filterQuery" 
-            (ngModelChange)="filterGitlabProjects()">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Filtrer par {{
+              filterType === 'name' ? 'Nom de projet' : 'Description de projet'
+            }}"
+            [(ngModel)]="filterQuery"
+            (ngModelChange)="filterGitlabProjects()"
+          />
         </div>
 
         <div *ngIf="gitlabProject.id != ''" class="project-container">
           <div class="project-details">
             <h2>Projet sélectionné</h2>
-            <p class="project-name">{{ gitlabProject.name }} ({{gitlabProject.id}})</p>
+            <p class="project-name">
+              {{ gitlabProject.name }} ({{ gitlabProject.id }})
+            </p>
           </div>
           <button class="btn btn-custom-submit" (click)="setProjectReference()">
             Confirmer
@@ -90,316 +144,596 @@
         <h4 class="card-title text-info">
           <i class="bi bi-search me-2"></i>Sélectionnez un projet
         </h4>
-        <br>
-        <div #projectsList *ngIf="filteredGitlabProjects.length > 0; else filteredResults">
-          <div *ngFor="let project of displayedProjects" class="project-item" [ngClass]="['project-item', appComponent.colorMode]" (click)="gitlabProject.id = project.id; gitlabProject.description = project.description; gitlabProject.name = project.name " style="cursor: pointer;">
+        <br />
+        <div
+          #projectsList
+          *ngIf="filteredGitlabProjects.length > 0; else filteredResults"
+        >
+          <div
+            *ngFor="let project of displayedProjects"
+            class="project-item"
+            [ngClass]="['project-item', appComponent.colorMode]"
+            (click)="
+              gitlabProject.id = project.id;
+              gitlabProject.description = project.description;
+              gitlabProject.name = project.name
+            "
+            style="cursor: pointer"
+          >
             <div class="project-info">
-              <h5>{{project.name}} : {{ project.id }} </h5>
+              <h5>{{ project.name }} : {{ project.id }}</h5>
               <p class="text-muted" style="max-width: 350px">
-                {{ project['description'] ? project['description'] : 'Aucune description' }}
+                {{
+                  project["description"]
+                    ? project["description"]
+                    : "Aucune description"
+                }}
               </p>
             </div>
           </div>
           <div class="pagination" *ngIf="totalPages > 1">
-            <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
-            <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
-            <span class="page-number"><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span>
-            <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
-            <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
+            <button
+              class="btn btn-outline-success"
+              [disabled]="currentPage === 1"
+              (click)="changePage(1)"
+            >
+              Première
+            </button>
+            <button
+              class="btn btn-outline-success"
+              [disabled]="currentPage === 1"
+              (click)="changePage(currentPage - 1)"
+            >
+              Précédente
+            </button>
+            <span class="page-number"
+              ><strong
+                >Page {{ currentPage }} sur {{ totalPages }}</strong
+              ></span
+            >
+            <button
+              class="btn btn-outline-success"
+              [disabled]="currentPage === totalPages"
+              (click)="changePage(currentPage + 1)"
+            >
+              Suivante
+            </button>
+            <button
+              class="btn btn-outline-success"
+              [disabled]="currentPage === totalPages"
+              (click)="changePage(totalPages)"
+            >
+              Dernière
+            </button>
           </div>
         </div>
         <ng-template #filteredResults>
-              <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
-                <i class="bi bi-filter-circle-fill me-2" style="font-size: 1.2rem;"></i>
-                Aucun projet ne correspond à votre recherche.
-              </div>
+          <div
+            class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted"
+          >
+            <i
+              class="bi bi-filter-circle-fill me-2"
+              style="font-size: 1.2rem"
+            ></i>
+            Aucun projet ne correspond à votre recherche.
+          </div>
         </ng-template>
       </div>
-
     </div>
   </div>
 </div>
 
-
-
 <div *ngIf="gitlabProject.id != '' && !showFormGitRef">
-    <div *ngIf="error == undefined">
-        <div class="table-button-group">
-            <button
-              [disabled]="studentsFound.length == 0"
-              (click)="selectedTable = 1"
-              class="table-button btn btn-success"
-              [ngClass]="{ 'active-button': selectedTable == 1 }"
-            >
-              Étudiants trouvés
-            </button>
-  
-            <button
-              [disabled]="studentsFoundButNotInList.length == 0"
-              (click)="selectedTable = 2"
-              class="table-button btn btn-success"
-              [ngClass]="{ 'active-button': selectedTable == 2 }"
-            >
-              Inconnus trouvés
-            </button>
-            <button
-              [disabled]="studentsFound.length == students.length"
-              (click)="doTheStudentsNotFoundList(); selectedTable = 3"
-              class="table-button btn btn-success"
-              [ngClass]="{ 'active-button': selectedTable == 3 }"
-            >
-              Étudiants absents
-            </button>
-        </div>
+  <div *ngIf="error == undefined">
+    <div class="table-button-group">
+      <button
+        [disabled]="studentsFound.length == 0"
+        (click)="selectedTable = 1"
+        class="table-button btn btn-success"
+        [ngClass]="{ 'active-button': selectedTable == 1 }"
+      >
+        Étudiants trouvés
+      </button>
+
+      <button
+        [disabled]="studentsFoundButNotInList.length == 0"
+        (click)="selectedTable = 2"
+        class="table-button btn btn-success"
+        [ngClass]="{ 'active-button': selectedTable == 2 }"
+      >
+        Inconnus trouvés
+      </button>
+      <button
+        [disabled]="studentsFound.length == students.length"
+        (click)="doTheStudentsNotFoundList(); selectedTable = 3"
+        class="table-button btn btn-success"
+        [ngClass]="{ 'active-button': selectedTable == 3 }"
+      >
+        Étudiants absents
+      </button>
     </div>
-    <style>
-        .table-button:first-child {
-          border-top-left-radius: 7.5px;
-          border-bottom-left-radius: 7.5px;
-        }
-        .table-button:last-child {
-          border-top-right-radius: 7.5px;
-          border-bottom-right-radius: 7.5px;
-        }
-    </style>
-    <div class="mt-3 table-container">
-        <div [hidden]="selectedTable != 1" class="table-section">
-            <table class="table table-striped">
-            <caption style="caption-side:top; ">
-              <div class="d-flex justify-content-center">
-                <div class="alert alert-info" role="alert">
-                  <strong>Étudiants dont les bifurcations du projet initial ont été trouvées :</strong> les étudiants sont inscrits à l'UE et ont bien créé une bifurcation (ou bien ils y apparaissent)  du projet initial
-                </div>
-              </div>
-            </caption>
-            <thead>
-                <tr>
-                <th style="width: 20%">Identifiant</th>
-                <th>Nom</th>
-                <th style="width: 60px">Dépot</th>
-                <th style="width: 60px">Pipeline</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let s of studentsFound">
-                <td>{{ s.number }}</td>
-                <td>{{ s.name }}</td>
-                <td>   
-                    <a [href]="s.url" target="_blank" class="gitlab-link">
-                        <svg
-                            viewBox="0 0 24 24"
-                            width="24"
-                            height="24"
-                            fill="currentColor"
-                        >
-                            <path
-                            d="M22.55 13.11l-2.423-7.435c-.26-.8-1.382-.8-1.642 0l-1.574 4.832H7.088L5.514 5.675c-.26-.8-1.382-.8-1.642 0L1.45 13.11c-.197.602.015 1.26.532 1.642l9.018 6.526a.87.87 0 00.997 0l9.018-6.526c.517-.382.729-1.04.532-1.642z"
-                            />
-                        </svg>
-                    </a>
-                </td>
-                <td>
-                  <a class="not-setup" [ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
-                    <svg *ngIf="s.status != 'Not setup'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', s.status]">
-                      <path
-                        *ngIf="s.status === 'success'"
-                        fill-rule="evenodd"
-                        d="M13.78 3.22a.75.75 0 01.073.976l-.073.084-7.25 7.25a.75.75 0 01-.976.073l-.084-.073-3.25-3.25a.75.75 0 01.976-1.134l.084.073L6 9.94l6.72-6.72a.75.75 0 011.06 0z"
-                      ></path>
-                      <path
-                        *ngIf="s.status === 'failed'"
-                        fill-rule="evenodd"
-                        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
-                      ></path>
-                      <path *ngIf="s.status === 'skipped'" fill-rule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"/>
-                      <path *ngIf="s.status === 'skipped'" fill-rule="evenodd" d="M8.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L14.293 8 8.646 2.354a.5.5 0 0 1 0-.708"/>
-                      <path *ngIf="s.status === 'canceled'" fill-rule="evenodd" d="M3 3 L13 13" stroke-width="3"/>
-                      <path *ngIf="s.status === 'running'" fill-rule="evenodd" d="M7 3c2.2 0 4 1.8 4 4s-1.8 4-4 4c-1.3 0-2.5-.7-3.3-1.7L7 7V3" transform="translate(-2, -2) scale(1.4)"/>
-                      <path *ngIf="s.status === 'created'" fill-rule="evenodd" d="M6 10a4 4 0 100-8 4 4 0 000 8zm0 2A6 6 0 106 0a6 6 0 000 12z" stroke="white" style="fill: white" transform="translate(2, 2)"/>
-      
-                    </svg>
-                    {{ s.status === 'success' ? 'Passed' : s.status.charAt(0).toUpperCase() + s.status.slice(1) }}
-                  </a>
-                </td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-
-        <div [hidden]="selectedTable != 2" class="table-section">
-            <table class="table table-striped">
-            <caption style="caption-side:top; text-align: center; font-weight: bold; color: black;"></caption>
-            <caption style="caption-side:top; ">
-              <div class="d-flex justify-content-center">
-                <div class="alert alert-warning" role="alert">
-                  <strong>Étudiants dont les bifurcations du projet initial ont été trouvées :</strong> les étudiants ont créé une bifurcation du projet initial (ou bien ils y apparaissent) mais ne devraient pas y être (ils ne sont pas inscrit à l'UE).
-                  <br><br><Strong>Attention</Strong> : la recherche de bifurcation est réalisée à l'aide du nom d'utilisateur gitlab. 
-                  Si celui-ci n'est pas l'identifiant de l'étudiant (c'est à dire que le compte gitlab utilisé n'est pas celui fournit par l'établissement) il n'est pas possible de vérifier que l'étudiant est inscrit à l'UE.
-                </div>
-              </div>
-            </caption>
-            <thead>
-                <tr>
-                <th style="width: 20%">Identifiant</th>
-                <th>Nom</th>
-                <th style="width: 60px">Dépot</th>
-                <th style="width: 60px">Pipeline</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let s of studentsFoundButNotInList">
-                <td>{{ s.number }}</td>
-                <td>{{ s.name }}</td>
-                <td>
-                    <a [href]="s.url" target="_blank" class="gitlab-link">
-                        <svg
-                            viewBox="0 0 24 24"
-                            width="24"
-                            height="24"
-                            fill="currentColor"
-                        >
-                            <path
-                            d="M22.55 13.11l-2.423-7.435c-.26-.8-1.382-.8-1.642 0l-1.574 4.832H7.088L5.514 5.675c-.26-.8-1.382-.8-1.642 0L1.45 13.11c-.197.602.015 1.26.532 1.642l9.018 6.526a.87.87 0 00.997 0l9.018-6.526c.517-.382.729-1.04.532-1.642z"
-                            />
-                        </svg>
-                    </a>
-                </td>
-                <td>
-                  <a class="not-setup"[ngClass]="['status-badge', s.status]" (click)="goToProject(s.forkId)">
-                    <svg *ngIf="s.status != 'Not setup'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" [ngClass]="['pipelineLogo', s.status]">
-                      <path
-                        *ngIf="s.status === 'success'"
-                        fill-rule="evenodd"
-                        d="M13.78 3.22a.75.75 0 01.073.976l-.073.084-7.25 7.25a.75.75 0 01-.976.073l-.084-.073-3.25-3.25a.75.75 0 01.976-1.134l.084.073L6 9.94l6.72-6.72a.75.75 0 011.06 0z"
-                      ></path>
-                      <path
-                        *ngIf="s.status === 'failed'"
-                        fill-rule="evenodd"
-                        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
-                      ></path>
-                      <path *ngIf="s.status === 'skipped'" fill-rule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"/>
-                      <path *ngIf="s.status === 'skipped'" fill-rule="evenodd" d="M8.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L14.293 8 8.646 2.354a.5.5 0 0 1 0-.708"/>
-                      <path *ngIf="s.status === 'canceled'" fill-rule="evenodd" d="M3 3 L13 13" stroke-width="3"/>
-                      <path *ngIf="s.status === 'running'" fill-rule="evenodd" d="M7 3c2.2 0 4 1.8 4 4s-1.8 4-4 4c-1.3 0-2.5-.7-3.3-1.7L7 7V3" transform="translate(-2, -2) scale(1.4)"/>
-                      <path *ngIf="s.status === 'created'" fill-rule="evenodd" d="M6 10a4 4 0 100-8 4 4 0 000 8zm0 2A6 6 0 106 0a6 6 0 000 12z" stroke="white" style="fill: white" transform="translate(2, 2)"/>
-      
-                    </svg>
-                    {{ s.status === 'success' ? 'Passed' : s.status.charAt(0).toUpperCase() + s.status.slice(1) }}
-                  </a>
-                </td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-
-
-        <div [hidden]="selectedTable != 3" class="table-section">
-            <table class="table table-striped">
-            <caption style="caption-side:top; ">
-              <div class="d-flex justify-content-center">
-                <div class="alert alert-danger" role="alert">
-                  <strong>Étudiants dont les bifurcations du projet initial n'ont pas été trouvées :</strong> les étudiants sont inscrits à l'UE mais n'ont pas créé une bifurcation du projet initial (ou bien ils n'apparaissent dans aucune bifurcation)
-                </div>
-              </div>
-            </caption>
-            <thead>
-                <tr>
-                <th style="width: 20%">Identifiant</th>
-                <th>Nom</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let s of studentsNotFound">
-                <td>{{ s.number }}</td>
-                <td>{{ s.name }}</td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-        <div [hidden]="selectedTable != 4" class="mt-3 table-container">  
-            <div class="table-section" style="flex: 2">
-                <table class="table table-striped">
-                    <caption style="caption-side:top; text-align: center; font-weight: bold;" [ngClass]="['caption', appComponent.colorMode]">Information de l'Évaluation Pratique</caption>
-                    <tbody>
-                    <tr>
-                        <td class="head" style="color: white">Nom</td>                    
-                        <td>{{ actualLabEvalutation.name }}</td>
-                        <td><button (click)="selectedForm = 1" class="btn btn-outline-success">Modifier</button></td>
-                    </tr>
-                    <tr>
-                        <td class="head">Date de début</td>
-                        <td>{{ actualLabEvalutation.startDate }}</td>
-                        <td><button (click)="selectedForm = 2" class="btn btn-outline-success">Modifier</button></td>
-
-                    </tr>
-                    <tr>                 
-                        <td class="head">Date de fin</td>   
-                        <td>{{ actualLabEvalutation.endDate }}</td>
-                        <td><button (click)="selectedForm = 3" class="btn btn-outline-success">Modifier</button></td>
-
-                    </tr>
-                    <tr>
-                        <td class="head">Projet</td>
-                        <td>{{ gitlabProject.id }} <br> {{ gitlabProject.description }}</td>
-                        <td><button (click)="selectedForm = 4" class="btn btn-outline-success">Modifier</button></td>
-                    </tr>
-                    </tbody>
-                </table>
+  </div>
+  <style>
+    .table-button:first-child {
+      border-top-left-radius: 7.5px;
+      border-bottom-left-radius: 7.5px;
+    }
+    .table-button:last-child {
+      border-top-right-radius: 7.5px;
+      border-bottom-right-radius: 7.5px;
+    }
+  </style>
+  <div class="mt-3 table-container">
+    <div [hidden]="selectedTable != 1" class="table-section">
+      <table class="table table-striped">
+        <caption style="caption-side: top">
+          <div class="d-flex justify-content-center">
+            <div class="alert alert-info" role="alert">
+              <strong
+                >Étudiants dont les bifurcations du projet initial ont été
+                trouvées :</strong
+              >
+              les étudiants sont inscrits à l'UE et ont bien créé une
+              bifurcation (ou bien ils y apparaissent) du projet initial
             </div>
-            <div>
-              <div [hidden]="selectedForm != 1" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-                  <form class="login-form" (ngSubmit)="changeName()" #ChangeNameForm="ngForm">
-                    <label for="id" class="form-label">Nouveau nom </label>
-                    <input type="text" id="id" name="name" #name="ngModel" placeholder="Nom" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempData.name" required>
-                   
-                    <div *ngIf="error" class="alert alert-danger">
-                      {{ error }}
-                    </div>
-              
-                    <button [disabled]="!ChangeNameForm.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
-                  </form>      
-              </div>
-              <div [hidden]="selectedForm != 2" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-                  <form class="login-form" (ngSubmit)="changeStartDate()" #ChangeStartDate="ngForm">
-                    <div class="mb-3">
-                      <label for="dateDebut" class="form-label">Nouvelle date de début </label>
-                      <input type="date" id="dateDebut" name="dateDebut" placeholder="Date de début" [(ngModel)]="tempData.startDate" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" (ngModelChange)="onDateChange(tempData.startDate, actualLabEvalutation.endDate)" required>
-                    </div>
-                   
-                    <div *ngIf="errorMessage" class="alert alert-danger">
-                      {{ errorMessage }}
-                    </div>
-              
-                    <button [disabled]="!ChangeStartDate.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
-                  </form>      
-              </div>
-              <div [hidden]="selectedForm != 3" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-                  <form class="login-form" (ngSubmit)="changeEndDate()" #ChangeEndDate="ngForm">
-                    <div class="mb-3">
-                      <label for="dateFin" class="form-label">Nouvelle date de fin </label>
-                      <input type="date" id="dateFin" name="dateFin" placeholder="Date de fin" [(ngModel)]="tempData.endDate" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" (ngModelChange)="onDateChange(actualLabEvalutation.startDate, tempData.endDate)" required>
-                    </div>
-                   
-                    <div *ngIf="errorMessage" class="alert alert-danger">
-                      {{ errorMessage }}
-                    </div>
-              
-                    <button [disabled]="!ChangeEndDate.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
-                  </form>      
-              </div>
-              <div [hidden]="selectedForm != 4" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-                  <form class="login-form" (ngSubmit)="changeGitReferenceProject()" #ChangeGitProject="ngForm">
-                    <label for="id" class="form-label">Nouveau id de projet </label>
-                    <input type="text" id="id" name="id" #name="ngModel" placeholder="Id du projet" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" [(ngModel)]="tempData.id" required>
-                    
-                    <div *ngIf="errorGit" class="alert alert-danger">
-                      {{ errorGit }}
-                    </div>
-              
-                    <button [disabled]="!ChangeGitProject.valid || errorMessage!=undefined" class="btn btn-custom-submit">Confirmer</button>
-                  </form>      
-              </div>
-            </div>
-        </div>
+          </div>
+        </caption>
+        <thead>
+          <tr>
+            <th style="width: 20%">Identifiant</th>
+            <th>Nom</th>
+            <th style="width: 60px">Dépot</th>
+            <th style="width: 60px">Pipeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of studentsFound">
+            <td>{{ s.number }}</td>
+            <td>{{ s.name }}</td>
+            <td>
+              <a [href]="s.url" target="_blank" class="gitlab-link">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M22.55 13.11l-2.423-7.435c-.26-.8-1.382-.8-1.642 0l-1.574 4.832H7.088L5.514 5.675c-.26-.8-1.382-.8-1.642 0L1.45 13.11c-.197.602.015 1.26.532 1.642l9.018 6.526a.87.87 0 00.997 0l9.018-6.526c.517-.382.729-1.04.532-1.642z"
+                  />
+                </svg>
+              </a>
+            </td>
+            <td>
+              <a
+                class="not-setup"
+                [ngClass]="['status-badge', s.status]"
+                (click)="goToProject(s.forkId)"
+              >
+                <svg
+                  *ngIf="s.status != 'Not setup'"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  [ngClass]="['pipelineLogo', s.status]"
+                >
+                  <path
+                    *ngIf="s.status === 'success'"
+                    fill-rule="evenodd"
+                    d="M13.78 3.22a.75.75 0 01.073.976l-.073.084-7.25 7.25a.75.75 0 01-.976.073l-.084-.073-3.25-3.25a.75.75 0 01.976-1.134l.084.073L6 9.94l6.72-6.72a.75.75 0 011.06 0z"
+                  ></path>
+                  <path
+                    *ngIf="s.status === 'failed'"
+                    fill-rule="evenodd"
+                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  ></path>
+                  <path
+                    *ngIf="s.status === 'skipped'"
+                    fill-rule="evenodd"
+                    d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"
+                  />
+                  <path
+                    *ngIf="s.status === 'skipped'"
+                    fill-rule="evenodd"
+                    d="M8.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L14.293 8 8.646 2.354a.5.5 0 0 1 0-.708"
+                  />
+                  <path
+                    *ngIf="s.status === 'canceled'"
+                    fill-rule="evenodd"
+                    d="M3 3 L13 13"
+                    stroke-width="3"
+                  />
+                  <path
+                    *ngIf="s.status === 'running'"
+                    fill-rule="evenodd"
+                    d="M7 3c2.2 0 4 1.8 4 4s-1.8 4-4 4c-1.3 0-2.5-.7-3.3-1.7L7 7V3"
+                    transform="translate(-2, -2) scale(1.4)"
+                  />
+                  <path
+                    *ngIf="s.status === 'created'"
+                    fill-rule="evenodd"
+                    d="M6 10a4 4 0 100-8 4 4 0 000 8zm0 2A6 6 0 106 0a6 6 0 000 12z"
+                    stroke="white"
+                    style="fill: white"
+                    transform="translate(2, 2)"
+                  />
+                </svg>
+                {{
+                  s.status === "success"
+                    ? "Passed"
+                    : s.status.charAt(0).toUpperCase() + s.status.slice(1)
+                }}
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+
+    <div [hidden]="selectedTable != 2" class="table-section">
+      <table class="table table-striped">
+        <caption
+          style="
+            caption-side: top;
+            text-align: center;
+            font-weight: bold;
+            color: black;
+          "
+        ></caption>
+        <caption style="caption-side: top">
+          <div class="d-flex justify-content-center">
+            <div class="alert alert-warning" role="alert">
+              <strong
+                >Étudiants dont les bifurcations du projet initial ont été
+                trouvées :</strong
+              >
+              les étudiants ont créé une bifurcation du projet initial (ou bien
+              ils y apparaissent) mais ne devraient pas y être (ils ne sont pas
+              inscrit à l'UE). <br /><br /><Strong>Attention</Strong> : la
+              recherche de bifurcation est réalisée à l'aide du nom
+              d'utilisateur gitlab. Si celui-ci n'est pas l'identifiant de
+              l'étudiant (c'est à dire que le compte gitlab utilisé n'est pas
+              celui fournit par l'établissement) il n'est pas possible de
+              vérifier que l'étudiant est inscrit à l'UE.
+            </div>
+          </div>
+        </caption>
+        <thead>
+          <tr>
+            <th style="width: 20%">Identifiant</th>
+            <th>Nom</th>
+            <th style="width: 60px">Dépot</th>
+            <th style="width: 60px">Pipeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of studentsFoundButNotInList">
+            <td>{{ s.number }}</td>
+            <td>{{ s.name }}</td>
+            <td>
+              <a [href]="s.url" target="_blank" class="gitlab-link">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M22.55 13.11l-2.423-7.435c-.26-.8-1.382-.8-1.642 0l-1.574 4.832H7.088L5.514 5.675c-.26-.8-1.382-.8-1.642 0L1.45 13.11c-.197.602.015 1.26.532 1.642l9.018 6.526a.87.87 0 00.997 0l9.018-6.526c.517-.382.729-1.04.532-1.642z"
+                  />
+                </svg>
+              </a>
+            </td>
+            <td>
+              <a
+                class="not-setup"
+                [ngClass]="['status-badge', s.status]"
+                (click)="goToProject(s.forkId)"
+              >
+                <svg
+                  *ngIf="s.status != 'Not setup'"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  [ngClass]="['pipelineLogo', s.status]"
+                >
+                  <path
+                    *ngIf="s.status === 'success'"
+                    fill-rule="evenodd"
+                    d="M13.78 3.22a.75.75 0 01.073.976l-.073.084-7.25 7.25a.75.75 0 01-.976.073l-.084-.073-3.25-3.25a.75.75 0 01.976-1.134l.084.073L6 9.94l6.72-6.72a.75.75 0 011.06 0z"
+                  ></path>
+                  <path
+                    *ngIf="s.status === 'failed'"
+                    fill-rule="evenodd"
+                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  ></path>
+                  <path
+                    *ngIf="s.status === 'skipped'"
+                    fill-rule="evenodd"
+                    d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"
+                  />
+                  <path
+                    *ngIf="s.status === 'skipped'"
+                    fill-rule="evenodd"
+                    d="M8.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L14.293 8 8.646 2.354a.5.5 0 0 1 0-.708"
+                  />
+                  <path
+                    *ngIf="s.status === 'canceled'"
+                    fill-rule="evenodd"
+                    d="M3 3 L13 13"
+                    stroke-width="3"
+                  />
+                  <path
+                    *ngIf="s.status === 'running'"
+                    fill-rule="evenodd"
+                    d="M7 3c2.2 0 4 1.8 4 4s-1.8 4-4 4c-1.3 0-2.5-.7-3.3-1.7L7 7V3"
+                    transform="translate(-2, -2) scale(1.4)"
+                  />
+                  <path
+                    *ngIf="s.status === 'created'"
+                    fill-rule="evenodd"
+                    d="M6 10a4 4 0 100-8 4 4 0 000 8zm0 2A6 6 0 106 0a6 6 0 000 12z"
+                    stroke="white"
+                    style="fill: white"
+                    transform="translate(2, 2)"
+                  />
+                </svg>
+                {{
+                  s.status === "success"
+                    ? "Passed"
+                    : s.status.charAt(0).toUpperCase() + s.status.slice(1)
+                }}
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div [hidden]="selectedTable != 3" class="table-section">
+      <table class="table table-striped">
+        <caption style="caption-side: top">
+          <div class="d-flex justify-content-center">
+            <div class="alert alert-danger" role="alert">
+              <strong
+                >Étudiants dont les bifurcations du projet initial n'ont pas été
+                trouvées :</strong
+              >
+              les étudiants sont inscrits à l'UE mais n'ont pas créé une
+              bifurcation du projet initial (ou bien ils n'apparaissent dans
+              aucune bifurcation)
+            </div>
+          </div>
+        </caption>
+        <thead>
+          <tr>
+            <th style="width: 20%">Identifiant</th>
+            <th>Nom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of studentsNotFound">
+            <td>{{ s.number }}</td>
+            <td>{{ s.name }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div [hidden]="selectedTable != 4" class="mt-3 table-container">
+      <div class="table-section" style="flex: 2">
+        <table class="table table-striped">
+          <caption
+            style="caption-side: top; text-align: center; font-weight: bold"
+            [ngClass]="['caption', appComponent.colorMode]"
+          >
+            Information de l'Évaluation Pratique
+          </caption>
+          <tbody>
+            <tr>
+              <td class="head" style="color: white">Nom</td>
+              <td>{{ actualLabEvalutation.name }}</td>
+              <td>
+                <button
+                  (click)="selectedForm = 1"
+                  class="btn btn-outline-success"
+                >
+                  Modifier
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="head">Date de début</td>
+              <td>{{ actualLabEvalutation.startDate }}</td>
+              <td>
+                <button
+                  (click)="selectedForm = 2"
+                  class="btn btn-outline-success"
+                >
+                  Modifier
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="head">Date de fin</td>
+              <td>{{ actualLabEvalutation.endDate }}</td>
+              <td>
+                <button
+                  (click)="selectedForm = 3"
+                  class="btn btn-outline-success"
+                >
+                  Modifier
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="head">Projet</td>
+              <td>
+                {{ gitlabProject.id }} <br />
+                {{ gitlabProject.description }}
+              </td>
+              <td>
+                <button
+                  (click)="selectedForm = 4"
+                  class="btn btn-outline-success"
+                >
+                  Modifier
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div
+          [hidden]="selectedForm != 1"
+          class="login-container"
+          [ngClass]="['login-container', appComponent.colorMode]"
+        >
+          <form
+            class="login-form"
+            (ngSubmit)="changeName()"
+            #ChangeNameForm="ngForm"
+          >
+            <label for="id" class="form-label">Nouveau nom </label>
+            <input
+              type="text"
+              id="id"
+              name="name"
+              #name="ngModel"
+              placeholder="Nom"
+              class="form-control"
+              [ngClass]="['form-control', appComponent.colorMode]"
+              [(ngModel)]="tempData.name"
+              required
+            />
+
+            <div *ngIf="error" class="alert alert-danger">
+              {{ error }}
+            </div>
+
+            <button
+              [disabled]="!ChangeNameForm.valid || errorMessage != undefined"
+              class="btn btn-custom-submit"
+            >
+              Confirmer
+            </button>
+          </form>
+        </div>
+        <div
+          [hidden]="selectedForm != 2"
+          class="login-container"
+          [ngClass]="['login-container', appComponent.colorMode]"
+        >
+          <form
+            class="login-form"
+            (ngSubmit)="changeStartDate()"
+            #ChangeStartDate="ngForm"
+          >
+            <div class="mb-3">
+              <label for="dateDebut" class="form-label"
+                >Nouvelle date de début
+              </label>
+              <input
+                type="date"
+                id="dateDebut"
+                name="dateDebut"
+                placeholder="Date de début"
+                [(ngModel)]="tempData.startDate"
+                class="form-control"
+                [ngClass]="['form-control', appComponent.colorMode]"
+                (ngModelChange)="
+                  onDateChange(tempData.startDate, actualLabEvalutation.endDate)
+                "
+                required
+              />
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+
+            <button
+              [disabled]="!ChangeStartDate.valid || errorMessage != undefined"
+              class="btn btn-custom-submit"
+            >
+              Confirmer
+            </button>
+          </form>
+        </div>
+        <div
+          [hidden]="selectedForm != 3"
+          class="login-container"
+          [ngClass]="['login-container', appComponent.colorMode]"
+        >
+          <form
+            class="login-form"
+            (ngSubmit)="changeEndDate()"
+            #ChangeEndDate="ngForm"
+          >
+            <div class="mb-3">
+              <label for="dateFin" class="form-label"
+                >Nouvelle date de fin
+              </label>
+              <input
+                type="date"
+                id="dateFin"
+                name="dateFin"
+                placeholder="Date de fin"
+                [(ngModel)]="tempData.endDate"
+                class="form-control"
+                [ngClass]="['form-control', appComponent.colorMode]"
+                (ngModelChange)="
+                  onDateChange(actualLabEvalutation.startDate, tempData.endDate)
+                "
+                required
+              />
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+
+            <button
+              [disabled]="!ChangeEndDate.valid || errorMessage != undefined"
+              class="btn btn-custom-submit"
+            >
+              Confirmer
+            </button>
+          </form>
+        </div>
+        <div
+          [hidden]="selectedForm != 4"
+          class="login-container"
+          [ngClass]="['login-container', appComponent.colorMode]"
+        >
+          <form
+            class="login-form"
+            (ngSubmit)="changeGitReferenceProject()"
+            #ChangeGitProject="ngForm"
+          >
+            <label for="id" class="form-label">Nouveau id de projet </label>
+            <input
+              type="text"
+              id="id"
+              name="id"
+              #name="ngModel"
+              placeholder="Id du projet"
+              class="form-control"
+              [ngClass]="['form-control', appComponent.colorMode]"
+              [(ngModel)]="tempData.id"
+              required
+            />
+            <div *ngIf="errorGit" class="alert alert-danger">
+              {{ errorGit }}
+            </div>
+
+            <button
+              [disabled]="!ChangeGitProject.valid || errorMessage != undefined"
+              class="btn btn-custom-submit"
+            >
+              Confirmer
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

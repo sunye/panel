@@ -3,37 +3,39 @@ import { Injectable } from '@angular/core';
 import { User } from '../User';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LoginServiceService {
-
   baseUrl = 'http://localhost:8082/api/users';
   date: Date | undefined = undefined;
 
-  constructor(private _http: HttpClient) { 
-    if(!!localStorage.getItem('username')){
+  constructor(private _http: HttpClient) {
+    if (!!localStorage.getItem('username')) {
       this.date = new Date(parseInt(localStorage.getItem('dateOnLogin')!));
     }
   }
 
-  requestHeaders = new HttpHeaders(
-    {"No-Auth":"True"}
-  );
+  requestHeaders = new HttpHeaders({ 'No-Auth': 'True' });
 
   login(user: User) {
     this.date = new Date();
-    return this._http.post(this.baseUrl+'/login', user, {headers: this.requestHeaders});
+    return this._http.post(this.baseUrl + '/login', user, {
+      headers: this.requestHeaders,
+    });
   }
 
   isAuth() {
-    if(this.date != undefined){
-      if(!!localStorage.getItem('expirationDate')){
-        this.date.setSeconds(new Date().getSeconds() + parseInt(localStorage.getItem('expirationDate')!));
+    if (this.date != undefined) {
+      if (!!localStorage.getItem('expirationDate')) {
+        this.date.setSeconds(
+          new Date().getSeconds() +
+            parseInt(localStorage.getItem('expirationDate')!)
+        );
         localStorage.removeItem('expirationDate');
-      }  
-      return !!localStorage.getItem('username') && this.date > new Date()
+      }
+      return !!localStorage.getItem('username') && this.date > new Date();
     }
-    return !!localStorage.getItem('username')
+    return !!localStorage.getItem('username');
   }
 
   logout() {
@@ -42,27 +44,28 @@ export class LoginServiceService {
     localStorage.removeItem('username');
     localStorage.removeItem('roles');
     localStorage.removeItem('jwtToken');
+    localStorage.removeItem('gitlabToken');
     localStorage.clear();
     localStorage.setItem('colorMode', colorMode!);
   }
 
   register(user: User) {
-    return this._http.post(this.baseUrl+'/registersTeacher', user);
+    return this._http.post(this.baseUrl + '/registersTeacher', user);
   }
 
-  resetUserPassword(user: User){
-    return this._http.put(this.baseUrl+"/newPassword", user);
+  resetUserPassword(user: User) {
+    return this._http.put(this.baseUrl + '/newPassword', user);
   }
 
-  updateToken(user: User){
-    return this._http.put(this.baseUrl+"/updateToken", user);
+  updateToken(user: User) {
+    return this._http.put(this.baseUrl + '/updateToken', user);
   }
 
-  getUser(username: string){
-    return this._http.get(this.baseUrl+'/'+username );
+  getUser(username: string) {
+    return this._http.get(this.baseUrl + '/' + username);
   }
 
-  getRoles(): []{
+  getRoles(): [] {
     return JSON.parse(localStorage.getItem('roles') || '[]');
   }
 
@@ -83,5 +86,4 @@ export class LoginServiceService {
   public getToken(): string | null {
     return localStorage.getItem('jwtToken');
   }
-
 }
