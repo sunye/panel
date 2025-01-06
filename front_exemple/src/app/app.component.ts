@@ -37,9 +37,13 @@ export class AppComponent {
     if (this.login_service != undefined) {
       if (this.login_service.isAuth()) {
         return true;
-      }else if(!!localStorage.getItem('username')){
-        this.logout()
-        sessionStorage.setItem('endSession', 'La session a expiré, veuillez vous reconnecter.');
+      } else if (!!localStorage.getItem('username')) {
+        console.log('beh que ce que tu fais la');
+        this.logout();
+        sessionStorage.setItem(
+          'endSession',
+          'La session a expiré, veuillez vous reconnecter.'
+        );
         return false;
       } else {
         return false;

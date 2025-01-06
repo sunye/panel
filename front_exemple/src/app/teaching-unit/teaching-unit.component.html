@@ -358,7 +358,7 @@
           </button>
         </form>
       </div>
-      <div [hidden]="selectedForm != 2" class="login-container">
+      <div [hidden]="selectedForm != 2" class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
         <p class="alert alert-info">
           Inscrit un étudiant à la liste. Si l'étudiant n'existe pas un compte
           est créé avec le mot de passe par défaut
@@ -383,6 +383,7 @@
             #name="ngModel"
             placeholder="Numéro étudiant"
             class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
             [(ngModel)]="tempFormData.number"
             required
           />
@@ -395,6 +396,7 @@
             #name="ngModel"
             placeholder="Nom"
             class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
             [(ngModel)]="tempFormData.nom"
             required
           />
@@ -407,6 +409,7 @@
             #name="ngModel"
             placeholder="Prénom"
             class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
             [(ngModel)]="tempFormData.prenom"
             required
           />

@@ -56,6 +56,7 @@
             [(ngModel)]="gitlabProject.id"
             name="projectId"
             class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
             required
           />
         </div>
@@ -83,6 +84,7 @@
             [(ngModel)]="gitlabUser.username"
             name="gitlabUsername"
             class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
             required
           />
         </div>
@@ -120,6 +122,7 @@
           <input
             type="text"
             class="form-control"
+            [ngClass]="['form-control', appComponent.colorMode]"
             placeholder="Filtrer par {{
               filterType === 'name' ? 'Nom de projet' : 'Description de projet'
             }}"
