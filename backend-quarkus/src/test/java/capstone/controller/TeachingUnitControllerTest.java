@@ -130,7 +130,7 @@ public class TeachingUnitControllerTest {
 
         assertEquals(teacherCred.getUsername(), teacher.getUsername());
         assertEquals(teacherCred.getNumber(),null);
-        assertEquals(teacherCred.getToken(), null);
+        assertEquals(teacherCred.getToken(), "gplat-tok");
 
         assertEquals(studentCred.getPassword(),null);
         assertEquals(teacherCred.getPassword(),null);
