@@ -321,4 +321,40 @@ public class UserControllerTest {
         verify(usersService).getTeachingUnits("tien");
     }
 
+    @Test
+    void testRemoveUserFromTeachingUnit_Success_WhenNoThrow(){
+        doNothing().when(usersService).removeUserFromTeachingUnit("test", "code");
+
+        Boolean result = userController.removeUserFromTeachingUnit("test", "code");
+
+        assertNotNull(result);
+        assertEquals(true, result);
+
+        verify(usersService).removeUserFromTeachingUnit("test", "code");
+    }
+
+    @Test
+    void testRemoveUserFromTeachingUnit_ThrowException_WhenUsernameNotFound(){
+        doThrow(new UserNotFoundException("User not found")).when(usersService).removeUserFromTeachingUnit("tien", "code");
+
+        Boolean result = userController.removeUserFromTeachingUnit("tien", "code");
+
+        assertNotNull(result);
+        assertEquals(false, result);
+
+        verify(usersService).removeUserFromTeachingUnit("tien", "code");
+    }
+
+    @Test
+    void testRemoveUserFromTeachingUnit_ThrowException_WhenTeachingUnitNotFound(){
+        doThrow(new TeachingUnitNotFoundException("Teaching unit not found")).when(usersService).removeUserFromTeachingUnit("test", "code");
+
+        Boolean result = userController.removeUserFromTeachingUnit("test", "code");
+
+        assertNotNull(result);
+        assertEquals(false, result);
+
+        verify(usersService).removeUserFromTeachingUnit("test", "code");
+    }
+
 }
