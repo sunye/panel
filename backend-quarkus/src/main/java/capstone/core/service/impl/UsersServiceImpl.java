@@ -15,6 +15,7 @@ import capstone.core.util.Constant;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import io.smallrye.jwt.build.Jwt;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -30,6 +31,8 @@ import java.util.stream.Collectors;
 public class UsersServiceImpl implements UsersService {
 
     public static final String DEFAULT_PASSWORD = "default-password";
+    public static final String CODE_UE = "X22720";
+    public static final String ADMIN = "admin";
     private final UsersRepository usersRepository;
     private final UserRoleService userRoleService;
 
@@ -47,23 +50,35 @@ public class UsersServiceImpl implements UsersService {
         this.usersRepository = usersRepository;
         this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
+
+    }
+
+    @PostConstruct
+    public void init(){
+        initializeUser();
+        initializeTeachingUnitAndAddUserToThis();
+    }
+
+    private void initializeUser(){
         if (usersRepository.findByUsername("test") == null) {
             usersRepository.save(new Student("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "EX3ODI"));
-        }        
-        teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
-        addUserToTeachingUnit("test", "X22720");
-
-        if (usersRepository.findByUsername("admin") == null) {
+        }
+        if (usersRepository.findByUsername(ADMIN) == null) {
             UserCredentials userCred = new UserCredentials();
-            userCred.setPassword("admin");
-            userCred.setUsername("admin");
+            userCred.setPassword(ADMIN);
+            userCred.setUsername(ADMIN);
             userCred.setToken("glpat-oqQAiB7sZtWuNt3jTc9N");
             userCred.setNumber("210");
             saveTeacher(userCred);
         }
     }
 
-
+    private void initializeTeachingUnitAndAddUserToThis(){
+        if(teachingUnitRepository.findByCode(CODE_UE) == null) {
+            teachingUnitRepository.save(new TeachingUnit(CODE_UE, "intitulé"));
+        }
+        addUserToTeachingUnit("test", CODE_UE);
+    }
 
     @Override
     public Boolean checkPassword(String username, String password) throws UserNotFoundException {
@@ -80,7 +95,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Users saveTeacher(UserCredentials user) throws UsernameAlreadyExistsException {
-        if(existsByUsername(user.getUsername())) {
+        if(Boolean.TRUE.equals(existsByUsername(user.getUsername()))) {
             throw new UsernameAlreadyExistsException(user.getUsername());
         }
 
