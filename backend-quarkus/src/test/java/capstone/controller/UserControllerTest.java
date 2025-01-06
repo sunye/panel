@@ -31,7 +31,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 
-@QuarkusTest
 public class UserControllerTest {
 
     @Mock
