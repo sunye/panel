@@ -31,6 +31,13 @@ public class TeachingUnitController {
     @Inject
     private TeachingUnitService teachingUnitService;
 
+
+
+    /**
+     * Retrieves all teaching units.
+     *
+     * @return a {@link Response} containing a collection of {@link TeachingUnitCredentials}.
+     */
     @GET
     @Path("/")
     public Response getTeachingUnits() {
@@ -44,6 +51,14 @@ public class TeachingUnitController {
         return Response.ok(teachingUnitCredentials).build();
     }
 
+
+    /**
+     * Retrieves a specific teaching unit by its code.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @return a {@link Response} containing the {@link TeachingUnitCredentials} of the requested teaching unit.
+     *         Returns 404 status if the teaching unit is not found.
+     */
     @GET
     @Path("/{code}")
     public Response getTeachingUnit(@PathParam("code") String code){
@@ -59,7 +74,14 @@ public class TeachingUnitController {
         }
     }
 
-    // TODO: update Path : replace /createTeachingUnit with /teachingUnits
+
+    /**
+     * Creates a new teaching unit.
+     *
+     * @param teachingUnitCredentials the credentials of the teaching unit to create.
+     * @return a {@link Response} with a 200 status on success.
+     *         Returns 409 status if the teaching unit already exists.
+     */
     @POST
     @Path("/create")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -76,6 +98,14 @@ public class TeachingUnitController {
         }
     }
 
+    /**
+     * Retrieves users associated with a teaching unit.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @return a {@link Response} containing a collection of {@link UserCredentials}
+     * where the 'token' field is null for students, the 'number' field is null for teachers and the 'password' and 'roles' fields are null for both.
+     *         Returns 404 status if the teaching unit is not found.
+     */
     @GET
     @Path("/{code}/users")
     public Response getUsers(@PathParam("code") String code) {
@@ -106,6 +136,14 @@ public class TeachingUnitController {
 
     }
 
+    /**
+     * Renames a teaching unit.
+     *
+     * @param code    the unique identifier of the teaching unit to rename.
+     * @param newName the new name for the teaching unit.
+     * @return a {@link Response} with a 200 status on success.
+     *         Returns 404 status if the teaching unit is not found.
+     */
     @PUT
     @Path("/{code}")
     @Produces(MediaType.APPLICATION_JSON)
@@ -120,6 +158,13 @@ public class TeachingUnitController {
         }
     }
 
+    /**
+     * Retrieves all lab evaluations associated with a teaching unit.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @return a {@link Response} containing a collection of {@link LabEvaluationCredentials}.
+     *         Returns 404 status if the teaching unit is not found.
+     */
     @GET
     @Path("/{code}/labEvaluations")
     public Response getAllLabEvaluations(@PathParam("code") String code) {
@@ -145,6 +190,14 @@ public class TeachingUnitController {
 
     }
 
+    /**
+     * Adds a new lab evaluation to a teaching unit.
+     *
+     * @param code                  the unique identifier of the teaching unit.
+     * @param labEvaluationCredentials the credentials of the lab evaluation to add.
+     * @return a {@link Response} with a 200 status on success.
+     *         Returns 404 status if the teaching unit is not found.
+     */
     @POST
     @Path("/{code}/labEvaluations")
     @Consumes(MediaType.APPLICATION_JSON)
