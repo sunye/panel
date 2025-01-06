@@ -31,7 +31,8 @@ public class UsersServiceImpl implements UsersService {
 
     public static final String DEFAULT_PASSWORD = "default-password";
     private final UsersRepository usersRepository;
-    private UserRoleService userRoleService;
+    private final UserRoleService userRoleService;
+
     private final TeachingUnitRepository teachingUnitRepository;
 
     @Inject
@@ -65,7 +66,6 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Boolean checkPassword(String username, String password) throws UserNotFoundException {
-        // TODO: Throw exception if username doesnt exists
         Users userFind = findByUsername(username);
         if(userFind == null) {
             throw new UserNotFoundException(username);

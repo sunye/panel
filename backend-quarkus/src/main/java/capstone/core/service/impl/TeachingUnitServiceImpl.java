@@ -11,27 +11,32 @@ import capstone.core.entity.user.Users;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 
 import java.util.Collection;
 
 @ApplicationScoped
 public class TeachingUnitServiceImpl implements TeachingUnitService {
-    private TeachingUnitRepository teachingUnitRepository;
 
-    private final LabEvaluationRepository labEvaluationRepository;
 
-    /**
-     * Constructor of a UserServiceImpl
-     * @param teachingUnitRepository teachingUnitRepository field
-     */
+    TeachingUnitRepository teachingUnitRepository;
+
+    LabEvaluationRepository labEvaluationRepository;
+
+
     public TeachingUnitServiceImpl(TeachingUnitRepository teachingUnitRepository, LabEvaluationRepository labEvaluationRepository){
         this.teachingUnitRepository = teachingUnitRepository;
         this.labEvaluationRepository = labEvaluationRepository;
-        for (int i = 1 ; i <= 5 ; i++) {
-            teachingUnitRepository.save(new TeachingUnit("X2272"+i,"Intitulé de l'UE X2272"+i));
+        initializeService();
+    }
+
+    public void initializeService() {
+        for (int i = 1; i <= 5; i++) {
+            teachingUnitRepository.save(new TeachingUnit("X2272" + i, "Intitulé de l'UE X2272" + i));
         }
     }
+
     @Override
     public Boolean exists(String code) {
         return teachingUnitRepository.findByCode(code) != null;
