@@ -5,22 +5,26 @@ import { Router } from '@angular/router';
 import { UserServiceService } from '../services/user-service.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { TeachingUnitService } from '../services/teaching-unit.service';
-import { HttpClient, HttpEventType, HttpRequest, HttpResponse } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpEventType,
+  HttpRequest,
+  HttpResponse,
+} from '@angular/common/http';
 import { GitlabApiService } from '../services/gitlab-api.service';
 import { forkJoin } from 'rxjs';
 import { AppComponent } from '../app.component';
 import { User } from '../User';
-
+import { LoginServiceService } from '../services/login-service.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [NgFor, NgIf, FormsModule, CommonModule],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.css',
 })
 export class HomeComponent {
-
   teachingUnits: any[] = [];
   userTeachingUnits: any[] = [];
   filteredTeachingUnits = [...this.teachingUnits];
@@ -29,112 +33,122 @@ export class HomeComponent {
 
   currentPage: number = 1;
   itemsPerPage: number = 5; // Number of items per page
-  totalItems: number = 0;   // Total number of items
-  totalPages: number = 0;   // Total number of pages
-  displayedTeachingUnits:any[] = []
+  totalItems: number = 0; // Total number of items
+  totalPages: number = 0; // Total number of pages
+  displayedTeachingUnits: any[] = [];
 
   isButtonCreateTeachingUnitActive: boolean = false;
-  code: string = "";
+  code: string = '';
   name: string | undefined;
   students: any[] = [];
   selectedFile: any;
   uploading = false;
-  successUploadMessage = ''
+  successUploadMessage = '';
 
   successMessage: string | null = null;
-  errorMessage = ''
-  parseErrorMessage = ''
-  successRegistrationMessage = ''
-  errorRegistrationMessage = ''
-  tokenMessage = ''
+  errorMessage = '';
+  parseErrorMessage = '';
+  successRegistrationMessage = '';
+  errorRegistrationMessage = '';
+  tokenMessage = '';
 
   user: User = new User();
 
   constructor(
-    public router: Router, public userService: UserServiceService,
-    public teachingUnitService : TeachingUnitService,
+    public router: Router,
+    public userService: UserServiceService,
+    public teachingUnitService: TeachingUnitService,
     private http: HttpClient,
     private apiService: GitlabApiService,
-    public appComponent: AppComponent)
-    { }
-
+    public appComponent: AppComponent,
+    private loginService: LoginServiceService
+  ) {}
 
   ngOnInit() {
+    if (this.isStudent()) {
+      this.router.navigate(['/app-teaching-units-management']);
+    }
     this.getAllTeachingUnits();
     this.totalItems = this.filteredTeachingUnits.length;
     this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
     this.updatePaginationData();
-    this.checkTokenValidity()
+    this.checkTokenValidity();
   }
 
   toggleActive(): void {
-    this.isButtonCreateTeachingUnitActive = !this.isButtonCreateTeachingUnitActive;
+    this.isButtonCreateTeachingUnitActive =
+      !this.isButtonCreateTeachingUnitActive;
     this.successMessage = null;
-    this.successRegistrationMessage = ''
-    this.errorRegistrationMessage = ''
+    this.successRegistrationMessage = '';
+    this.errorRegistrationMessage = '';
   }
 
   goToProject(code: string | undefined): void {
-    this.router.navigate(['/teaching-unit'], {queryParams: {id: code}});
+    this.router.navigate(['/teaching-unit'], { queryParams: { id: code } });
   }
 
-  getAllTeachingUnits(){
+  getAllTeachingUnits() {
     const username = localStorage.getItem('username');
 
     // Retrieve the user's teaching units to avoid displaying them (we want to display only the teaching units in which he is not registered)
-    this.userService.getAllTeachingUnits(username!)
+    this.userService
+      .getAllTeachingUnits(username!)
       .pipe(
         switchMap((teachingUnit: any[]) => {
           return teachingUnit;
         }),
         toArray()
-      ).subscribe(
-        (teachingUnit: any[]) => {
-          for (let i=0; i < teachingUnit.length; i++) {
-            const code = teachingUnit[i]['code'];
-            const name = teachingUnit[i]['name'];
-            this.userTeachingUnits.push({code: code, name: name});
-          }
-          const teachingUnitSet = new Set(this.userTeachingUnits.map(item => `${item.code}-${item.name}`));
-          // All teaching units
-          this.teachingUnitService.getAllTeachingUnits()
+      )
+      .subscribe((teachingUnit: any[]) => {
+        for (let i = 0; i < teachingUnit.length; i++) {
+          const code = teachingUnit[i]['code'];
+          const name = teachingUnit[i]['name'];
+          this.userTeachingUnits.push({ code: code, name: name });
+        }
+        const teachingUnitSet = new Set(
+          this.userTeachingUnits.map((item) => `${item.code}-${item.name}`)
+        );
+        // All teaching units
+        this.teachingUnitService
+          .getAllTeachingUnits()
           .pipe(
             switchMap((teachingUnit: any[]) => {
               return teachingUnit;
             }),
             toArray()
-          ).subscribe(
-            (teachingUnit: any[]) => {
-              for (let i = 0; i < teachingUnit.length; i++) {
-                const code = teachingUnit[i]['code'];
-                const name = teachingUnit[i]['name'];
-                const key = `${code}-${name}`; // Create a unique key for each teaching unit for verification purposes
-                console.log(teachingUnitSet)
-                console.log(key)
-                if (!teachingUnitSet.has(key)) {
-                  console.log(true);
-                  this.teachingUnits.push({ code: code, name: name });
-                  //teachingUnitSet.add(key);
-                }
-              }
-              this.filteredTeachingUnits = [...this.teachingUnits];
-              this.updatePaginationData();
-              console.log(this.filteredTeachingUnits)
-              console.log(this.displayedTeachingUnits)
-            }
           )
-        }
-      )
+          .subscribe((teachingUnit: any[]) => {
+            for (let i = 0; i < teachingUnit.length; i++) {
+              const code = teachingUnit[i]['code'];
+              const name = teachingUnit[i]['name'];
+              const key = `${code}-${name}`; // Create a unique key for each teaching unit for verification purposes
+              console.log(teachingUnitSet);
+              console.log(key);
+              if (!teachingUnitSet.has(key)) {
+                console.log(true);
+                this.teachingUnits.push({ code: code, name: name });
+                //teachingUnitSet.add(key);
+              }
+            }
+            this.filteredTeachingUnits = [...this.teachingUnits];
+            this.updatePaginationData();
+            console.log(this.filteredTeachingUnits);
+            console.log(this.displayedTeachingUnits);
+          });
+      });
   }
-
 
   // Filter teaching units list
   filterTeachingUnits() {
-    this.filteredTeachingUnits = this.teachingUnits.filter(teachingUnit => {
+    this.filteredTeachingUnits = this.teachingUnits.filter((teachingUnit) => {
       if (this.filterType === 'name') {
-        return teachingUnit.name.toLowerCase().includes(this.filterQuery.toLowerCase());
+        return teachingUnit.name
+          .toLowerCase()
+          .includes(this.filterQuery.toLowerCase());
       } else if (this.filterType === 'code') {
-        return teachingUnit.code.toLowerCase().includes(this.filterQuery.toLowerCase());
+        return teachingUnit.code
+          .toLowerCase()
+          .includes(this.filterQuery.toLowerCase());
       }
       return false;
     });
@@ -151,7 +165,10 @@ export class HomeComponent {
   updatePagedTeachingUnits() {
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
-    this.displayedTeachingUnits = this.filteredTeachingUnits.slice(startIndex, endIndex);
+    this.displayedTeachingUnits = this.filteredTeachingUnits.slice(
+      startIndex,
+      endIndex
+    );
   }
 
   changePage(page: number) {
@@ -161,19 +178,18 @@ export class HomeComponent {
     }
   }
 
-
   onFileChange(event: any) {
     this.selectedFile = event.target.files[0];
     this.uploading = false;
     this.students.splice(0, this.students.length);
-    this.parseErrorMessage = ''
-    this.successUploadMessage = ''
+    this.parseErrorMessage = '';
+    this.successUploadMessage = '';
   }
 
   onUpload() {
     if (this.selectedFile) {
       this.uploading = true;
-      this.parseErrorMessage = ''
+      this.parseErrorMessage = '';
 
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -185,30 +201,34 @@ export class HomeComponent {
   }
 
   // Check that the header contains the expected fields
-  checkHeader(header: string[]):boolean {
-    const correctNumberOfFields = header.length == 3
-    const expectedFields = ['Identifiant', 'Nom', 'Prénom']
-    const containsAll = header.every(value => expectedFields.includes(value));
+  checkHeader(header: string[]): boolean {
+    const correctNumberOfFields = header.length == 3;
+    const expectedFields = ['Identifiant', 'Nom', 'Prénom'];
+    const containsAll = header.every((value) => expectedFields.includes(value));
 
     return correctNumberOfFields && containsAll;
   }
 
   parseCSV(csv: string): void {
-    this.students = []
-    const lines = csv.split('\n').filter(line => line.trim() !== ''); // Keep only non-empty lines
-    let header: string[] = []
-    
+    this.students = [];
+    const lines = csv.split('\n').filter((line) => line.trim() !== ''); // Keep only non-empty lines
+    let header: string[] = [];
+
     try {
-      header = JSON.parse(JSON.stringify(lines[0]).replaceAll('\\r', "")).split(';'); // We assume that the first line contains the headers
+      header = JSON.parse(JSON.stringify(lines[0]).replaceAll('\\r', '')).split(
+        ';'
+      ); // We assume that the first line contains the headers
     } catch (error) {
-        console.log(error);
-        this.uploading = false;
-        this.parseErrorMessage =  `An error occurred: ${error instanceof Error ? error.message : String(error)}`;
-        return;
+      console.log(error);
+      this.uploading = false;
+      this.parseErrorMessage = `An error occurred: ${
+        error instanceof Error ? error.message : String(error)
+      }`;
+      return;
     }
 
-    if(!this.checkHeader(header)) {
-      this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`
+    if (!this.checkHeader(header)) {
+      this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`;
       this.uploading = false;
       return;
     }
@@ -227,89 +247,101 @@ export class HomeComponent {
     });
     this.students.shift(); // Remove header line
     this.uploading = false;
-    this.successUploadMessage = 'Fichier téléversé avec succès'
+    this.successUploadMessage = 'Fichier téléversé avec succès';
   }
 
   onSubmit() {
     let addTeacherSuccesfully = false;
     let registerStudentSuccessfully = false;
     console.log(this.students);
-    console.log("Code: " + this.code);
-    console.log("UE: " + this.name);
+    console.log('Code: ' + this.code);
+    console.log('UE: ' + this.name);
 
     // Create a JSON object for each student to send it to the backend
-    this.students = this.students.map(student => ({
-      username: student["Identifiant"] ,
-      firstname: student["Prénom"],
-      lastname: student["Nom"],
-      number: student["Identifiant"]
+    this.students = this.students.map((student) => ({
+      username: student['Identifiant'],
+      firstname: student['Prénom'],
+      lastname: student['Nom'],
+      number: student['Identifiant'],
     }));
     console.log(this.students);
 
     const teachingUnitCredentials = { code: this.code, name: this.name };
 
     // Firstly we create the teaching unit
-    this.teachingUnitService.createTeachingUnit(teachingUnitCredentials).pipe(
-      switchMap((response: HttpResponse<any>)=> {
-        if (response.status !== 200) {
-          throw new Error('La création de l\'unité d\'enseignement a échoué.');
-        }
+    this.teachingUnitService
+      .createTeachingUnit(teachingUnitCredentials)
+      .pipe(
+        switchMap((response: HttpResponse<any>) => {
+          if (response.status !== 200) {
+            throw new Error("La création de l'unité d'enseignement a échoué.");
+          }
 
-        const teacherUsername = localStorage.getItem('username');
-        if (!teacherUsername) {
-          throw new Error('Nom d\'utilisateur introuvable dans localStorage.');
-        }
+          const teacherUsername = localStorage.getItem('username');
+          if (!teacherUsername) {
+            throw new Error("Nom d'utilisateur introuvable dans localStorage.");
+          }
 
-        // Secondly we add the teacher and register the students to the teaching unit
-        const addTeacherCall = this.userService.addUserToTeachingUnit(teacherUsername, this.code);
-        const registerStudentsCall = this.userService.createStudentsWithTeachingUnit(this.students, this.code);
+          // Secondly we add the teacher and register the students to the teaching unit
+          const addTeacherCall = this.userService.addUserToTeachingUnit(
+            teacherUsername,
+            this.code
+          );
+          const registerStudentsCall =
+            this.userService.createStudentsWithTeachingUnit(
+              this.students,
+              this.code
+            );
 
-        return forkJoin([addTeacherCall, registerStudentsCall]);
-      })
-    ).subscribe({
-      next: (result: [HttpResponse<any>, HttpResponse<any>]) => {
-        const teacherResponse = result[0];
-        const studentsResponse = result[1];
+          return forkJoin([addTeacherCall, registerStudentsCall]);
+        })
+      )
+      .subscribe({
+        next: (result: [HttpResponse<any>, HttpResponse<any>]) => {
+          const teacherResponse = result[0];
+          const studentsResponse = result[1];
 
-        // HTTP status check
-        addTeacherSuccesfully = teacherResponse.status === 200;
-        registerStudentSuccessfully = studentsResponse.status === 200;
+          // HTTP status check
+          addTeacherSuccesfully = teacherResponse.status === 200;
+          registerStudentSuccessfully = studentsResponse.status === 200;
 
-        if (addTeacherSuccesfully && registerStudentSuccessfully) {
-          console.log('UE créée avec succès', result);
-          this.resetForm();
-          this.successMessage = 'Création de l\'unité d\'enseignement terminée avec succès';
-          this.router.navigate(['//app-teaching-units-management']);
-        }
-      },
-      error: (error: Error) => {
-        console.error('Une erreur s\'est produite :', error.message);
-        this.errorMessage = 'Il existe déjà une UE ayant ce code, veuillez en choisir un autre.';
-      },
-    });
+          if (addTeacherSuccesfully && registerStudentSuccessfully) {
+            console.log('UE créée avec succès', result);
+            this.resetForm();
+            this.successMessage =
+              "Création de l'unité d'enseignement terminée avec succès";
+            this.router.navigate(['//app-teaching-units-management']);
+          }
+        },
+        error: (error: Error) => {
+          console.error("Une erreur s'est produite :", error.message);
+          this.errorMessage =
+            'Il existe déjà une UE ayant ce code, veuillez en choisir un autre.';
+        },
+      });
   }
 
-
-
-  registerUserToTeachingUnit(code: string){
+  registerUserToTeachingUnit(code: string) {
     const username = localStorage.getItem('username');
     this.userService.addUserToTeachingUnit(username!, code).subscribe(
-      data => {
+      (data) => {
         console.log(data);
-        this.successRegistrationMessage = `Inscription à l'UE ${code} réalisée avec succès`
+        this.successRegistrationMessage = `Inscription à l'UE ${code} réalisée avec succès`;
         this.teachingUnits = [];
         this.userTeachingUnits = [];
         this.getAllTeachingUnits();
       },
-      error => {
+      (error) => {
         if (error.status === 404) {
           const errorDetails = error.error.details;
 
           switch (errorDetails) {
-            case "User":
-              this.errorRegistrationMessage = `Erreur : Nom d'utilisateur (${localStorage.getItem('username')}) incorrect`;
+            case 'User':
+              this.errorRegistrationMessage = `Erreur : Nom d'utilisateur (${localStorage.getItem(
+                'username'
+              )}) incorrect`;
               break;
-            case "TeachingUnit":
+            case 'TeachingUnit':
               this.errorRegistrationMessage = `Erreur : Code (${code}) de l'UE incorrect`;
               break;
             default:
@@ -323,11 +355,10 @@ export class HomeComponent {
     );
   }
 
-
   resetForm() {
     this.isButtonCreateTeachingUnitActive = false;
-    this.code = "";
-    this.name = "";
+    this.code = '';
+    this.name = '';
     this.students = [];
     this.selectedFile = null;
     this.uploading = false;
@@ -335,22 +366,31 @@ export class HomeComponent {
     this.getAllTeachingUnits();
   }
 
-  checkTokenValidity(){
+  checkTokenValidity() {
     this.apiService.getUserData(localStorage.getItem('gitlabToken')!).subscribe(
-      data => {
-        console.log(data)
+      (data) => {
+        console.log(data);
         this.tokenMessage = '';
       },
-      error => {
+      (error) => {
         if (error.status === 401) {
-          console.log("Le token est invalide ou expiré");
-          this.tokenMessage = "Attention, le token gitlab est expiré ou invalide, veuillez le changer."
+          console.log('Le token est invalide ou expiré');
+          this.tokenMessage =
+            'Attention, le token gitlab est expiré ou invalide, veuillez le changer.';
         } else {
-          console.log("Erreur lors du check du token"+error.status);
-          this.tokenMessage = "Erreur lors de la vérification token"+error.status
+          console.log('Erreur lors du check du token' + error.status);
+          this.tokenMessage =
+            'Erreur lors de la vérification token' + error.status;
         }
       }
     );
+  }
 
+  isStudent(): boolean {
+    return (
+      this.loginService.hasRole('STUDENT') &&
+      (!this.loginService.hasRole('TEACHER') ||
+        !this.loginService.hasRole('ADMIN'))
+    );
   }
 }

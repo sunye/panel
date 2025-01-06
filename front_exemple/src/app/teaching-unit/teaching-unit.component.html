@@ -37,8 +37,8 @@
 </div>
 <div
   *ngIf="
-    !teachingUnitStudent ||
-    (teachingUnitStudent && teachingUnitStudent.length == 0) ||
+    (!teachingUnitStudent ||
+      (teachingUnitStudent && teachingUnitStudent.length == 0)) &&
     !isStudent()
   "
   class="alert alert-warning"

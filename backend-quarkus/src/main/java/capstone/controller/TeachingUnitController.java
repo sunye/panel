@@ -7,6 +7,7 @@ import capstone.controller.credentials.UserCredentials;
 import capstone.core.entity.labevaluation.LabEvaluation;
 import capstone.core.entity.teachingunit.TeachingUnit;
 import capstone.core.entity.user.Student;
+import capstone.core.entity.user.Teacher;
 import capstone.core.entity.user.Users;
 import capstone.core.util.Constant;
 import capstone.core.service.TeachingUnitService;
@@ -90,9 +91,11 @@ public class TeachingUnitController {
                 temp.setUsername(u.getUsername());
                 temp.setFirstname(u.getFirstname());
                 temp.setLastname(u.getLastname());
-                if(u instanceof Student){
-                    temp.setNumber(((Student) u).getNumber());
+                if(u instanceof Student student){
+                    temp.setNumber(student.getNumber());
                 }
+                if (u instanceof Teacher teacher)
+                    temp.setToken(teacher.getToken());
 
                 usersCredentials.add(temp);
             }

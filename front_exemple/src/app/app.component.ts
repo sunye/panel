@@ -8,18 +8,24 @@ import { NgIf, CommonModule } from '@angular/common';
   standalone: true,
   imports: [RouterOutlet, NgIf, CommonModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
   title = 'front_app';
-  colorMode = ''
+  colorMode = '';
 
-  constructor(private login_service: LoginServiceService, private router: Router) { 
-    this.colorMode = this.checkThemeColor()
+  constructor(
+    private login_service: LoginServiceService,
+    private router: Router
+  ) {
+    this.colorMode = this.checkThemeColor();
   }
 
   ngOnInit(): void {
-    setInterval(this.islogin, parseInt(localStorage.getItem('expirationDate')!)*1000)
+    setInterval(
+      this.islogin,
+      parseInt(localStorage.getItem('expirationDate')!) * 1000
+    );
   }
 
   logout() {
@@ -28,17 +34,20 @@ export class AppComponent {
   }
 
   islogin() {
-    if(this.login_service != undefined){
-      if(this.login_service.isAuth()){
+    if (this.login_service != undefined) {
+      if (this.login_service.isAuth()) {
         return true;
-      }else if(!!localStorage.getItem('username')){
-        this.logout()
-        localStorage.setItem('endSession', 'La session a expiré, veuillez vous reconnecter.');
+      } else if (!!localStorage.getItem('username')) {
+        this.logout();
+        localStorage.setItem(
+          'endSession',
+          'La session a expiré, veuillez vous reconnecter.'
+        );
         return false;
-      }else{
+      } else {
         return false;
       }
-    }else{
+    } else {
       return true;
     }
   }
@@ -59,49 +68,76 @@ export class AppComponent {
     return this.router.url === route;
   }
 
-  public goToAdmin(){
+  public goToAdmin() {
     this.router.navigate(['/admin']);
   }
 
-  changeColorMode(){
-    if(this.colorMode == "bright"){
-      this.colorMode = "dark"
-      localStorage.setItem('colorMode', 'dark')
-      document.documentElement.style.setProperty('--background-color', "#0f0f0f");
-      document.documentElement.style.setProperty('--color', "white");
-      document.documentElement.style.setProperty('--bs-border-color-translucent', "white" )
-    }else{
-      this.colorMode = "bright"
-      localStorage.setItem('colorMode', 'bright')
-      document.documentElement.style.setProperty('--background-color', "white");
-      document.documentElement.style.setProperty('--color', "black");
-      document.documentElement.style.setProperty('--bs-border-color-translucent', "rgba(0, 0, 0, 0.175)" )
+  changeColorMode() {
+    if (this.colorMode == 'bright') {
+      this.colorMode = 'dark';
+      localStorage.setItem('colorMode', 'dark');
+      document.documentElement.style.setProperty(
+        '--background-color',
+        '#0f0f0f'
+      );
+      document.documentElement.style.setProperty('--color', 'white');
+      document.documentElement.style.setProperty(
+        '--bs-border-color-translucent',
+        'white'
+      );
+    } else {
+      this.colorMode = 'bright';
+      localStorage.setItem('colorMode', 'bright');
+      document.documentElement.style.setProperty('--background-color', 'white');
+      document.documentElement.style.setProperty('--color', 'black');
+      document.documentElement.style.setProperty(
+        '--bs-border-color-translucent',
+        'rgba(0, 0, 0, 0.175)'
+      );
     }
   }
 
-  checkThemeColor() : string {
+  checkThemeColor(): string {
     let color;
-    if(this.islogin()){
+    if (this.islogin()) {
       color = localStorage.getItem('colorMode')!;
-      if(color == "dark"){
-        document.documentElement.style.setProperty('--background-color', "#0f0f0f");
-        document.documentElement.style.setProperty('--color', "white");
-        document.documentElement.style.setProperty('--bs-border-color-translucent', "white" )
+      if (color == 'dark') {
+        document.documentElement.style.setProperty(
+          '--background-color',
+          '#0f0f0f'
+        );
+        document.documentElement.style.setProperty('--color', 'white');
+        document.documentElement.style.setProperty(
+          '--bs-border-color-translucent',
+          'white'
+        );
       }
-    }else{
-      if(window.matchMedia('(prefers-color-scheme: dark)').matches){
-        color = "dark";
-        document.documentElement.style.setProperty('--background-color', "#0f0f0f");
-        document.documentElement.style.setProperty('--color', "white");
-        document.documentElement.style.setProperty('--bs-border-color-translucent', "white" )
-      }else{
-        color = "bright"
-        document.documentElement.style.setProperty('--background-color', "white");
-        document.documentElement.style.setProperty('--color', "black");
-        document.documentElement.style.setProperty('--bs-border-color-translucent', "rgba(0, 0, 0, 0.175)" )
+    } else {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        color = 'dark';
+        document.documentElement.style.setProperty(
+          '--background-color',
+          '#0f0f0f'
+        );
+        document.documentElement.style.setProperty('--color', 'white');
+        document.documentElement.style.setProperty(
+          '--bs-border-color-translucent',
+          'white'
+        );
+      } else {
+        color = 'bright';
+        document.documentElement.style.setProperty(
+          '--background-color',
+          'white'
+        );
+        document.documentElement.style.setProperty('--color', 'black');
+        document.documentElement.style.setProperty(
+          '--bs-border-color-translucent',
+          'rgba(0, 0, 0, 0.175)'
+        );
       }
       localStorage.setItem('colorMode', color);
     }
-    return color
+    return color;
   }
 }
