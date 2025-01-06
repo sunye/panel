@@ -16,8 +16,8 @@ import { AppComponent } from '../app.component';
 export class UserLoginComponent {
 
   constructor(public router: Router, public userService: LoginServiceService, public appComponent: AppComponent) { 
-    if(!!localStorage.getItem('endSession')){
-      this.sessionEndMsg = localStorage.getItem('endSession')!;
+    if(!!sessionStorage.getItem('endSession')){
+      this.sessionEndMsg = sessionStorage.getItem('endSession')!;
     }
   }
 
