@@ -1,0 +1,324 @@
+package capstone.controller;
+
+import capstone.controller.credentials.TeachingUnitCredentials;
+import capstone.controller.credentials.UpdateRoleUserDTO;
+import capstone.controller.credentials.UserCredentials;
+import capstone.core.entity.teachingunit.TeachingUnit;
+import capstone.core.entity.user.Student;
+import capstone.core.entity.user.Teacher;
+import capstone.core.entity.user.UserRole;
+import capstone.core.entity.user.Users;
+import capstone.core.service.UserRoleService;
+import capstone.core.service.UsersService;
+import capstone.core.service.exception.RoleNotFoundException;
+import capstone.core.service.exception.TeachingUnitNotFoundException;
+import capstone.core.service.exception.UserNotFoundException;
+import io.quarkus.test.junit.QuarkusTest;
+import jakarta.ws.rs.core.Response;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@QuarkusTest
+public class UserControllerTest {
+
+    @Mock
+    private UsersService usersService;
+    @Mock
+    private UserRoleService userRoleService;
+
+    @InjectMocks
+    private UserController userController;
+
+    private Users user;
+    private UserRole role, role_admin;
+    private List<UserRole> roles;
+    private Users user1;
+    private Users user2;
+    private Collection<UserCredentials> usersCredentials;
+    private TeachingUnit teachingUnit1;
+    private TeachingUnit teachingUnit2;
+
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+        user = new Teacher();
+        user.setUsername("testUser");
+
+        role_admin = new UserRole("ADMIN");
+        roles = new ArrayList<>();
+        UserRole role = new UserRole();
+        role.setRole("TEACHER");
+        roles.add(role);
+        roles.add(role_admin);
+        roles.add(new UserRole("STUDENT"));
+        user1 = new Student();
+        user1.setUsername("Test1");
+        user1.setRoles(roles);
+        user2 = new Student();
+        user2.setUsername("Test2");
+        user2.setRoles(roles);
+
+        usersCredentials = new ArrayList<>();
+        usersCredentials.add(new UserCredentials("user1", "", "", "", "", "", new ArrayList<>()));
+        usersCredentials.add(new UserCredentials("user2", "", "", "", "", "", new ArrayList<>()));
+
+        teachingUnit1 = new TeachingUnit();
+        teachingUnit1.setCode("code1");
+        teachingUnit1.setName("TeachingUnit1");
+
+        teachingUnit2 = new TeachingUnit();
+        teachingUnit2.setCode("code2");
+        teachingUnit2.setName("TeachingUnit2");
+    }
+
+    @Test
+    void testGetUser_Success_WhenUserFound() {
+        when(usersService.findByUsername("testUser")).thenReturn(user);
+
+        Response response = userController.getUser("testUser");
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+        assertEquals(user, response.getEntity());
+
+        verify(usersService).findByUsername("testUser");
+    }
+
+    @Test
+    void testGetUser_ThrowException_WhenUserNotFound() {
+        when(usersService.findByUsername("nonExistentUser")).thenThrow(new UserNotFoundException("User not found"));
+
+        Response response = userController.getUser("nonExistentUser");
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+        assertNull(response.getEntity());
+
+        verify(usersService).findByUsername("nonExistentUser");
+    }
+
+
+    @Test
+    void testUpdateRoleUser_WhenUserExists(){
+
+        List<String> roleCome = new ArrayList<>();
+        roleCome.add("ADMIN");
+        roleCome.add("TEACHER");
+
+        when(usersService.findByUsername("UserUpdate")).thenReturn(user);
+        when(userRoleService.findAll()).thenReturn(roles);
+        when(userRoleService.findByRole("ADMIN")).thenReturn(role_admin);
+        UpdateRoleUserDTO updateRoleUserDTO = new UpdateRoleUserDTO("UserUpdate", roleCome);
+
+        Response response = userController.updateUserRole(updateRoleUserDTO);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        verify(usersService).findByUsername("UserUpdate");
+        verify(userRoleService).findByRole("ADMIN");
+        verify(userRoleService,times(2)).findAll();
+
+    }
+
+    @Test
+    void testUpdateRoleUser_ThrowException_WhenUserNotExists(){
+
+        List<String> roleCome = new ArrayList<>();
+        roleCome.add("ADMIN");
+        roleCome.add("TEACHER");
+
+        when(usersService.findByUsername("UserUpdate")).thenThrow(new UserNotFoundException("User not found"));
+        UpdateRoleUserDTO updateRoleUserDTO = new UpdateRoleUserDTO("UserUpdate", roleCome);
+
+        Response response = userController.updateUserRole(updateRoleUserDTO);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+
+        verify(usersService).findByUsername("UserUpdate");
+
+    }
+
+    @Test
+    void testUpdateRoleUser_ThrowException_WhenRoleNotExists(){
+
+        List<String> roleCome = new ArrayList<>();
+        roleCome.add("ADMIN");
+        roleCome.add("TEACHER");
+
+        when(usersService.findByUsername("UserUpdate")).thenReturn(user);
+        when(userRoleService.findAll()).thenReturn(roles);
+        when(userRoleService.findByRole("TEACHER")).thenThrow(new RoleNotFoundException("Role not found"));
+        UpdateRoleUserDTO updateRoleUserDTO = new UpdateRoleUserDTO("UserUpdate", roleCome);
+
+        Response response = userController.updateUserRole(updateRoleUserDTO);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+
+        verify(usersService).findByUsername("UserUpdate");
+        verify(userRoleService).findByRole("ADMIN");
+        verify(userRoleService,times(2)).findAll();
+
+    }
+
+    @Test
+    void testUpdateToken_Success_WhenUserExists() {
+        UserCredentials userCredentials = new UserCredentials();
+        userCredentials.setToken("token");
+        userCredentials.setUsername("testUser");
+
+        Response response = userController.updateToken(userCredentials);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        verify(usersService).changeToken("testUser", "token");
+
+    }
+
+    @Test
+    void testUpdateToken_ThrowException_WhenUserNotExists() {
+        UserCredentials userCredentials = new UserCredentials();
+        userCredentials.setToken("token");
+        userCredentials.setUsername("noUser");
+
+        doThrow(new UserNotFoundException("User not found")).when(usersService).changeToken("noUser", "token");
+
+        Response response = userController.updateToken(userCredentials);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+
+        verify(usersService).changeToken("noUser", "token");
+
+    }
+
+    @Test
+    void testGetAllUsers_Success(){
+        List<Users> users = new ArrayList<>();
+        users.add(user1);
+        users.add(user2);
+
+        when(usersService.findAll()).thenReturn(users);
+
+        Collection<UserCredentials> results = userController.getUsers();
+
+        assertNotNull(results);
+        assertEquals(2, results.size());
+
+        UserCredentials userCred1 = results.stream().filter(u -> u.getUsername().equals("Test1")).findFirst().orElse(null);
+        UserCredentials userCred2 = results.stream().filter(u -> u.getUsername().equals("Test2")).findFirst().orElse(null);
+
+        assertNotNull(userCred1);
+        assertNotNull(userCred2);
+        assertEquals("Test1", userCred1.getUsername());
+        assertEquals("Test2", userCred2.getUsername());
+
+        verify(usersService).findAll();
+    }
+
+    @Test
+    void testGetAllUsers_EmptyList(){
+        List<Users> users = new ArrayList<>();
+
+        when(usersService.findAll()).thenReturn(users);
+
+        Collection<UserCredentials> results = userController.getUsers();
+
+        assertNotNull(results);
+        assertEquals(0, results.size());
+
+        verify(usersService).findAll();
+    }
+
+    @Test
+    void testGetAllUsers_NullList(){
+        when(usersService.findAll()).thenReturn(null);
+
+        Collection<UserCredentials> results = userController.getUsers();
+
+        assertNull(results);
+
+        verify(usersService).findAll();
+    }
+
+    @Test
+    void testCreateStudentsWithTeachingUnit_Success_WhenTeachingUnitExist(){
+
+        doNothing().when(usersService).saveStudentsWithTeachingUnit(usersCredentials, "code");
+
+        Response response = userController.createStudentsWithTeachingUnit("code123", usersCredentials);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        verify(usersService).saveStudentsWithTeachingUnit(usersCredentials, "code123");
+
+    }
+
+    @Test
+    void testCreateStudentsWithTeachingUnit_ThrowException_WhenTeachingUnitNotFound(){
+
+        doThrow(new TeachingUnitNotFoundException("Teaching unit not found")).when(usersService).saveStudentsWithTeachingUnit(usersCredentials, "code");
+
+        Response response = userController.createStudentsWithTeachingUnit("code", usersCredentials);
+
+        assertNotNull(response);
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+
+        verify(usersService).saveStudentsWithTeachingUnit(usersCredentials, "code");
+
+    }
+
+
+    @Test
+    void testGetTeachingUnits_Success_WhenUserFound() {
+        Collection<TeachingUnit> teachingUnits = new ArrayList<>();
+        teachingUnits.add(teachingUnit1);
+        teachingUnits.add(teachingUnit2);
+
+        when(usersService.getTeachingUnits("test")).thenReturn(teachingUnits);
+
+        Collection<TeachingUnitCredentials> result = userController.getTeachingUnits("test");
+
+        assertNotNull(result);
+        assertEquals(2, result.size());
+
+        TeachingUnitCredentials tuCred1 = result.stream().filter(tuc -> tuc.getCode().equals("code1")).findFirst().orElse(null);
+        TeachingUnitCredentials tuCred2 = result.stream().filter(tuc -> tuc.getCode().equals("code2")).findFirst().orElse(null);
+
+        assertNotNull(tuCred1);
+        assertNotNull(tuCred2);
+        assertEquals("code1", tuCred1.getCode());
+        assertEquals("TeachingUnit1", tuCred1.getName());
+        assertEquals("code2", tuCred2.getCode());
+        assertEquals("TeachingUnit2", tuCred2.getName());
+
+        verify(usersService).getTeachingUnits("test");
+    }
+
+    @Test
+    void testGetTeachingUnits_ThrowException_WhenUserNotFound() {
+        when(usersService.getTeachingUnits("tien")).thenThrow(new UserNotFoundException("User not found"));
+
+        Collection<TeachingUnitCredentials> result = userController.getTeachingUnits("tien");
+
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+
+        verify(usersService).getTeachingUnits("tien");
+    }
+
+}

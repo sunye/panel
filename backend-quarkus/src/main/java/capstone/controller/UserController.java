@@ -284,6 +284,9 @@ public class UserController {
         log.info("getUsers");
         Collection<Users> users = usersService.findAll();
         Collection<UserCredentials> usersCredentials = new ArrayList<>();
+        if (users == null) {
+            return null;
+        }
         for(Users u : users) {
             UserCredentials temp = new UserCredentials(u.getUsername(),"","","","","", u.getRoles());
             usersCredentials.add(temp);
@@ -317,7 +320,7 @@ public class UserController {
             return Response.ok().build();
         } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
-            return Response.status(Response.Status.UNAUTHORIZED).build();
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
 
