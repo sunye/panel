@@ -24,13 +24,16 @@ import org.jboss.resteasy.reactive.ResponseStatus;
 import java.util.ArrayList;
 import java.util.Collection;
 
+/**
+ * REST controller for managing teaching units.
+ * Provides endpoints for retrieving, creating, updating, and managing users and evaluations within teaching units.
+ */
 @Path("/api/teachingUnits")
 @RequiredArgsConstructor
 @Slf4j
 public class TeachingUnitController {
     @Inject
     private TeachingUnitService teachingUnitService;
-
 
 
     /**
