@@ -38,6 +38,7 @@ export class AppComponent {
       if (this.login_service.isAuth()) {
         return true;
       } else if (!!localStorage.getItem('username')) {
+        console.log('beh que ce que tu fais la');
         this.logout();
         localStorage.setItem(
           'endSession',
