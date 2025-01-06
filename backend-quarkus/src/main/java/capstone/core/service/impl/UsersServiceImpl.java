@@ -66,7 +66,6 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Boolean checkPassword(String username, String password) throws UserNotFoundException {
-        // TODO: Throw exception if username doesnt exists
         Users userFind = findByUsername(username);
         if(userFind == null) {
             throw new UserNotFoundException(username);
