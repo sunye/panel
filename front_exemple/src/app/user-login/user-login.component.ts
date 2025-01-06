@@ -20,8 +20,8 @@ export class UserLoginComponent {
     public appComponent: AppComponent,
     public loginService: LoginServiceService
   ) {
-    if (!!localStorage.getItem('endSession')) {
-      this.sessionEndMsg = localStorage.getItem('endSession')!;
+    if (!!sessionStorage.getItem('endSession')) {
+      this.sessionEndMsg = sessionStorage.getItem('endSession')!;
     }
   }
 

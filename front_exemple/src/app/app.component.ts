@@ -40,7 +40,7 @@ export class AppComponent {
       } else if (!!localStorage.getItem('username')) {
         console.log('beh que ce que tu fais la');
         this.logout();
-        localStorage.setItem(
+        sessionStorage.setItem(
           'endSession',
           'La session a expiré, veuillez vous reconnecter.'
         );
