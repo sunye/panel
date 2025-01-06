@@ -336,21 +336,22 @@ export class HomeComponent {
   }
 
   checkTokenValidity(){
-    this.apiService.getUserData(localStorage.getItem('gitlabToken')!).subscribe(
-      data => {
-        console.log(data)
-        this.tokenMessage = '';
-      },
-      error => {
-        if (error.status === 401) {
-          console.log("Le token est invalide ou expiré");
-          this.tokenMessage = "Attention, le token gitlab est expiré ou invalide, veuillez le changer."
-        } else {
-          console.log("Erreur lors du check du token"+error.status);
-          this.tokenMessage = "Erreur lors de la vérification token"+error.status
+    if(localStorage.getItem('roles')?.includes('TEACHER') || localStorage.getItem('roles')?.includes('ADMIN') ){
+      this.apiService.getUserData(localStorage.getItem('gitlabToken')!).subscribe(
+        data => {
+          console.log(data)
+          this.tokenMessage = '';
+        },
+        error => {
+          if (error.status === 401) {
+            console.log("Le token est invalide ou expiré");
+            this.tokenMessage = "Attention, le token gitlab est expiré ou invalide, veuillez le changer."
+          } else {
+            console.log("Erreur lors du check du token"+error.status);
+            this.tokenMessage = "Erreur lors de la vérification token"+error.status
+          }
         }
-      }
-    );
-
+      );
+    }
   }
 }

@@ -15,10 +15,10 @@ import { AdminComponent } from './admin/admin.component';
 import { TeachingUnitsManagementComponent } from './teaching-units-management/teaching-units-management.component';
 
 export const routes: Routes = [
-    {path: 'home', component: HomeComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'STUDENT', 'ADMIN']}},
+    {path: 'home', component: HomeComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'ADMIN']}},
     {path: 'ask-api', component: AskApiComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'ADMIN']}},
     {path: 'project', component: ProjectComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'ADMIN']}},
-    {path: 'app-teaching-units-management', component: TeachingUnitsManagementComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'ADMIN']}},
+    {path: 'app-teaching-units-management', component: TeachingUnitsManagementComponent, canActivate: [authGuard], data: {roles: ['TEACHER', 'ADMIN', 'STUDENT']}},
     {path: 'login', component: UserLoginComponent},
     {path: 'create', component: CreateAccountComponent },
     {path: 'resetPassword', component: ResetPasswordComponent },

@@ -1,16 +1,12 @@
 package capstone.core.service.impl;
 
 import capstone.controller.credentials.GitProjectCredentials;
-import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.core.entity.labevaluation.GitProject;
 import capstone.core.entity.labevaluation.LabEvaluation;
-import capstone.core.entity.teachingunit.TeachingUnit;
 import capstone.core.service.exception.labevaluation.LabEvaluationNotFoundException;
 import capstone.core.service.exception.labevaluation.NoGitLabProjectConfiguredException;
-import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
 import capstone.data.repository.GitProjectRepository;
 import capstone.data.repository.LabEvaluationRepository;
-import jakarta.inject.Inject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
