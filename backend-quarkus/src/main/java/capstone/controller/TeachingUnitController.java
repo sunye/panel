@@ -76,7 +76,6 @@ public class TeachingUnitController {
         }
     }
 
-    //TODO: Maybe replace by 2 methods : One to get Students and one to get Teachers
     @GET
     @Path("/{code}/users")
     public Response getUsers(@PathParam("code") String code) {
@@ -85,7 +84,7 @@ public class TeachingUnitController {
             Collection<Users> users = teachingUnitService.getUsers(code);
             Collection<UserCredentials> usersCredentials = new ArrayList<>();
             for(Users u : users) {
-                // Only usernames, firstname and lastname are entered for security reasons
+                // Only usernames, firstname and lastname (and number for students) are entered for security reasons
                 UserCredentials temp;
                 temp = new UserCredentials();
                 temp.setUsername(u.getUsername());
