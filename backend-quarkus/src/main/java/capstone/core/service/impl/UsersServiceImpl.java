@@ -114,8 +114,8 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Users saveStudent(UserCredentials user) {
-        if(existsByUsername(user.getUsername())) {
-            return usersRepository.findByUsername(user.getUsername());
+        if(Boolean.TRUE.equals(existsByUsername(user.getUsername()))) {
+            throw new UsernameAlreadyExistsException(user.getUsername());
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
@@ -135,7 +135,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public void changePassword(String username, String newPassword) throws UserNotFoundException {
-        if(!existsByUsername(username)) {
+        if(Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
         }
 
@@ -147,7 +147,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Users findByUsername(String username) throws UserNotFoundException {
-        if (!existsByUsername(username)) {
+        if (Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
         }
         return usersRepository.findByUsername(username);
@@ -188,7 +188,7 @@ public class UsersServiceImpl implements UsersService {
     }
 
     @Override
-    public String generateToken(Users user) throws Exception {
+    public String generateJwtToken(Users user) throws Exception {
         PrivateKey privateKey = Constant.getPrivateKey();
         Set<String> permissions = Arrays.stream(user.returnRoles())
                 .collect(Collectors.toSet());

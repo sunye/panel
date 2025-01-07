@@ -34,7 +34,6 @@ import java.util.List;
 import java.util.Collection;
 
 import static capstone.core.service.impl.UserRoleServiceImpl.STUDENT_ROLE;
-import static capstone.core.service.impl.UserRoleServiceImpl.TEACHER_ROLE;
 
 @Path("/api/users")
 @RequiredArgsConstructor
@@ -69,7 +68,7 @@ public class UserController {
                 }
 
                 userCredentials.setRoles(u.getRoles());
-                String jwtToken = usersService.generateToken(u);
+                String jwtToken = usersService.generateJwtToken(u);
                 return Response.ok().entity(new TokenResponse(jwtToken,"3600", userCredentials.getRoles(), userCredentials.getUsername(), userCredentials.getNumber())).build();
             } else {
                 return Response.status(Response.Status.UNAUTHORIZED).build();

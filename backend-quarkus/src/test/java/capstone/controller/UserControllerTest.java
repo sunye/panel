@@ -15,7 +15,6 @@ import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundExceptio
 import capstone.core.service.exception.user.UserNotFoundException;
 import capstone.core.service.exception.user.UsernameAlreadyExistsException;
 import capstone.core.util.TokenResponse;
-import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -444,7 +443,7 @@ public class UserControllerTest {
         user1.setRoles(List.of(role_student));
         when(usersService.checkPassword("Test1", "password")).thenReturn(true);
         when(usersService.findByUsername("Test1")).thenReturn(user1);
-        when(usersService.generateToken(user1)).thenReturn("generatedToken");
+        when(usersService.generateJwtToken(user1)).thenReturn("generatedToken");
 
         Response response = userController.login(userCredentials1);
 
@@ -461,7 +460,7 @@ public class UserControllerTest {
 
         verify(usersService).checkPassword("Test1", "password");
         verify(usersService).findByUsername("Test1");
-        verify(usersService).generateToken(user1);
+        verify(usersService).generateJwtToken(user1);
 
     }
 
@@ -473,7 +472,7 @@ public class UserControllerTest {
         user.setRoles(List.of(role_teacher));
         when(usersService.checkPassword("Test1", "password")).thenReturn(true);
         when(usersService.findByUsername("Test1")).thenReturn(user);
-        when(usersService.generateToken(user)).thenReturn("generatedToken");
+        when(usersService.generateJwtToken(user)).thenReturn("generatedToken");
 
         Response response = userController.login(userCredentials1);
 
@@ -489,7 +488,7 @@ public class UserControllerTest {
 
         verify(usersService).checkPassword("Test1", "password");
         verify(usersService).findByUsername("Test1");
-        verify(usersService).generateToken(user);
+        verify(usersService).generateJwtToken(user);
 
     }
 
@@ -531,7 +530,7 @@ public class UserControllerTest {
         userCredentials1.setUsername("Test1");
         when(usersService.checkPassword("Test1", "password")).thenReturn(true);
         when(usersService.findByUsername("Test1")).thenReturn(user1);
-        when(usersService.generateToken(user1)).thenThrow(new RuntimeException("Token generation failed"));
+        when(usersService.generateJwtToken(user1)).thenThrow(new RuntimeException("Token generation failed"));
 
         assertThrows(Exception.class, () -> {
             userController.login(userCredentials1);
@@ -539,7 +538,7 @@ public class UserControllerTest {
 
         verify(usersService).checkPassword("Test1", "password");
         verify(usersService).findByUsername("Test1");
-        verify(usersService).generateToken(user1);
+        verify(usersService).generateJwtToken(user1);
     }
 
 
