@@ -127,7 +127,7 @@ public interface UsersService {
      * @return a signed JWT as a string
      * @throws Exception if there is an error generating or signing the token
      */
-    String generateToken(Users user) throws Exception;
+    String generateJwtToken(Users user) throws Exception;
 
     /**
      * Change the token of the user username

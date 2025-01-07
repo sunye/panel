@@ -15,6 +15,7 @@ import capstone.core.util.Constant;
 import capstone.data.repository.TeachingUnitRepository;
 import capstone.data.repository.UsersRepository;
 import io.smallrye.jwt.build.Jwt;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -30,6 +31,8 @@ import java.util.stream.Collectors;
 public class UsersServiceImpl implements UsersService {
 
     public static final String DEFAULT_PASSWORD = "default-password";
+    public static final String CODE_UE = "X22720";
+    public static final String ADMIN = "admin";
     private final UsersRepository usersRepository;
     private final UserRoleService userRoleService;
 
@@ -47,23 +50,36 @@ public class UsersServiceImpl implements UsersService {
         this.usersRepository = usersRepository;
         this.teachingUnitRepository = teachingUnitRepository;
         this.userRoleService = userRoleService;
+
+    }
+
+    @PostConstruct
+    public void init(){
+        initializeUser();
+        initializeTeachingUnitAndAddUserToThis();
+    }
+
+    private void initializeUser(){
         if (usersRepository.findByUsername("test") == null) {
             usersRepository.save(new Student("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "EX3ODI"));
-        }        
-        teachingUnitRepository.save(new TeachingUnit("X22720","intitulé"));
-        addUserToTeachingUnit("test", "X22720");
-
-        if (usersRepository.findByUsername("admin") == null) {
+        }
+        if (usersRepository.findByUsername(ADMIN) == null) {
             UserCredentials userCred = new UserCredentials();
-            userCred.setPassword("admin");
-            userCred.setUsername("admin");
+            userCred.setPassword(ADMIN);
+            userCred.setUsername(ADMIN);
             userCred.setToken("glpat-oqQAiB7sZtWuNt3jTc9N");
             userCred.setNumber("210");
             saveTeacher(userCred);
         }
     }
 
-
+    private void initializeTeachingUnitAndAddUserToThis(){
+        if(teachingUnitRepository.findByCode(CODE_UE) == null) {
+            teachingUnitRepository.save(new TeachingUnit(CODE_UE, "intitulé"));
+        }
+        if (usersRepository.findByUsername("test") != null)
+            addUserToTeachingUnit("test", CODE_UE);
+    }
 
     @Override
     public Boolean checkPassword(String username, String password) throws UserNotFoundException {
@@ -80,7 +96,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Users saveTeacher(UserCredentials user) throws UsernameAlreadyExistsException {
-        if(existsByUsername(user.getUsername())) {
+        if(Boolean.TRUE.equals(existsByUsername(user.getUsername()))) {
             throw new UsernameAlreadyExistsException(user.getUsername());
         }
 
@@ -99,8 +115,8 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Users saveStudent(UserCredentials user) {
-        if(existsByUsername(user.getUsername())) {
-            return usersRepository.findByUsername(user.getUsername());
+        if(Boolean.TRUE.equals(existsByUsername(user.getUsername()))) {
+            throw new UsernameAlreadyExistsException(user.getUsername());
         }
 
         user.setPassword(Constant.getSHA512SecurePassword(user.getPassword()));
@@ -120,7 +136,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public void changePassword(String username, String newPassword) throws UserNotFoundException {
-        if(!existsByUsername(username)) {
+        if(Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
         }
 
@@ -132,7 +148,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public Users findByUsername(String username) throws UserNotFoundException {
-        if (!existsByUsername(username)) {
+        if (Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
         }
         return usersRepository.findByUsername(username);
@@ -145,7 +161,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public void updateUserRole(String username, List<UserRole> roles) throws UserNotFoundException {
-        if(!existsByUsername(username)) {
+        if(Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
         }
         Users user = usersRepository.findByUsername(username);
@@ -163,6 +179,10 @@ public class UsersServiceImpl implements UsersService {
 
         for (UserCredentials u : users) {
             u.setPassword(DEFAULT_PASSWORD);
+            // If the user already exists, we don't add it, and we continue to the next one
+            if (Boolean.TRUE.equals(existsByUsername(u.getUsername()))) {
+                continue;
+            }
             Users studentToSave = saveStudent(u);
             if(!studentToSave.getTeachingUnits().contains(teachingUnit)) {
                 studentToSave.getTeachingUnits().add(teachingUnit);
@@ -173,7 +193,7 @@ public class UsersServiceImpl implements UsersService {
     }
 
     @Override
-    public String generateToken(Users user) throws Exception {
+    public String generateJwtToken(Users user) throws Exception {
         PrivateKey privateKey = Constant.getPrivateKey();
         Set<String> permissions = Arrays.stream(user.returnRoles())
                 .collect(Collectors.toSet());
@@ -241,6 +261,7 @@ public class UsersServiceImpl implements UsersService {
         Collection<Users> users = teachingUnit.getUsers();
         Collection<TeachingUnit> teachingUnits = user.getTeachingUnits();
 
+        //Pourquoi ne pas faire une seule fois remove if ? pour que les deux relations soient delete et pareil pour add
         users.removeIf(u -> u.getUsername().equals(username));
         teachingUnits.removeIf(tu -> tu.getCode().equals(code));
 
