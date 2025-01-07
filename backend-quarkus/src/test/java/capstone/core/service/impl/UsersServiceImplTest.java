@@ -96,7 +96,7 @@ public class UsersServiceImplTest {
 
         String username = "BadUser";
 
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.checkPassword(username, "password");
@@ -226,7 +226,7 @@ public class UsersServiceImplTest {
     void testChangePassword_ThrowException_WhenUserNotFound(){
         String username = "BadUser";
         String newPassword = "newPassword";
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.changePassword(username, newPassword);
@@ -251,7 +251,7 @@ public class UsersServiceImplTest {
     @Test
     void testFindByUsername_ThrowException_WhenUserNotFound(){
         String username = "BadUser";
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.findByUsername(username);
@@ -309,7 +309,7 @@ public class UsersServiceImplTest {
         List<UserRole> roles = new ArrayList<>();
         roles.add(teacherRole);
         roles.add(adminRole);
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.updateUserRole(username, roles);
@@ -319,7 +319,7 @@ public class UsersServiceImplTest {
     }
 
     @Test
-    void testSaveStudentWithTeachingUnit_Success_WhenStudentNotNotRegisterYetAndTeachingUnitExist(){
+    void testSaveStudentWithTeachingUnit_Success_WhenStudentNotRegisterYetAndTeachingUnitExist(){
         String default_password = "password";
         Collection<UserCredentials> students = new ArrayList<>();
         userCredentials.setUsername("Student");
@@ -431,7 +431,7 @@ public class UsersServiceImplTest {
     void testChangeToken_ThrowException_WhenUserNotFound() {
         String username = "BadUser";
         String token = "newToken";
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.changeToken(username, token);
@@ -483,7 +483,7 @@ public class UsersServiceImplTest {
         TeachingUnit teachingUnit = new TeachingUnit(codeUE, "UE");
 
         when(teachingUnitRepository.findByCode(codeUE)).thenReturn(teachingUnit);
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.addUserToTeachingUnit(username, codeUE);
@@ -568,7 +568,7 @@ public class UsersServiceImplTest {
         TeachingUnit teachingUnit = new TeachingUnit(codeUE, "UE");
         teachingUnit.getUsers().add(teacher);
         when(teachingUnitRepository.findByCode(codeUE)).thenReturn(teachingUnit);
-        when(usersRepository.findByUsername(username)).thenThrow(new UserNotFoundException("User not found"));
+        when(usersRepository.findByUsername(username)).thenReturn(null);
 
         assertThrows(UserNotFoundException.class, () -> {
             usersService.removeUserFromTeachingUnit(username, codeUE);
@@ -578,6 +578,85 @@ public class UsersServiceImplTest {
 
         verify(usersRepository).findByUsername(username);
 
+    }
+
+    @Test
+    void testGetTeachingUnits_Success_WhenUserFound(){
+
+        TeachingUnit teachingUnit = new TeachingUnit("XE2047", "UE");
+        teachingUnit.getUsers().add(teacher);
+        teacher.getTeachingUnits().add(teachingUnit);
+        when(usersRepository.findByUsername(teacher.getUsername())).thenReturn(teacher);
+        Collection<TeachingUnit> units = usersService.getTeachingUnits(teacher.getUsername());
+
+        assertTrue(units.contains(teachingUnit));
+        assertTrue(teacher.getTeachingUnits().contains(teachingUnit));
+        assertTrue(teachingUnit.getUsers().contains(teacher));
+        assertTrue(units.stream().map(TeachingUnit::getCode).toList().contains("XE2047"));
+
+        verify(usersRepository).findByUsername(teacher.getUsername());
+    }
+
+    @Test
+    void testGetTeachingUnits_ThrowException_WhenUserNotFound(){
+        String username = "BadUser";
+        when(usersRepository.findByUsername(username)).thenReturn(null);
+
+        assertThrows(UserNotFoundException.class, () -> {
+            usersService.getTeachingUnits(username);
+        });
+
+        verify(usersRepository).findByUsername(username);
+    }
+
+    @Test
+    void testInitializeUser_Success_WhenUserDoesNotExist() {
+        when(usersRepository.findByUsername("test")).thenReturn(null);
+        when(usersRepository.findByUsername("admin")).thenReturn(null);
+
+        usersService.init();
+
+        verify(usersRepository, times(1)).save(any(Student.class));
+        verify(usersRepository, times(1)).save(argThat(user -> user.getUsername().equals("admin")));
+    }
+
+    @Test
+    void testInitializeUser_Failed_WhenUserAlreadyExists() {
+        when(usersRepository.findByUsername("test")).thenReturn(new Student());
+        when(usersRepository.findByUsername("admin")).thenReturn(new Teacher());
+        when(teachingUnitRepository.findByCode("X22720")).thenReturn(new TeachingUnit("X22720", "UE"));
+
+        usersService.init();
+
+        verify(usersRepository, times(1)).save(any(Student.class));
+        verify(usersRepository, never()).save(any(Teacher.class));
+        verify(teachingUnitRepository, times(1)).save(any(TeachingUnit.class));
+    }
+
+    @Test
+    void testInitializeUser_Failed_WhenTeachingUnitAlreadyExists() {
+        when(usersRepository.findByUsername("test")).thenReturn(null);
+        when(usersRepository.findByUsername("admin")).thenReturn(null);
+        when(teachingUnitRepository.findByCode("X22720")).thenReturn(new TeachingUnit("X22720", "UE"));
+
+        usersService.init();
+
+        verify(usersRepository, times(1)).save(any(Student.class));
+        verify(usersRepository, times(1)).save(argThat(user -> user.getUsername().equals("admin")));
+        verify(teachingUnitRepository, never()).save(any(TeachingUnit.class));
+    }
+
+    @Test
+    void testInitializerUser_Success_WhenTeachingUnitNotFound(){
+        when(usersRepository.findByUsername("test")).thenReturn(null);
+        when(usersRepository.findByUsername("admin")).thenReturn(null);
+        when(teachingUnitRepository.findByCode("X22720")).thenReturn(null);
+
+        usersService.init();
+
+        verify(usersRepository, times(1)).save(any(Student.class));
+        verify(usersRepository, times(1)).save(argThat(user -> user.getUsername().equals("admin")));
+        verify(teachingUnitRepository, times(1)).save(any(TeachingUnit.class));
     }
 
 }

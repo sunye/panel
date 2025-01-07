@@ -77,7 +77,8 @@ public class UsersServiceImpl implements UsersService {
         if(teachingUnitRepository.findByCode(CODE_UE) == null) {
             teachingUnitRepository.save(new TeachingUnit(CODE_UE, "intitulé"));
         }
-        addUserToTeachingUnit("test", CODE_UE);
+        if (usersRepository.findByUsername("test") != null)
+            addUserToTeachingUnit("test", CODE_UE);
     }
 
     @Override
