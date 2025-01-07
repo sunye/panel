@@ -160,7 +160,7 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public void updateUserRole(String username, List<UserRole> roles) throws UserNotFoundException {
-        if(!existsByUsername(username)) {
+        if(Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
         }
         Users user = usersRepository.findByUsername(username);
@@ -178,6 +178,10 @@ public class UsersServiceImpl implements UsersService {
 
         for (UserCredentials u : users) {
             u.setPassword(DEFAULT_PASSWORD);
+            // If the user already exists, we don't add it, and we continue to the next one
+            if (Boolean.TRUE.equals(existsByUsername(u.getUsername()))) {
+                continue;
+            }
             Users studentToSave = saveStudent(u);
             if(!studentToSave.getTeachingUnits().contains(teachingUnit)) {
                 studentToSave.getTeachingUnits().add(teachingUnit);
@@ -256,6 +260,7 @@ public class UsersServiceImpl implements UsersService {
         Collection<Users> users = teachingUnit.getUsers();
         Collection<TeachingUnit> teachingUnits = user.getTeachingUnits();
 
+        //Pourquoi ne pas faire une seule fois remove if ? pour que les deux relations soient delete et pareil pour add
         users.removeIf(u -> u.getUsername().equals(username));
         teachingUnits.removeIf(tu -> tu.getCode().equals(code));
 
