@@ -1,33 +1,42 @@
 # CapStone_Tab_Git
 
-[source]
-                        $$$$  $$$$$
-                        $$     $$
-                        $$    $$$  $$$$$$   $$$$$$$ $$$$$$  $$$$ $$
-                        $$$$$$$$$ $$   $$   $$   $$ $$   $$ $$$  $$
-                        $$     $$ $$   $$   $$   $$ $$   $$ $$   $$
-                        $$$    $$$ $$   $$   $$$  $$ $$$  $$ $$   $$
-                        $$$    $$$ $$$$$$$$$ $$$ $$$ $$$ $$$ $$$$$$$
-                        $$$   $$$$       $$$ $$$$$   $$$$$$       $$
-                                            $$$     $$$      $$  $$
-                                            $$$$$   $$$$$      $$$$$
-                                $$$$              
-                        $$$$$$$$  $$ $$$  $$$  $$$ $$$
-                        $$  $$$ $$$ $$$ $$    $$   $$
-                        $$  $$  $$$$$$  $$   $$   $$
-                        $$$  $$  $$      $$  $$$  $$
-                        $$   $$$$ $$$$$$  $$$$$$$$$$
-                        $$   $$    $$$     $$   $$
-                                                            $$$
-                                                            $$$$$
-                        $$$  $$$  $$$$$  $$$$$$$ $$$$$$$     $$$$$
-                        $$$  $$  $$  $$ $$$  $$   $$$ $$     $$$$$
-                        $$   $$ $$$$$$  $$   $$   $$          $$$
-                        $$   $$ $$      $$  $$$   $$
-                        $$$$$$$ $$$$$$  $$$$$$$$ $$$         $$$
-                            $$    $$$     $$  $$  $$         $$$
-                        $  $$
-                        $$$$
+== Prérequis
+
+Pour exécuter ce projet, les versions suivantes des outils et technologies sont nécessaires :
+
+* *Backend* :
+** *Java* : version 17.
+** *Maven* : compatible avec `maven-compiler-plugin` version 3.13.0.
+** *Quarkus* : version 3.15.1.
+
+* *Frontend* :
+** *Node.js* : version 18.x ou plus (LTS recommandée).
+** *npm* : version compatible avec Node.js 18.
+** *Angular CLI* : version 18.2.6.
+** *TypeScript* : version 5.5.
+
+== Installation et Lancement
+
+Après avoir cloné le dépôt du projet, il suffit d'exécuter les commandes suivantes pour installer les dépendances et lancer l'application :
+
+* Backend :
+[source,sh]
+----
+cd backend-quarkus
+./mvnw install     # Installer les dépendances
+./mvnw quarkus:dev # Lancement de l'application en mode développement
+----
+L'API REST est accessible via http://localhost:8080/api.
+
+* Frontend :
+[source,sh]
+----
+cd frontend_exemple
+npm install     # Installer les dépendances
+ng serve        # Lancement de l'application en mode développement
+----
+L'interface utilisateur de l'application est accessible avec le navigateur via http://localhost:4200.
+
 
 ## Lancement du projet via docker
 Il faut avoir docker et que le daemon soit démarrer, se placer à la racine et lancer :
