@@ -216,6 +216,15 @@ public class TeachingUnitController {
         }
     }
 
+    /**
+     * Retrieves the teacher associated with a given teaching unit code, including their token.
+     *
+     * @param code the unique code of the teaching unit
+     * @return a {@link Response} containing:
+     *         - The teacher's credentials in JSON format if found ({@link UserCredentials}).
+     *         - A 404 Not Found status with a JSON entity `{"details":"TeachingUnit"}` if the teaching unit is not found.
+     *         - A 404 Not Found status with a JSON entity `{"details":"Teacher"}` if no teacher is associated with the teaching unit.
+     */
     @GET
     @Path("/getTeacherWithToken/{code}")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -226,13 +235,17 @@ public class TeachingUnitController {
             Collection<Users> users = teachingUnitService.getUsers(code);
             for(Users u : users) {
                 if(u instanceof Teacher teacher) {
-                    return Response.ok(new UserCredentials("","","","",teacher.getToken(),"",null)).build();
+                    return Response.ok(new UserCredentials(teacher.getUsername(),teacher.getFirstname(),teacher.getLastname(),null, teacher.getToken(),null,null)).build();
                 }
             }
         } catch (TeachingUnitNotFoundException e) {
             log.warn(e.getMessage());
-            return Response.status(Response.Status.NOT_FOUND).build();
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"details\":\"TeachingUnit\" }")
+                    .build();
         }
-        return Response.status(Response.Status.NOT_FOUND).build();
+        return Response.status(Response.Status.NOT_FOUND)
+                .entity("{\"details\":\"Teacher\" }")
+                .build();
     }
 }
