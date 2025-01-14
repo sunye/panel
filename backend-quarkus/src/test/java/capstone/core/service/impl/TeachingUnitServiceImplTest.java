@@ -151,10 +151,8 @@ class TeachingUnitServiceImplTest {
 
     @Test
     void testGetUsers_ThrowsException_WhenTeachingUnitDoesNotExist() {
-        // Arrange
         when(teachingUnitRepository.findByCode("X12720")).thenReturn(null);
 
-        // Act & Assert
         assertThrows(TeachingUnitNotFoundException.class, () -> teachingUnitService.getUsers("X12720"));
         verify(teachingUnitRepository, times(1)).findByCode("X12720");
     }
@@ -174,10 +172,8 @@ class TeachingUnitServiceImplTest {
 
     @Test
     void testRenameTeachingUnit_ThrowsException_WhenTeachingUnitDoesNotExist() {
-        // Arrange
         when(teachingUnitRepository.findByCode("X12720")).thenReturn(null);
 
-        // Act & Assert
         assertThrows(TeachingUnitNotFoundException.class, () -> teachingUnitService.renameTeachingUnit("X12720", "New-Name"));
         verify(teachingUnitRepository, times(1)).findByCode("X12720");
         verify(teachingUnitRepository, never()).save(new TeachingUnit("X12720", "New-Name"));

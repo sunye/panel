@@ -12,7 +12,6 @@ import capstone.core.service.TeachingUnitService;
 
 import capstone.core.service.exception.teachingunit.TeachingUnitAlreadyExistsException;
 import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
-import io.quarkus.test.junit.QuarkusTest;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,11 +21,9 @@ import org.mockito.MockitoAnnotations;
 
 import java.sql.Date;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 public class TeachingUnitControllerTest {
@@ -155,7 +152,7 @@ public class TeachingUnitControllerTest {
 
     @Test
     void testRenameTeachingUnit_ReturnsNotFoundResponse() {
-        doThrow(new TeachingUnitNotFoundException("Teaching unit not found"))
+        doThrow(new TeachingUnitNotFoundException("XU1"))
                 .when(teachingUnitService).renameTeachingUnit("XU1", "New Name");
 
         Response response = teachingUnitController.rename("XU1", "New Name");
@@ -238,5 +235,45 @@ public class TeachingUnitControllerTest {
 
         assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
         verify(teachingUnitService, times(1)).addLabEvaluation(code, credentials);
+    }
+
+    @Test
+    void testGetTeacherWithToken_ReturnsSuccessResponse_WhenCodeIsCorrect() {
+        String code = "XU1";
+        Teacher teacher = new Teacher("teacher01", "Bob", "Martin", "his-password", "gplat-tok");
+        when(teachingUnitService.getUsers(code)).thenReturn(List.of(teacher));
+
+        Response response = teachingUnitController.getTeacherWithToken(code);
+
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+        UserCredentials credentials = (UserCredentials) response.getEntity();
+        assertEquals("teacher01", credentials.getUsername());
+        assertEquals("Bob", credentials.getFirstname());
+        assertEquals("Martin", credentials.getLastname());
+        assertEquals("gplat-tok", credentials.getToken());
+    }
+
+    @Test
+    void testGetTeacherWithToken_ReturnsNotFoundResponse_WhenCodeIsIncorrect() {
+        String code = "XU1";
+        when(teachingUnitService.getUsers(code)).thenThrow(new TeachingUnitNotFoundException(code));
+
+        Response response = teachingUnitController.getTeacherWithToken(code);
+
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+        assertEquals("{\"details\":\"TeachingUnit\" }", response.getEntity());
+    }
+
+    @Test
+    void testGetTeacherWithToken_ReturnsNotFoundResponse_WhenNoTeacherAssociated() {
+        String code = "XU1";
+        Users student = new Student("E200990S", "Rayane", "Tabti", "password", "E200990S");
+        when(teachingUnitService.getUsers(code)).thenReturn(List.of(student));
+
+        Response response = teachingUnitController.getTeacherWithToken(code);
+
+        // Assert
+        assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
+        assertEquals("{\"details\":\"Teacher\" }", response.getEntity());
     }
 }
