@@ -70,6 +70,7 @@ build-bdd:
         --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/src/main/docker/Dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:latest"
+        --no-cache
   rules:
     - if: '$BUILD_BDD_IMAGE == "true"'
 
