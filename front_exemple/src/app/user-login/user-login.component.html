@@ -21,7 +21,6 @@
       <input  type="password" [ngClass]="['form-control', appComponent.colorMode]" class="form-control" name="password" placeholder="Mot de passe" [(ngModel)]="user.password" required>
       <button type="submit"   class="btn btn-custom-submit" [disabled]="!playerForm.form.valid">Se Connecter</button>
     </form>
-    <p>Pas de compte ? <a routerLink="/create">Cliquez ici </a>pour créer votre compte</p>
     <p>Mot de passe oublié ? <a routerLink="/resetPassword">Cliquez ici </a>pour changer de mot de passe</p>
     
 </div>

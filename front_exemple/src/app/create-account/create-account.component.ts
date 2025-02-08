@@ -25,6 +25,7 @@ export class CreateAccountComponent {
 
   // user: User = new User();
   msg: string = '';
+  successMessage: string = '';
   user: any = {
     username: '',
     firstname: '',
@@ -45,12 +46,12 @@ export class CreateAccountComponent {
 
       this.authService.register(this.user).subscribe(
         (data: any) => {
-          // Navigation vers la page de connexion en cas de succès
-          this.route.navigate(['/login'])
-          this.user = new User()
+          this.successMessage = 'Compte créé avec succès'
+          this.resetForm()
         },
         error => {
           console.error(error);
+          this.successMessage = ''
           // Gestion des erreurs en fonction des codes HTTP
           if (error.status === 409) {
             this.msg = "Cet utilisateur existe déjà, veuillez choisir un autre nom d'utilisateur";
@@ -59,6 +60,14 @@ export class CreateAccountComponent {
           }
         }
       );
+  }
+
+
+  resetForm() {
+    this.profileForm.reset()
+    this.msg = '';
+    this.user = new User();
+    this.mdpConfirmation = '';
   }
 
 
