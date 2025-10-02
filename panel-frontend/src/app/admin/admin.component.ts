@@ -6,11 +6,12 @@ import { User } from '../User';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { AppComponent } from '../app.component';
+import { CreateAccountComponent } from '../create-account/create-account.component';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [FormsModule, NgIf, NgFor, CommonModule],
+  imports: [FormsModule, NgIf, NgFor, CommonModule, CreateAccountComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
 })

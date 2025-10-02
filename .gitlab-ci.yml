@@ -58,29 +58,34 @@ coverage-jacoco:
 
 build-bdd:
   image:
-    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
     entrypoint: [""]
   stage: build
   script:
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/panel-backend/src/main/docker"
+        --use-new-run
+        --snapshot-mode=redo
+        --context "${CI_PROJECT_DIR}/backend-quarkus/src/main/docker"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
         --dockerfile "${CI_PROJECT_DIR}/panel-backend/src/main/docker/Dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:latest"
+        --no-cache
   rules:
     - if: '$BUILD_BDD_IMAGE == "true"'
 
 build-front:
   image:
-    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
     entrypoint: [""]
   stage: build
   script:
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/panel-frontend"
+        --use-new-run
+        --snapshot-mode=redo
+        --context "${CI_PROJECT_DIR}/front_exemple"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
@@ -92,12 +97,14 @@ build-front:
 
 build-back:
   image:
-    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
     entrypoint: [""]
   stage: build
   script:
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/panel-backend"
+        --use-new-run
+        --snapshot-mode=redo
+        --context "${CI_PROJECT_DIR}/backend-quarkus"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
