@@ -16,14 +16,14 @@ stop_angular() {
 
 # Lancer l'application Quarkus
 echo "Starting Quarkus..."
-cd backend-quarkus
+cd panel-backend
 ./mvnw quarkus:dev &
 QUARKUS_PID=$!  # Sauvegarder l'ID du processus Quarkus
 
 
 # Lancer l'application Angular
 echo "Starting Angular..."
-cd ../front_exemple
+cd ../panel-frontend
 ng serve --open &
 ANGULAR_PID=$!  # Sauvegarder l'ID du processus Angular
 

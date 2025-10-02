@@ -1,4 +1,4 @@
-# CapStone_Tab_Git
+= Panel
 
 == Prérequis
 

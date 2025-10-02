@@ -24,22 +24,22 @@ services:
 
 cache:
   paths:
-    - backend-quarkus/.m2/repository
+    - panel-backend/.m2/repository
 
 
 
-lint:
+.lint:
   stage: lint
   image: docker.io/node:18-alpine3.19
   script:
-    - cd front_exemple
+    - cd panel-frontend
     - npm install
     - npx eslint src/app/**/*.ts src/app/*.ts
 
 unit-test-mvn:
   stage: unit-test
   script:
-    - cd backend-quarkus
+    - cd panel-backend
     - mvn $MAVEN_CLI_OPTS test
 
 coverage-jacoco:
@@ -47,12 +47,12 @@ coverage-jacoco:
   needs:
     - unit-test-mvn
   script:
-    - cd backend-quarkus
+    - cd panel-backend
     - mvn clean jacoco:prepare-agent package jacoco:report
   artifacts:
     when: always
     paths:
-      - backend-quarkus/target/site
+      - panel-backend/target/site
 
 
 
@@ -63,11 +63,11 @@ build-bdd:
   stage: build
   script:
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/backend-quarkus/src/main/docker"
+        --context "${CI_PROJECT_DIR}/panel-backend/src/main/docker"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
-        --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/src/main/docker/Dockerfile"
+        --dockerfile "${CI_PROJECT_DIR}/panel-backend/src/main/docker/Dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/bdd_${BDD_NAME}:latest"
   rules:
@@ -80,11 +80,11 @@ build-front:
   stage: build
   script:
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/front_exemple"
+        --context "${CI_PROJECT_DIR}/panel-frontend"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
-        --dockerfile "${CI_PROJECT_DIR}/front_exemple/dockerfile"
+        --dockerfile "${CI_PROJECT_DIR}/panel-frontend/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_FRONT_NAME}:latest"
   only:
@@ -97,11 +97,11 @@ build-back:
   stage: build
   script:
     - /kaniko/executor
-        --context "${CI_PROJECT_DIR}/backend-quarkus"
+        --context "${CI_PROJECT_DIR}/panel-backend"
         --build-arg http_proxy=$http_proxy
         --build-arg https_proxy=$https_proxy
         --build-arg no_proxy=$no_proxy
-        --dockerfile "${CI_PROJECT_DIR}/backend-quarkus/dockerfile"
+        --dockerfile "${CI_PROJECT_DIR}/panel-backend/dockerfile"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:${IMAGE_VERSION}"
         --destination "${CI_REGISTRY_IMAGE}/${IMAGE_BACK_NAME}:latest"
   only:
@@ -114,7 +114,7 @@ test-front:
   image: $CI_REGISTRY_IMAGE/$IMAGE_FRONT_NAME:latest
   before_script: []
   script:
-    - cd front_exemple
+    - cd panel-frontend
     - node -v
     - npm -v
     - ng --version
@@ -126,7 +126,7 @@ test-back:
   image: $CI_REGISTRY_IMAGE/$IMAGE_BACK_NAME:latest
   before_script: []
   script:
-    - cd backend-quarkus
+    - cd panel-backend
     - mvn -v
     - java --version
   only:
@@ -145,7 +145,7 @@ pages:
   script:
     - rm -rf public
     - mkdir public
-    - mv backend-quarkus/target/site/jacoco/* public
+    - mv panel-backend/target/site/jacoco/* public
   artifacts:
     paths:
       - public
