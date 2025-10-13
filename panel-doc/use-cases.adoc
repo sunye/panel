@@ -1,0 +1,23 @@
+= UC1: Créer un projet.
+
+
+Acteur principal:: L'enseignant
+
+Pré-conditions:: Le module d'enseignement existe et contient un ensemble d'étudiants
+
+== Scénario nominal
+
+. L'enseignant crée un nouveau projet de développement et spécifie un titre, le module d'enseignement,
+la taille des groupes d'étudiants et le mode de création des groupes (aléatoire ou manuellement)
+
+. L'enseignant forme les groupes de projet
+
+. Le système crée un nouveau groupe dans GitLab
+
+. Le système crée des projets à l'intérieur de ce groupe, autant de projets que de groupes d'étudiants, 
+ajoute l'enseignant comme _propriétaire_ du projet et ajoute les membres du groupe comme _développeurs_.
+
+
+== Questions ouvertes
+
+. Que faut-il faire si un projet doit être créé à partir d'une bifurcation (fork) ?
