@@ -1,0 +1,29 @@
+services:
+  db:
+    container_name: test_db
+    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
+    restart: always
+    ports:
+      - 5432:5432
+    networks:
+      - networkCapstone
+  quarkus:
+    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/backend:latest
+    ports:
+      - 8082:8082
+    networks:
+      - networkCapstone
+    depends_on:
+      - db
+  angular:
+    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/frontend:latest
+    ports:
+      - 4200:4200
+    networks:
+      - networkCapstone
+    depends_on:
+      - quarkus
+
+networks:
+  networkCapstone:
+    driver: bridge

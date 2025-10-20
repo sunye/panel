@@ -1,0 +1,54 @@
+<div class="card">
+    <div class="card-header">
+      API
+    </div>
+    <div class="card-body">
+      <button id="gitbutton" [ngClass]="{'bi bi-gitlab': isGitlab, 'bi bi-github': !isGitlab}" (click)="changeAPI()"> {{buttonText}} </button>
+        <form class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
+            <div *ngIf="isGitlab" class="mb-3">
+              <label for="exampleInputEmail1" class="form-label">Nom d'utilisateur</label>
+              <input type="email" class="form-control" id="exampleInputEmail1" name="username" [(ngModel)]="user.username" required>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label">Token</label>
+              <input type="password" class="form-control" id="exampleInputPassword1" name="token" [(ngModel)]="user.token" required>
+            </div>
+            <button type="submit" class="btn btn-primary" [disabled]="!userForm.valid">Submit</button>
+          </form>
+          <div *ngIf="loading">
+            <p>Chargement des données...</p>
+          </div>
+          
+          <div *ngIf="error">
+            <p>{{ error }}</p>
+          </div>
+          
+          <div *ngIf="data && !loading">
+            <form class="login-form" (ngSubmit)="searchByDescription()" #descriFrom="ngForm">
+                <label for="exampleInputDesription" class="form-label">Description</label>
+                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescription" [(ngModel)]="projectDescription" required>  
+              <button type="submit" class="btn btn-primary">Search by description</button>
+            </form>
+          </div>
+
+          <div *ngIf="result && description">
+            <h1>Données récupérées de l'API :</h1>
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of result">
+                  <td>{{ item.id }}</td>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.description }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+    </div>
+  </div>

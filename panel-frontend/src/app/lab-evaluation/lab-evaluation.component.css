@@ -1,0 +1,396 @@
+td {
+  text-align: center; /* Centre le contenu dans la cellule */
+  vertical-align: middle; /* Centre verticalement dans la cellule */
+}
+
+th {
+  background-color: #198754;
+  color: white;
+  text-align: center;
+}
+
+tr {
+  text-align: center;
+}
+
+tr:first-child th:first-child {
+  border-top-left-radius: 15px; 
+}
+
+tr:first-child th:last-child {
+  border-top-right-radius: 15px; 
+}
+
+tr:last-child td:first-child {
+  border-bottom-left-radius: 15px; 
+}
+
+tr:last-child td:last-child {
+  border-bottom-right-radius: 15px; 
+}
+td.head {
+  background-color: #198754 !important;
+  color: white !important;
+  text-align: center;
+  font-weight: bold;
+  width: 20%;
+}
+
+.param {
+  border-top-right-radius: 7.5px;
+  border-bottom-right-radius: 7.5px;
+  border-top-left-radius: 7.5px;
+  border-bottom-left-radius: 7.5px;
+  float: right;
+}
+
+.bandeau {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate; 
+  border-spacing: 0; 
+  border-radius: 15px; 
+  overflow: hidden; 
+  background: white; 
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.goToProject {
+  margin-bottom: 6px;
+}
+
+.progress {
+  height: 25px;
+  margin: 20px 0;
+}
+
+
+.file-input {
+  display: none;
+}
+
+.table-container {
+  display: flex;
+  gap: 20px;
+}
+
+.table-section {
+  width: 100%;
+}
+
+.table-button {
+  border-radius: 0;
+  border: solid 1.5px white;
+}
+
+.table-button:disabled {
+  background-color: #bbb;
+}
+
+.gitlab-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;  /*Supprime le soulignement du lien*/
+  color: #fc6d26;  /*Couleur officielle de GitLab */
+}
+
+.btn-custom-submit {
+  background-color: #198754; 
+  border-color: #198754;  
+}
+
+
+.btn-custom-cancel {
+  background-color: #dc3545; 
+  border-color: #dc3545;      
+}
+
+
+.btn-custom-cancel:hover {
+  background-color: #dc3545 ; 
+  border-color: #dc3545 ; 
+}
+
+
+.btn-custom-submit:disabled {
+  color: white;
+  background-color: #198754 ;  
+  border-color: #198754 ;      
+  opacity: 1 ; 
+}
+
+
+.btn-custom-submit:enabled {
+  background-color: #198754 ;
+  border-color: #198754 ;
+  color:white;
+}
+
+.btn-custom-submit:enabled:hover {
+  background-color: #198754 ;  
+  border-color: #198754 ;
+  color:black;
+}
+
+.ng-valid[required], .ng-valid.required {
+  border-left: 5px solid #198754;
+}
+
+.ng-invalid:not(form) {
+  border-left: 5px solid #dc3545;
+}
+
+#formFile {
+  margin-bottom: 0;
+}
+
+.alert {
+  max-width: 470px; 
+}
+
+.login-form label {
+  display: flex;
+  font-weight: bold;
+}
+
+input.form-control:focus {
+  border-color: #198754; 
+  box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.6em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 20px;
+  padding-right: 10px;
+  text-decoration: none;
+  color: white !important;
+}
+
+.link {
+  text-decoration: none;
+  border-radius: 5px;
+  background-color: #ececef;
+  color: #626168;
+  /* background-color: #28272d;
+  color: #bfbfc3; */
+  padding: 0.1em 0.1em;
+}
+
+.status-badge.success {
+  background-color: #0d532a;
+}
+.status-badge.failed {
+  background-color: #8d1300;
+}
+.status-badge.skipped {
+  background-color: #64646c;
+}
+.status-badge.canceled {
+  background-color: #64646c;
+}
+.status-badge.running {
+  background-color: #63a6e9;
+}
+.status-badge.created {
+  background-color: #64646c;
+}
+.status-badge.Not.setup {
+  background-color: #64646c;
+  width: 80px;
+}
+
+.status-badge svg {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.4em;
+  border-radius: 10px;
+  fill: white;
+  padding: 2px;
+  stroke-width: 1;
+  stroke: white;
+}
+
+.pipelineLogo {
+  background-color: blueviolet;
+}
+
+.pipelineLogo.canceled {
+  background-color: #1f1e24;
+}
+.pipelineLogo.skipped {
+  background-color: #1f1e24;
+}
+.pipelineLogo.failed {
+  background-color: #f77f6c;
+}
+.pipelineLogo.success {
+  background-color: #52b87a;
+}
+.pipelineLogo.running {
+  background-color: #033464;
+}
+.pipelineLogo.created {
+  background-color: #1f1e24;
+  border-color: #1f1e24
+}
+
+.not-setup {
+  cursor: pointer;
+}
+
+.login-container.dark {
+  color:  var(--color);
+  background-color: var(--background-color);
+  box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.form-control.dark {
+  color: var(--color);
+  background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+  color: var(--color);
+}
+
+.h2.dark {
+  color: var(--color);
+}
+
+.evaluation-item.dark {
+  color: var(--color);
+  background-color: var(--background-color-input);
+}
+
+.text-muted.dark {
+  color: var(--color) !important;
+}
+
+.caption.dark {
+  color: var(--color);
+}
+
+.caption.bright {
+  color: var(--color);
+}
+
+.project-section {
+  width: 45%; 
+}
+
+.project-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.project-item:hover {
+  background-color: #f0f0f0;
+}
+
+.project-item.dark:hover {
+  background-color: var(--background-color-input);
+}
+
+.project-item > button {
+  margin-left: 40px;
+}
+
+.filter-bar {
+  margin-top: 10px;
+}
+
+.btn-outline-success:not(:disabled):not(.disabled).active, .btn-outline-success:not(:disabled):not(.disabled):active, .show>.btn-outline-success.dropdown-toggle {
+  color: #fff;
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.project-container {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #f9f9f9;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.project-details h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.project-name {
+  font-size: 1.2rem;
+  color: #555;
+  margin-top: 5px;
+}
+
+.form-check-input:checked {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;   
+  align-items: center;      
+  height: 100%;              
+  text-align: center;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #198754;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner-container p {
+  margin-left: 10px;
+}
+
+.card-title.text-info {
+  color: #198754 !important;
+}
+
+.page-number {
+  margin-left: 10px;
+  margin-left: 10px;
+  padding-top: 10px;
+}
+
+.pagination > button {
+  margin-left: 10px;
+  margin-bottom: 10px;
+}

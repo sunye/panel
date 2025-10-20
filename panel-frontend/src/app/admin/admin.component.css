@@ -1,0 +1,75 @@
+.btn-custom-submit {
+    background-color: #198754; 
+    border-color: #198754; 
+    height: calc(2.25rem + 2px);  /* Alignement avec la hauteur par défaut des champs Bootstrap */
+    line-height: 1.5;             /* Alignement vertical du texte */
+    padding: 0.375rem 0.75rem;    
+    font-size: 1rem; 
+    border: 1px solid #198754; 
+    border-radius: 0.375rem;      /* Coins arrondis comme l'input */
+    display: inline-block;        /* Garde l'alignement avec l'input */
+    vertical-align: middle;       /* Aligne verticalement avec l'input */
+}
+
+.btn-custom-submit:disabled {
+    background-color: #198754;  
+    border-color: #198754; 
+    opacity: 1;                   /* Supprime la transparence */
+    cursor: not-allowed;          /* Style du curseur pour indiquer un état désactivé */
+}
+
+
+.btn-custom-submit:enabled {
+    color:white;
+    background-color: #198754 ;
+    border-color: #198754 ;
+}
+
+
+.btn-custom-submit:hover:enabled {
+    background-color: #146c43;
+    border-color: #146c43;
+    cursor: pointer;
+}
+
+.ng-invalid:not(form) {
+    border-left: 5px solid #dc3545;
+}
+
+input.form-control:focus {
+    border-color: #198754; 
+    box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
+}
+
+textarea.form-control:focus {
+    border-color: #198754; 
+    box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
+}
+
+.form-control.dark {
+    color: var(--color);
+    background-color: var(--background-color-input);
+}
+
+.form-control.dark::placeholder {
+    color: var(--color);
+}
+
+.card.dark {
+    color:  var(--color);
+    background-color: var(--background-color);
+}
+
+.card-header.dark {
+    background-color: var(--background-color-input);
+}
+
+.nav-link.dark.active {
+    background-color: var(--background-color);
+    color: var(--admin-text-color);
+    border-bottom: 0;
+}
+
+.nav-link.dark:hover {
+    border-bottom: 0;
+}

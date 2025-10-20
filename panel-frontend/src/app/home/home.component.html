@@ -1,0 +1,148 @@
+<div style="width: 100%; text-align: center;">
+  <div *ngIf="tokenMessage" class="alert alert-danger" style="display: inline-block;text-align: center;" role="alert">
+    {{ tokenMessage }}
+  </div>
+</div>
+
+<button *ngIf="!isButtonCreateTeachingUnitActive" (click)="toggleActive()" type="submit" class="btn btn-success d-flex align-items-center mb-3" >
+  <i class="bi bi-plus-circle me-2"></i> Créer une nouvelle UE
+</button>
+
+<div *ngIf="isButtonCreateTeachingUnitActive" class="card" [ngClass]="['card', appComponent.colorMode]">
+  <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
+    Créer une nouvelle UE
+  </div>
+  <div class="card-body">
+    <form class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
+      <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Code de l'UE</label>
+        <input type="email" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" id="exampleInputEmail1" name="code" [(ngModel)]="code" required>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage}}</div>
+        <label for="exampleInputEmail1" class="form-label">Intitulé de l'UE</label>
+        <input type="email" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" id="exampleInputEmail1" name="name" [(ngModel)]="name" required>
+      </div>
+
+      <div class="mb-3">
+        Renseignez la liste de vos étudiants pour ce projet avec un fichier
+          au format CSV avec un en-tête contenant les champs <strong>'Identifiant'</strong>, <strong>'Nom'</strong> et <strong>'Prénom'</strong>
+        <label for="formFile" class="btn btn-outline-secondary mt-3 d-flex align-items-center">
+          
+          <i class="bi bi-file-earmark-arrow-up me-2"></i>
+          Choisir un fichier
+          <span *ngIf="selectedFile" class="ms-2 text-muted">{{ selectedFile.name }}</span>
+        </label>
+        
+        <input
+          id="formFile"
+          type="file"
+          accept=".csv"
+          (change)="onFileChange($event)"
+          style="display: none"  
+        />
+        <div *ngIf="parseErrorMessage" class="alert alert-danger">{{parseErrorMessage}}</div>
+        <button
+          (click)="this.onUpload()"
+          [disabled]="!selectedFile"
+          type="button"
+          class="btn btn-custom-submit mt-3"
+        >
+          Téléverser
+        </button>
+      </div>
+      <div *ngIf="uploading" class="spinner-container">
+        <div class="spinner"></div>
+        <p>Analyse du fichier en cours...</p>
+      </div>
+      <div *ngIf="successUploadMessage" class="d-flex" style="margin-top: 5px;">
+        <div class="alert alert-success" role="alert">
+          {{successUploadMessage}}
+        </div>
+      </div>
+      <div class="d-flex w-100">
+        <button type="submit" class="btn btn-custom-submit" [disabled]="!userForm.valid || parseErrorMessage || !successUploadMessage">
+          <i class="bi bi-check-circle me-2"></i> Soumettre
+        </button>
+        <button type="button" (click)="toggleActive()" class="btn btn-custom-cancel ms-2">
+          <i class="bi bi-x-circle me-2"></i> Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">
+  {{ successMessage }}
+</div>
+
+
+<div class="mt-3 table-container"  *ngIf="teachingUnits && teachingUnits.length > 0; else noTeachingUnits" [hidden]="isButtonCreateTeachingUnitActive">
+  <div class="filter-container">
+    <button 
+      (click)="filterType = 'name'; filterTeachingUnits()" 
+      class="btn btn-outline-success me-2"
+      [class.active]="filterType === 'name'">
+      Filtrer par intitulé
+    </button>
+    <button 
+      (click)="filterType = 'code'; filterTeachingUnits()" 
+      class="btn btn-outline-success"
+      [class.active]="filterType === 'code'">
+      Filtrer par code
+    </button>
+    <div class="filter-bar">
+      <input 
+        type="text" 
+        class="form-control"
+        [ngClass]="['form-control', appComponent.colorMode]"
+        placeholder="Filtrer par {{ filterType === 'name' ? 'intitulé' : 'code' }}" 
+        [(ngModel)]="filterQuery" 
+        (ngModelChange)="filterTeachingUnits()">
+    </div>
+
+    <div *ngIf="successRegistrationMessage" class="d-flex justify-content-center" style="margin-top: 10px;">
+      <div class="alert alert-success" role="alert">
+        {{successRegistrationMessage}}
+      </div>
+    </div>
+
+    <div *ngIf="errorRegistrationMessage" class="d-flex justify-content-center" style="margin-top: 10px;">
+      <div class="alert alert-danger" role="alert">
+        {{errorRegistrationMessage}}
+      </div>
+    </div>
+  </div>
+  
+  <div #teachingUnitsList *ngIf="filteredTeachingUnits.length > 0; else filteredResults">
+    <div *ngFor="let teachingUnit of displayedTeachingUnits" class="teaching-unit-item">
+      <div class="teaching-unit-info">
+        <h5>{{ teachingUnit.code }} </h5>
+        <p class="text-muted teaching-unit-name" style="max-width : 400px">{{ teachingUnit.name }}</p>
+      </div>
+      <button (click)="registerUserToTeachingUnit(teachingUnit.code)" class="btn btn-outline-success">S'inscrire</button>
+    </div>
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(1)">Première</button>
+      <button class="btn btn-outline-success" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Précédente</button>
+      <span class="page-number"><strong>Page {{ currentPage }} sur {{ totalPages }}</strong></span>
+      <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Suivante</button>
+      <button class="btn btn-outline-success" [disabled]="currentPage === totalPages" (click)="changePage(totalPages)">Dernière</button>
+    </div>    
+  </div>
+  <ng-template #filteredResults>
+    <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted">
+      <i class="bi bi-filter-circle-fill me-2" style="font-size: 1.2rem;"></i>
+      Aucune UE ne correspond à votre recherche.
+    </div>
+</ng-template>
+</div> 
+
+<ng-template #noTeachingUnits>
+  <div class="alert alert-secondary p-2 mb-3 border rounded bg-light text-muted w-50" style="margin-top: 10px;">
+    <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.2rem;"></i>
+    Aucune UE n'a encore été créée ou bien vous êtes déjà inscrit à toutes les UE disponibles.
+    <br>
+    Vous pouvez consulter ces dernières à partir de l'onglet <a href="app-teaching-units-management" class="alert-link">Mes Unités d'Enseignement</a>.
+    <br>
+    Vous pouvez aussi créer une nouvelle UE à partir du bouton "Créer une nouvelle UE" ci-dessus.
+  </div>
+</ng-template>

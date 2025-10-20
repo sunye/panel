@@ -1,0 +1,16 @@
+FROM maven:3.8-eclipse-temurin-17-alpine
+
+WORKDIR /backend-quarkus
+
+COPY . /backend-quarkus
+
+EXPOSE 8082
+ENV MAVEN_OPTS="-Dhttps.proxyHost=proxy-serveur.univ-nantes.prive -Dhttps.proxyPort=3128 -Dmaven.repo.local=.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
+
+RUN chmod +x mvnw
+
+#Create a bigger image but container launch is faster
+RUN mvn $MAVEN_OPTS clean install 
+#RUN mvn clean install -DskipTests
+
+CMD ["mvn", "quarkus:dev"]
