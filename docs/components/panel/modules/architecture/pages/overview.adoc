@@ -1,0 +1,15 @@
+= Architecture – Vue d’ensemble
+:toc:
+
+== Couches
+- **REST** (Contrôleurs Quarkus)
+- **Services** (métier, JWT, GitLab)
+- **Repositories** (JPA / Hibernate)
+- **Frontend Angular** (appels HTTP → /api)
+
+== Flux principal
+. L’enseignant se connecte (JWT)
+. Renseigne son token GitLab
+. Crée une évaluation et des groupes
+. Le backend crée un *Groupe GitLab* et des *Projets GitLab* par groupe
+. Les étudiants push → pipelines CI/CD visibles dans le panel

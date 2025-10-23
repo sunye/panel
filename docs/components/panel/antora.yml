@@ -1,0 +1,5 @@
+name: panel
+title: Documentation Panel
+version: 1.0
+nav:
+  - modules/ROOT/nav.adoc
