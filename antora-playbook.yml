@@ -1,10 +1,10 @@
 site:
   title: Panel – Documentation
-  start_page: panel::ROOT:index.adoc
+  start_page: index.adoc
 
 content:
   sources:
-    - url: ..
+    - url: .
       branches: main
       start_path: docs/components/panel
 

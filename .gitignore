@@ -9,3 +9,6 @@
 .angular/
 front_exemple/.angular/cache/*
 backend-quarkus/src/main/resources/logs/*
+
+
+**/build/
