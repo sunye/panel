@@ -1,0 +1,12 @@
+= Bienvenue sur la documentation du Panel
+
+Dans le contexte académique, la gestion des projets étudiants via GitLab peut devenir complexe en raison du grand nombre de projets à superviser.
+
+Ce tableau de bord simplifie le suivi et la gestion de ces projets en s'appuyant sur l'API GitLab, un backend en Quarkus et un frontend en Angular.
+
+== Sections principales
+
+* xref:ROOT:getting-started.adoc[Guide de Démarrage]
+* xref:architecture:overview.adoc[Vue d'ensemble de l'architecture]
+* xref:backend:api.adoc[Référence de l'API Backend]
+* xref:frontend:setup-frontend.adoc[Documentation du Frontend]

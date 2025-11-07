@@ -1,0 +1,17 @@
+= Installation backend
+
+== Build & run
+[source,bash]
+----
+cd panel-backend
+./mvnw clean install -DskipTests
+./mvnw quarkus:dev
+----
+
+== Tests
+[source,bash]
+----
+./mvnw test
+# ou ignorer :
+./mvnw -DskipTests package
+----
