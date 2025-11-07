@@ -98,46 +98,25 @@ export class AppComponent {
   }
 
   checkThemeColor(): string {
-    let color;
-    if (this.islogin()) {
-      color = localStorage.getItem('colorMode')!;
-      if (color == 'dark') {
-        document.documentElement.style.setProperty(
-          '--background-color',
-          '#0f0f0f'
-        );
-        document.documentElement.style.setProperty('--color', 'white');
-        document.documentElement.style.setProperty(
-          '--bs-border-color-translucent',
-          'white'
-        );
-      }
-    } else {
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        color = 'dark';
-        document.documentElement.style.setProperty(
-          '--background-color',
-          '#0f0f0f'
-        );
-        document.documentElement.style.setProperty('--color', 'white');
-        document.documentElement.style.setProperty(
-          '--bs-border-color-translucent',
-          'white'
-        );
-      } else {
-        color = 'bright';
-        document.documentElement.style.setProperty(
-          '--background-color',
-          'white'
-        );
-        document.documentElement.style.setProperty('--color', 'black');
-        document.documentElement.style.setProperty(
-          '--bs-border-color-translucent',
-          'rgba(0, 0, 0, 0.175)'
-        );
-      }
+    let color = localStorage.getItem('colorMode');
+
+    // Si aucune préférence enregistrée, on met "bright" par défaut
+    if (!color) {
+      color = 'bright';
       localStorage.setItem('colorMode', color);
     }
+
+    if (color === 'dark') {
+      document.documentElement.style.setProperty('--background-color', '#0f0f0f');
+      document.documentElement.style.setProperty('--color', 'white');
+      document.documentElement.style.setProperty('--bs-border-color-translucent', 'white');
+    } else {
+      document.documentElement.style.setProperty('--background-color', 'white');
+      document.documentElement.style.setProperty('--color', 'black');
+      document.documentElement.style.setProperty('--bs-border-color-translucent', 'rgba(0, 0, 0, 0.175)');
+    }
+
     return color;
   }
+
 }

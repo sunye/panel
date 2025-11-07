@@ -1,0 +1,42 @@
+2025-11-07 15:43:06 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-07 15:43:10 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 7.794s. Listening on: http://0.0.0.0:8082
+2025-11-07 15:43:10 INFO  [i.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2025-11-07 15:43:10 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-11-07 15:43:50 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.059s 
+2025-11-07 15:43:51 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-07 15:43:53 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.042s 
+2025-11-07 15:43:53 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-07 15:43:53 INFO  [c.c.UserController] (executor-thread-2) get user for username: admin
+2025-11-07 15:43:58 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.032s 
+2025-11-07 15:43:58 INFO  [c.c.UserController] (executor-thread-2) get user for username: admin
+2025-11-07 15:44:10 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.037s 
+2025-11-07 15:44:10 INFO  [c.c.UserController] (executor-thread-2) login with username: admin
+2025-11-07 15:44:10 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
+2025-11-07 15:44:10 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnits
+2025-11-07 15:44:20 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.066s 
+2025-11-07 15:44:56 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.032s 
+2025-11-07 15:44:58 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.034s 
+2025-11-07 15:46:10 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.041s 
+2025-11-07 15:53:56 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.030s 
+2025-11-07 15:53:56 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
+2025-11-07 15:53:56 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnits
+2025-11-07 15:54:30 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.026s 
+2025-11-07 15:54:30 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
+2025-11-07 15:54:30 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnits
+2025-11-07 15:55:11 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.036s 
+2025-11-07 15:55:12 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
+2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-2) getUsers with code: X145432
+2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnit by code
+2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X145432
+2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeacherWithToken with code: X145432
+2025-11-07 15:55:24 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.043s 
+2025-11-07 15:55:24 INFO  [c.c.LabEvaluationController] (executor-thread-4) getGitProject with id: 1
+2025-11-07 15:55:24 INFO  [c.c.LabEvaluationController] (executor-thread-5) get lab evaluation data for id :1
+2025-11-07 15:55:24 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: X145432
+2025-11-07 15:55:35 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.036s 
+2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: X145432
+2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-4) getAllLabEvaluations with code: X145432
+2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeacherWithToken with code: X145432
+2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnit by code
+2025-11-07 16:18:46 WARNING [o.a.r.t.i.AbstractWindowsTerminal] (Quarkus Main Thread) Failed to write out.
+2025-11-07 16:18:46 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus stopped in 0.106s

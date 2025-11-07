@@ -44,13 +44,10 @@ export class ProjectComponent {
     this.uploadProgress = 0;
     this.uploading = false;
     this.loading = false;
-    this.students.splice(0, this.students.length);
-    this.studentsFound.splice(0, this.studentsFound.length);
-    this.studentsNotFound.splice(0, this.studentsNotFound.length);
-    this.studentsFoundButNotInList.splice(
-      0,
-      this.studentsFoundButNotInList.length
-    );
+    this.students = [];
+    this.studentsFound = [];
+    this.studentsNotFound = [];
+    this.studentsFoundButNotInList = [];
   }
 
   onUpload() {
@@ -66,59 +63,80 @@ export class ProjectComponent {
         'POST',
         'http://localhost:8082/uploads/track-progress',
         formData,
-        {
-          reportProgress: true,
-        }
+        { reportProgress: true }
       );
 
       this.http.request(req).subscribe({
         next: (event) => {
-          if (event.type === HttpEventType.UploadProgress) {
-            if (event.total) {
-              this.uploadProgress = Math.round(
-                (event.loaded / event.total) * 100
-              ); // Calculate percentage growth
-            }
+          if (event.type === HttpEventType.UploadProgress && event.total) {
+            this.uploadProgress = Math.round((event.loaded / event.total) * 100);
           } else if (event.type === HttpEventType.Response) {
-            console.log('Fichier téléchargé avec succès:', event.body);
+            console.log('Fichier uploadé avec succès:', event.body);
           }
         },
         error: (error) => {
-          console.error("Erreur lors de l'upload:", error);
+          console.error("Erreur d'upload:", error);
           this.uploading = false;
         },
       });
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         const csv = reader.result as string;
         this.parseCSV(csv);
       };
-      reader.readAsText(this.selectedFile);
+      reader.readAsText(this.selectedFile, 'utf-8');
     }
   }
 
+  // Fonction de normalisation
+  private normalize(str: string): string {
+    return str
+      ? str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, '')
+        .replace(/[^a-z0-9]/g, '')
+      : '';
+  }
+
+  //  Lecture CSV
   parseCSV(csv: string): void {
-    const lines = csv.split('\n');
-    const header = lines[0].split(';'); // We assume that the first line contains the headers
+    csv = csv.trim().replace(/\r/g, '');
+    const separator = csv.includes(';') ? ';' : ',';
+    const lines = csv.split('\n').filter(line => line.trim() !== '');
+    const header = lines[0].replace('\uFEFF', '').split(separator).map(h => h.trim());
 
-    lines.forEach((line) => {
-      const values = line.split(';');
-      const jsonObject: any = {};
+    this.students = lines.slice(1).map(line => {
+      const values = line.split(separator).map(v => v.trim());
+      const obj: any = {};
+      header.forEach((key, i) => (obj[key] = values[i] || ''));
+      return obj;
+    });
 
-      header.forEach((key, index) => {
-        jsonObject[key] = values[index]; // We associate each value with its corresponding header
-      });
-      // Clear Carriage return in line and push it to the list
-      this.students.push(
-        JSON.parse(JSON.stringify(jsonObject).replaceAll('\\r', ''))
+    console.log('Étudiants lus depuis CSV:', this.students);
+  }
+
+  // Recherche(identifiant + nom/prénom)
+  private findStudentId(usernameOrName: string, students: any[]): boolean {
+    if (!usernameOrName) return false;
+    const normValue = this.normalize(usernameOrName);
+
+    return students.some((s) => {
+      const identifiant = this.normalize(s['Identifiant']);
+      const prenomNom = this.normalize(`${s['Prénom']}${s['Nom']}`);
+      const nomPrenom = this.normalize(`${s['Nom']}${s['Prénom']}`);
+
+      return (
+        normValue === identifiant ||
+        normValue === prenomNom ||
+        normValue === nomPrenom
       );
     });
-    this.students.shift(); // Remove header line
   }
 
   onSubmit() {
-    // Reinit variables
     this.studentsFound = [];
     this.studentsNotFound = [];
     this.studentsFoundButNotInList = [];
@@ -126,93 +144,92 @@ export class ProjectComponent {
     this.showStudentList = false;
     this.loading = true;
 
+    console.log('===  Lancement de la recherche ===');
+    console.log('Étudiants CSV:', this.students);
+
     this.apiService
       .getProjectForks(this.projectId, this.token)
       .pipe(
-        switchMap((forks) => {
-          let membersWithUrls = [];
-          for (let i = 0; i < forks.length; i++) {
-            const f = forks[i];
-            const fork_url = f['web_url'];
-            const membersRequest = this.apiService
+        switchMap((forks: any[]) => {
+          console.log('Forks récupérés:', forks);
+
+          const membersWithUrls = forks.map((f: any) =>
+            this.apiService
               .makeGetHttpRequest(f['_links']['members'], this.token)
               .pipe(
-                switchMap((members: any[]) => {
-                  // Pour chaque membre, on crée un couple [membre, webUrl]
-                  return members.map((member) => ({
-                    member, // Le membre
-                    fork_url, // L'URL du projet
-                  }));
-                }),
-                toArray() // Cast vers un tableau d'observable pour récupérer l'ensemble des membres d'un fork
-              );
-            membersWithUrls.push(membersRequest);
-          }
-          return forkJoin(membersWithUrls);
+                switchMap((members: any[]) =>
+                  members.map((member) => ({
+                    member,
+                    fork_url: f['web_url'],
+                  }))
+                ),
+                toArray()
+              )
+          );
+
+          return forkJoin<any[]>(membersWithUrls);
         })
       )
       .subscribe(
         (membersWithUrls: any[]) => {
-          // Tableau contenant chaque fork et à l'intérieur y'a un tableau de couple pour chaque membre du fork
-          for (let i = 0; i < membersWithUrls.length; i++) {
-            for (let j = 0; j < membersWithUrls[i].length; j++) {
-              const username = membersWithUrls[i][j]['member']['username'];
-              const name = membersWithUrls[i][j]['member']['name'];
-              const url = membersWithUrls[i][j]['fork_url'];
+          console.log('Membres GitLab:', membersWithUrls);
 
-              // Check if we find student not in the list given but still in project fork
-              if (this.findStudentId(username, this.students)) {
-                // Ajouter les informations du membre à la liste `studentsFound`
-                this.studentsFound.push({
-                  username: username,
-                  name: name,
-                  url: url,
-                });
+          for (let fork of membersWithUrls) {
+            for (let m of fork) {
+              const username = m.member.username;
+              const name = m.member.name;
+              const url = m.fork_url;
+
+              //  Vérifie par username, name OU identifiant CSV
+              if (
+                this.findStudentId(username, this.students) ||
+                this.findStudentId(name, this.students)
+              ) {
+                this.studentsFound.push({ username, name, url });
+                console.log('Trouvé dans CSV:', name, username);
               } else {
-                // Ajouter les informations du membre à la liste `studentsFoundButNotInList`
-                this.studentsFoundButNotInList.push({
-                  username: username,
-                  name: name,
-                  url: url,
-                });
+                this.studentsFoundButNotInList.push({ username, name, url });
+                console.log('Sur GitLab mais pas dans CSV:', name, username);
               }
             }
           }
 
+          // Étudiants du CSV non trouvés sur GitLab (recherche complète)
           this.students.forEach((s) => {
-            if (!this.findStudentId(s['Identifiant'], this.studentsFound)) {
-              const username = s['Identifiant'];
-              const name = s['Prénom'] + ' ' + s['Nom'];
-              this.studentsNotFound.push({ username: username, name: name });
+            const fullName = `${s['Prénom']} ${s['Nom']}`;
+            const identifiant = s['Identifiant'];
+            const normFullName = this.normalize(fullName);
+            const normIdentifiant = this.normalize(identifiant);
+
+            const found = this.studentsFound.some(sf => {
+              const normGitlabName = this.normalize(sf.name);
+              const normUsername = this.normalize(sf.username);
+              return (
+                normGitlabName === normFullName ||
+                normUsername === normFullName ||
+                normUsername === normIdentifiant
+              );
+            });
+
+            if (!found) {
+              this.studentsNotFound.push({
+                username: identifiant,
+                name: fullName,
+              });
+              console.log('Dans CSV mais pas sur GitLab:', fullName);
             }
           });
+
           this.loading = false;
           this.showStudentList = true;
         },
         (error) => {
-          console.error(
-            'Erreur lors de la récupération des forks ou des membres:',
-            error
-          );
+          console.error('Erreur récupération GitLab:', error);
           this.error =
             'Erreur lors de la récupération des forks ou des membres:\n' +
             JSON.stringify(error);
+          this.loading = false;
         }
       );
-  }
-
-  // returns true if id is in the list of students false otherwise
-  private findStudentId(id: string, students: any[]): boolean {
-    let i = 0;
-    let found = false;
-    while (!found && i < students.length) {
-      if (students[i].username != undefined) {
-        found = students[i].username == id;
-      } else {
-        found = students[i]['Identifiant'] == id;
-      }
-      i += 1;
-    }
-    return found;
   }
 }

@@ -210,45 +210,41 @@ export class HomeComponent {
   }
 
   parseCSV(csv: string): void {
-    this.students = [];
-    const lines = csv.split('\n').filter((line) => line.trim() !== ''); // Keep only non-empty lines
-    let header: string[] = [];
+    // Nettoyage du contenu CSV
+    csv = csv.trim().replace(/\r/g, '');
 
-    try {
-      header = JSON.parse(JSON.stringify(lines[0]).replaceAll('\\r', '')).split(
-        ';'
-      ); // We assume that the first line contains the headers
-    } catch (error) {
-      console.log(error);
-      this.uploading = false;
-      this.parseErrorMessage = `An error occurred: ${
-        error instanceof Error ? error.message : String(error)
-      }`;
-      return;
-    }
+    // Détection automatique du séparateur
+    const separator = csv.includes(';') ? ';' : ',';
 
+    // Découpage des lignes
+    const lines = csv.split('\n').filter(line => line.trim() !== '');
+
+    // Suppression du BOM et nettoyage des en-têtes
+    const header = lines[0].replace('\uFEFF', '').split(separator).map(h => h.trim());
+
+    // Vérification de l’en-tête
     if (!this.checkHeader(header)) {
-      this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide`;
+      this.parseErrorMessage = `En-tête invalide : L'en-tête du fichier doit contenir (uniquement) 'Identifiant', 'Nom', et 'Prénom'. Veuillez choisir un fichier avec un en-tête valide.`;
       this.uploading = false;
       return;
     }
 
-    lines.forEach((line) => {
-      const values = line.split(';');
-      const jsonObject: any = {};
-
-      header.forEach((key, index) => {
-        jsonObject[key] = values[index]; // We associate each value with its corresponding header
-      });
-      // Clear carriage return in line and push it to the student list
-      this.students.push(
-        JSON.parse(JSON.stringify(jsonObject).replaceAll('\\r', ''))
-      );
+    // Lecture des données
+    this.students = lines.slice(1).map(line => {
+      const values = line.split(separator).map(v => v.trim());
+      const obj: any = {};
+      header.forEach((key, i) => (obj[key] = values[i] || ''));
+      return obj;
     });
-    this.students.shift(); // Remove header line
+
+    // Vérification de la lecture
+    console.log('Étudiants lus depuis CSV:', this.students);
+
     this.uploading = false;
     this.successUploadMessage = 'Fichier téléversé avec succès';
+    this.parseErrorMessage = '';
   }
+
 
   onSubmit() {
     let addTeacherSuccesfully = false;
