@@ -1,0 +1,26 @@
+= Prise en main
+
+== Prérequis
+- JDK 17
+- Node.js 18+
+- PostgreSQL
+- GitLab + Token API personnel
+
+== Lancer en dev
+
+[source,bash]
+----
+# Backend
+cd panel-backend
+./mvnw clean install -DskipTests
+./mvnw quarkus:dev
+
+# Frontend
+cd panel-frontend
+npm install
+ng serve
+----
+
+== URLs
+- API : http://localhost:8082/api
+- UI  : http://localhost:4200

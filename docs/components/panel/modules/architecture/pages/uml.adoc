@@ -1,0 +1,132 @@
+= Diagrammes UML
+
+== Modèle de domaine
+
+[kroki, format=svg, type=plantuml]
+----
+@startuml
+title Diagramme UML des entités principales - Gestion des Projets Étudiants GitLab
+
+' =============================
+' Classes principales
+' =============================
+
+class Utilisateur {
+  - id: Long
+  - nomUtilisateur: String
+  - prénom: String
+  - nom: String
+  - motDePasse: String
+  - rôles: List<Rôle>
+  - unitésEnseignement: List<UnitéEnseignement>
+}
+
+class Étudiant {
+  - numéro: String
+}
+
+class Enseignant {
+  - jetonAccès: String
+}
+
+class Rôle {
+  - id: Long
+  - rôle: String
+}
+
+class UnitéEnseignement {
+  - id: Long
+  - code: String
+  - intitulé: String
+  - utilisateurs: List<Utilisateur>
+  - évaluations: List<ÉvaluationPratique>
+}
+
+class ÉvaluationPratique {
+  - id: Long
+  - titre: String
+  - dateDébut: Date
+  - dateFin: Date
+  - modeCréation: String  ' aléatoire ou manuel
+  - unitéEnseignement: UnitéEnseignement
+  - groupesÉtudiants: List<GroupeÉtudiants>
+  - projetRéférence: ProjetGitLab  ' projet modèle à forker (optionnel)
+}
+
+class GroupeÉtudiants {
+  - id: Long
+  - nom: String
+  - tailleGroupe: int
+  - modeCréation: String
+  - étudiants: List<Étudiant>
+  - projetGitLab: ProjetGitLab
+}
+
+class GroupeGitLab {
+  - id: Long
+  - nom: String
+  - url: String
+  - projetsGitLab: List<ProjetGitLab>
+}
+
+class ProjetGitLab {
+  - id: Long
+  - description: String
+  - urlDépôt: String
+  - statutPipeline: String
+  - estFork: Boolean
+}
+
+' =============================
+' Héritage
+' =============================
+
+Utilisateur <|-- Étudiant #red
+Utilisateur <|-- Enseignant #red
+
+' =============================
+' Relations
+' =============================
+
+Utilisateur "0..*" -- "0..*" Rôle : possède >
+Utilisateur "0..*" -- "0..*" UnitéEnseignement : inscrit à >
+UnitéEnseignement "1" -- "0..*" ÉvaluationPratique : contient >
+ÉvaluationPratique "1" -- "0..*" GroupeÉtudiants : regroupe >
+GroupeÉtudiants "1" -- "0..*" Étudiant : contient >
+GroupeÉtudiants "1" -- "1" ProjetGitLab : lié à >
+ÉvaluationPratique "0..1" -- "1" ProjetGitLab : < utilise comme projet de référence >
+GroupeGitLab "1" -- "0..*" ProjetGitLab : contient >
+
+Enseignant "1" ..> "0..*" GroupeÉtudiants : < crée >
+Enseignant "1" ..> "0..*" GroupeGitLab : < gère via jeton GitLab >
+Enseignant "1" ..> "0..*" ProjetGitLab : < admin >
+
+' =============================
+' Notes
+' =============================
+
+note right of Enseignant
+Le jeton d’accès correspond au
+« Personal Access Token » GitLab,
+utilisé pour créer et gérer les groupes/projets
+via l’API GitLab.
+end note
+
+note left of GroupeGitLab
+Un Groupe GitLab représente un espace GitLab
+(parent) regroupant tous les projets
+d’une même Unité d’Enseignement ou évaluation.
+end note
+
+note top of ÉvaluationPratique
+Chaque évaluation pratique (TP) peut
+- créer des projets vides, ou
+- forker un projet modèle.
+end note
+
+note top of GroupeÉtudiants
+Chaque groupe d’étudiants correspond
+à un projet GitLab distinct au sein du Groupe GitLab.
+end note
+@enduml
+----

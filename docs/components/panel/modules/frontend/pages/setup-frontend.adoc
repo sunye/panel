@@ -1,0 +1,16 @@
+= Installation frontend
+
+== Lancer l’UI
+[source,bash]
+----
+cd panel-frontend
+npm install
+ng serve
+----
+
+== URL
+http://localhost:4200
+
+== Remarques
+- Angular CLI 18 recommandé
+- Node 18+ supporté
