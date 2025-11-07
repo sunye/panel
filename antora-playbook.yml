@@ -1,11 +1,11 @@
 site:
   title: Panel – Documentation
-  start_page: index.adoc
+  start_page: panel::index.adoc
 
 content:
   sources:
     - url: .
-      branches: main
+      branches: HEAD
       start_path: docs/components/panel
 
 asciidoc:

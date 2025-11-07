@@ -17,7 +17,7 @@
 | POST | /api/users/registersTeacher | Création enseignant
 | POST | /api/users/registersStudent | Création étudiant
 | PUT  | /api/users/newPassword | Changer mot de passe
-| GET  | /api/users/{username} | Détails d’un utilisateur
+| GET  | /api/users/\{username} | Détails d’un utilisateur
 |===
 
 == UE / Groupes / Projets
@@ -25,7 +25,7 @@
 |===
 | Méthode | Chemin | Description
 
-| POST | /api/users/{username}/teachingUnits/{code} | Ajouter un utilisateur à une UE
-| POST | /api/users/{username}/suppTeachingUnits/{code} | Retirer un utilisateur d’une UE
-| GET  | /api/users/{username}/teachingUnits | Lister les UE d’un utilisateur
+| POST | /api/users/\{username}/teachingUnits/\{code} | Ajouter un utilisateur à une UE
+| POST | /api/users/\{username}/suppTeachingUnits/\{code} | Retirer un utilisateur d’une UE
+| GET  | /api/users/\{username}/teachingUnits | Lister les UE d’un utilisateur
 |===
