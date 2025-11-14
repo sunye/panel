@@ -38,19 +38,58 @@ ng serve        # Lancement de l'application en mode développement
 L'interface utilisateur de l'application est accessible avec le navigateur via http://localhost:4200.
 
 
+== Lancement en mode local (avec script automatique)
+
+Pour lancer rapidement l'application complète en mode local (PostgreSQL + Backend + Frontend), utilisez le script automatisé :
+
+[source,sh]
+----
+./start-all.sh
+----
+
+*Ce script va automatiquement :*
+
+* Démarrer PostgreSQL via Docker sur le port 5433
+* Démarrer le backend Quarkus sur http://localhost:8082
+* Démarrer le frontend Angular sur http://localhost:4200
+
+*Prérequis :*
+
+* Docker installé et en cours d'exécution
+* Java 17 installé
+* Node.js et npm installés
+
+*Utilisateurs de test disponibles :*
+
+* Username : `admin` / Password : `admin`
+* Username : `test` / Password : `test`
+
+*Note :* Pour arrêter l'application, appuyez sur `Ctrl+C` dans le terminal.
+
+
 ## Lancement du projet via docker
-Il faut avoir docker et que le daemon soit démarrer, se placer à la racine et lancer :
+
+Il faut avoir docker et que le daemon soit démarré, se placer à la racine et lancer :
+
 [source, sh]
 ----
-docker login docker-registry.univ-nantes.fr
 docker compose up -d
 ----
 
-On peut ensuite aller sur le link:localhost:4200[Frontend]
+*Note* : Le premier démarrage peut prendre 5-10 minutes car GitLab doit s'initialiser.
 
+On peut ensuite accéder à :
 
-// 🚨 **Warning:** Ne fonctionne pas encore +
-// Communication entre le conteneur du front et du back en cause du dysfonctionnement
+* link:http://localhost:4200[Frontend Angular] (port 4200)
+* link:http://localhost:8082[Backend Quarkus] (port 8082)
+* link:http://localhost:8080[GitLab] (port 8080)
+
+### Configuration de GitLab et GitLab Runner
+
+Pour configurer GitLab et GitLab Runner, consultez le fichier link:GITLAB_SETUP.md[GITLAB_SETUP.md] qui contient toutes les instructions détaillées.
+
+*Important* : Les images sont maintenant construites localement. Plus besoin d'accès au registre de l'université de Nantes !
+
 
 
 // ## Lancement du serveur Angular
@@ -73,9 +112,3 @@ On peut ensuite aller sur le link:localhost:4200[Frontend]
 // ----
 // docker run -d -p 4202:4200 docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/front_exemple:latest
 // ----
-
-// == Simulation du backend avec Mockoon pour les uploads de fichiers
-// * Télécharger Mockoon à l'adresse : https://mockoon.com/
-// * Ouvrir Mockoon et créer un nouvel environnement
-// * Ajouter un endpoint avec comme URL `/uploads` et comme méthode `POST`
-// * Lancer l'environnement Mockoon sur le port 3000
