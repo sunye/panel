@@ -1,29 +1,86 @@
+networks:
+  networkCapstone:
+
+volumes:
+  postgres_data:
+  gitlab_config:
+  gitlab_logs:
+  gitlab_data:
+  gitlab_runner_config:
+
 services:
   db:
-    container_name: test_db
-    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
-    restart: always
+    container_name: panel_db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paneldb
+      POSTGRES_USER: panel
+      POSTGRES_PASSWORD: panel123
     ports:
-      - 5432:5432
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./panel-backend/src/main/resources/init_postgre.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
       - networkCapstone
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U panel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   quarkus:
-    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/backend:latest
+    container_name: panel_backend
+    build: ./panel-backend
+    restart: unless-stopped
     ports:
-      - 8082:8082
+      - "8082:8082"
     networks:
       - networkCapstone
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    environment:
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://db:5432/paneldb
+      QUARKUS_DATASOURCE_USERNAME: panel
+      QUARKUS_DATASOURCE_PASSWORD: panel123
+
   angular:
-    image: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/frontend:latest
+    container_name: panel_frontend
+    build: ./panel-frontend
+    restart: unless-stopped
     ports:
-      - 4200:4200
+      - "4200:4200"
     networks:
       - networkCapstone
     depends_on:
       - quarkus
 
-networks:
-  networkCapstone:
-    driver: bridge
+  gitlab:
+    restart: unless-stopped
+    image: gitlab/gitlab-ce:latest
+    container_name: panel_gitlab
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        gitlab_rails['gitlab_shell_ssh_port'] = 2222
+    ports:
+      - '8080:80'
+      - '2222:22'
+    volumes:
+      - 'gitlab_data:/var/opt/gitlab'
+      - 'gitlab_config:/etc/gitlab'
+      - 'gitlab_logs:/var/log/gitlab'
+    networks:
+      - networkCapstone
+
+  gitlab-runner:
+    restart: unless-stopped
+    image: gitlab/gitlab-runner
+    container_name: panel_gitlab_runner
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock'
+      - 'gitlab_runner_config:/etc/gitlab-runner'
+      - 'gitlab_config:/etc/gitlab'
+    networks:
+      - networkCapstone
