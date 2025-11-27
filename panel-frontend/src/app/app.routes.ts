@@ -4,6 +4,7 @@ import { HomeComponent } from './home/home.component';
 import { ProjectComponent } from './project/project.component';
 import { UserLoginComponent } from './user-login/user-login.component';
 import { CreateAccountComponent } from './create-account/create-account.component';
+import { RegisterComponent } from './register/register.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ProjectMonitoringComponent } from './project-monitoring/project-monitoring.component';
 import { TeachingUnitComponent } from './teaching-unit/teaching-unit.component';
@@ -19,6 +20,7 @@ import { TeachingUnitsManagementComponent } from './teaching-units-management/te
 export const routes: Routes = [
   // Routes publiques
   { path: 'login', component: UserLoginComponent },
+  { path: 'register', component: RegisterComponent },
   { path: 'create', component: CreateAccountComponent },
   { path: 'resetPassword', component: ResetPasswordComponent },
   { path: 'forbidden', component: ForbiddenComponent },

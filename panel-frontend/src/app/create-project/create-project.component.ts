@@ -5,6 +5,10 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { TeachingUnitService } from '../services/teaching-unit.service';
 import { LabEvaluationService } from '../services/lab-evaluation.service';
+import { GitlabApiService } from '../services/gitlab-api.service';
+import { UserProfileService } from '../services/user-profile.service';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 interface TeachingUnit {
   code: string;
@@ -17,6 +21,8 @@ interface Student {
   firstName: string;
   lastName: string;
   email: string;
+  gitlabUsername?: string;
+  gitlabAccountExists?: boolean;
 }
 
 interface ManualGroup {
@@ -37,34 +43,34 @@ export class CreateProjectComponent implements OnInit {
   selectedTeachingUnit: string = '';
   teachingUnits: TeachingUnit[] = [];
   students: Student[] = [];
-  
+
   // Étape 2: Configuration des groupes
   groupSize: number = 2;
   groupCreationMode: 'RANDOM' | 'MANUAL' = 'RANDOM';
   manualGroups: ManualGroup[] = [];
-  
+
   // Étape 3: Projet de référence (pour fork)
   useReferenceProject: boolean = false;
   referenceProjectId: number | null = null;
-  
+
   // Configuration GitLab (optionnel - si l'enseignant veut utiliser son propre token)
   usePersonalToken: boolean = false;
   gitlabToken: string = '';
   gitlabUsername: string = '';
   // Optional admin token to allow backend to create student accounts automatically
   gitlabAdminToken: string = '';
-  
+
   // Dates
   startDate: string = '';
   endDate: string = '';
-  
+
   // UI State
   currentStep: number = 1;
   loading: boolean = false;
   error: string | null = null;
   success: boolean = false;
   createdProjectDetails: any = null;
-  
+
   // Pour la création manuelle des groupes
   availableStudents: Student[] = [];
   currentGroupName: string = '';
@@ -77,8 +83,10 @@ export class CreateProjectComponent implements OnInit {
     private http: HttpClient,
     private router: Router,
     private teachingUnitService: TeachingUnitService,
-    private labEvaluationService: LabEvaluationService
-  ) {}
+    private labEvaluationService: LabEvaluationService,
+    private gitlabApiService: GitlabApiService,
+    private userProfileService: UserProfileService
+  ) { }
 
   ngOnInit(): void {
     this.loadTeachingUnits();
@@ -124,16 +132,17 @@ export class CreateProjectComponent implements OnInit {
               // Filtrer les utilisateurs dont le username commence par "etudiant" 
               // OU qui n'ont pas de rôle admin/teacher
               const username = u.username.toLowerCase();
-              return !username.includes('admin') && 
-                     !username.includes('teacher') && 
-                     !username.includes('prof') &&
-                     !username.includes('root');
+              return !username.includes('admin') &&
+                !username.includes('teacher') &&
+                !username.includes('prof') &&
+                !username.includes('root');
             })
             .map((u: any) => ({
               username: u.username,
               firstName: u.firstname || u.firstName || '',
               lastName: u.lastname || u.lastName || '',
-              email: u.email || u.username + '@example.com'
+              email: u.email || u.username + '@example.com',
+              gitlabUsername: u.username // Default to student number
             }));
           this.availableStudents = [...this.students];
           this.loading = false;
@@ -181,13 +190,13 @@ export class CreateProjectComponent implements OnInit {
         //   return false;
         // }
         return true;
-      
+
       case 2:
         // Si aucun étudiant, passer directement à l'étape suivante
         if (this.students.length === 0) {
           return true;
         }
-        
+
         if (this.groupCreationMode === 'RANDOM') {
           if (this.groupSize < 1 || this.groupSize > this.students.length) {
             this.error = `La taille des groupes doit être entre 1 et ${this.students.length}`;
@@ -209,7 +218,7 @@ export class CreateProjectComponent implements OnInit {
           }
         }
         return true;
-      
+
       case 3:
         if (this.useReferenceProject && !this.referenceProjectId) {
           this.error = 'Veuillez spécifier l\'ID du projet de référence';
@@ -220,7 +229,7 @@ export class CreateProjectComponent implements OnInit {
           return false;
         }
         return true;
-      
+
       default:
         return true;
     }
@@ -255,7 +264,7 @@ export class CreateProjectComponent implements OnInit {
   removeManualGroup(index: number): void {
     const group = this.manualGroups[index];
     // Remettre les étudiants dans la liste disponible
-    const studentsToRestore = this.students.filter(s => 
+    const studentsToRestore = this.students.filter(s =>
       group.studentUsernames.includes(s.username)
     );
     this.availableStudents.push(...studentsToRestore);
@@ -291,6 +300,38 @@ export class CreateProjectComponent implements OnInit {
       return;
     }
 
+    // 1. Update student profiles first to ensure backend has correct GitLab usernames
+    this.updateStudentProfiles().subscribe({
+      next: () => {
+        // 2. Proceed with project creation
+        this.proceedWithProjectCreation(currentUsername);
+      },
+      error: (err) => {
+        console.error('Error updating student profiles:', err);
+        // We continue even if profile update fails, hoping backend has correct data or defaults work
+        this.proceedWithProjectCreation(currentUsername);
+      }
+    });
+  }
+
+  updateStudentProfiles() {
+    const studentsToUpdate = this.students.filter(s => s.gitlabUsername);
+    if (studentsToUpdate.length === 0) {
+      return of([]);
+    }
+
+    const updates = studentsToUpdate.map(student =>
+      this.userProfileService.updateGitLabToken(student.username, '', student.gitlabUsername!)
+        .pipe(catchError(err => {
+          console.error(`Failed to update profile for ${student.username}`, err);
+          return of(null); // Continue even if one fails
+        }))
+    );
+
+    return forkJoin(updates);
+  }
+
+  proceedWithProjectCreation(currentUsername: string) {
     const requestBody: any = {
       name: this.projectName,
       startDate: this.startDate,
@@ -350,7 +391,7 @@ export class CreateProjectComponent implements OnInit {
     this.success = false;
     this.error = null;
     this.createdProjectDetails = null;
-    
+
     const today = new Date();
     this.startDate = this.formatDate(today);
     const endDateDefault = new Date(today);
@@ -369,4 +410,117 @@ export class CreateProjectComponent implements OnInit {
     this.currentGroupName = '';
     this.currentGroupStudents = [];
   }
+
+  // Verify GitLab accounts exist
+  verifyGitLabAccounts(): void {
+    this.loading = true;
+    this.error = null;
+
+    const studentsWithGitlab = this.students.filter(s => s.gitlabUsername);
+
+    if (studentsWithGitlab.length === 0) {
+      this.error = 'Aucun étudiant n\'a de nom d\'utilisateur GitLab configuré';
+      this.loading = false;
+      return;
+    }
+
+    let checkedCount = 0;
+    let existsCount = 0;
+    let missingCount = 0;
+
+    studentsWithGitlab.forEach(student => {
+      this.gitlabApiService.checkUserExists(student.gitlabUsername!).subscribe({
+        next: (exists: boolean) => {
+          student.gitlabAccountExists = exists;
+          if (exists) existsCount++;
+          else missingCount++;
+
+          checkedCount++;
+          this.checkVerificationCompletion(checkedCount, studentsWithGitlab.length, existsCount, missingCount);
+        },
+        error: (err: any) => {
+          console.error(`Error checking GitLab account for ${student.gitlabUsername}:`, err);
+          student.gitlabAccountExists = false;
+          missingCount++;
+
+          checkedCount++;
+          this.checkVerificationCompletion(checkedCount, studentsWithGitlab.length, existsCount, missingCount);
+        }
+      });
+    });
+  }
+
+  checkVerificationCompletion(checked: number, total: number, exists: number, missing: number): void {
+    if (checked === total) {
+      this.loading = false;
+      if (missing > 0) {
+        if (confirm(`Vérification terminée:\n✓ ${exists} compte(s) GitLab trouvé(s)\n✗ ${missing} compte(s) manquant(s)\n\nVoulez-vous créer automatiquement les comptes manquants sur GitLab ?`)) {
+          this.createMissingGitLabAccounts();
+        }
+      } else {
+        alert(`Vérification terminée:\n✓ ${exists} compte(s) GitLab trouvé(s)\n✗ ${missing} compte(s) manquant(s)`);
+      }
+    }
+  }
+
+  createMissingGitLabAccounts(): void {
+    const token = localStorage.getItem('gitlabToken');
+    if (!token) {
+      alert("Erreur: Token GitLab non trouvé. Veuillez configurer votre token dans votre profil (http://localhost:4200/profile).");
+      return;
+    }
+
+    this.loading = true;
+    const missingStudents = this.students.filter(s => s.gitlabUsername && s.gitlabAccountExists === false);
+    let createdCount = 0;
+    let errorCount = 0;
+    let processedCount = 0;
+    let errorMessages: string[] = [];
+
+    missingStudents.forEach(student => {
+      // Create user object for GitLab API
+      const newUser = {
+        name: `${student.firstName} ${student.lastName}`,
+        username: student.gitlabUsername,
+        email: student.email,
+        password: 'PanelStudent2024!', // Stronger default password
+        skip_confirmation: true
+      };
+
+      this.gitlabApiService.createUser(newUser).subscribe({
+        next: (user) => {
+          console.log(`Created GitLab user for ${student.username}`);
+          student.gitlabAccountExists = true;
+          createdCount++;
+          processedCount++;
+          this.checkCreationCompletion(processedCount, missingStudents.length, createdCount, errorCount, errorMessages);
+        },
+        error: (err) => {
+          console.error(`Failed to create GitLab user for ${student.username}`, err);
+          errorCount++;
+          processedCount++;
+          // Try to extract meaningful error message
+          let msg = err.error?.message || err.message || 'Unknown error';
+          if (typeof msg === 'object') msg = JSON.stringify(msg);
+          errorMessages.push(`${student.username}: ${msg}`);
+          this.checkCreationCompletion(processedCount, missingStudents.length, createdCount, errorCount, errorMessages);
+        }
+      });
+    });
+  }
+
+  checkCreationCompletion(processed: number, total: number, created: number, errors: number, errorMessages: string[] = []): void {
+    if (processed === total) {
+      this.loading = false;
+      let message = `Création terminée:\n✓ ${created} compte(s) créé(s)\n✗ ${errors} erreur(s)`;
+      if (errors > 0 && errorMessages.length > 0) {
+        message += `\n\nDétails des erreurs:\n` + errorMessages.join('\n');
+      } else {
+        message += `\n\nMot de passe par défaut: PanelStudent2024!`;
+      }
+      alert(message);
+    }
+  }
+
+
 }

@@ -57,23 +57,26 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
 
     @Override
     @Transactional
-    public CreateEvaluationResponse createEvaluationWithGroups(CreateEvaluationRequest request, String teacherUsername) throws Exception {
+    public CreateEvaluationResponse createEvaluationWithGroups(CreateEvaluationRequest request, String teacherUsername)
+            throws Exception {
 
         log.info("🔧 Creating evaluation '{}' for teacher '{}'", request.getName(), teacherUsername);
 
-        //-----------------------------------------------------
+        // -----------------------------------------------------
         // 1. VALIDATE TEACHER
-        //-----------------------------------------------------
+        // -----------------------------------------------------
 
         Users user = usersRepository.findByUsername(teacherUsername);
-        if (user == null) throw new UserNotFoundException("Teacher not found: " + teacherUsername);
-        if (!(user instanceof Teacher)) throw new IllegalArgumentException("User is not a teacher: " + teacherUsername);
+        if (user == null)
+            throw new UserNotFoundException("Teacher not found: " + teacherUsername);
+        if (!(user instanceof Teacher))
+            throw new IllegalArgumentException("User is not a teacher: " + teacherUsername);
 
         Teacher teacher = (Teacher) user;
 
-        //-----------------------------------------------------
+        // -----------------------------------------------------
         // 1B. DETERMINE WHICH TOKEN TO USE
-        //-----------------------------------------------------
+        // -----------------------------------------------------
 
         String gitlabToken;
 
@@ -89,9 +92,9 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
             throw new IllegalArgumentException("No GitLab token available (front or profile)");
         }
 
-        //-----------------------------------------------------
+        // -----------------------------------------------------
         // 2. VALIDATE TEACHING UNIT
-        //-----------------------------------------------------
+        // -----------------------------------------------------
 
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(request.getTeachingUnitCode());
         if (teachingUnit == null)
@@ -102,8 +105,11 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
                 .map(u -> (Student) u)
                 .collect(Collectors.toList());
 
-        if (students.isEmpty())
-            throw new IllegalArgumentException("No students found in teaching unit: " + request.getTeachingUnitCode());
+        // Allow creating evaluations without students (teacher can add students later)
+        if (students.isEmpty()) {
+            log.warn("No students found in teaching unit: {}. Creating evaluation without groups.",
+                    request.getTeachingUnitCode());
+        }
 
         LabEvaluation labEvaluation = new LabEvaluation();
         labEvaluation.setName(request.getName());
@@ -115,13 +121,17 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
 
         if (request.getReferenceProjectId() != null) {
             GitProject ref = gitProjectRepository.findById(request.getReferenceProjectId());
-            if (ref == null) throw new IllegalArgumentException("Reference project not found");
+            if (ref == null)
+                throw new IllegalArgumentException("Reference project not found");
             labEvaluation.setReferenceProject(ref);
         }
 
         labEvaluationRepository.persist(labEvaluation);
 
-        List<StudentGroup> studentGroups = formStudentGroups(request, students, labEvaluation);
+        // Only create student groups if students exist
+        List<StudentGroup> studentGroups = students.isEmpty()
+                ? new ArrayList<>()
+                : formStudentGroups(request, students, labEvaluation);
 
         String displayName = teachingUnit.getCode() + " - " + request.getName();
         String path = sanitizeGroupName(teachingUnit.getCode() + "-" + request.getName() + "-" + labEvaluation.getId());
@@ -142,15 +152,13 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
                         Long.valueOf(labEvaluation.getReferenceProject().getGitProjectId()),
                         Long.valueOf(gitLabGroup.getGitlabGroupId()),
                         group.getName(),
-                        gitlabToken
-                );
+                        gitlabToken);
                 project.setIsFork(true);
             } else {
                 project = gitLabApiService.createProject(
                         group.getName(),
                         Long.valueOf(gitLabGroup.getGitlabGroupId()),
-                        gitlabToken
-                );
+                        gitlabToken);
                 project.setIsFork(false);
             }
 
@@ -162,49 +170,50 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
             studentGroupRepository.persist(group);
 
             // 8. ADD TEACHER TO PROJECT
-            String teacherGitlabUsername = teacher.getGitlabUsername() != null && !teacher.getGitlabUsername().isEmpty() 
-                ? teacher.getGitlabUsername() : teacher.getUsername();
+            String teacherGitlabUsername = teacher.getGitlabUsername() != null && !teacher.getGitlabUsername().isEmpty()
+                    ? teacher.getGitlabUsername()
+                    : teacher.getUsername();
             Long teacherGitLabId = gitLabApiService.getUserIdByUsername(teacherGitlabUsername, gitlabToken);
             gitLabApiService.addMemberToProject(
                     Long.valueOf(project.getGitProjectId()),
                     teacherGitLabId,
                     50,
-                    gitlabToken
-            );
+                    gitlabToken);
 
-            // 9. ADD STUDENTS TO PROJECT (vérification existence - pas de création auto)
+            // 9. ADD STUDENTS TO PROJECT
             List<String> usernames = group.getStudents().stream()
                     .map(Users::getUsername)
                     .toList();
 
             List<Long> studentIds = new ArrayList<>();
             for (Users student : group.getStudents()) {
+                // Use gitlabUsername if configured, otherwise fallback to username
+                String gitlabUsername = (student.getGitlabUsername() != null && !student.getGitlabUsername().isEmpty())
+                        ? student.getGitlabUsername()
+                        : student.getUsername();
+
                 Long studentId = null;
                 try {
-                    studentId = gitLabApiService.getUserIdByUsername(student.getUsername(), gitlabToken);
-                    log.info("[GitLab] Found existing student user '{}'", student.getUsername());
+                    studentId = gitLabApiService.getUserIdByUsername(gitlabUsername, gitlabToken);
+                    log.info("[GitLab] Found user '{}' in GitLab (ID: {})", gitlabUsername, studentId);
                 } catch (Exception e) {
-                    // Code de création automatique gardé pour référence future - décommenter si besoin
-                    /*
                     if (gitlabAdminToken != null) {
-                        log.info("[GitLab] Creating missing student user '{}' via admin token", student.getUsername());
+                        log.info("[GitLab] User '{}' not found in GitLab. Creating via admin token...", gitlabUsername);
                         String email = null;
                         String name = null;
                         if (student instanceof Student) {
                             email = ((Student) student).getEmail();
                             name = ((Student) student).getFirstName() + " " + ((Student) student).getLastName();
                         } else {
-                            email = student.getUsername() + "@example.com";
+                            email = gitlabUsername + "@example.com";
                             name = student.getUsername();
                         }
-                        studentId = gitLabApiService.createUser(student.getUsername(), email, name, gitlabAdminToken);
+                        studentId = gitLabApiService.createUser(gitlabUsername, email, name, gitlabAdminToken);
                     } else {
-                    */
-                        throw new Exception("GitLab user not found: " + student.getUsername() +
-                            ". Please create this user manually in GitLab first, or provide an admin token to create it automatically.");
-                    /*
+                        throw new Exception("GitLab user not found: " + gitlabUsername
+                                + " (database user: " + student.getUsername() + ")"
+                                + ". Please configure gitlabUsername in user profile or provide an admin token to create the user.");
                     }
-                    */
                 }
                 studentIds.add(studentId);
             }
@@ -214,8 +223,7 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
                         Long.valueOf(project.getGitProjectId()),
                         id,
                         30,
-                        gitlabToken
-                );
+                        gitlabToken);
             }
 
             // 10. BUILD DTO
@@ -229,9 +237,9 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
             dtoList.add(dto);
         }
 
-        //-----------------------------------------------------
+        // -----------------------------------------------------
         // 11. RETURN RESPONSE
-        //-----------------------------------------------------
+        // -----------------------------------------------------
 
         CreateEvaluationResponse response = new CreateEvaluationResponse();
         response.setEvaluationId(labEvaluation.getId());
@@ -247,7 +255,8 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
     // GROUP CREATION CODE
     // ---------------------------------------------------------
 
-    private List<StudentGroup> formStudentGroups(CreateEvaluationRequest request, List<Student> students, LabEvaluation lab) {
+    private List<StudentGroup> formStudentGroups(CreateEvaluationRequest request, List<Student> students,
+            LabEvaluation lab) {
 
         List<StudentGroup> groups = new ArrayList<>();
 

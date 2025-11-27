@@ -15,20 +15,20 @@ export class ProfileComponent implements OnInit {
   gitlabUsername: string = '';
   gitlabToken: string = '';
   hasExistingToken: boolean = false;
-  
+
   loading: boolean = false;
   saveSuccess: boolean = false;
   saveError: string = '';
 
   constructor(
     private userProfileService: UserProfileService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Get the current username from localStorage
     this.username = localStorage.getItem('username') || '';
     console.log('Username from localStorage:', this.username);
-    
+
     if (this.username) {
       this.loadGitLabConfig();
     } else {
@@ -66,9 +66,13 @@ export class ProfileComponent implements OnInit {
       next: () => {
         this.saveSuccess = true;
         this.hasExistingToken = true;
+
+        // Save to localStorage so GitlabApiService can use it
+        localStorage.setItem('gitlabToken', this.gitlabToken);
+
         this.gitlabToken = ''; // Clear the token field for security
         this.loading = false;
-        
+
         // Clear success message after 3 seconds
         setTimeout(() => {
           this.saveSuccess = false;

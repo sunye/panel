@@ -6,22 +6,25 @@
 
 <div class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
   <img src="./assets/images/pngegg.png" width="80" height="80">
-    <h2 [ngClass]="['h2', appComponent.colorMode]">Connexion</h2>
-    <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
+  <h2 [ngClass]="['h2', appComponent.colorMode]">Connexion</h2>
+  <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
 
-    <!-- Affichage du spinner de chargement quand 'loading' est true -->
-    <div *ngIf="loading" class="spinner-container">
-      <div class="spinner"></div>
-      <p>Connexion en cours...</p>
-    </div>
+  <!-- Affichage du spinner de chargement quand 'loading' est true -->
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+    <p>Connexion en cours...</p>
+  </div>
 
-    <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
-      <input type="email" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" name="username" #mail="ngModel" placeholder="Nom d'utilisateur" [(ngModel)]="user.username" required>
-      <!-- TODO changer Email si c'est pas le truc use pour se connecter avec le password -->
-      <div [hidden]="mail.valid || mail.pristine" class="alert alert-danger">Nom d'utilisateur requis</div>
-      <input  type="password" [ngClass]="['form-control', appComponent.colorMode]" class="form-control" name="password" placeholder="Mot de passe" [(ngModel)]="user.password" required>
-      <button type="submit"   class="btn btn-custom-submit mt-3" [disabled]="!playerForm.form.valid">Se Connecter</button>
-    </form>
-    <p>Mot de passe oublié ? <a routerLink="/resetPassword"><br>Cliquez ici</a> pour changer de mot de passe</p>
+  <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
+    <input type="email" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" name="username"
+      #mail="ngModel" placeholder="Nom d'utilisateur" [(ngModel)]="user.username" required>
+    <!-- TODO changer Email si c'est pas le truc use pour se connecter avec le password -->
+    <div [hidden]="mail.valid || mail.pristine" class="alert alert-danger">Nom d'utilisateur requis</div>
+    <input type="password" [ngClass]="['form-control', appComponent.colorMode]" class="form-control" name="password"
+      placeholder="Mot de passe" [(ngModel)]="user.password" required>
+    <button type="submit" class="btn btn-custom-submit mt-3" [disabled]="!playerForm.form.valid">Se Connecter</button>
+  </form>
+  <p>Mot de passe oublié ? <a routerLink="/resetPassword"><br>Cliquez ici</a> pour changer de mot de passe</p>
+  <p>Pas encore de compte ? <a routerLink="/register"><br>Créer un compte</a></p>
 
 </div>

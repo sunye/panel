@@ -29,7 +29,7 @@ export class LoginServiceService {
       if (!!localStorage.getItem('expirationDate')) {
         this.date.setSeconds(
           new Date().getSeconds() +
-            parseInt(localStorage.getItem('expirationDate')!)
+          parseInt(localStorage.getItem('expirationDate')!)
         );
         localStorage.removeItem('expirationDate');
       }
@@ -51,6 +51,18 @@ export class LoginServiceService {
 
   register(user: User) {
     return this._http.post(this.baseUrl + '/registersTeacher', user);
+  }
+
+  registerStudent(user: User) {
+    return this._http.post(this.baseUrl + '/registersStudent', user, {
+      headers: this.requestHeaders,
+    });
+  }
+
+  registerTeacher(user: User) {
+    return this._http.post(this.baseUrl + '/registersTeacher', user, {
+      headers: this.requestHeaders,
+    });
   }
 
   resetUserPassword(user: User) {

@@ -1,0 +1,96 @@
+<div class="register-container">
+    <img src="./assets/images/pngegg.png" width="80" height="80">
+    <h2>Créer un compte</h2>
+
+    <!-- Success message -->
+    <div *ngIf="successMsg" class="alert alert-success">
+        <i class="bi bi-check-circle-fill me-2"></i>{{ successMsg }}
+    </div>
+
+    <!-- Error message -->
+    <div *ngIf="errorMsg" class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMsg }}
+    </div>
+
+    <!-- Loading spinner -->
+    <div *ngIf="loading" class="spinner-container">
+        <div class="spinner"></div>
+        <p>Création du compte en cours...</p>
+    </div>
+
+    <!-- Role selection -->
+    <div class="role-selection mb-4">
+        <label class="form-label">Type de compte</label>
+        <div class="btn-group w-100" role="group">
+            <input type="radio" class="btn-check" name="role" id="studentRole" value="STUDENT"
+                [(ngModel)]="selectedRole" (change)="selectRole('STUDENT')" />
+            <label class="btn btn-outline-primary" for="studentRole">
+                <i class="bi bi-person me-2"></i>Étudiant
+            </label>
+
+            <input type="radio" class="btn-check" name="role" id="teacherRole" value="TEACHER"
+                [(ngModel)]="selectedRole" (change)="selectRole('TEACHER')" />
+            <label class="btn btn-outline-primary" for="teacherRole">
+                <i class="bi bi-person-badge me-2"></i>Enseignant
+            </label>
+        </div>
+    </div>
+
+    <!-- Registration form -->
+    <form class="register-form" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+        <div class="mb-3">
+            <label for="username" class="form-label">Nom d'utilisateur *</label>
+            <input type="text" class="form-control" id="username" name="username" placeholder="Ex: john.doe"
+                [(ngModel)]="user.username" required #username="ngModel" />
+            <div [hidden]="username.valid || username.pristine" class="alert alert-danger mt-2">
+                Nom d'utilisateur requis
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="firstname" class="form-label">Prénom *</label>
+            <input type="text" class="form-control" id="firstname" name="firstname" placeholder="Ex: John"
+                [(ngModel)]="user.firstname" required #firstname="ngModel" />
+            <div [hidden]="firstname.valid || firstname.pristine" class="alert alert-danger mt-2">
+                Prénom requis
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="lastname" class="form-label">Nom *</label>
+            <input type="text" class="form-control" id="lastname" name="lastname" placeholder="Ex: Doe"
+                [(ngModel)]="user.lastname" required #lastname="ngModel" />
+            <div [hidden]="lastname.valid || lastname.pristine" class="alert alert-danger mt-2">
+                Nom requis
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe *</label>
+            <input type="password" class="form-control" id="password" name="password"
+                placeholder="Entrez votre mot de passe" [(ngModel)]="user.password" required #password="ngModel" />
+            <div [hidden]="password.valid || password.pristine" class="alert alert-danger mt-2">
+                Mot de passe requis
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirmer le mot de passe *</label>
+            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                placeholder="Confirmez votre mot de passe" [(ngModel)]="confirmPassword" required
+                #confirmPwd="ngModel" />
+            <div [hidden]="confirmPwd.valid || confirmPwd.pristine" class="alert alert-danger mt-2">
+                Confirmation du mot de passe requise
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-custom-submit mt-3" [disabled]="!registerForm.form.valid || loading">
+            <i class="bi bi-person-plus me-2"></i>Créer mon compte
+        </button>
+    </form>
+
+    <p class="mt-3">
+        Vous avez déjà un compte ?
+        <a routerLink="/login">Se connecter</a>
+    </p>
+</div>
