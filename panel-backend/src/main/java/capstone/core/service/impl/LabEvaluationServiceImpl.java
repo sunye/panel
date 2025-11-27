@@ -25,7 +25,7 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
     }
 
     private Boolean exists(Long id) {
-        return labEvaluationRepository.findById(id).isPresent();
+        return labEvaluationRepository.findById(id) != null;
     }
 
     @Override
@@ -33,10 +33,9 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
         if(!exists(id)) {
             throw new LabEvaluationNotFoundException(id);
         }
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
         labEvaluation.setName(newName);
-        labEvaluationRepository.save(labEvaluation);
+        labEvaluationRepository.persist(labEvaluation);
     }
 
 
@@ -46,15 +45,14 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
             throw new LabEvaluationNotFoundException(id);
         }
 
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
         Date endDate = labEvaluation.getEndDate();
         if(newStartDate.after(endDate)) {
             throw new IllegalArgumentException("The new start date must be earlier than the end date");
         }
 
         labEvaluation.setStartDate(newStartDate);
-        labEvaluationRepository.save(labEvaluation);
+        labEvaluationRepository.persist(labEvaluation);
 
     }
 
@@ -65,15 +63,14 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
             throw new LabEvaluationNotFoundException(id);
         }
 
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
         Date startDate = labEvaluation.getStartDate();
         if(newEndDate.before(startDate)) {
             throw new IllegalArgumentException("The new end date must be later than the start date");
         }
 
         labEvaluation.setEndDate(newEndDate);
-        labEvaluationRepository.save(labEvaluation);
+        labEvaluationRepository.persist(labEvaluation);
     }
 
     @Override
@@ -82,16 +79,14 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
             throw new LabEvaluationNotFoundException(id);
         }
 
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
         GitProject gitProject = new GitProject();
         gitProject.setGitProjectId(gitProjectCredentials.getId());
         gitProject.setDescription(gitProjectCredentials.getDescription());
-        gitProject.setLabEvaluation(labEvaluation);
-        gitProjectRepository.save(gitProject);
+        gitProjectRepository.persist(gitProject);
 
-        labEvaluation.setGitProject(gitProject);
-        labEvaluationRepository.save(labEvaluation);
+        labEvaluation.setReferenceProject(gitProject);
+        labEvaluationRepository.persist(labEvaluation);
     }
 
     @Override
@@ -99,16 +94,15 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
         if(!exists(id)) {
             throw new LabEvaluationNotFoundException(id);
         }
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        LabEvaluation labEvaluation = labEvaluationOptional.get();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
 
-        GitProject gitProject = labEvaluation.getGitProject();
+        GitProject gitProject = labEvaluation.getReferenceProject();
         gitProject.setGitProjectId(gitProjectCredentials.getId());
         gitProject.setDescription(gitProjectCredentials.getDescription());
-        labEvaluation.setGitProject(gitProject);
-        gitProjectRepository.save(gitProject);
+        labEvaluation.setReferenceProject(gitProject);
+        gitProjectRepository.persist(gitProject);
 
-        labEvaluationRepository.save(labEvaluation);
+        labEvaluationRepository.persist(labEvaluation);
     }
 
     @Override
@@ -117,9 +111,8 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
             throw new LabEvaluationNotFoundException(id);
         }
 
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        LabEvaluation labEvaluation = labEvaluationOptional.get();
-        GitProject gitProject =  labEvaluation.getGitProject();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
+        GitProject gitProject =  labEvaluation.getReferenceProject();
         if(gitProject == null) {
             throw new NoGitLabProjectConfiguredException(id);
         }
@@ -131,7 +124,7 @@ public class LabEvaluationServiceImpl implements LabEvaluationService {
         if(!exists(id)) {
             throw new LabEvaluationNotFoundException(id);
         }
-        Optional<LabEvaluation> labEvaluationOptional = labEvaluationRepository.findById(id);
-        return labEvaluationOptional.get();
+        LabEvaluation labEvaluation = labEvaluationRepository.findById(id);
+        return labEvaluation;
     }
 }

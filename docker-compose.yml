@@ -45,6 +45,9 @@ services:
       QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://db:5432/paneldb
       QUARKUS_DATASOURCE_USERNAME: panel
       QUARKUS_DATASOURCE_PASSWORD: panel123
+      # Forcer le backend à utiliser le service GitLab dans le réseau Docker-compose
+      GITLAB_URL: http://panel_gitlab
+      GITLAB_API_URL: http://panel_gitlab/api/v4
 
   angular:
     container_name: panel_frontend

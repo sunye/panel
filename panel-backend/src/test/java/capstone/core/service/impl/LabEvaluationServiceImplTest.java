@@ -38,7 +38,7 @@ class LabEvaluationServiceImplTest {
 
     @Test
     void testFindById_DoesNotThrow_WhenLabEvaExist() {
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         LabEvaluation result = labEvaluationService.findById(1L);
         // Two times because it calls the exists(id) and that function call findById()
@@ -48,7 +48,7 @@ class LabEvaluationServiceImplTest {
 
     @Test
     void testFindById_ThrowException_WhenLabEvaDoesNotExist() {
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.findById(1L));
         verify(labEvaluationRepository, times(1)).findById(any());
@@ -57,13 +57,13 @@ class LabEvaluationServiceImplTest {
     @Test
     void testRenameLabEva_DoesNotThrow_WhenLabEvaDoesNotExist() {
         labEvaluation.setName("lab");
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         assertDoesNotThrow(() -> labEvaluationService.renameLabEvaluation(1L, "labNewName"));
 
         // Two times because it calls the exists(id) and that function call findById()
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(1)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(1)).persist(any(LabEvaluation.class));
         assertEquals("labNewName", labEvaluation.getName());
         assertNotEquals("lab", labEvaluation.getName());
     }
@@ -71,12 +71,12 @@ class LabEvaluationServiceImplTest {
     @Test
     void testRenameLabEva_ThrowException_WhenLabEvaNotExist() {
         labEvaluation.setName("lab");
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.renameLabEvaluation(1L, "labNewName"));
 
         verify(labEvaluationRepository, times(1)).findById(any());
-        verify(labEvaluationRepository, times(0)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(0)).persist(any(LabEvaluation.class));
         assertNotEquals("labNewName", labEvaluation.getName());
         assertEquals("lab", labEvaluation.getName());
     }
@@ -86,23 +86,23 @@ class LabEvaluationServiceImplTest {
         labEvaluation.setStartDate(new Date(1, 1, 1));
         labEvaluation.setEndDate(new Date(1, 1, 3));
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         assertDoesNotThrow(() -> labEvaluationService.updateLabEvaluationStartDate(1L, new Date(1, 1, 2)));
 
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(1)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(1)).persist(any(LabEvaluation.class));
         assertEquals(new Date(1, 1, 2), labEvaluation.getStartDate());
     }
 
     @Test
     void testUpdateEndDate_ThrowException_WhenLabEvaDoesNotExist() {
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.updateLabEvaluationStartDate(1L, new Date(1, 1, 2)));
 
         verify(labEvaluationRepository, times(1)).findById(any());
-        verify(labEvaluationRepository, times(0)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(0)).persist(any(LabEvaluation.class));
         assertNotEquals(new Date(1, 1, 2), labEvaluation.getStartDate());
     }
 
@@ -111,12 +111,12 @@ class LabEvaluationServiceImplTest {
         labEvaluation.setStartDate(new Date(1, 1, 1));
         labEvaluation.setEndDate(new Date(1, 1, 2));
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         assertThrows(IllegalArgumentException.class, () -> labEvaluationService.updateLabEvaluationStartDate(1L, new Date(1, 1, 3)));
 
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(0)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(0)).persist(any(LabEvaluation.class));
         assertNotEquals(new Date(1, 1, 3), labEvaluation.getStartDate());
     }
 
@@ -125,23 +125,23 @@ class LabEvaluationServiceImplTest {
         labEvaluation.setStartDate(new Date(1, 1, 1));
         labEvaluation.setEndDate(new Date(1, 1, 2));
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         assertDoesNotThrow(() -> labEvaluationService.updateLabEvaluationEndDate(1L, new Date(1, 1, 3)));
 
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(1)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(1)).persist(any(LabEvaluation.class));
         assertEquals(new Date(1, 1, 3), labEvaluation.getEndDate());
     }
 
     @Test
     void testUpdateStartDate_ThrowException_WhenLabEvaDoesNotExist() {
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.updateLabEvaluationEndDate(1L, new Date(1, 1, 2)));
 
         verify(labEvaluationRepository, times(1)).findById(any());
-        verify(labEvaluationRepository, times(0)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(0)).persist(any(LabEvaluation.class));
         assertNotEquals(new Date(1, 1, 2), labEvaluation.getEndDate());
     }
 
@@ -150,31 +150,31 @@ class LabEvaluationServiceImplTest {
         labEvaluation.setStartDate(new Date(1, 1, 2));
         labEvaluation.setEndDate(new Date(1, 1, 3));
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         assertThrows(IllegalArgumentException.class, () -> labEvaluationService.updateLabEvaluationEndDate(1L, new Date(1, 1, 1)));
 
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(0)).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, times(0)).persist(any(LabEvaluation.class));
         assertNotEquals(new Date(1, 1, 1), labEvaluation.getEndDate());
     }
 
     @Test
     void testGetGitProject_DoesNotThrow_WhenGitProjectExist(){
         GitProject gitProject = new GitProject();
-        labEvaluation.setGitProject(gitProject);
+        labEvaluation.setReferenceProject(gitProject);
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         GitProject result = labEvaluationService.getGitProject(1L);
         // Two times because it calls the exists(id) and that function call findById()
         verify(labEvaluationRepository, times(2)).findById(any());
-        assertEquals(result, labEvaluation.getGitProject());
+        assertEquals(result, labEvaluation.getReferenceProject());
     }
 
     @Test
     void testGetGitProject_ThrowException_WhenLabEvaDoesNotExist(){
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.getGitProject(1L));
         verify(labEvaluationRepository, times(1)).findById(any());
@@ -182,7 +182,7 @@ class LabEvaluationServiceImplTest {
 
     @Test
     void testGetGitProject_ThrowException_WhenGitProjectDoesNotExist(){
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         assertThrows(NoGitLabProjectConfiguredException.class, () -> labEvaluationService.getGitProject(1L));
         // Two times because it calls the exists(id) and that function call findById()
@@ -192,25 +192,25 @@ class LabEvaluationServiceImplTest {
     @Test
     void testUpdateGitProject_DoesNotThrow_WhenGitProjectExist(){
         GitProject gitProject = new GitProject();
-        labEvaluation.setGitProject(gitProject);
+        labEvaluation.setReferenceProject(gitProject);
         GitProjectCredentials gitProjectCredentials = new GitProjectCredentials(21646, "description");
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         labEvaluationService.updateGitProject(1L, gitProjectCredentials);
         // Two times because it calls the exists(id) and that function call findById()
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(1)).save(any(LabEvaluation.class));
-        verify(gitProjectRepository, times(1)).save(any(GitProject.class));
+        verify(labEvaluationRepository, times(1)).persist(any(LabEvaluation.class));
+        verify(gitProjectRepository, times(1)).persist(any(GitProject.class));
 
-        assertEquals(21646, labEvaluation.getGitProject().getGitProjectId());
-        assertEquals("description", labEvaluation.getGitProject().getDescription());
+        assertEquals(21646, labEvaluation.getReferenceProject().getGitProjectId());
+        assertEquals("description", labEvaluation.getReferenceProject().getDescription());
     }
 
     @Test
     void testUpdateGitProject_ThrowException_WhenLabEvaDoesNotExist(){
         GitProjectCredentials gitProjectCredentials = new GitProjectCredentials(21646, "description");
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.updateGitProject(1L, gitProjectCredentials));
         verify(labEvaluationRepository, times(1)).findById(any());
@@ -220,22 +220,22 @@ class LabEvaluationServiceImplTest {
     void testAddGitProject_DoesNotThrow_WhenGitProjectExist(){
         GitProjectCredentials gitProjectCredentials = new GitProjectCredentials(21646, "description");
 
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.of(labEvaluation));
+        when(labEvaluationRepository.findById(any())).thenReturn((labEvaluation));
 
         labEvaluationService.addGitProject(1L, gitProjectCredentials);
         // Two times because it calls the exists(id) and that function call findById()
         verify(labEvaluationRepository, times(2)).findById(any());
-        verify(labEvaluationRepository, times(1)).save(any(LabEvaluation.class));
-        verify(gitProjectRepository, times(1)).save(any(GitProject.class));
+        verify(labEvaluationRepository, times(1)).persist(any(LabEvaluation.class));
+        verify(gitProjectRepository, times(1)).persist(any(GitProject.class));
 
-        assertEquals(21646, labEvaluation.getGitProject().getGitProjectId());
-        assertEquals("description", labEvaluation.getGitProject().getDescription());
+        assertEquals(21646, labEvaluation.getReferenceProject().getGitProjectId());
+        assertEquals("description", labEvaluation.getReferenceProject().getDescription());
     }
 
     @Test
     void testAddGitProject_ThrowException_WhenLabEvaDoesNotExist(){
         GitProjectCredentials gitProjectCredentials = new GitProjectCredentials(21646, "description");
-        when(labEvaluationRepository.findById(any())).thenReturn(Optional.empty());
+        when(labEvaluationRepository.findById(any())).thenReturn(null);
 
         assertThrows(LabEvaluationNotFoundException.class, () -> labEvaluationService.addGitProject(1L, gitProjectCredentials));
         verify(labEvaluationRepository, times(1)).findById(any());

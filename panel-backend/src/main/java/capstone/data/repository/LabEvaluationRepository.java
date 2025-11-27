@@ -1,7 +1,9 @@
 package capstone.data.repository;
 
 import capstone.core.entity.labevaluation.LabEvaluation;
-import org.springframework.data.jpa.repository.JpaRepository;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
 
-public interface LabEvaluationRepository extends JpaRepository<LabEvaluation, Long> {
+@ApplicationScoped
+public class LabEvaluationRepository implements PanacheRepository<LabEvaluation> {
 }

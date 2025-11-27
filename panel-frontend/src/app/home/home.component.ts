@@ -396,4 +396,8 @@ export class HomeComponent {
         !this.loginService.hasRole('ADMIN'))
     );
   }
+
+  hasRole(role: string): boolean {
+    return this.loginService.hasRole(role);
+  }
 }

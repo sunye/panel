@@ -1,153 +1,65 @@
-<<<<<<< HEAD
-2025-11-07 15:43:06 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-11-07 15:43:10 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 7.794s. Listening on: http://0.0.0.0:8082
-2025-11-07 15:43:10 INFO  [i.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2025-11-07 15:43:10 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
-2025-11-07 15:43:50 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.059s 
-2025-11-07 15:43:51 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-11-07 15:43:53 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.042s 
-2025-11-07 15:43:53 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-11-07 15:43:53 INFO  [c.c.UserController] (executor-thread-2) get user for username: admin
-2025-11-07 15:43:58 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.032s 
-2025-11-07 15:43:58 INFO  [c.c.UserController] (executor-thread-2) get user for username: admin
-2025-11-07 15:44:10 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.037s 
-2025-11-07 15:44:10 INFO  [c.c.UserController] (executor-thread-2) login with username: admin
-2025-11-07 15:44:10 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
-2025-11-07 15:44:10 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnits
-2025-11-07 15:44:20 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.066s 
-2025-11-07 15:44:56 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.032s 
-2025-11-07 15:44:58 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.034s 
-2025-11-07 15:46:10 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.041s 
-2025-11-07 15:53:56 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.030s 
-2025-11-07 15:53:56 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
-2025-11-07 15:53:56 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnits
-2025-11-07 15:54:30 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.026s 
-2025-11-07 15:54:30 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
-2025-11-07 15:54:30 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnits
-2025-11-07 15:55:11 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.036s 
-2025-11-07 15:55:12 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
-2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-2) getUsers with code: X145432
-2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnit by code
-2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X145432
-2025-11-07 15:55:13 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeacherWithToken with code: X145432
-2025-11-07 15:55:24 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.043s 
-2025-11-07 15:55:24 INFO  [c.c.LabEvaluationController] (executor-thread-4) getGitProject with id: 1
-2025-11-07 15:55:24 INFO  [c.c.LabEvaluationController] (executor-thread-5) get lab evaluation data for id :1
-2025-11-07 15:55:24 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: X145432
-2025-11-07 15:55:35 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.036s 
-2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: X145432
-2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-4) getAllLabEvaluations with code: X145432
-2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeacherWithToken with code: X145432
-2025-11-07 15:55:35 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnit by code
-2025-11-07 16:18:46 WARNING [o.a.r.t.i.AbstractWindowsTerminal] (Quarkus Main Thread) Failed to write out.
-2025-11-07 16:18:46 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus stopped in 0.106s
-=======
-2025-10-15 14:23:29 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.h2.console.path" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-10-15 14:23:29 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.h2.console.enabled" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-10-15 14:23:29 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-10-15 14:23:31 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 4.684s. Listening on: http://0.0.0.0:8082
-2025-10-15 14:23:31 INFO  [i.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2025-10-15 14:23:31 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
-2025-10-15 14:25:09 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.053s 
-2025-10-15 14:25:09 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
-2025-10-15 14:25:11 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.029s 
-2025-10-15 14:25:11 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-10-15 14:25:11 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-10-15 14:25:23 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.037s 
-2025-10-15 14:25:23 INFO  [c.c.UserController] (executor-thread-1) addUserToTeachingUnit with username: admin and code :X22721
-2025-10-15 14:25:23 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-10-15 14:25:23 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-10-15 14:58:15 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.098s 
-2025-10-15 14:58:15 INFO  [c.c.UserController] (executor-thread-1) addUserToTeachingUnit with username: admin and code :X22720
-2025-10-15 14:58:15 WARN  [o.h.e.j.s.SqlExceptionHelper] (executor-thread-1) SQL Error: 42104, SQLState: 42S04
-2025-10-15 14:58:15 ERROR [o.h.e.j.s.SqlExceptionHelper] (executor-thread-1) Table "USERS" not found (this database is empty); SQL statement:
-select u1_0.id,u1_0.user_type,u1_0.firstname,u1_0.lastname,u1_0.password,u1_0.username,u1_0.number,u1_0.token from Users u1_0 where u1_0.username=? [42104-230]
-2025-10-15 14:58:15 ERROR [i.q.v.h.r.QuarkusErrorHandler] (executor-thread-1) HTTP Request to /api/users/admin/teachingUnits/X22720 failed, error id: 83a487bf-00b6-42be-a338-d22b564afe94-1: org.hibernate.exception.SQLGrammarException: could not prepare statement [Table "USERS" not found (this database is empty); SQL statement:
-select u1_0.id,u1_0.user_type,u1_0.firstname,u1_0.lastname,u1_0.password,u1_0.username,u1_0.number,u1_0.token from Users u1_0 where u1_0.username=? [42104-230]] [select u1_0.id,u1_0.user_type,u1_0.firstname,u1_0.lastname,u1_0.password,u1_0.username,u1_0.number,u1_0.token from Users u1_0 where u1_0.username=?]
-	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:66)
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl$StatementPreparationTemplate.prepareStatement(StatementPreparerImpl.java:191)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl.prepareQueryStatement(StatementPreparerImpl.java:153)
-	at org.hibernate.sql.exec.internal.StandardStatementCreator.createStatement(StandardStatementCreator.java:49)
-	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:235)
-	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:171)
-	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:74)
-	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:355)
-	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:137)
-	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
-	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
-	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
-	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:152)
-	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:442)
-	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:362)
-	at org.hibernate.query.sqm.internal.SqmSelectionQueryImpl.doList(SqmSelectionQueryImpl.java:299)
-	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:136)
-	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:268)
-	at io.quarkus.hibernate.orm.panache.common.runtime.CommonPanacheQueryImpl.singleResult(CommonPanacheQueryImpl.java:332)
-	at io.quarkus.hibernate.orm.panache.runtime.PanacheQueryImpl.singleResult(PanacheQueryImpl.java:170)
-	at capstone.data.repository.UsersRepository_580fa3b6ec2f6823e40ea444fec1cd7d62121967Impl.findByUsername(Unknown Source)
-	at capstone.data.repository.UsersRepository_580fa3b6ec2f6823e40ea444fec1cd7d62121967Impl_ClientProxy.findByUsername(Unknown Source)
-	at capstone.core.service.impl.UsersServiceImpl.addUserToTeachingUnit(UsersServiceImpl.java:225)
-	at capstone.core.service.impl.UsersServiceImpl_Subclass.addUserToTeachingUnit$$superforward(Unknown Source)
-	at capstone.core.service.impl.UsersServiceImpl_Subclass$$function$$1.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:73)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:62)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:136)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:107)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:61)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:30)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:27)
-	at capstone.core.service.impl.UsersServiceImpl_Subclass.addUserToTeachingUnit(Unknown Source)
-	at capstone.core.service.impl.UsersServiceImpl_ClientProxy.addUserToTeachingUnit(Unknown Source)
-	at capstone.controller.UserController.addUserToTeachingUnit(UserController.java:209)
-	at capstone.controller.UserController$quarkusrestinvoker$addUserToTeachingUnit_ac39d15ac0b0ad196dd3b3886a62367053ea859f.invoke(Unknown Source)
-	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
-	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:141)
-	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
-	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:635)
-	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2516)
-	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2495)
-	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1521)
-	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
-	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:842)
-Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
-select u1_0.id,u1_0.user_type,u1_0.firstname,u1_0.lastname,u1_0.password,u1_0.username,u1_0.number,u1_0.token from Users u1_0 where u1_0.username=? [42104-230]
-	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
-	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
-	at org.h2.message.DbException.get(DbException.java:223)
-	at org.h2.message.DbException.get(DbException.java:199)
-	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:7931)
-	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:7915)
-	at org.h2.command.Parser.readTableOrView(Parser.java:7894)
-	at org.h2.command.Parser.readTablePrimary(Parser.java:1768)
-	at org.h2.command.Parser.readTableReference(Parser.java:2248)
-	at org.h2.command.Parser.parseSelectFromPart(Parser.java:2701)
-	at org.h2.command.Parser.parseSelect(Parser.java:2809)
-	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2691)
-	at org.h2.command.Parser.parseQueryTerm(Parser.java:2546)
-	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2525)
-	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2518)
-	at org.h2.command.Parser.parseQueryExpression(Parser.java:2511)
-	at org.h2.command.Parser.parseQuery(Parser.java:2478)
-	at org.h2.command.Parser.parsePrepared(Parser.java:609)
-	at org.h2.command.Parser.parse(Parser.java:580)
-	at org.h2.command.Parser.parse(Parser.java:555)
-	at org.h2.command.Parser.prepareCommand(Parser.java:484)
-	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:644)
-	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:560)
-	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1164)
-	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
-	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:687)
-	at io.agroal.pool.wrapper.ConnectionWrapper.prepareStatement(ConnectionWrapper.java:659)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl$4.doPrepare(StatementPreparerImpl.java:151)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl$StatementPreparationTemplate.prepareStatement(StatementPreparerImpl.java:180)
-	... 49 more
-
->>>>>>> 09a09cde12eddfde76674844426aef36db7143d6
+2025-11-27 14:30:48 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-27 14:30:48 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-27 14:30:51 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 5.086s. Listening on: http://0.0.0.0:8082
+2025-11-27 14:30:51 INFO  [i.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-11-27 14:30:51 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-11-27 14:31:20 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
+2025-11-27 14:31:21 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-27 14:31:21 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-27 14:31:41 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-27 14:31:45 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.007s 
+2025-11-27 14:31:45 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-27 14:31:59 INFO  [c.c.TeachingUnitController] (executor-thread-1) createTeachingUnit with code: ll
+2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-1) getUsers with code: ll
+2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-2) getAllLabEvaluations with code: ll
+2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnit by code
+2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeacherWithToken with code: ll
+2025-11-27 14:32:19 INFO  [c.c.UserController] (executor-thread-4) createStudentsWithTeachingUnit with Teaching Unit code: ll
+2025-11-27 14:32:19 INFO  [c.c.TeachingUnitController] (executor-thread-4) getUsers with code: ll
+2025-11-27 14:32:23 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnits
+2025-11-27 14:32:33 INFO  [c.c.TeachingUnitController] (executor-thread-4) getUsers with code: 1234
+2025-11-27 14:33:56 INFO  [c.c.LabEvaluationController] (executor-thread-4) Creating evaluation 'projet 1' with groups for teacher 'admin'
+2025-11-27 14:33:56 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) 🔧 Creating evaluation 'projet 1' for teacher 'admin'
+2025-11-27 14:33:56 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) 🔐 Using GitLab token provided by CREATE PROJECT page
+2025-11-27 14:33:56 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-4) Creating GitLab group: 1234 - projet 1 (path=1234-projet-1-851)
+2025-11-27 14:33:59 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-4) Creating GitLab project 'groupe1' in group 36
+2025-11-27 14:34:07 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E21568'
+2025-11-27 14:34:08 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E24005'
+2025-11-27 14:34:08 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E45006'
+2025-11-27 14:34:15 INFO  [c.c.UserController] (executor-thread-4) getTeachingUnits with username: admin
+2025-11-27 14:34:15 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnits
+2025-11-27 14:36:21 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnits
+2025-11-27 14:36:28 INFO  [c.c.TeachingUnitController] (executor-thread-4) getUsers with code: 1234
+2025-11-27 14:36:32 INFO  [c.c.UserController] (executor-thread-4) getTeachingUnits with username: admin
+2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnit by code
+2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-6) getUsers with code: X22720
+2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X22720
+2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-7) getTeacherWithToken with code: X22720
+2025-11-27 14:36:54 INFO  [c.c.UserController] (executor-thread-7) createStudentsWithTeachingUnit with Teaching Unit code: X22720
+2025-11-27 14:36:54 INFO  [c.c.TeachingUnitController] (executor-thread-7) getUsers with code: X22720
+2025-11-27 14:37:00 INFO  [c.c.TeachingUnitController] (executor-thread-7) getUsers with code: X22720
+2025-11-27 14:37:00 INFO  [c.c.LabEvaluationController] (executor-thread-6) getGitProject with id: 602
+2025-11-27 14:37:00 INFO  [c.c.LabEvaluationController] (executor-thread-5) get lab evaluation data for id :602
+2025-11-27 14:37:00 WARN  [c.c.LabEvaluationController] (executor-thread-6) No gitlab project for lab Evaluation with id 602
+2025-11-27 14:37:39 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:37:39 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:37:42 INFO  [c.c.UserController] (executor-thread-6) getGitLabConfig for username: admin
+2025-11-27 14:37:45 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:38:14 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:38:25 INFO  [c.c.UserController] (executor-thread-6) getGitLabConfig for username: admin
+2025-11-27 14:38:29 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:39:50 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:40:49 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:40:50 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:40:50 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:01 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:08 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:16 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:41:18 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:27 INFO  [c.c.TeachingUnitController] (executor-thread-6) getUsers with code: 1234
+2025-11-27 14:41:47 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:41:49 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:41:49 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:42:04 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:42:04 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:42:09 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits

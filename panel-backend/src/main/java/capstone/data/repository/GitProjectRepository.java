@@ -1,7 +1,12 @@
 package capstone.data.repository;
 
 import capstone.core.entity.labevaluation.GitProject;
-import org.springframework.data.jpa.repository.JpaRepository;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
 
-public interface GitProjectRepository extends JpaRepository<GitProject, Long> {
+/**
+ * Repository pour gérer les projets GitLab
+ */
+@ApplicationScoped
+public class GitProjectRepository implements PanacheRepository<GitProject> {
 }

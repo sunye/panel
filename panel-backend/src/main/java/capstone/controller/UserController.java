@@ -22,12 +22,16 @@ import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jboss.resteasy.reactive.ResponseStatus;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +66,7 @@ public class UserController {
                 Users u = usersService.findByUsername(user.getUsername());
                 UserCredentials userCredentials;
                 if(u instanceof Teacher){
-                    userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getToken());
+                    userCredentials = new UserCredentials(u.getUsername(), ((Teacher) u).getGitlabToken());
                 }else{
                     userCredentials = new UserCredentials(u.getUsername());
                 }
@@ -131,6 +135,7 @@ public class UserController {
      */
     @PUT
     @Path("/newPassword")
+    @Transactional
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response newPassword(/*@RestPath("user")*/ UserCredentials user){
@@ -321,6 +326,58 @@ public class UserController {
         try {
             usersService.changeToken(user.getUsername(), user.getToken());
             return Response.ok().build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+    }
+
+    /**
+     * Update GitLab token for a user
+     */
+    @PUT
+    @Path("/{username}/gitlab-token")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    @RolesAllowed({"ADMIN", "TEACHER"})
+    public Response updateGitLabToken(@PathParam("username") String username, Map<String, String> payload) {
+        log.info("updateGitLabToken for username: " + username);
+        
+        String gitlabToken = payload.get("gitlabToken");
+        String gitlabUsername = payload.get("gitlabUsername");
+        
+        try {
+            usersService.updateGitLabToken(username, gitlabToken, gitlabUsername);
+            return Response.ok().entity("{\"message\":\"GitLab token updated successfully\"}").build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"User not found\"}")
+                    .build();
+        } catch (Exception e) {
+            log.error("Error updating GitLab token", e);
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"error\":\"Failed to update GitLab token\"}")
+                    .build();
+        }
+    }
+
+    /**
+     * Get GitLab configuration for a user
+     */
+    @GET
+    @Path("/{username}/gitlab-config")
+    @Produces(MediaType.APPLICATION_JSON)
+    @RolesAllowed({"ADMIN", "TEACHER"})
+    public Response getGitLabConfig(@PathParam("username") String username) {
+        log.info("getGitLabConfig for username: " + username);
+        
+        try {
+            Users user = usersService.findUserByUsername(username);
+            Map<String, String> config = new HashMap<>();
+            config.put("gitlabUsername", user.getGitlabUsername());
+            config.put("hasToken", user.getGitlabToken() != null && !user.getGitlabToken().isEmpty() ? "true" : "false");
+            return Response.ok(config).build();
         } catch (UserNotFoundException e) {
             log.warn(e.getMessage());
             return Response.status(Response.Status.NOT_FOUND).build();

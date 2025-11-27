@@ -44,4 +44,12 @@ export class LabEvaluationService {
   changeGitReferenceProject(labId: string, gitProject: any): Observable<any> {
     return this._http.put(this.baseUrl+labId+"/gitProject", gitProject);
   }
+
+  /**
+   * Crée une nouvelle évaluation de laboratoire avec les groupes d'étudiants et les projets GitLab
+   * Implémente le use case UC1
+   */
+  createEvaluationWithGroups(request: any): Observable<any> {
+    return this._http.post(this.baseUrl+"with-groups", request);
+  }
 }

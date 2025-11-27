@@ -1,16 +1,21 @@
 package capstone.controller;
 
+import capstone.controller.credentials.CreateEvaluationRequest;
+import capstone.controller.credentials.CreateEvaluationResponse;
 import capstone.controller.credentials.GitProjectCredentials;
 import capstone.controller.credentials.LabEvaluationCredentials;
 import capstone.core.entity.labevaluation.GitProject;
 import capstone.core.entity.labevaluation.LabEvaluation;
 import capstone.core.service.LabEvaluationService;
+import capstone.core.service.ProjectEvaluationService;
 import capstone.core.service.exception.labevaluation.LabEvaluationNotFoundException;
 import capstone.core.service.exception.labevaluation.NoGitLabProjectConfiguredException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -26,6 +31,52 @@ import java.sql.Date;
 public class LabEvaluationController {
     @Inject
     private LabEvaluationService labEvaluationService;
+
+    @Inject
+    private ProjectEvaluationService projectEvaluationService;
+
+
+    /**
+     * Creates a new lab evaluation with student groups and GitLab projects.
+     * This endpoint implements the full use case from the UML diagram:
+     * - Creates the evaluation
+     * - Forms student groups (random or manual)
+     * - Creates a GitLab group
+     * - Creates GitLab projects for each student group
+     * - Adds permissions (teacher as owner, students as developers)
+     *
+     * @param request the request containing evaluation details and group configuration
+     * @param securityContext the security context to extract the authenticated teacher username
+     * @return a {@link Response} with status 201 and the created evaluation details,
+     *         or appropriate error status (400, 404, 500)
+     */
+    @POST
+    @Path("/with-groups")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response createEvaluationWithGroups(CreateEvaluationRequest request, @Context SecurityContext securityContext) {
+        // Temporary fix for testing: use teacherUsername from request if provided, otherwise from security context
+        String teacherUsername = request.getTeacherUsername();
+        if (teacherUsername == null && securityContext.getUserPrincipal() != null) {
+            teacherUsername = securityContext.getUserPrincipal().getName();
+        }
+        log.info("Creating evaluation '{}' with groups for teacher '{}'", request.getName(), teacherUsername);
+        
+        try {
+            CreateEvaluationResponse response = projectEvaluationService.createEvaluationWithGroups(request, teacherUsername);
+            return Response.status(Response.Status.CREATED).entity(response).build();
+        } catch (IllegalArgumentException e) {
+            log.warn("Bad request: {}", e.getMessage());
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("{\"error\":\"" + e.getMessage() + "\"}")
+                    .build();
+        } catch (Exception e) {
+            log.error("Error creating evaluation with groups", e);
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"error\":\"Failed to create evaluation: " + e.getMessage() + "\"}")
+                    .build();
+        }
+    }
 
 
     /**

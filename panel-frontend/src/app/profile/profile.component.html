@@ -1,0 +1,119 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="bi bi-person-circle me-2"></i>
+            Profil Enseignant
+          </h4>
+        </div>
+        
+        <div class="card-body">
+          <!-- User Info -->
+          <div class="mb-4">
+            <h5 class="border-bottom pb-2">Informations du compte</h5>
+            <p><strong>Nom d'utilisateur :</strong> {{ username }}</p>
+          </div>
+
+          <!-- GitLab Configuration -->
+          <div class="mb-4">
+            <h5 class="border-bottom pb-2">Configuration GitLab</h5>
+            
+            <!-- Current Status -->
+            <div class="alert" [ngClass]="hasExistingToken ? 'alert-success' : 'alert-warning'" role="alert">
+              <i class="bi" [ngClass]="hasExistingToken ? 'bi-check-circle' : 'bi-exclamation-triangle'"></i>
+              {{ tokenStatus }}
+            </div>
+
+            <!-- Help Text -->
+            <div class="alert alert-info">
+              <i class="bi bi-info-circle me-2"></i>
+              <strong>Comment obtenir votre token GitLab :</strong>
+              <ol class="mb-0 mt-2">
+                <li>Connectez-vous à GitLab (<a href="http://localhost:8080" target="_blank">http://localhost:8080</a>)</li>
+                <li>Allez dans <strong>Preferences → Access Tokens</strong></li>
+                <li>Créez un nouveau token avec les permissions : <code>api</code>, <code>read_api</code>, <code>write_repository</code></li>
+                <li>Copiez le token et collez-le ci-dessous</li>
+              </ol>
+            </div>
+
+            <!-- Form -->
+            <form (ngSubmit)="saveGitLabToken()" class="mt-3">
+              <div class="mb-3">
+                <label for="gitlabUsername" class="form-label">
+                  Nom d'utilisateur GitLab <span class="text-danger">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="gitlabUsername"
+                  name="gitlabUsername"
+                  [(ngModel)]="gitlabUsername"
+                  placeholder="Votre nom d'utilisateur GitLab"
+                  required
+                  [disabled]="loading"
+                >
+                <small class="form-text text-muted">
+                  Le nom d'utilisateur que vous utilisez pour vous connecter à GitLab
+                </small>
+              </div>
+
+              <div class="mb-3">
+                <label for="gitlabToken" class="form-label">
+                  Personal Access Token <span class="text-danger">*</span>
+                </label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="gitlabToken"
+                  name="gitlabToken"
+                  [(ngModel)]="gitlabToken"
+                  placeholder="glpat-xxxxxxxxxxxxxxxxxxxx"
+                  required
+                  [disabled]="loading"
+                >
+                <small class="form-text text-muted">
+                  Votre token d'accès personnel GitLab (commence généralement par "glpat-")
+                </small>
+              </div>
+
+              <!-- Success Message -->
+              <div *ngIf="saveSuccess" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                Token GitLab enregistré avec succès !
+                <button type="button" class="btn-close" (click)="saveSuccess = false"></button>
+              </div>
+
+              <!-- Error Message -->
+              <div *ngIf="saveError" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                {{ saveError }}
+                <button type="button" class="btn-close" (click)="saveError = ''"></button>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid gap-2">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary"
+                  [disabled]="loading || !gitlabUsername || !gitlabToken"
+                >
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  <i *ngIf="!loading" class="bi bi-save me-2"></i>
+                  {{ loading ? 'Enregistrement...' : 'Enregistrer le token' }}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Security Notice -->
+          <div class="alert alert-warning mb-0">
+            <i class="bi bi-shield-lock me-2"></i>
+            <strong>Sécurité :</strong> Votre token est stocké de manière sécurisée dans la base de données et n'est jamais affiché dans l'interface.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

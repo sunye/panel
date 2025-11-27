@@ -76,7 +76,7 @@ class TeachingUnitServiceImplTest {
         when(teachingUnitRepository.findByCode(code)).thenReturn(null);
 
         assertDoesNotThrow(() -> teachingUnitService.saveTeachingUnit(teachingUnitToSave));
-        verify(teachingUnitRepository, times(1)).save(teachingUnit);
+        verify(teachingUnitRepository, times(1)).persist(teachingUnit);
     }
 
     @Test
@@ -86,7 +86,7 @@ class TeachingUnitServiceImplTest {
         when(teachingUnitRepository.findByCode("X12720")).thenReturn(new TeachingUnit("X12720", "Info fonda"));
 
         assertThrows(TeachingUnitAlreadyExistsException.class, () -> teachingUnitService.saveTeachingUnit(credentials));
-        verify(teachingUnitRepository, never()).save(new TeachingUnit("X12720", "Info fonda"));
+        verify(teachingUnitRepository, never()).persist(new TeachingUnit("X12720", "Info fonda"));
     }
 
     @Test
@@ -96,13 +96,13 @@ class TeachingUnitServiceImplTest {
                 new TeachingUnit("X12721", "Unit 2")
         );
 
-        when(teachingUnitRepository.findAll()).thenReturn(units);
+        when(teachingUnitRepository.listAll()).thenReturn(units);
 
         Collection<TeachingUnit> result = teachingUnitService.findAll();
         assertEquals(2, result.size());
         assertTrue(result.contains(new TeachingUnit("X12720", "Unit 1")));
         assertTrue(result.contains(new TeachingUnit("X12721", "Unit 2")));
-        verify(teachingUnitRepository, times(1)).findAll();
+        verify(teachingUnitRepository, times(1)).listAll();
     }
 
     @Test
@@ -166,7 +166,7 @@ class TeachingUnitServiceImplTest {
 
         verify(teachingUnitRepository, times(2)).findByCode("X12720");
         verify(teachingUnit, times(1)).setName("New-Name");
-        verify(teachingUnitRepository, times(1)).save(teachingUnit);
+        verify(teachingUnitRepository, times(1)).persist(teachingUnit);
     }
 
 
@@ -176,7 +176,7 @@ class TeachingUnitServiceImplTest {
 
         assertThrows(TeachingUnitNotFoundException.class, () -> teachingUnitService.renameTeachingUnit("X12720", "New-Name"));
         verify(teachingUnitRepository, times(1)).findByCode("X12720");
-        verify(teachingUnitRepository, never()).save(new TeachingUnit("X12720", "New-Name"));
+        verify(teachingUnitRepository, never()).persist(new TeachingUnit("X12720", "New-Name"));
     }
 
 
@@ -190,8 +190,8 @@ class TeachingUnitServiceImplTest {
 
         assertDoesNotThrow(() -> teachingUnitService.addLabEvaluation("X12720", labEvaluationCredentials));
 
-        verify(labEvaluationRepository, times(1)).save(any(LabEvaluation.class));
-        verify(teachingUnitRepository, times(1)).save(teachingUnit);
+        verify(labEvaluationRepository, times(1)).persist(any(LabEvaluation.class));
+        verify(teachingUnitRepository, times(1)).persist(teachingUnit);
     }
 
     @Test
@@ -201,7 +201,7 @@ class TeachingUnitServiceImplTest {
         when(teachingUnitRepository.findByCode("X12720")).thenReturn(null);
 
         assertThrows(TeachingUnitNotFoundException.class, () -> teachingUnitService.addLabEvaluation("X12720", labEvaluationCredentials));
-        verify(labEvaluationRepository, never()).save(any(LabEvaluation.class));
+        verify(labEvaluationRepository, never()).persist(any(LabEvaluation.class));
     }
 
     @Test

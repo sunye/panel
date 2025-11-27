@@ -10,8 +10,10 @@ import capstone.core.entity.teachingunit.TeachingUnit;
 import capstone.core.entity.user.Users;
 import capstone.data.repository.LabEvaluationRepository;
 import capstone.data.repository.TeachingUnitRepository;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 
 
 import java.util.Collection;
@@ -28,12 +30,22 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
     public TeachingUnitServiceImpl(TeachingUnitRepository teachingUnitRepository, LabEvaluationRepository labEvaluationRepository){
         this.teachingUnitRepository = teachingUnitRepository;
         this.labEvaluationRepository = labEvaluationRepository;
-        initializeService();
     }
 
+    @PostConstruct
+    @Transactional
     public void initializeService() {
-        for (int i = 1; i <= 5; i++) {
-            teachingUnitRepository.save(new TeachingUnit("X2272" + i, "Intitulé de l'UE X2272" + i));
+        // Ne rien faire - les données seront initialisées à la première demande
+        // Évite les problèmes de transaction lors du démarrage
+    }
+    
+    @Transactional
+    public void initializeDataIfNeeded() {
+        // Vérifier si des données existent déjà
+        if (teachingUnitRepository.count() == 0) {
+            for (int i = 1; i <= 5; i++) {
+                teachingUnitRepository.persist(new TeachingUnit("X2272" + i, "Intitulé de l'UE X2272" + i));
+            }
         }
     }
 
@@ -44,6 +56,7 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
 
 
     @Override
+    @Transactional
     public void saveTeachingUnit(TeachingUnitCredentials teachingUnit) throws TeachingUnitAlreadyExistsException {
         String code = teachingUnit.getCode();
         String name = teachingUnit.getName();
@@ -51,12 +64,13 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
             throw new TeachingUnitAlreadyExistsException(code);
         }
         TeachingUnit teachingUnitToSave = new TeachingUnit(code, name);
-        teachingUnitRepository.save(teachingUnitToSave);
+        teachingUnitRepository.persist(teachingUnitToSave);
     }
 
     @Override
     public Collection<TeachingUnit> findAll() {
-        return teachingUnitRepository.findAll();
+        initializeDataIfNeeded();
+        return teachingUnitRepository.listAll();
     }
 
     @Override
@@ -77,16 +91,18 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
     }
 
     @Override
+    @Transactional
     public void renameTeachingUnit(String code, String newName) throws TeachingUnitNotFoundException {
         if(!exists(code)) {
             throw new TeachingUnitNotFoundException(code);
         }
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
         teachingUnit.setName(newName);
-        teachingUnitRepository.save(teachingUnit);
+        teachingUnitRepository.persist(teachingUnit);
     }
 
     @Override
+    @Transactional
     public void addLabEvaluation(String code, LabEvaluationCredentials labEvaluationCredentials) throws TeachingUnitNotFoundException {
         if(!exists(code)) {
             throw new TeachingUnitNotFoundException(code);
@@ -99,9 +115,9 @@ public class TeachingUnitServiceImpl implements TeachingUnitService {
         labEvaluation.setEndDate(labEvaluationCredentials.getEndDate());
         labEvaluation.setTeachingUnit(teachingUnit);
 
-        labEvaluationRepository.save(labEvaluation);
+        labEvaluationRepository.persist(labEvaluation);
         teachingUnit.getLabEvaluations().add(labEvaluation);
-        teachingUnitRepository.save(teachingUnit);
+        teachingUnitRepository.persist(teachingUnit);
 
     }
 
