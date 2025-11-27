@@ -170,11 +170,15 @@ export class TeachingUnitsManagementComponent {
     );
   }
 
+  // Student list input
+  studentList: string = '';
+
   toggleCreateForm(): void {
     this.showCreateForm = !this.showCreateForm;
     if (!this.showCreateForm) {
       // Reset form when closing
       this.newTeachingUnit = { code: '', name: '' };
+      this.studentList = '';
       this.createSuccessMessage = '';
       this.createErrorMessage = '';
     }
@@ -185,19 +189,30 @@ export class TeachingUnitsManagementComponent {
     this.createErrorMessage = '';
 
     if (!this.newTeachingUnit.code || !this.newTeachingUnit.name) {
-      this.createErrorMessage = 'Veuillez remplir tous les champs';
+      this.createErrorMessage = 'Veuillez remplir tous les champs obligatoires';
       return;
     }
 
+    // 1. Create Teaching Unit
     this.teachingUnitService.createTeachingUnit(this.newTeachingUnit).subscribe({
       next: (response) => {
-        this.createSuccessMessage = `Unité d'enseignement "${this.newTeachingUnit.name}" créée avec succès`;
-        this.newTeachingUnit = { code: '', name: '' };
-        // Reload teaching units list
-        this.teachingUnits = [];
+        // 2. Add current user (teacher) to the new TU
         const username = localStorage.getItem('username');
         if (username) {
-          this.getAllTeachingUnits(username);
+          this.userService.addUserToTeachingUnit(username, this.newTeachingUnit.code).subscribe({
+            next: () => {
+              // 3. Add students if provided
+              if (this.studentList && this.studentList.trim()) {
+                this.addStudentsToTeachingUnit(this.newTeachingUnit.code, username);
+              } else {
+                this.finishCreation(username);
+              }
+            },
+            error: (err) => {
+              console.error('Error adding teacher to TU:', err);
+              this.createErrorMessage = 'UE créée, mais erreur lors de l\'ajout de l\'enseignant.';
+            }
+          });
         }
       },
       error: (error) => {
@@ -209,5 +224,43 @@ export class TeachingUnitsManagementComponent {
         }
       }
     });
+  }
+
+  addStudentsToTeachingUnit(code: string, username: string): void {
+    const students = this.studentList.split('\n')
+      .map(line => line.trim())
+      .filter(line => line.length > 0)
+      .map(studentNumber => ({
+        username: studentNumber,
+        number: studentNumber,
+        password: 'Password123!' // Default password if new account
+      }));
+
+    if (students.length === 0) {
+      this.finishCreation(username);
+      return;
+    }
+
+    this.userService.createStudentsWithTeachingUnit(students, code).subscribe({
+      next: () => {
+        this.finishCreation(username);
+      },
+      error: (err) => {
+        console.error('Error adding students:', err);
+        this.createErrorMessage = 'UE créée et enseignant ajouté, mais erreur lors de l\'ajout des étudiants.';
+        // Still reload list to show what was done
+        this.finishCreation(username);
+      }
+    });
+  }
+
+  finishCreation(username: string): void {
+    this.createSuccessMessage = `Unité d'enseignement "${this.newTeachingUnit.name}" créée avec succès`;
+    this.newTeachingUnit = { code: '', name: '' };
+    this.studentList = '';
+
+    // Reload teaching units list
+    this.teachingUnits = [];
+    this.getAllTeachingUnits(username);
   }
 }
