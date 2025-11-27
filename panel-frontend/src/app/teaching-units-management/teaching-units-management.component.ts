@@ -5,8 +5,6 @@ import { Router } from '@angular/router';
 import { UserServiceService } from '../services/user-service.service';
 import { switchMap, toArray } from 'rxjs/operators';
 import { TeachingUnitService } from '../services/teaching-unit.service';
-import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
-import { GitlabApiService } from '../services/gitlab-api.service';
 import { AppComponent } from '../app.component';
 import { LoginServiceService } from '../services/login-service.service';
 
@@ -34,10 +32,7 @@ export class TeachingUnitsManagementComponent {
 
   // Create teaching unit form
   showCreateForm = false;
-  newTeachingUnit = {
-    code: '',
-    name: ''
-  };
+  newTeachingUnit = { code: '', name: '' };
   createSuccessMessage = '';
   createErrorMessage = '';
 
@@ -45,11 +40,9 @@ export class TeachingUnitsManagementComponent {
     public router: Router,
     public userService: UserServiceService,
     public teachingUnitService: TeachingUnitService,
-    private http: HttpClient,
-    private apiService: GitlabApiService,
     public appComponent: AppComponent,
     private loginService: LoginServiceService
-  ) {}
+  ) { }
 
   goToProject(code: string | undefined): void {
     this.router.navigate(['/teaching-unit'], { queryParams: { id: code } });
@@ -180,56 +173,41 @@ export class TeachingUnitsManagementComponent {
   toggleCreateForm(): void {
     this.showCreateForm = !this.showCreateForm;
     if (!this.showCreateForm) {
-      this.resetCreateForm();
+      // Reset form when closing
+      this.newTeachingUnit = { code: '', name: '' };
+      this.createSuccessMessage = '';
+      this.createErrorMessage = '';
     }
   }
 
-  resetCreateForm(): void {
-    this.newTeachingUnit = {
-      code: '',
-      name: ''
-    };
+  createTeachingUnit(): void {
     this.createSuccessMessage = '';
     this.createErrorMessage = '';
-  }
 
-  createTeachingUnit(): void {
     if (!this.newTeachingUnit.code || !this.newTeachingUnit.name) {
       this.createErrorMessage = 'Veuillez remplir tous les champs';
       return;
     }
 
-    this.teachingUnitService.createTeachingUnit(this.newTeachingUnit).subscribe(
-      (response) => {
-        console.log('Teaching unit created:', response);
-        this.createSuccessMessage = `UE "${this.newTeachingUnit.name}" créée avec succès !`;
-        this.createErrorMessage = '';
-        
-        // Add the new teaching unit to the list
-        this.teachingUnits.push({
-          code: this.newTeachingUnit.code,
-          name: this.newTeachingUnit.name
-        });
-        this.filteredTeachingUnits = [...this.teachingUnits];
-        this.updatePaginationData();
-
-        // Reset form after 2 seconds
-        setTimeout(() => {
-          this.resetCreateForm();
-          this.showCreateForm = false;
-        }, 2000);
+    this.teachingUnitService.createTeachingUnit(this.newTeachingUnit).subscribe({
+      next: (response) => {
+        this.createSuccessMessage = `Unité d'enseignement "${this.newTeachingUnit.name}" créée avec succès`;
+        this.newTeachingUnit = { code: '', name: '' };
+        // Reload teaching units list
+        this.teachingUnits = [];
+        const username = localStorage.getItem('username');
+        if (username) {
+          this.getAllTeachingUnits(username);
+        }
       },
-      (error) => {
+      error: (error) => {
         console.error('Error creating teaching unit:', error);
         if (error.status === 409) {
           this.createErrorMessage = 'Une UE avec ce code existe déjà';
-        } else if (error.status === 400) {
-          this.createErrorMessage = 'Données invalides';
         } else {
-          this.createErrorMessage = `Erreur lors de la création: ${error.message}`;
+          this.createErrorMessage = 'Erreur lors de la création de l\'UE';
         }
-        this.createSuccessMessage = '';
       }
-    );
+    });
   }
 }
