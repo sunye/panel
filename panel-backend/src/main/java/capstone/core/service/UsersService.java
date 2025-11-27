@@ -136,4 +136,21 @@ public interface UsersService {
      * @throws UserNotFoundException if username does not correspond to any user
      */
     void changeToken(String username, String newToken);
+
+    /**
+     * Update the GitLab token and username for a user
+     * @param username, the user whose GitLab credentials are to be updated
+     * @param gitlabToken, the new GitLab token
+     * @param gitlabUsername, the GitLab username
+     * @throws UserNotFoundException if username does not correspond to any user
+     */
+    void updateGitLabToken(String username, String gitlabToken, String gitlabUsername);
+
+    /**
+     * Find a user by username (alias for findByUsername)
+     * @param username username to be found
+     * @return The user found
+     * @throws UserNotFoundException if username does not correspond to any user
+     */
+    Users findUserByUsername(String username);
 }

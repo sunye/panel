@@ -37,7 +37,7 @@ public class UserRoleServiceImpl implements UserRoleService {
 
     @Override
     public List<UserRole> findAll() {
-        return userRoleRepository.findAll();
+        return userRoleRepository.listAll();
     }
 
 
@@ -52,6 +52,6 @@ public class UserRoleServiceImpl implements UserRoleService {
     @Override
     public void saveRole(UserRole role) {
        if(!exists(role.getRole()))
-           userRoleRepository.save(role);
+           userRoleRepository.persist(role);
     }
 }

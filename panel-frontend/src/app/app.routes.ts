@@ -8,6 +8,8 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { ProjectMonitoringComponent } from './project-monitoring/project-monitoring.component';
 import { TeachingUnitComponent } from './teaching-unit/teaching-unit.component';
 import { LabEvaluationComponent } from './lab-evaluation/lab-evaluation.component';
+import { CreateProjectComponent } from './create-project/create-project.component';
+import { ProfileComponent } from './profile/profile.component';
 
 import { authGuard } from './authGard/auth.guard';
 import { ForbiddenComponent } from './forbidden/forbidden.component';
@@ -15,15 +17,38 @@ import { AdminComponent } from './admin/admin.component';
 import { TeachingUnitsManagementComponent } from './teaching-units-management/teaching-units-management.component';
 
 export const routes: Routes = [
+  // Routes publiques
+  { path: 'login', component: UserLoginComponent },
+  { path: 'create', component: CreateAccountComponent },
+  { path: 'resetPassword', component: ResetPasswordComponent },
+  { path: 'forbidden', component: ForbiddenComponent },
+
+  // Routes protégées - Accueil
   {
     path: 'home',
     component: HomeComponent,
     canActivate: [authGuard],
     data: { roles: ['TEACHER', 'STUDENT', 'ADMIN'] },
   },
+
+  // Routes protégées - Unités d'Enseignement
   {
-    path: 'ask-api',
-    component: AskApiComponent,
+    path: 'app-teaching-units-management',
+    component: TeachingUnitsManagementComponent,
+    canActivate: [authGuard],
+    data: { roles: ['TEACHER', 'ADMIN', 'STUDENT'] },
+  },
+  {
+    path: 'teaching-unit',
+    component: TeachingUnitComponent,
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
+  },
+
+  // Routes protégées - Projets (TEACHER/ADMIN uniquement)
+  {
+    path: 'create-project',
+    component: CreateProjectComponent,
     canActivate: [authGuard],
     data: { roles: ['TEACHER', 'ADMIN'] },
   },
@@ -34,39 +59,41 @@ export const routes: Routes = [
     data: { roles: ['TEACHER', 'ADMIN'] },
   },
   {
-    path: 'app-teaching-units-management',
-    component: TeachingUnitsManagementComponent,
+    path: 'project-monitoring',
+    component: ProjectMonitoringComponent,
     canActivate: [authGuard],
-    data: { roles: ['TEACHER', 'ADMIN', 'STUDENT'] },
+    data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
   },
-  { path: 'login', component: UserLoginComponent },
-  { path: 'create', component: CreateAccountComponent },
-  { path: 'resetPassword', component: ResetPasswordComponent },
-  { path: 'forbidden', component: ForbiddenComponent },
+  {
+    path: 'lab-evaluation',
+    component: LabEvaluationComponent,
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
+  },
+
+  // Routes protégées - Configuration
+  {
+    path: 'profile',
+    component: ProfileComponent,
+    canActivate: [authGuard],
+    data: { roles: ['TEACHER', 'ADMIN'] },
+  },
   {
     path: 'admin',
     component: AdminComponent,
     canActivate: [authGuard],
     data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
   },
+
+  // Routes obsolètes (à supprimer plus tard)
   {
-    path: 'project-monitoring',
-    component: ProjectMonitoringComponent,
+    path: 'ask-api',
+    component: AskApiComponent,
     canActivate: [authGuard],
-    data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
-  }, // Route dynamique
-  {
-    path: 'teaching-unit',
-    component: TeachingUnitComponent,
-    canActivate: [authGuard],
-    data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
-  }, // Route dynamique
-  {
-    path: 'lab-evaluation',
-    component: LabEvaluationComponent,
-    canActivate: [authGuard],
-    data: { roles: ['ADMIN', 'TEACHER', 'STUDENT'] },
-  }, // Route dynamique
-  { path: '', redirectTo: '/home', pathMatch: 'full' }, // Redirection vers home de base
-  { path: '**', redirectTo: '/home' }, // Optionnel : redirection des chemins inconnus
+    data: { roles: ['TEACHER', 'ADMIN'] },
+  },
+
+  // Redirections
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '**', redirectTo: '/home' },
 ];

@@ -1,0 +1,94 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< capstone:backend-quarkus >----------------------
+[INFO] Building backend-quarkus 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- quarkus:3.15.1:dev (default-cli) @ backend-quarkus ---
+[INFO] Invoking jacoco:0.8.8:prepare-agent (prepare-agent-exe) @ backend-quarkus
+[INFO] argLine set to -javaagent:/home/yazan/.m2/repository/org/jacoco/org.jacoco.agent/0.8.8/org.jacoco.agent-0.8.8-runtime.jar=destfile=/home/yazan/Téléchargements/panel/panel-backend/target/jacoco.exec
+[INFO] Invoking resources:3.3.1:resources (default-resources) @ backend-quarkus
+[INFO] Copying 9 resources from src/main/resources to target/classes
+[INFO] Invoking quarkus:3.15.1:generate-code (default) @ backend-quarkus
+[INFO] Invoking compiler:3.13.0:compile (default-compile) @ backend-quarkus
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Invoking resources:3.3.1:testResources (default-testResources) @ backend-quarkus
+[INFO] skip non existing resourceDirectory /home/yazan/Téléchargements/panel/panel-backend/src/test/resources
+[INFO] Invoking quarkus:3.15.1:generate-code-tests (default) @ backend-quarkus
+[INFO] Invoking compiler:3.13.0:testCompile (default-testCompile) @ backend-quarkus
+[INFO] Nothing to compile - all classes are up to date.
+Listening for transport dt_socket at address: 5005
+Press [e] to edit command line args (currently ''), [h] for more options>
+Tests paused
+Press [e] to edit command line args (currently ''), [r] to resume testing, [h] for more options>
+Press [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2025-11-27 14:30:48,830 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-27 14:30:48,830 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-27 14:30:51,084 INFO  [io.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 5.086s. Listening on: http://0.0.0.0:8082
+2025-11-27 14:30:51,086 INFO  [io.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-11-27 14:30:51,087 INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-11-27 14:31:20,785 INFO  [cap.con.UserController] (executor-thread-1) login with username: admin
+2025-11-27 14:31:21,863 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-27 14:31:21,890 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-27 14:31:41,863 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-27 14:31:45,445 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.007s 
+2025-11-27 14:31:45,450 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-27 14:31:59,495 INFO  [cap.con.TeachingUnitController] (executor-thread-1) createTeachingUnit with code: ll
+2025-11-27 14:32:03,411 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getUsers with code: ll
+2025-11-27 14:32:03,414 INFO  [cap.con.TeachingUnitController] (executor-thread-2) getAllLabEvaluations with code: ll
+2025-11-27 14:32:03,416 INFO  [cap.con.TeachingUnitController] (executor-thread-3) getTeachingUnit by code
+2025-11-27 14:32:03,416 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getTeacherWithToken with code: ll
+2025-11-27 14:32:19,612 INFO  [cap.con.UserController] (executor-thread-4) createStudentsWithTeachingUnit with Teaching Unit code: ll
+2025-11-27 14:32:19,653 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getUsers with code: ll
+2025-11-27 14:32:23,087 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getTeachingUnits
+2025-11-27 14:32:33,153 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getUsers with code: 1234
+2025-11-27 14:33:56,827 INFO  [cap.con.LabEvaluationController] (executor-thread-4) Creating evaluation 'projet 1' with groups for teacher 'admin'
+2025-11-27 14:33:56,832 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-4) 🔧 Creating evaluation 'projet 1' for teacher 'admin'
+2025-11-27 14:33:56,840 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-4) 🔐 Using GitLab token provided by CREATE PROJECT page
+2025-11-27 14:33:56,871 INFO  [cap.cor.ser.imp.GitLabApiServiceImpl] (executor-thread-4) Creating GitLab group: 1234 - projet 1 (path=1234-projet-1-851)
+2025-11-27 14:33:59,453 INFO  [cap.cor.ser.imp.GitLabApiServiceImpl] (executor-thread-4) Creating GitLab project 'groupe1' in group 36
+2025-11-27 14:34:07,441 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E21568'
+2025-11-27 14:34:08,468 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E24005'
+2025-11-27 14:34:08,951 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E45006'
+2025-11-27 14:34:15,080 INFO  [cap.con.UserController] (executor-thread-4) getTeachingUnits with username: admin
+2025-11-27 14:34:15,097 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getTeachingUnits
+2025-11-27 14:36:21,391 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getTeachingUnits
+2025-11-27 14:36:28,861 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getUsers with code: 1234
+2025-11-27 14:36:32,483 INFO  [cap.con.UserController] (executor-thread-4) getTeachingUnits with username: admin
+2025-11-27 14:36:34,156 INFO  [cap.con.TeachingUnitController] (executor-thread-4) getTeachingUnit by code
+2025-11-27 14:36:34,164 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getUsers with code: X22720
+2025-11-27 14:36:34,164 INFO  [cap.con.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X22720
+2025-11-27 14:36:34,165 INFO  [cap.con.TeachingUnitController] (executor-thread-7) getTeacherWithToken with code: X22720
+2025-11-27 14:36:54,668 INFO  [cap.con.UserController] (executor-thread-7) createStudentsWithTeachingUnit with Teaching Unit code: X22720
+2025-11-27 14:36:54,695 INFO  [cap.con.TeachingUnitController] (executor-thread-7) getUsers with code: X22720
+2025-11-27 14:37:00,871 INFO  [cap.con.TeachingUnitController] (executor-thread-7) getUsers with code: X22720
+2025-11-27 14:37:00,872 INFO  [cap.con.LabEvaluationController] (executor-thread-6) getGitProject with id: 602
+2025-11-27 14:37:00,875 INFO  [cap.con.LabEvaluationController] (executor-thread-5) get lab evaluation data for id :602
+2025-11-27 14:37:00,891 WARN  [cap.con.LabEvaluationController] (executor-thread-6) No gitlab project for lab Evaluation with id 602
+2025-11-27 14:37:39,178 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:37:39,215 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:37:42,760 INFO  [cap.con.UserController] (executor-thread-6) getGitLabConfig for username: admin
+2025-11-27 14:37:45,744 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:38:14,876 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:38:25,585 INFO  [cap.con.UserController] (executor-thread-6) getGitLabConfig for username: admin
+2025-11-27 14:38:29,260 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:39:50,022 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:40:49,241 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:40:50,213 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:40:50,239 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:01,907 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:08,019 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:16,640 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:41:18,405 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:41:27,238 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getUsers with code: 1234
+2025-11-27 14:41:47,498 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:41:49,299 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:41:49,335 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:42:04,795 INFO  [cap.con.UserController] (executor-thread-6) getTeachingUnits with username: admin
+2025-11-27 14:42:04,829 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-11-27 14:42:09,392 INFO  [cap.con.TeachingUnitController] (executor-thread-6) getTeachingUnits

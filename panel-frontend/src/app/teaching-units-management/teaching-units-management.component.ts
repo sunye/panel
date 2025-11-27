@@ -32,6 +32,15 @@ export class TeachingUnitsManagementComponent {
   successUnregistrationMessage = '';
   errorUnregistrationMessage = '';
 
+  // Create teaching unit form
+  showCreateForm = false;
+  newTeachingUnit = {
+    code: '',
+    name: ''
+  };
+  createSuccessMessage = '';
+  createErrorMessage = '';
+
   constructor(
     public router: Router,
     public userService: UserServiceService,
@@ -165,6 +174,62 @@ export class TeachingUnitsManagementComponent {
       this.loginService.hasRole('STUDENT') &&
       (!this.loginService.hasRole('TEACHER') ||
         !this.loginService.hasRole('ADMIN'))
+    );
+  }
+
+  toggleCreateForm(): void {
+    this.showCreateForm = !this.showCreateForm;
+    if (!this.showCreateForm) {
+      this.resetCreateForm();
+    }
+  }
+
+  resetCreateForm(): void {
+    this.newTeachingUnit = {
+      code: '',
+      name: ''
+    };
+    this.createSuccessMessage = '';
+    this.createErrorMessage = '';
+  }
+
+  createTeachingUnit(): void {
+    if (!this.newTeachingUnit.code || !this.newTeachingUnit.name) {
+      this.createErrorMessage = 'Veuillez remplir tous les champs';
+      return;
+    }
+
+    this.teachingUnitService.createTeachingUnit(this.newTeachingUnit).subscribe(
+      (response) => {
+        console.log('Teaching unit created:', response);
+        this.createSuccessMessage = `UE "${this.newTeachingUnit.name}" créée avec succès !`;
+        this.createErrorMessage = '';
+        
+        // Add the new teaching unit to the list
+        this.teachingUnits.push({
+          code: this.newTeachingUnit.code,
+          name: this.newTeachingUnit.name
+        });
+        this.filteredTeachingUnits = [...this.teachingUnits];
+        this.updatePaginationData();
+
+        // Reset form after 2 seconds
+        setTimeout(() => {
+          this.resetCreateForm();
+          this.showCreateForm = false;
+        }, 2000);
+      },
+      (error) => {
+        console.error('Error creating teaching unit:', error);
+        if (error.status === 409) {
+          this.createErrorMessage = 'Une UE avec ce code existe déjà';
+        } else if (error.status === 400) {
+          this.createErrorMessage = 'Données invalides';
+        } else {
+          this.createErrorMessage = `Erreur lors de la création: ${error.message}`;
+        }
+        this.createSuccessMessage = '';
+      }
     );
   }
 }

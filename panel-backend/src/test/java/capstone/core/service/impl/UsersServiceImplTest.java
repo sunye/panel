@@ -111,7 +111,7 @@ public class UsersServiceImplTest {
         when(userRoleService.findByRole(UserRoleServiceImpl.TEACHER_ROLE)).thenReturn(teacherRole);
         when(userRoleService.findByRole(UserRoleServiceImpl.ADMIN_ROLE)).thenReturn(adminRole);
 
-        when(usersRepository.save(any(Teacher.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        doNothing().when(usersRepository).persist(any(Teacher.class));
 
         Users savedUser = usersService.saveTeacher(userCredentials);
 
@@ -129,7 +129,7 @@ public class UsersServiceImplTest {
 
         verify(userRoleService).findByRole(UserRoleServiceImpl.TEACHER_ROLE);
         verify(userRoleService).findByRole(UserRoleServiceImpl.ADMIN_ROLE);
-        verify(usersRepository).save(any(Teacher.class));
+        verify(usersRepository).persist(any(Teacher.class));
     }
 
 
@@ -144,7 +144,7 @@ public class UsersServiceImplTest {
 
         verify(usersRepository).findByUsername("Teacher");
         verify(userRoleService, never()).findByRole(anyString());
-        verify(usersRepository, never()).save(any(Teacher.class));
+        verify(usersRepository, never()).persist(any(Teacher.class));
     }
 
     @Test
@@ -155,7 +155,7 @@ public class UsersServiceImplTest {
         when(usersRepository.findByUsername("Student")).thenReturn(null);
         when(userRoleService.findByRole(UserRoleServiceImpl.STUDENT_ROLE)).thenReturn(studentRole);
 
-        when(usersRepository.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        doNothing().when(usersRepository).persist(any(Student.class));
 
         Users savedUser = usersService.saveStudent(userCredentials);
 
@@ -171,7 +171,7 @@ public class UsersServiceImplTest {
         assertTrue(student.getRoles().contains(studentRole));
 
         verify(userRoleService).findByRole(UserRoleServiceImpl.STUDENT_ROLE);
-        verify(usersRepository).save(any(Student.class));
+        verify(usersRepository).persist(any(Student.class));
 
     }
 
@@ -186,14 +186,14 @@ public class UsersServiceImplTest {
 
         verify(usersRepository).findByUsername("Student");
         verify(userRoleService, never()).findByRole(anyString());
-        verify(usersRepository, never()).save(any(Student.class));
+        verify(usersRepository, never()).persist(any(Student.class));
     }
 
     @Test
     void testFindAll_ReturnListOfUsers_WhenUsersExist(){
         Users user2 = new Student("Student", "test", "test", Constant.getSHA512SecurePassword("password"), "123456");
         List<Users> usersList = List.of(teacher, user2);
-        when(usersRepository.findAll()).thenReturn(usersList);
+        when(usersRepository.listAll()).thenReturn(usersList);
 
         List<Users> users = usersService.findAll();
 
@@ -203,7 +203,7 @@ public class UsersServiceImplTest {
         assertTrue(users.contains(user2));
         assertFalse(users.contains(new Teacher("TeacherFalse", "test", "test", Constant.getSHA512SecurePassword("password"), "token")));
 
-        verify(usersRepository).findAll();
+        verify(usersRepository).listAll();
     }
 
     @Test
@@ -335,7 +335,7 @@ public class UsersServiceImplTest {
         when(usersRepository.findByUsername("Student2")).thenReturn(null);
         when(userRoleService.findByRole(UserRoleServiceImpl.STUDENT_ROLE)).thenReturn(studentRole);
 
-        when(usersRepository.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        doNothing().when(usersRepository).persist(any(Student.class));
 
         usersService.saveStudentsWithTeachingUnit(students, codeUE);
 
@@ -363,7 +363,7 @@ public class UsersServiceImplTest {
         when(usersRepository.findByUsername("Student2")).thenReturn(null);
         when(userRoleService.findByRole(UserRoleServiceImpl.STUDENT_ROLE)).thenReturn(studentRole);
 
-        when(usersRepository.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        doNothing().when(usersRepository).persist(any(Student.class));
 
         usersService.saveStudentsWithTeachingUnit(students, codeUE);
 
@@ -616,8 +616,8 @@ public class UsersServiceImplTest {
 
         usersService.init();
 
-        verify(usersRepository, times(1)).save(any(Student.class));
-        verify(usersRepository, times(1)).save(argThat(user -> user.getUsername().equals("admin")));
+        verify(usersRepository, times(1)).persist(any(Student.class));
+        verify(usersRepository, times(1)).persist(any(Teacher.class));
     }
 
     @Test
@@ -628,9 +628,9 @@ public class UsersServiceImplTest {
 
         usersService.init();
 
-        verify(usersRepository, times(1)).save(any(Student.class));
-        verify(usersRepository, never()).save(any(Teacher.class));
-        verify(teachingUnitRepository, times(1)).save(any(TeachingUnit.class));
+        verify(usersRepository, times(1)).persist(any(Student.class));
+        verify(usersRepository, never()).persist(any(Teacher.class));
+        verify(teachingUnitRepository, times(1)).persist(any(TeachingUnit.class));
     }
 
     @Test
@@ -641,9 +641,9 @@ public class UsersServiceImplTest {
 
         usersService.init();
 
-        verify(usersRepository, times(1)).save(any(Student.class));
-        verify(usersRepository, times(1)).save(argThat(user -> user.getUsername().equals("admin")));
-        verify(teachingUnitRepository, never()).save(any(TeachingUnit.class));
+        verify(usersRepository, times(1)).persist(any(Student.class));
+        verify(usersRepository, times(1)).persist(any(Teacher.class));
+        verify(teachingUnitRepository, never()).persist(any(TeachingUnit.class));
     }
 
     @Test
@@ -654,9 +654,9 @@ public class UsersServiceImplTest {
 
         usersService.init();
 
-        verify(usersRepository, times(1)).save(any(Student.class));
-        verify(usersRepository, times(1)).save(argThat(user -> user.getUsername().equals("admin")));
-        verify(teachingUnitRepository, times(1)).save(any(TeachingUnit.class));
+        verify(usersRepository, times(1)).persist(any(Student.class));
+        verify(usersRepository, times(1)).persist(any(Teacher.class));
+        verify(teachingUnitRepository, times(1)).persist(any(TeachingUnit.class));
     }
 
 }

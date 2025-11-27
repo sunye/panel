@@ -11,8 +11,10 @@ import capstone.core.entity.user.Teacher;
 import capstone.core.entity.user.Users;
 import capstone.core.util.Constant;
 import capstone.core.service.TeachingUnitService;
+import capstone.core.service.UsersService;
 import capstone.core.service.exception.teachingunit.TeachingUnitAlreadyExistsException;
 import capstone.core.service.exception.teachingunit.TeachingUnitNotFoundException;
+import capstone.core.service.exception.user.UserNotFoundException;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -23,6 +25,8 @@ import org.jboss.resteasy.reactive.ResponseStatus;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * REST controller for managing teaching units.
@@ -34,6 +38,9 @@ import java.util.Collection;
 public class TeachingUnitController {
     @Inject
     private TeachingUnitService teachingUnitService;
+
+    @Inject
+    private UsersService usersService;
 
 
     /**
@@ -123,11 +130,11 @@ public class TeachingUnitController {
                 temp.setUsername(u.getUsername());
                 temp.setFirstname(u.getFirstname());
                 temp.setLastname(u.getLastname());
-                if(u instanceof Student student){
+                if (u instanceof Student student){
                     temp.setNumber(student.getNumber());
                 }
                 if (u instanceof Teacher teacher)
-                    temp.setToken(teacher.getToken());
+                    temp.setToken(teacher.getGitlabToken());
 
                 usersCredentials.add(temp);
             }
@@ -235,7 +242,7 @@ public class TeachingUnitController {
             Collection<Users> users = teachingUnitService.getUsers(code);
             for(Users u : users) {
                 if(u instanceof Teacher teacher) {
-                    return Response.ok(new UserCredentials(teacher.getUsername(),teacher.getFirstname(),teacher.getLastname(),null, teacher.getToken(),null,null)).build();
+                    return Response.ok(new UserCredentials(teacher.getUsername(),teacher.getFirstname(),teacher.getLastname(),null, teacher.getGitlabToken(),null,null)).build();
                 }
             }
         } catch (TeachingUnitNotFoundException e) {
@@ -247,5 +254,131 @@ public class TeachingUnitController {
         return Response.status(Response.Status.NOT_FOUND)
                 .entity("{\"details\":\"Teacher\" }")
                 .build();
+    }
+
+    /**
+     * Retrieves only the students enrolled in a teaching unit.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @return a {@link Response} containing a collection of {@link UserCredentials} for students only.
+     *         Returns 404 status if the teaching unit is not found.
+     */
+    @GET
+    @Path("/{code}/students")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getStudents(@PathParam("code") String code) {
+        log.info("getStudents for teaching unit with code: " + code);
+        try {
+            Collection<Users> users = teachingUnitService.getUsers(code);
+            List<UserCredentials> studentCredentials = users.stream()
+                    .filter(user -> user instanceof Student)
+                    .map(user -> {
+                        Student student = (Student) user;
+                        UserCredentials credentials = new UserCredentials();
+                        credentials.setUsername(student.getUsername());
+                        credentials.setFirstname(student.getFirstname());
+                        credentials.setLastname(student.getLastname());
+                        credentials.setNumber(student.getNumber());
+                        return credentials;
+                    })
+                    .collect(Collectors.toList());
+            
+            return Response.ok(studentCredentials).build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"Teaching unit not found\"}")
+                    .build();
+        }
+    }
+
+    /**
+     * Adds a student to a teaching unit. If the student doesn't exist, they will be created.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @param username the username of the student to add.
+     * @return a {@link Response} with a 200 status on success.
+     *         Returns 404 status if the teaching unit or user is not found.
+     */
+    @POST
+    @Path("/{code}/students/{username}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response addStudentToTeachingUnit(@PathParam("code") String code, @PathParam("username") String username) {
+        log.info("addStudentToTeachingUnit - code: " + code + ", username: " + username);
+        try {
+            usersService.addUserToTeachingUnit(username, code);
+            return Response.ok()
+                    .entity("{\"message\":\"Student added successfully\"}")
+                    .build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"Teaching unit not found\"}")
+                    .build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"User not found\"}")
+                    .build();
+        }
+    }
+
+    /**
+     * Adds multiple students to a teaching unit in bulk.
+     * Students that don't exist will be created with default credentials.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @param students a collection of {@link UserCredentials} representing students to add.
+     * @return a {@link Response} with a 200 status on success.
+     *         Returns 404 status if the teaching unit is not found.
+     */
+    @POST
+    @Path("/{code}/students/bulk")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response addStudentsToTeachingUnit(@PathParam("code") String code, Collection<UserCredentials> students) {
+        log.info("addStudentsToTeachingUnit - code: " + code + ", number of students: " + students.size());
+        try {
+            usersService.saveStudentsWithTeachingUnit(students, code);
+            return Response.ok()
+                    .entity("{\"message\":\"Students added successfully\", \"count\":" + students.size() + "}")
+                    .build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"Teaching unit not found\"}")
+                    .build();
+        }
+    }
+
+    /**
+     * Removes a student from a teaching unit.
+     *
+     * @param code the unique identifier of the teaching unit.
+     * @param username the username of the student to remove.
+     * @return a {@link Response} with a 200 status on success.
+     *         Returns 404 status if the teaching unit or user is not found.
+     */
+    @DELETE
+    @Path("/{code}/students/{username}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response removeStudentFromTeachingUnit(@PathParam("code") String code, @PathParam("username") String username) {
+        log.info("removeStudentFromTeachingUnit - code: " + code + ", username: " + username);
+        try {
+            usersService.removeUserFromTeachingUnit(username, code);
+            return Response.ok()
+                    .entity("{\"message\":\"Student removed successfully\"}")
+                    .build();
+        } catch (TeachingUnitNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"Teaching unit not found\"}")
+                    .build();
+        } catch (UserNotFoundException e) {
+            log.warn(e.getMessage());
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("{\"error\":\"User not found\"}")
+                    .build();
+        }
     }
 }

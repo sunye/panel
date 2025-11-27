@@ -54,14 +54,16 @@ public class UsersServiceImpl implements UsersService {
     }
 
     @PostConstruct
+    @Transactional
     public void init(){
         initializeUser();
         initializeTeachingUnitAndAddUserToThis();
     }
 
-    private void initializeUser(){
+    @Transactional
+    protected void initializeUser(){
         if (usersRepository.findByUsername("test") == null) {
-            usersRepository.save(new Student("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "EX3ODI"));
+            usersRepository.persist(new Student("test", "test-firstname", "test-lastname",Constant.getSHA512SecurePassword("test"), "EX3ODI"));
         }
         if (usersRepository.findByUsername(ADMIN) == null) {
             UserCredentials userCred = new UserCredentials();
@@ -73,9 +75,10 @@ public class UsersServiceImpl implements UsersService {
         }
     }
 
-    private void initializeTeachingUnitAndAddUserToThis(){
+    @Transactional
+    protected void initializeTeachingUnitAndAddUserToThis(){
         if(teachingUnitRepository.findByCode(CODE_UE) == null) {
-            teachingUnitRepository.save(new TeachingUnit(CODE_UE, "intitulé"));
+            teachingUnitRepository.persist(new TeachingUnit(CODE_UE, "intitulé"));
         }
         if (usersRepository.findByUsername("test") != null)
             addUserToTeachingUnit("test", CODE_UE);
@@ -95,6 +98,7 @@ public class UsersServiceImpl implements UsersService {
     }
 
     @Override
+    @Transactional
     public Users saveTeacher(UserCredentials user) throws UsernameAlreadyExistsException {
         if(Boolean.TRUE.equals(existsByUsername(user.getUsername()))) {
             throw new UsernameAlreadyExistsException(user.getUsername());
@@ -110,10 +114,12 @@ public class UsersServiceImpl implements UsersService {
         roles.add(roleADMIN);
         users.setRoles(roles);
 
-        return usersRepository.save(users);
+        usersRepository.persist(users);
+        return users;
     }
 
     @Override
+    @Transactional
     public Users saveStudent(UserCredentials user) {
         if(Boolean.TRUE.equals(existsByUsername(user.getUsername()))) {
             throw new UsernameAlreadyExistsException(user.getUsername());
@@ -125,16 +131,18 @@ public class UsersServiceImpl implements UsersService {
         List<UserRole> roles = new ArrayList<>();
         roles.add(role);
         users.setRoles(roles);
-        return usersRepository.save(users);
+        usersRepository.persist(users);
+        return users;
     }
 
 
     @Override
     public List<Users> findAll() {
-        return usersRepository.findAll();
+        return usersRepository.listAll();
     }
 
     @Override
+    @Transactional
     public void changePassword(String username, String newPassword) throws UserNotFoundException {
         if(Boolean.FALSE.equals(existsByUsername(username))) {
             throw new UserNotFoundException(username);
@@ -142,7 +150,7 @@ public class UsersServiceImpl implements UsersService {
 
         Users user = usersRepository.findByUsername(username);
         user.setPassword(Constant.getSHA512SecurePassword(newPassword));
-        usersRepository.save(user);
+        usersRepository.persist(user);
     }
 
 
@@ -166,11 +174,11 @@ public class UsersServiceImpl implements UsersService {
         }
         Users user = usersRepository.findByUsername(username);
         user.setRoles(roles);
-        usersRepository.save(user);
+        usersRepository.persist(user);
     }
 
-    @Transactional
     @Override
+    @Transactional
     public void saveStudentsWithTeachingUnit(Collection<UserCredentials> users, String code) throws TeachingUnitNotFoundException {
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
         if(teachingUnit == null) {
@@ -188,7 +196,7 @@ public class UsersServiceImpl implements UsersService {
                 studentToSave.getTeachingUnits().add(teachingUnit);
             }
 
-            usersRepository.save(studentToSave);
+            usersRepository.persist(studentToSave);
         }
     }
 
@@ -206,6 +214,7 @@ public class UsersServiceImpl implements UsersService {
     }
 
     @Override
+    @Transactional
     public void changeToken(String username, String newToken) throws UserNotFoundException {
         Users user = usersRepository.findByUsername(username);
         if(user == null) {
@@ -213,14 +222,38 @@ public class UsersServiceImpl implements UsersService {
         }
 
         if (user instanceof Teacher teacher) {
-            teacher.setToken(newToken);
-            usersRepository.save(teacher);
+            // store gitlab token in the unified gitlabToken field on Users
+            teacher.setGitlabToken(newToken);
+            usersRepository.persist(teacher);
         }
     }
 
-
-    @Transactional
     @Override
+    @Transactional
+    public void updateGitLabToken(String username, String gitlabToken, String gitlabUsername) throws UserNotFoundException {
+        Users user = usersRepository.findByUsername(username);
+        if(user == null) {
+            throw new UserNotFoundException(username);
+        }
+
+        user.setGitlabToken(gitlabToken);
+        user.setGitlabUsername(gitlabUsername);
+        usersRepository.persist(user);
+        log.info("GitLab token updated for user: " + username);
+    }
+
+    @Override
+    public Users findUserByUsername(String username) throws UserNotFoundException {
+        Users user = usersRepository.findByUsername(username);
+        if(user == null) {
+            throw new UserNotFoundException(username);
+        }
+        return user;
+    }
+
+
+    @Override
+    @Transactional
     public void addUserToTeachingUnit(String username, String code) throws UserNotFoundException, TeachingUnitNotFoundException {
         Users user = usersRepository.findByUsername(username);
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
@@ -241,12 +274,12 @@ public class UsersServiceImpl implements UsersService {
         user.getTeachingUnits().add(teachingUnit);
         teachingUnit.getUsers().add(user);
 
-        usersRepository.save(user);
-        teachingUnitRepository.save(teachingUnit);
+        usersRepository.persist(user);
+        teachingUnitRepository.persist(teachingUnit);
     }
 
-    @Transactional
     @Override
+    @Transactional
     public void removeUserFromTeachingUnit(String username, String code) throws UserNotFoundException, TeachingUnitNotFoundException {
         Users user = usersRepository.findByUsername(username);
         TeachingUnit teachingUnit = teachingUnitRepository.findByCode(code);
@@ -269,8 +302,8 @@ public class UsersServiceImpl implements UsersService {
         user.setTeachingUnits(teachingUnits);
 
         // Sauvegarde des modifications
-        usersRepository.save(user);
-        teachingUnitRepository.save(teachingUnit);
+        usersRepository.persist(user);
+        teachingUnitRepository.persist(teachingUnit);
     }
 
 

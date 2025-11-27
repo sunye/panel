@@ -29,12 +29,12 @@ class UsersRepositoryTest {
     void testInsertTeacher() {
         //CONFIG
         //ACTION
-        userRepository.save(user);
+        userRepository.persist(user);
 
         userRepository.findByUser(user).setPassword("pass");
 
         //VERIFY
-        Assertions.assertTrue(userRepository.existsById(user.getId()));
+        Assertions.assertTrue(userRepository.findById(user.getId()) != null);
         Assertions.assertEquals(user, userRepository.findByUser(user));
 
         Assertions.assertEquals("pass", userRepository.findByUser(user).getPassword());
@@ -49,12 +49,12 @@ class UsersRepositoryTest {
         //CONFIG
         //ACTION
         user = new Student("username-2","student-firstname","student-lastname","pass","");
-        userRepository.save(user);
+        userRepository.persist(user);
 
         userRepository.findByUser(user).setPassword("pass");
 
         //VERIFY
-        Assertions.assertTrue(userRepository.existsById(user.getId()));
+        Assertions.assertTrue(userRepository.findById(user.getId()) != null);
         Assertions.assertEquals(user, userRepository.findByUser(user));
 
         Assertions.assertEquals("pass", userRepository.findByUser(user).getPassword());

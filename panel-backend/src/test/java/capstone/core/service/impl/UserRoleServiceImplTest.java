@@ -36,7 +36,7 @@ public class UserRoleServiceImplTest {
                 new UserRole("TEACHER"),
                 new UserRole("STUDENT")
         );
-        when(userRoleRepository.findAll()).thenReturn(roles);
+        when(userRoleRepository.listAll()).thenReturn(roles);
 
         List<UserRole> result = userRoleService.findAll();
 
@@ -45,7 +45,7 @@ public class UserRoleServiceImplTest {
         assertTrue(result.contains(new UserRole("ADMIN")));
         assertTrue(result.contains(new UserRole("TEACHER")));
         assertTrue(result.contains(new UserRole("STUDENT")));
-        verify(userRoleRepository, times(1)).findAll();
+        verify(userRoleRepository, times(1)).listAll();
     }
 
     @Test
@@ -75,7 +75,7 @@ public class UserRoleServiceImplTest {
 
         assertDoesNotThrow(() -> userRoleService.saveRole(role));
 
-        verify(userRoleRepository, times(1)).save(role);
+        verify(userRoleRepository, times(1)).persist(role);
     }
 
     @Test
@@ -85,6 +85,6 @@ public class UserRoleServiceImplTest {
 
         userRoleService.saveRole(role);
 
-        verify(userRoleRepository, never()).save(role);
+        verify(userRoleRepository, never()).persist(role);
     }
 }
