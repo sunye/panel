@@ -1,0 +1,70 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< capstone:backend-quarkus >----------------------
+[INFO] Building backend-quarkus 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- quarkus:3.15.1:dev (default-cli) @ backend-quarkus ---
+[INFO] Invoking jacoco:0.8.8:prepare-agent (prepare-agent-exe) @ backend-quarkus
+[INFO] argLine set to -javaagent:/home/achraf/.m2/repository/org/jacoco/org.jacoco.agent/0.8.8/org.jacoco.agent-0.8.8-runtime.jar=destfile=/mnt/c/Users/achra/Desktop/panel/panel-backend/target/jacoco.exec
+[INFO] Invoking resources:3.3.1:resources (default-resources) @ backend-quarkus
+[INFO] Copying 9 resources from src/main/resources to target/classes
+[INFO] Invoking quarkus:3.15.1:generate-code (default) @ backend-quarkus
+[INFO] Invoking compiler:3.13.0:compile (default-compile) @ backend-quarkus
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Invoking resources:3.3.1:testResources (default-testResources) @ backend-quarkus
+[INFO] skip non existing resourceDirectory /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/resources
+[INFO] Invoking quarkus:3.15.1:generate-code-tests (default) @ backend-quarkus
+[INFO] Invoking compiler:3.13.0:testCompile (default-testCompile) @ backend-quarkus
+[INFO] Nothing to compile - all classes are up to date.
+Listening for transport dt_socket at address: 5005
+Press [e] to edit command line args (currently ''), [h] for more options>
+Tests paused
+Press [e] to edit command line args (currently ''), [r] to resume testing, [h] for more options>
+Press [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2025-12-12 09:40:36,757 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-12 09:40:36,758 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-12 09:40:39,963 INFO  [io.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 8.929s. Listening on: http://localhost:8082
+2025-12-12 09:40:39,966 INFO  [io.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-12-12 09:40:39,967 INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-12-12 09:40:41,101 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.539s 
+2025-12-12 09:42:08,921 INFO  [cap.con.UserController] (executor-thread-1) login with username: admin
+2025-12-12 09:42:09,645 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:09,709 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:14,872 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.764s 
+2025-12-12 09:42:14,882 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:15,428 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:19,195 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:42:26,600 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.695s 
+2025-12-12 09:42:26,611 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:26,649 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:34,888 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:35,879 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:37,612 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.625s 
+2025-12-12 09:42:37,620 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:37,820 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:37,878 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:49,478 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:43:09,074 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.745s 
+2025-12-12 09:43:09,084 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:46:10,837 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:46:24,621 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.626s 
+2025-12-12 09:46:24,629 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:46:28,490 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:46:45,188 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.701s 
+2025-12-12 09:46:45,199 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:46:45,223 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:46:54,618 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:49:09,137 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.484s 
+2025-12-12 09:49:09,146 INFO  [cap.con.UserController] (executor-thread-1) login with username: admin
+2025-12-12 09:49:09,250 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:49:09,296 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:50:20,264 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:56:19,541 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.699s 
+2025-12-12 09:56:19,553 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:56:19,587 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits

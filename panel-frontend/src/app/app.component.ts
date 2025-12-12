@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet, RouterLink } from '@angular/router';
 import { LoginServiceService } from './services/login-service.service';
 import { NgIf, CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgIf, CommonModule],
+  imports: [RouterOutlet, RouterLink, NgIf, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })

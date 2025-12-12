@@ -1,65 +1,41 @@
-2025-11-27 14:30:48 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-11-27 14:30:48 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-11-27 14:30:51 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 5.086s. Listening on: http://0.0.0.0:8082
-2025-11-27 14:30:51 INFO  [i.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
-2025-11-27 14:30:51 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
-2025-11-27 14:31:20 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
-2025-11-27 14:31:21 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-11-27 14:31:21 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-11-27 14:31:41 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-11-27 14:31:45 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.007s 
-2025-11-27 14:31:45 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-11-27 14:31:59 INFO  [c.c.TeachingUnitController] (executor-thread-1) createTeachingUnit with code: ll
-2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-1) getUsers with code: ll
-2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-2) getAllLabEvaluations with code: ll
-2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnit by code
-2025-11-27 14:32:03 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeacherWithToken with code: ll
-2025-11-27 14:32:19 INFO  [c.c.UserController] (executor-thread-4) createStudentsWithTeachingUnit with Teaching Unit code: ll
-2025-11-27 14:32:19 INFO  [c.c.TeachingUnitController] (executor-thread-4) getUsers with code: ll
-2025-11-27 14:32:23 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnits
-2025-11-27 14:32:33 INFO  [c.c.TeachingUnitController] (executor-thread-4) getUsers with code: 1234
-2025-11-27 14:33:56 INFO  [c.c.LabEvaluationController] (executor-thread-4) Creating evaluation 'projet 1' with groups for teacher 'admin'
-2025-11-27 14:33:56 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) 🔧 Creating evaluation 'projet 1' for teacher 'admin'
-2025-11-27 14:33:56 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) 🔐 Using GitLab token provided by CREATE PROJECT page
-2025-11-27 14:33:56 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-4) Creating GitLab group: 1234 - projet 1 (path=1234-projet-1-851)
-2025-11-27 14:33:59 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-4) Creating GitLab project 'groupe1' in group 36
-2025-11-27 14:34:07 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E21568'
-2025-11-27 14:34:08 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E24005'
-2025-11-27 14:34:08 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-4) [GitLab] Found existing student user 'E45006'
-2025-11-27 14:34:15 INFO  [c.c.UserController] (executor-thread-4) getTeachingUnits with username: admin
-2025-11-27 14:34:15 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnits
-2025-11-27 14:36:21 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnits
-2025-11-27 14:36:28 INFO  [c.c.TeachingUnitController] (executor-thread-4) getUsers with code: 1234
-2025-11-27 14:36:32 INFO  [c.c.UserController] (executor-thread-4) getTeachingUnits with username: admin
-2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-4) getTeachingUnit by code
-2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-6) getUsers with code: X22720
-2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X22720
-2025-11-27 14:36:34 INFO  [c.c.TeachingUnitController] (executor-thread-7) getTeacherWithToken with code: X22720
-2025-11-27 14:36:54 INFO  [c.c.UserController] (executor-thread-7) createStudentsWithTeachingUnit with Teaching Unit code: X22720
-2025-11-27 14:36:54 INFO  [c.c.TeachingUnitController] (executor-thread-7) getUsers with code: X22720
-2025-11-27 14:37:00 INFO  [c.c.TeachingUnitController] (executor-thread-7) getUsers with code: X22720
-2025-11-27 14:37:00 INFO  [c.c.LabEvaluationController] (executor-thread-6) getGitProject with id: 602
-2025-11-27 14:37:00 INFO  [c.c.LabEvaluationController] (executor-thread-5) get lab evaluation data for id :602
-2025-11-27 14:37:00 WARN  [c.c.LabEvaluationController] (executor-thread-6) No gitlab project for lab Evaluation with id 602
-2025-11-27 14:37:39 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:37:39 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:37:42 INFO  [c.c.UserController] (executor-thread-6) getGitLabConfig for username: admin
-2025-11-27 14:37:45 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:38:14 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:38:25 INFO  [c.c.UserController] (executor-thread-6) getGitLabConfig for username: admin
-2025-11-27 14:38:29 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:39:50 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:40:49 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:40:50 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:40:50 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:41:01 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:41:08 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:41:16 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:41:18 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:41:27 INFO  [c.c.TeachingUnitController] (executor-thread-6) getUsers with code: 1234
-2025-11-27 14:41:47 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:41:49 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:41:49 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:42:04 INFO  [c.c.UserController] (executor-thread-6) getTeachingUnits with username: admin
-2025-11-27 14:42:04 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
-2025-11-27 14:42:09 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnits
+2025-12-12 09:40:36 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-12 09:40:36 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-12 09:40:39 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 8.929s. Listening on: http://localhost:8082
+2025-12-12 09:40:39 INFO  [i.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-12-12 09:40:39 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-12-12 09:40:41 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.539s 
+2025-12-12 09:42:08 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
+2025-12-12 09:42:09 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:09 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:14 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.764s 
+2025-12-12 09:42:14 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:15 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:19 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:42:26 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.695s 
+2025-12-12 09:42:26 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:26 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:34 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:35 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:37 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.625s 
+2025-12-12 09:42:37 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:37 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:42:37 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:42:49 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:43:09 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.745s 
+2025-12-12 09:43:09 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:46:10 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:46:24 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.626s 
+2025-12-12 09:46:24 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:46:28 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:46:45 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.701s 
+2025-12-12 09:46:45 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:46:45 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:46:54 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:49:09 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.484s 
+2025-12-12 09:49:09 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
+2025-12-12 09:49:09 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:49:09 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-12 09:50:20 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-12 09:56:19 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.699s 
+2025-12-12 09:56:19 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-12 09:56:19 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits

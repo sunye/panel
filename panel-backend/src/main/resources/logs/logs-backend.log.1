@@ -1,193 +1,194 @@
-2025-11-27 14:26:41 WARN  [i.a.pool] (agroal-51) Datasource '<default>': FATAL: password authentication failed for user "panel"
-2025-11-27 14:26:41 WARN  [o.h.e.j.s.SqlExceptionHelper] (JPA Startup Thread) SQL Error: 0, SQLState: 28P01
-2025-11-27 14:26:41 ERROR [o.h.e.j.s.SqlExceptionHelper] (JPA Startup Thread) FATAL: password authentication failed for user "panel"
-2025-11-27 14:26:41 WARN  [o.h.e.j.e.i.JdbcEnvironmentInitiator] (JPA Startup Thread) HHH000342: Could not obtain connection to query metadata: org.hibernate.exception.GenericJDBCException: unable to obtain isolated JDBC connection [FATAL: password authentication failed for user "panel"] [n/a]
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:63)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.resource.transaction.backend.jta.internal.JtaIsolationDelegate.doTheWork(JtaIsolationDelegate.java:202)
-	at org.hibernate.resource.transaction.backend.jta.internal.JtaIsolationDelegate.lambda$delegateWork$3(JtaIsolationDelegate.java:91)
-	at org.hibernate.resource.transaction.backend.jta.internal.JtaIsolationDelegate.doInSuspendedTransaction(JtaIsolationDelegate.java:123)
-	at org.hibernate.resource.transaction.backend.jta.internal.JtaIsolationDelegate.delegateWork(JtaIsolationDelegate.java:88)
-	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:321)
-	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:130)
-	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:82)
-	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
-	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
-	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
-	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
-	at org.hibernate.service.ServiceRegistry.requireService(ServiceRegistry.java:68)
-	at org.hibernate.engine.jdbc.internal.JdbcServicesImpl.configure(JdbcServicesImpl.java:52)
-	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.configureService(StandardServiceRegistryImpl.java:136)
-	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:247)
-	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
-	at org.hibernate.service.ServiceRegistry.requireService(ServiceRegistry.java:68)
-	at org.hibernate.boot.internal.SessionFactoryOptionsBuilder.<init>(SessionFactoryOptionsBuilder.java:290)
-	at io.quarkus.hibernate.orm.runtime.recording.PrevalidatedQuarkusMetadata.buildSessionFactoryOptionsBuilder(PrevalidatedQuarkusMetadata.java:72)
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.build(FastBootEntityManagerFactoryBuilder.java:84)
-	at io.quarkus.hibernate.orm.runtime.FastBootHibernatePersistenceProvider.createEntityManagerFactory(FastBootHibernatePersistenceProvider.java:73)
-	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:80)
-	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:55)
-	at io.quarkus.hibernate.orm.runtime.JPAConfig$LazyPersistenceUnit.get(JPAConfig.java:154)
-	at io.quarkus.hibernate.orm.runtime.JPAConfig$1.run(JPAConfig.java:61)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "panel"
-	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:711)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:213)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:268)
-	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
-	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:273)
-	at org.postgresql.Driver.makeConnection(Driver.java:446)
-	at org.postgresql.Driver.connect(Driver.java:298)
-	at io.agroal.pool.ConnectionFactory.createConnection(ConnectionFactory.java:225)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:580)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:561)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at io.agroal.pool.util.PriorityScheduledExecutor.beforeExecute(PriorityScheduledExecutor.java:75)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	... 1 more
+2025-11-28 15:25:51 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-28 15:25:51 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-11-28 15:25:57 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 16.094s. Listening on: http://localhost:8082
+2025-11-28 15:25:57 INFO  [i.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-11-28 15:25:57 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-11-28 15:36:04 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.202s 
+2025-11-28 15:36:05 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-11-28 15:36:14 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-28 15:36:14 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-28 15:36:32 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.478s 
+2025-11-28 15:36:32 INFO  [c.c.UserController] (executor-thread-1) updateGitLabToken for username: admin
+2025-11-28 15:36:32 INFO  [c.c.s.i.UsersServiceImpl] (executor-thread-1) GitLab token updated for user: admin
+2025-11-28 15:36:37 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-28 15:36:46 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.618s 
+2025-11-28 15:36:46 INFO  [c.c.TeachingUnitController] (executor-thread-1) getUsers with code: M212
+2025-11-28 15:37:07 INFO  [c.c.UserController] (executor-thread-1) updateGitLabToken for username: E23O918R
+2025-11-28 15:37:07 INFO  [c.c.s.i.UsersServiceImpl] (executor-thread-1) GitLab token updated for user: E23O918R
+2025-11-28 15:37:08 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.345s 
+2025-11-28 15:37:08 INFO  [c.c.UserController] (executor-thread-1) updateGitLabToken for username: E15A876E
+2025-11-28 15:37:08 INFO  [c.c.s.i.UsersServiceImpl] (executor-thread-1) GitLab token updated for user: E15A876E
+2025-11-28 15:37:08 INFO  [c.c.LabEvaluationController] (executor-thread-1) Creating evaluation 'JS-prjt' with groups for teacher 'admin'
+2025-11-28 15:37:08 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-1) 🔧 Creating evaluation 'JS-prjt' for teacher 'admin'
+2025-11-28 15:37:08 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-1) 🔐 Using GitLab token provided by CREATE PROJECT page
+2025-11-28 15:37:08 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-1) Creating GitLab group: M212 - JS-prjt (path=m212-js-prjt-101)
+2025-11-28 15:37:22 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-1) Creating GitLab project 'Group-1' in group 10
+2025-11-28 15:37:45 ERROR [c.c.LabEvaluationController] (executor-thread-1) Error creating evaluation with groups
 
-2025-11-27 14:26:41 WARN  [i.a.pool] (agroal-51) Datasource '<default>': FATAL: password authentication failed for user "panel"
-2025-11-27 14:26:41 WARN  [o.h.e.j.s.SqlExceptionHelper] (JPA Startup Thread) SQL Error: 0, SQLState: 28P01
-2025-11-27 14:26:41 ERROR [o.h.e.j.s.SqlExceptionHelper] (JPA Startup Thread) FATAL: password authentication failed for user "panel"
-2025-11-27 14:26:41 ERROR [i.q.r.Application] (Quarkus Main Thread) Failed to start application: java.lang.RuntimeException: Failed to start quarkus
-	at io.quarkus.runner.ApplicationImpl.doStart(Unknown Source)
-	at io.quarkus.runtime.Application.start(Application.java:101)
-	at io.quarkus.runtime.ApplicationLifecycleManager.run(ApplicationLifecycleManager.java:119)
-	at io.quarkus.runtime.Quarkus.run(Quarkus.java:71)
-	at io.quarkus.runtime.Quarkus.run(Quarkus.java:44)
-	at io.quarkus.runtime.Quarkus.run(Quarkus.java:124)
-	at io.quarkus.runner.GeneratedMain.main(Unknown Source)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at io.quarkus.runner.bootstrap.StartupActionImpl$1.run(StartupActionImpl.java:116)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: <default>] Unable to build Hibernate SessionFactory
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.persistenceException(FastBootEntityManagerFactoryBuilder.java:129)
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.build(FastBootEntityManagerFactoryBuilder.java:89)
-	at io.quarkus.hibernate.orm.runtime.FastBootHibernatePersistenceProvider.createEntityManagerFactory(FastBootHibernatePersistenceProvider.java:73)
-	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:80)
-	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:55)
-	at io.quarkus.hibernate.orm.runtime.JPAConfig$LazyPersistenceUnit.get(JPAConfig.java:154)
-	at io.quarkus.hibernate.orm.runtime.JPAConfig$1.run(JPAConfig.java:61)
-	... 1 more
-Caused by: org.hibernate.exception.GenericJDBCException: Unable to open JDBC Connection for DDL execution [FATAL: password authentication failed for user "panel"] [n/a]
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:63)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.resource.transaction.backend.jta.internal.DdlTransactionIsolatorJtaImpl.getIsolatedConnection(DdlTransactionIsolatorJtaImpl.java:77)
-	at org.hibernate.resource.transaction.backend.jta.internal.DdlTransactionIsolatorJtaImpl.getIsolatedConnection(DdlTransactionIsolatorJtaImpl.java:67)
-	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
-	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
-	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:93)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at io.quarkus.hibernate.orm.runtime.observers.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:21)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323)
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.build(FastBootEntityManagerFactoryBuilder.java:87)
-	... 6 more
-Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "panel"
-	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:711)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:213)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:268)
-	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
-	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:273)
-	at org.postgresql.Driver.makeConnection(Driver.java:446)
-	at org.postgresql.Driver.connect(Driver.java:298)
-	at io.agroal.pool.ConnectionFactory.createConnection(ConnectionFactory.java:225)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:580)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:561)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at io.agroal.pool.util.PriorityScheduledExecutor.beforeExecute(PriorityScheduledExecutor.java:75)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	... 1 more
+Exception in ProjectEvaluationServiceImpl.java:213
+	   211                          studentId = gitLabApiService.createUser(gitlabUsername, email, name, gitlabAdminToken);
+	   212                      } else {
+	-> 213                          throw new Exception("GitLab user not found: " + gitlabUsername
+	   214                                  + " (database user: " + student.getUsername() + ")"
+	   215                                  + ". Please configure gitlabUsername in user profile or provide an admin token to create the user.");
 
-2025-11-27 14:26:41 ERROR [i.q.d.d.IsolatedDevModeMain] (vert.x-worker-thread-1) Failed to start quarkus: io.quarkus.dev.appstate.ApplicationStartException: java.lang.RuntimeException: Failed to start quarkus
-	at io.quarkus.dev.appstate.ApplicationStateNotification.waitForApplicationStart(ApplicationStateNotification.java:63)
-	at io.quarkus.runner.bootstrap.StartupActionImpl.runMainClass(StartupActionImpl.java:142)
-	at io.quarkus.deployment.dev.IsolatedDevModeMain.restartApp(IsolatedDevModeMain.java:204)
-	at io.quarkus.deployment.dev.IsolatedDevModeMain.restartCallback(IsolatedDevModeMain.java:185)
-	at io.quarkus.deployment.dev.RuntimeUpdatesProcessor.doScan(RuntimeUpdatesProcessor.java:555)
-	at io.quarkus.deployment.dev.RuntimeUpdatesProcessor.doScan(RuntimeUpdatesProcessor.java:455)
-	at io.quarkus.vertx.http.runtime.devmode.VertxHttpHotReplacementSetup$6.call(VertxHttpHotReplacementSetup.java:161)
-	at io.quarkus.vertx.http.runtime.devmode.VertxHttpHotReplacementSetup$6.call(VertxHttpHotReplacementSetup.java:148)
-	at io.vertx.core.impl.ContextImpl.lambda$executeBlocking$0(ContextImpl.java:178)
-	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
-	at io.vertx.core.impl.ContextImpl.lambda$internalExecuteBlocking$2(ContextImpl.java:210)
-	at org.jboss.threads.ContextHandler$1.runWith(ContextHandler.java:18)
+
+
+Exception in LabEvaluationController.java:71
+	   69  
+	   70          try {
+	-> 71              CreateEvaluationResponse response = projectEvaluationService.createEvaluationWithGroups(request,
+	   72                      teacherUsername);
+	   73              return Response.status(Response.Status.CREATED).entity(response).build();
+
+: java.lang.Exception: GitLab user not found: E23O918R (database user: E23O918R). Please configure gitlabUsername in user profile or provide an admin token to create the user.
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl.createEvaluationWithGroups(ProjectEvaluationServiceImpl.java:213)
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass.createEvaluationWithGroups$$superforward(Unknown Source)
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass$$function$$1.apply(Unknown Source)
+	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:73)
+	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:62)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:136)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:107)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:61)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
+	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
+	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:30)
+	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:27)
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass.createEvaluationWithGroups(Unknown Source)
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl_ClientProxy.createEvaluationWithGroups(Unknown Source)
+	at capstone.controller.LabEvaluationController.createEvaluationWithGroups(LabEvaluationController.java:71)
+	at capstone.controller.LabEvaluationController$quarkusrestinvoker$createEvaluationWithGroups_8f804fd6e41819c383895d7187591bd5425184db.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:141)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:635)
 	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2516)
 	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2495)
 	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1521)
 	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
 	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.RuntimeException: Failed to start quarkus
-	at io.quarkus.runner.ApplicationImpl.doStart(Unknown Source)
-	at io.quarkus.runtime.Application.start(Application.java:101)
-	at io.quarkus.runtime.ApplicationLifecycleManager.run(ApplicationLifecycleManager.java:119)
-	at io.quarkus.runtime.Quarkus.run(Quarkus.java:71)
-	at io.quarkus.runtime.Quarkus.run(Quarkus.java:44)
-	at io.quarkus.runtime.Quarkus.run(Quarkus.java:124)
-	at io.quarkus.runner.GeneratedMain.main(Unknown Source)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at io.quarkus.runner.bootstrap.StartupActionImpl$1.run(StartupActionImpl.java:116)
-	... 1 more
-Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: <default>] Unable to build Hibernate SessionFactory
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.persistenceException(FastBootEntityManagerFactoryBuilder.java:129)
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.build(FastBootEntityManagerFactoryBuilder.java:89)
-	at io.quarkus.hibernate.orm.runtime.FastBootHibernatePersistenceProvider.createEntityManagerFactory(FastBootHibernatePersistenceProvider.java:73)
-	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:80)
-	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:55)
-	at io.quarkus.hibernate.orm.runtime.JPAConfig$LazyPersistenceUnit.get(JPAConfig.java:154)
-	at io.quarkus.hibernate.orm.runtime.JPAConfig$1.run(JPAConfig.java:61)
-	... 1 more
-Caused by: org.hibernate.exception.GenericJDBCException: Unable to open JDBC Connection for DDL execution [FATAL: password authentication failed for user "panel"] [n/a]
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:63)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.resource.transaction.backend.jta.internal.DdlTransactionIsolatorJtaImpl.getIsolatedConnection(DdlTransactionIsolatorJtaImpl.java:77)
-	at org.hibernate.resource.transaction.backend.jta.internal.DdlTransactionIsolatorJtaImpl.getIsolatedConnection(DdlTransactionIsolatorJtaImpl.java:67)
-	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
-	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
-	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:93)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at io.quarkus.hibernate.orm.runtime.observers.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:21)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323)
-	at io.quarkus.hibernate.orm.runtime.boot.FastBootEntityManagerFactoryBuilder.build(FastBootEntityManagerFactoryBuilder.java:87)
-	... 6 more
-Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "panel"
-	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:711)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:213)
-	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:268)
-	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
-	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:273)
-	at org.postgresql.Driver.makeConnection(Driver.java:446)
-	at org.postgresql.Driver.connect(Driver.java:298)
-	at io.agroal.pool.ConnectionFactory.createConnection(ConnectionFactory.java:225)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:580)
-	at io.agroal.pool.ConnectionPool$CreateConnectionTask.call(ConnectionPool.java:561)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at io.agroal.pool.util.PriorityScheduledExecutor.beforeExecute(PriorityScheduledExecutor.java:75)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	... 1 more
+	at java.base/java.lang.Thread.run(Thread.java:840)
 
+2025-11-28 15:37:45 ERROR [c.c.LabEvaluationController] (executor-thread-1) Request details: name=JS-prjt, teachingUnit=M212, groupMode=RANDOM
+2025-11-28 15:39:14 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.606s 
+2025-11-28 15:39:14 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-28 15:39:14 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-28 15:39:20 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-11-28 15:39:28 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.364s 
+2025-11-28 15:39:28 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-28 15:40:47 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-28 15:40:47 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-11-28 15:42:13 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.139s 
+2025-11-28 15:42:13 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-28 15:44:37 INFO  [c.c.TeachingUnitController] (executor-thread-1) createTeachingUnit with code: M123456
+2025-11-28 15:44:37 INFO  [c.c.UserController] (executor-thread-1) addUserToTeachingUnit with username: admin and code :M123456
+2025-11-28 15:44:38 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-11-28 15:44:41 INFO  [c.c.TeachingUnitController] (executor-thread-1) getAllLabEvaluations with code: M123456
+2025-11-28 15:44:41 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeacherWithToken with code: M123456
+2025-11-28 15:44:41 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: M123456
+2025-11-28 15:44:42 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.191s 
+2025-11-28 15:44:42 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnit by code
+2025-11-28 15:44:55 INFO  [c.c.UserController] (executor-thread-3) createStudentsWithTeachingUnit with Teaching Unit code: M123456
+2025-11-28 15:44:55 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: M123456
+2025-11-28 15:45:03 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.349s 
+2025-11-28 15:45:03 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnits
+2025-11-28 15:45:07 INFO  [c.c.UserController] (executor-thread-3) getGitLabConfig for username: admin
+2025-11-28 15:45:23 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.385s 
+2025-11-28 15:45:23 INFO  [c.c.UserController] (executor-thread-3) updateGitLabToken for username: admin
+2025-11-28 15:45:23 INFO  [c.c.s.i.UsersServiceImpl] (executor-thread-3) GitLab token updated for user: admin
+2025-11-28 15:45:29 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnits
+2025-11-28 15:45:46 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.108s 
+2025-11-28 15:45:46 INFO  [c.c.TeachingUnitController] (executor-thread-3) getUsers with code: M123456
+2025-11-28 15:46:29 INFO  [c.c.UserController] (executor-thread-3) updateGitLabToken for username: E12345
+2025-11-28 15:46:29 INFO  [c.c.s.i.UsersServiceImpl] (executor-thread-3) GitLab token updated for user: E12345
+2025-11-28 15:46:31 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.836s 
+2025-11-28 15:46:31 INFO  [c.c.LabEvaluationController] (executor-thread-3) Creating evaluation 'prjt1' with groups for teacher 'admin'
+2025-11-28 15:46:31 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-3) 🔧 Creating evaluation 'prjt1' for teacher 'admin'
+2025-11-28 15:46:31 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-3) 🔐 Using GitLab token provided by CREATE PROJECT page
+2025-11-28 15:46:31 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-3) Creating GitLab group: M123456 - prjt1 (path=m123456-prjt1-102)
+2025-11-28 15:46:33 INFO  [c.c.s.i.GitLabApiServiceImpl] (executor-thread-3) Creating GitLab project 'Group-1' in group 13
+2025-11-28 15:47:05 INFO  [c.c.s.i.ProjectEvaluationServiceImpl] (executor-thread-3) [GitLab] Found user 'E12345' in GitLab (ID: 4)
+2025-11-28 15:47:12 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.322s 
+2025-11-28 15:47:12 INFO  [c.c.UserController] (executor-thread-3) getTeachingUnits with username: admin
+2025-11-28 15:47:12 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnits
+2025-11-28 15:47:31 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnits
+2025-11-28 15:49:10 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.270s 
+2025-11-28 15:49:10 INFO  [c.c.UserController] (executor-thread-3) getGitLabConfig for username: admin
+2025-11-28 15:49:15 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeachingUnits
+2025-11-28 15:49:22 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 1.402s 
+2025-11-28 15:49:22 INFO  [c.c.UserController] (executor-thread-3) getGitLabConfig for username: admin
+2025-11-29 00:38:45 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (Aesh InputStream Reader) Live reload disabled
+2025-11-29 00:38:46 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (Aesh InputStream Reader) Live reload enabled
+2025-11-29 00:38:48 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (Aesh InputStream Reader) Live reload disabled
+2025-11-29 00:38:48 INFO  [i.q.test] (Aesh InputStream Reader) Test output enabled
+2025-11-29 00:38:48 FINE  [o.a.r.t.u.ShutdownHooks] (Aesh Shutdown Hook) Running all shutdown-hook tasks
+2025-11-29 00:38:48 FINE  [o.a.r.t.u.ShutdownHooks] (Aesh Shutdown Hook) Running task: 
+2025-11-29 00:38:48 FINE  [o.a.r.t.u.ShutdownHooks] (Aesh Shutdown Hook) Removing shutdown-hook: 
+2025-11-29 00:38:49 DEBUG [i.q.r.Application] (Shutdown thread) Stopping application
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Running: [stty, -F, /dev/pts/4, -a]
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Aesh Shutdown Hook) Running: [stty, -F, /dev/pts/4, -a]
+2025-11-29 00:38:49 DEBUG [i.q.r.Application] (Quarkus Main Thread) Stopping application
+2025-11-29 00:38:49 DEBUG [i.q.r.s.ShutdownRecorder] (Shutdown thread) Attempting to gracefully shutdown.
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Result: speed 38400 baud; rows 36; columns 96; line = 0;
+intr = <undef>; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = <undef>;
+eol2 = <undef>; swtch = <undef>; start = ^Q; stop = ^S; susp = ^Z; rprnt = ^R;
+werase = ^W; lnext = ^V; discard = ^O; min = 1; time = 0;
+-parenb -parodd -cmspar cs8 -hupcl -cstopb cread -clocal -crtscts
+-ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr -icrnl -ixon -ixoff
+-iuclc -ixany -imaxbel -iutf8
+opost -olcuc -ocrnl onlcr -onocr -onlret -ofill -ofdel nl0 cr0 tab0 bs0 vt0 ff0
+isig -icanon -iexten -echo echoe echok -echonl -noflsh -xcase -tostop -echoprt
+echoctl echoke -flusho -extproc
+
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Running: [stty, -F, /dev/pts/4, -a]
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Aesh Shutdown Hook) Result: speed 38400 baud; rows 36; columns 96; line = 0;
+intr = <undef>; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = <undef>;
+eol2 = <undef>; swtch = <undef>; start = ^Q; stop = ^S; susp = ^Z; rprnt = ^R;
+werase = ^W; lnext = ^V; discard = ^O; min = 1; time = 0;
+-parenb -parodd -cmspar cs8 -hupcl -cstopb cread -clocal -crtscts
+-ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr -icrnl -ixon -ixoff
+-iuclc -ixany -imaxbel -iutf8
+opost -olcuc -ocrnl onlcr -onocr -onlret -ofill -ofdel nl0 cr0 tab0 bs0 vt0 ff0
+isig -icanon -iexten -echo echoe echok -echonl -noflsh -xcase -tostop -echoprt
+echoctl echoke -flusho -extproc
+
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Result: speed 38400 baud; rows 36; columns 96; line = 0;
+intr = <undef>; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = <undef>;
+eol2 = <undef>; swtch = <undef>; start = ^Q; stop = ^S; susp = ^Z; rprnt = ^R;
+werase = ^W; lnext = ^V; discard = ^O; min = 1; time = 0;
+-parenb -parodd -cmspar cs8 -hupcl -cstopb cread -clocal -crtscts
+-ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr -icrnl -ixon -ixoff
+-iuclc -ixany -imaxbel -iutf8
+opost -olcuc -ocrnl onlcr -onocr -onlret -ofill -ofdel nl0 cr0 tab0 bs0 vt0 ff0
+isig -icanon -iexten -echo echoe echok -echonl -noflsh -xcase -tostop -echoprt
+echoctl echoke -flusho -extproc
+
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Aesh Shutdown Hook) Running: [stty, -F, /dev/pts/4, icrnl, ixon, echo, icanon, iexten, intr, ^C]
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Running: [stty, -F, /dev/pts/4, icrnl, ixon, echo, icanon, iexten, intr, ^C]
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Aesh Shutdown Hook) Result: 
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Result: 
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Running: [stty, -F, /dev/pts/4, -a]
+2025-11-29 00:38:49 FINE  [o.a.r.t.i.ExecPty] (Console Shutdown Hook) Result: speed 38400 baud; rows 36; columns 96; line = 0;
+intr = ^C; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = <undef>;
+eol2 = <undef>; swtch = <undef>; start = ^Q; stop = ^S; susp = ^Z; rprnt = ^R;
+werase = ^W; lnext = ^V; discard = ^O; min = 1; time = 0;
+-parenb -parodd -cmspar cs8 -hupcl -cstopb cread -clocal -crtscts
+-ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr icrnl ixon -ixoff
+-iuclc -ixany -imaxbel -iutf8
+opost -olcuc -ocrnl onlcr -onocr -onlret -ofill -ofdel nl0 cr0 tab0 bs0 vt0 ff0
+isig icanon iexten echo echoe echok -echonl -noflsh -xcase -tostop -echoprt
+echoctl echoke -flusho -extproc
+
+2025-11-29 00:38:55 DEBUG [o.h.i.SessionFactoryImpl] (Shutdown thread) HHH000031: Closing
+2025-11-29 00:38:55 DEBUG [o.h.t.s.TypeConfiguration$Scope] (Shutdown thread) Un-scoping TypeConfiguration [org.hibernate.type.spi.TypeConfiguration$Scope@5bb4468a] from SessionFactory [org.hibernate.internal.SessionFactoryImpl@55353f1e]
+2025-11-29 00:38:55 DEBUG [o.h.s.i.AbstractServiceRegistryImpl] (Shutdown thread) Implicitly destroying ServiceRegistry on de-registration of all child ServiceRegistries
+2025-11-29 00:38:55 DEBUG [o.i.q.h.c.QuarkusInfinispanRegionFactory] (Shutdown thread) Stop region factory
+2025-11-29 00:38:55 DEBUG [o.i.q.h.c.QuarkusInfinispanRegionFactory] (Shutdown thread) Clear region references
+2025-11-29 00:38:55 DEBUG [o.h.b.r.i.BootstrapServiceRegistryImpl] (Shutdown thread) Implicitly destroying Boot-strap registry on de-registration of all child ServiceRegistries
+2025-11-29 00:38:55 DEBUG [i.v.e.m.i.SMTPConnectionPool] (Shutdown thread) trying to close the connection pool
+2025-11-29 00:38:55 DEBUG [i.v.e.m.i.SMTPConnectionPool] (vert.x-eventloop-thread-6) Close net client
+2025-11-29 00:38:55 DEBUG [i.q.a.impl] (Shutdown thread) ArC DI container shut down
+2025-11-29 00:38:55 INFO  [i.quarkus] (Shutdown thread) backend-quarkus stopped in 6.814s

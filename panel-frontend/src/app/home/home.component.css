@@ -207,3 +207,4 @@ input.form-control:focus {
 .form-control.dark::placeholder {
     color: var(--color);
 }
+
