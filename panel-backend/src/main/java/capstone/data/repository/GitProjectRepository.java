@@ -9,4 +9,7 @@ import jakarta.enterprise.context.ApplicationScoped;
  */
 @ApplicationScoped
 public class GitProjectRepository implements PanacheRepository<GitProject> {
+    public GitProject findByGitProjectId(Integer gitProjectId) {
+        return find("gitProjectId", gitProjectId).firstResult();
+    }
 }

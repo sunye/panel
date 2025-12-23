@@ -28,8 +28,7 @@ public class GitLabApiServiceImpl implements GitLabApiService {
                     "username", username,
                     "email", email,
                     "name", name,
-                    "reset_password", true
-            );
+                    "reset_password", true);
             Response response = client.target(gitlabApiUrl + "/users")
                     .request(MediaType.APPLICATION_JSON)
                     .header(PRIVATE_TOKEN_HEADER, adminToken)
@@ -60,8 +59,7 @@ public class GitLabApiServiceImpl implements GitLabApiService {
             Map<String, Object> payload = Map.of(
                     "name", displayName,
                     "path", path,
-                    "visibility", "private"
-            );
+                    "visibility", "private");
 
             Response response = client.target(gitlabApiUrl + "/groups")
                     .request(MediaType.APPLICATION_JSON)
@@ -100,8 +98,7 @@ public class GitLabApiServiceImpl implements GitLabApiService {
                     "name", projectName,
                     "namespace_id", gitlabGroupId,
                     "visibility", "private",
-                    "initialize_with_readme", true
-            );
+                    "initialize_with_readme", true);
 
             Response response = client.target(gitlabApiUrl + "/projects")
                     .request(MediaType.APPLICATION_JSON)
@@ -129,15 +126,15 @@ public class GitLabApiServiceImpl implements GitLabApiService {
     }
 
     @Override
-    public GitProject forkProject(Long sourceProjectId, Long targetGroupId, String forkName, String teacherToken) throws Exception {
+    public GitProject forkProject(Long sourceProjectId, Long targetGroupId, String forkName, String teacherToken)
+            throws Exception {
 
         Client client = ClientBuilder.newClient();
         try {
             Map<String, Object> payload = Map.of(
                     "namespace_id", targetGroupId,
                     "name", forkName,
-                    "path", forkName.toLowerCase().replaceAll("[^a-z0-9-]", "-")
-            );
+                    "path", forkName.toLowerCase().replaceAll("[^a-z0-9-]", "-"));
 
             Response response = client.target(gitlabApiUrl + "/projects/" + sourceProjectId + "/fork")
                     .request(MediaType.APPLICATION_JSON)
@@ -164,14 +161,20 @@ public class GitLabApiServiceImpl implements GitLabApiService {
     }
 
     @Override
-    public void addMemberToProject(Long projectId, Long userId, Integer accessLevel, String teacherToken) throws Exception {
+    public void addMemberToProject(Long projectId, Long userId, Integer accessLevel, String teacherToken,
+            java.sql.Date expiresAt)
+            throws Exception {
 
         Client client = ClientBuilder.newClient();
         try {
-            Map<String, Object> payload = Map.of(
-                    "user_id", userId,
-                    "access_level", accessLevel
-            );
+            Map<String, Object> payload = new java.util.HashMap<>();
+            payload.put("user_id", userId);
+            payload.put("access_level", accessLevel);
+
+            // Add expiration date if provided (format: YYYY-MM-DD)
+            if (expiresAt != null) {
+                payload.put("expires_at", expiresAt.toString());
+            }
 
             Response response = client.target(gitlabApiUrl + "/projects/" + projectId + "/members")
                     .request(MediaType.APPLICATION_JSON)
@@ -188,14 +191,19 @@ public class GitLabApiServiceImpl implements GitLabApiService {
     }
 
     @Override
-    public void addMemberToGroup(Long groupId, Long userId, Integer accessLevel, String teacherToken) throws Exception {
+    public void addMemberToGroup(Long groupId, Long userId, Integer accessLevel, String teacherToken,
+            java.sql.Date expiresAt) throws Exception {
 
         Client client = ClientBuilder.newClient();
         try {
-            Map<String, Object> payload = Map.of(
-                    "user_id", userId,
-                    "access_level", accessLevel
-            );
+            Map<String, Object> payload = new java.util.HashMap<>();
+            payload.put("user_id", userId);
+            payload.put("access_level", accessLevel);
+
+            // Add expiration date if provided (format: YYYY-MM-DD)
+            if (expiresAt != null) {
+                payload.put("expires_at", expiresAt.toString());
+            }
 
             Response response = client.target(gitlabApiUrl + "/groups/" + groupId + "/members")
                     .request(MediaType.APPLICATION_JSON)
@@ -245,5 +253,32 @@ public class GitLabApiServiceImpl implements GitLabApiService {
             ids.add(getUserIdByUsername(u, teacherToken));
         }
         return ids;
+    }
+
+    @Override
+    public GitProject getProject(Long projectId, String token) throws Exception {
+        Client client = ClientBuilder.newClient();
+        try {
+            Response response = client.target(gitlabApiUrl + "/projects/" + projectId)
+                    .request(MediaType.APPLICATION_JSON)
+                    .header(PRIVATE_TOKEN_HEADER, token)
+                    .get();
+
+            if (response.getStatus() != 200) {
+                throw new Exception("Failed to find GitLab project: " + projectId);
+            }
+
+            Map<String, Object> data = response.readEntity(Map.class);
+
+            GitProject project = new GitProject();
+            project.setGitProjectId((Integer) data.get("id"));
+            project.setDescription((String) data.get("description"));
+            project.setRepositoryUrl((String) data.get("http_url_to_repo"));
+
+            return project;
+
+        } finally {
+            client.close();
+        }
     }
 }

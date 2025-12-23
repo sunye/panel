@@ -120,9 +120,42 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
         labEvaluation.setTeachingUnit(teachingUnit);
 
         if (request.getReferenceProjectId() != null) {
-            GitProject ref = gitProjectRepository.findById(request.getReferenceProjectId());
-            if (ref == null)
-                throw new IllegalArgumentException("Reference project not found");
+            Integer targetId = request.getReferenceProjectId().intValue();
+            GitProject ref = null;
+
+            // 1. PRIORITY: Try to find by GitLab ID (what user expects)
+            ref = gitProjectRepository.findByGitProjectId(targetId);
+            log.info("🔍 Searching for reference project by GitLab ID: " + targetId);
+
+            // 2. FALLBACK: Try to find by DB ID (legacy behavior)
+            if (ref == null) {
+                log.info("🔍 Not found by GitLab ID, trying Database ID: " + targetId);
+                ref = gitProjectRepository.findById(request.getReferenceProjectId());
+            }
+
+            // 3. LAST RESORT: Fetch from GitLab if not found locally
+            if (ref == null) {
+                try {
+                    log.info(" Not found locally. Fetching from GitLab ID: " + targetId);
+                    GitProject gitlabProject = gitLabApiService.getProject(request.getReferenceProjectId(),
+                            gitlabToken);
+
+                    ref = new GitProject();
+                    ref.setGitProjectId(gitlabProject.getGitProjectId());
+                    ref.setRepositoryUrl(gitlabProject.getRepositoryUrl());
+                    ref.setDescription(gitlabProject.getDescription());
+
+                    gitProjectRepository.persist(ref);
+                    log.info(" Imported reference project from GitLab: " + ref.getGitProjectId());
+
+                } catch (Exception e) {
+                    log.error("Failed to fetch project from GitLab", e);
+                    throw new IllegalArgumentException(
+                            "Reference project not found (DB ID or GitLab ID): " + request.getReferenceProjectId());
+                }
+            } else {
+                log.info(" Using reference project with GitLab ID: " + ref.getGitProjectId());
+            }
             labEvaluation.setReferenceProject(ref);
         }
 
@@ -178,7 +211,8 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
                     Long.valueOf(project.getGitProjectId()),
                     teacherGitLabId,
                     50,
-                    gitlabToken);
+                    gitlabToken,
+                    request.getEndDate());
 
             // 9. ADD STUDENTS TO PROJECT
             List<String> usernames = group.getStudents().stream()
@@ -223,7 +257,8 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
                         Long.valueOf(project.getGitProjectId()),
                         id,
                         30,
-                        gitlabToken);
+                        gitlabToken,
+                        request.getEndDate());
             }
 
             // 10. BUILD DTO

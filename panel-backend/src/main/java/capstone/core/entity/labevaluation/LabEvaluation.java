@@ -56,7 +56,7 @@ public class LabEvaluation {
     /**
      * Projet GitLab de référence (optionnel) à utiliser comme modèle pour forker
      */
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "reference_project_id")
     private GitProject referenceProject;
 
