@@ -1,41 +1,5 @@
-2025-12-12 09:40:36 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-12 09:40:36 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-12 09:40:39 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 8.929s. Listening on: http://localhost:8082
-2025-12-12 09:40:39 INFO  [i.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
-2025-12-12 09:40:39 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
-2025-12-12 09:40:41 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.539s 
-2025-12-12 09:42:08 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
-2025-12-12 09:42:09 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:09 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:14 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.764s 
-2025-12-12 09:42:14 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:15 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:19 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:42:26 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.695s 
-2025-12-12 09:42:26 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:26 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:34 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:35 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:37 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.625s 
-2025-12-12 09:42:37 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:37 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:37 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:49 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:43:09 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.745s 
-2025-12-12 09:43:09 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:46:10 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:46:24 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.626s 
-2025-12-12 09:46:24 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:46:28 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:46:45 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.701s 
-2025-12-12 09:46:45 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:46:45 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:46:54 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:49:09 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.484s 
-2025-12-12 09:49:09 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
-2025-12-12 09:49:09 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:49:09 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:50:20 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:56:19 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.699s 
-2025-12-12 09:56:19 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:56:19 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-23 23:32:12 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-23 23:32:12 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-23 23:32:15 ERROR [i.q.r.Application] (Quarkus Main Thread) Port 8082 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
+2025-12-23 23:32:15 WARN  [i.q.r.Application] (Quarkus Main Thread) Use 'ss -anop | grep 8082' or 'netstat -anop | grep 8082' to identify the process occupying the port.
+2025-12-23 23:32:15 WARN  [i.q.r.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.

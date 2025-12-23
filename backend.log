@@ -17,8 +17,14 @@
 [INFO] skip non existing resourceDirectory /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/resources
 [INFO] Invoking quarkus:3.15.1:generate-code-tests (default) @ backend-quarkus
 [INFO] Invoking compiler:3.13.0:testCompile (default-testCompile) @ backend-quarkus
-[INFO] Nothing to compile - all classes are up to date.
-Listening for transport dt_socket at address: 5005
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/java/capstone/controller/TeachingUnitControllerTest.java: Some input files use or override a deprecated API.
+[INFO] /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/java/capstone/controller/TeachingUnitControllerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/java/capstone/controller/TeachingUnitControllerTest.java: /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/java/capstone/controller/TeachingUnitControllerTest.java uses unchecked or unsafe operations.
+[INFO] /mnt/c/Users/achra/Desktop/panel/panel-backend/src/test/java/capstone/controller/TeachingUnitControllerTest.java: Recompile with -Xlint:unchecked for details.
+[WARNING] Changed debug port to 41591 because of a port conflict
+Listening for transport dt_socket at address: 41591
 Press [e] to edit command line args (currently ''), [h] for more options>
 Tests paused
 Press [e] to edit command line args (currently ''), [r] to resume testing, [h] for more options>
@@ -27,44 +33,131 @@ __  ____  __  _____   ___  __ ____  ______
  --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
  -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
 --\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
-2025-12-12 09:40:36,757 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-12 09:40:36,758 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-12 09:40:39,963 INFO  [io.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 8.929s. Listening on: http://localhost:8082
-2025-12-12 09:40:39,966 INFO  [io.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
-2025-12-12 09:40:39,967 INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
-2025-12-12 09:40:41,101 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.539s 
-2025-12-12 09:42:08,921 INFO  [cap.con.UserController] (executor-thread-1) login with username: admin
-2025-12-12 09:42:09,645 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:09,709 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:14,872 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.764s 
-2025-12-12 09:42:14,882 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:15,428 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:19,195 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:42:26,600 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.695s 
-2025-12-12 09:42:26,611 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:26,649 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:34,888 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:35,879 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:37,612 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.625s 
-2025-12-12 09:42:37,620 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:37,820 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:42:37,878 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:42:49,478 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:43:09,074 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.745s 
-2025-12-12 09:43:09,084 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:46:10,837 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:46:24,621 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.626s 
-2025-12-12 09:46:24,629 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:46:28,490 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:46:45,188 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.701s 
-2025-12-12 09:46:45,199 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:46:45,223 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:46:54,618 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:49:09,137 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.484s 
-2025-12-12 09:49:09,146 INFO  [cap.con.UserController] (executor-thread-1) login with username: admin
-2025-12-12 09:49:09,250 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:49:09,296 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
-2025-12-12 09:50:20,264 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
-2025-12-12 09:56:19,541 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.699s 
-2025-12-12 09:56:19,553 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
-2025-12-12 09:56:19,587 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-23 23:32:12,608 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-23 23:32:12,608 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-23 23:32:15,766 ERROR [io.qua.run.Application] (Quarkus Main Thread) Port 8082 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
+2025-12-23 23:32:15,770 WARN  [io.qua.run.Application] (Quarkus Main Thread) Use 'ss -anop | grep 8082' or 'netstat -anop | grep 8082' to identify the process occupying the port.
+2025-12-23 23:32:15,771 WARN  [io.qua.run.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.
+Press [space] to restart, [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+io.quarkus] (Quarkus Main Thread) backend-quarkus stopped in 0.026s
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2025-12-23 23:31:46,475 INFO  [io.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 2.207s. Listening on: http://localhost:8082
+2025-12-23 23:31:46,476 INFO  [io.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-12-23 23:31:46,477 INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-12-23 23:31:46,479 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Live reload total time: 7.477s 
+2025-12-23 23:31:46,480 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Live reload took more than 4 seconds, you may want to enable instrumentation based reload (quarkus.live-reload.instrumentation=true). This allows small changes to take effect without restarting Quarkus.
+Debugger failed to attach: handshake failed - connection prematurally closed
+2025-12-23 23:33:25,514 INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-3) Files changed but restart not needed - notified extensions in: 1.109s 
+2025-12-23 23:33:25,765 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-23 23:33:27,674 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-23 23:33:36,934 INFO  [cap.con.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-23 23:34:04,099 INFO  [cap.con.UserController] (executor-thread-1) updateGitLabToken for username: admin
+2025-12-23 23:34:04,108 INFO  [cap.cor.ser.imp.UsersServiceImpl] (executor-thread-1) GitLab token updated for user: admin
+2025-12-23 23:34:08,551 INFO  [cap.con.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-23 23:34:12,263 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-23 23:34:26,238 INFO  [cap.con.TeachingUnitController] (executor-thread-1) getUsers with code: X123456
+2025-12-23 23:35:05,334 INFO  [cap.con.UserController] (executor-thread-1) updateGitLabToken for username: E123456
+2025-12-23 23:35:05,343 INFO  [cap.cor.ser.imp.UsersServiceImpl] (executor-thread-1) GitLab token updated for user: E123456
+2025-12-23 23:35:05,792 INFO  [cap.con.UserController] (executor-thread-1) updateGitLabToken for username: E24245
+2025-12-23 23:35:05,796 INFO  [cap.cor.ser.imp.UsersServiceImpl] (executor-thread-1) GitLab token updated for user: E24245
+2025-12-23 23:35:05,950 INFO  [cap.con.LabEvaluationController] (executor-thread-1) Creating evaluation 'Project_new_1' with groups for teacher 'admin'
+2025-12-23 23:35:05,980 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-1) 🔧 Creating evaluation 'Project_new_1' for teacher 'admin'
+2025-12-23 23:35:05,992 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-1) 🔐 Using GitLab token provided by CREATE PROJECT page
+2025-12-23 23:35:06,077 INFO  [cap.cor.ser.imp.GitLabApiServiceImpl] (executor-thread-1) Creating GitLab group: X123456 - Project_new_1 (path=x123456-project-new-1-201)
+2025-12-23 23:35:09,481 INFO  [cap.cor.ser.imp.GitLabApiServiceImpl] (executor-thread-1) Creating GitLab project 'Group-1' in group 19
+2025-12-23 23:35:18,033 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-1) [GitLab] Found user 'E123456' in GitLab (ID: 5)
+2025-12-23 23:35:18,145 INFO  [cap.cor.ser.imp.ProjectEvaluationServiceImpl] (executor-thread-1) [GitLab] Found user 'E24245' in GitLab (ID: 6)
+2025-12-23 23:36:06,049 WARN  [com.arj.ats.arjuna] (Transaction Reaper) ARJUNA012117: TransactionReaper::check processing TX 0:ffff7f000101:a701:694b18b5:2a in state  RUN
+2025-12-23 23:36:06,874 WARN  [com.arj.ats.arjuna] (Transaction Reaper) ARJUNA012117: TransactionReaper::check processing TX 0:ffff7f000101:a701:694b18b5:2a in state  CANCEL
+2025-12-23 23:36:06,882 WARN  [com.arj.ats.arjuna] (Transaction Reaper Worker 0) ARJUNA012095: Abort of action id 0:ffff7f000101:a701:694b18b5:2a invoked while multiple threads active within it.
+2025-12-23 23:36:07,742 WARN  [com.arj.ats.arjuna] (Transaction Reaper) ARJUNA012378: ReaperElement appears to be wedged: java.base@17.0.17/java.util.Hashtable.values(Hashtable.java:782)
+com.arjuna.ats.arjuna.coordinator.BasicAction.createStackTraces(BasicAction.java:3520)
+com.arjuna.ats.arjuna.coordinator.BasicAction.checkChildren(BasicAction.java:3561)
+com.arjuna.ats.arjuna.coordinator.BasicAction.Abort(BasicAction.java:1698)
+com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.cancel(TwoPhaseCoordinator.java:99)
+com.arjuna.ats.arjuna.AtomicAction.cancel(AtomicAction.java:188)
+com.arjuna.ats.arjuna.coordinator.TransactionReaper.doWork(TransactionReaper.java:404)
+com.arjuna.ats.internal.arjuna.coordinator.ReaperWorkerThread.run(ReaperWorkerThread.java:61)
+
+2025-12-23 23:36:07,827 WARN  [com.arj.ats.arjuna] (Transaction Reaper Worker 0) ARJUNA012381: Action id 0:ffff7f000101:a701:694b18b5:2a completed with multiple threads - thread executor-thread-1 was in progress with java.base@17.0.17/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@17.0.17/java.util.concurrent.locks.LockSupport.park(LockSupport.java:211)
+java.base@17.0.17/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+java.base@17.0.17/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+java.base@17.0.17/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+java.base@17.0.17/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+java.base@17.0.17/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+org.jboss.resteasy.reactive.client.impl.InvocationBuilderImpl.unwrap(InvocationBuilderImpl.java:202)
+org.jboss.resteasy.reactive.client.impl.InvocationBuilderImpl.post(InvocationBuilderImpl.java:243)
+capstone.core.service.impl.GitLabApiServiceImpl.addMemberToProject(GitLabApiServiceImpl.java:182)
+capstone.core.service.impl.GitLabApiServiceImpl_ClientProxy.addMemberToProject(Unknown Source)
+capstone.core.service.impl.ProjectEvaluationServiceImpl.createEvaluationWithGroups(ProjectEvaluationServiceImpl.java:256)
+capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass.createEvaluationWithGroups$$superforward(Unknown Source)
+capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass$$function$$2.apply(Unknown Source)
+io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:73)
+io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:62)
+io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:136)
+io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:107)
+io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
+io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:61)
+io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
+io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
+io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
+io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:30)
+io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:27)
+capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass.createEvaluationWithGroups(Unknown Source)
+capstone.core.service.impl.ProjectEvaluationServiceImpl_ClientProxy.createEvaluationWithGroups(Unknown Source)
+capstone.controller.LabEvaluationController.createEvaluationWithGroups(LabEvaluationController.java:71)
+capstone.controller.LabEvaluationController$quarkusrestinvoker$createEvaluationWithGroups_8f804fd6e41819c383895d7187591bd5425184db.invoke(Unknown Source)
+org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:141)
+org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:635)
+org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2516)
+org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2495)
+org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1521)
+org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+java.base@17.0.17/java.lang.Thread.run(Thread.java:840)
+
+2025-12-23 23:36:07,865 WARN  [com.arj.ats.arjuna] (Transaction Reaper Worker 0) ARJUNA012108: CheckedAction::check - atomic action 0:ffff7f000101:a701:694b18b5:2a aborting with 1 threads active!
+2025-12-23 23:36:08,326 WARN  [com.arj.ats.arjuna] (Transaction Reaper) ARJUNA012117: TransactionReaper::check processing TX 0:ffff7f000101:a701:694b18b5:2a in state  CANCEL_INTERRUPTED
+2025-12-23 23:36:08,385 WARN  [org.hib.res.tra.bac.jta.int.syn.SynchronizationCallbackCoordinatorTrackingImpl] (Transaction Reaper Worker 0) HHH000451: Transaction afterCompletion called by a background thread; delaying afterCompletion processing until the original thread can handle it. [status=4]
+2025-12-23 23:36:08,387 WARN  [com.arj.ats.arjuna] (Transaction Reaper) ARJUNA012120: TransactionReaper::check worker Thread[Transaction Reaper Worker 0,5,main] not responding to interrupt when cancelling TX 0:ffff7f000101:a701:694b18b5:2a -- worker marked as zombie and TX scheduled for mark-as-rollback
+2025-12-23 23:36:08,401 WARN  [com.arj.ats.arjuna] (Transaction Reaper) ARJUNA012110: TransactionReaper::check successfuly marked TX 0:ffff7f000101:a701:694b18b5:2a as rollback only
+2025-12-23 23:36:08,410 WARN  [com.arj.ats.arjuna] (Transaction Reaper Worker 0) ARJUNA012113: TransactionReaper::doCancellations worker Thread[Transaction Reaper Worker 0,5,main] missed interrupt when cancelling TX 0:ffff7f000101:a701:694b18b5:2a -- exiting as zombie (zombie count decremented to 0)
+2025-12-23 23:36:15,945 WARN  [com.arj.ats.arjuna] (executor-thread-1) ARJUNA012077: Abort called on already aborted atomic action 0:ffff7f000101:a701:694b18b5:2a
+2025-12-23 23:36:16,259 ERROR [cap.con.LabEvaluationController] (executor-thread-1) Error creating evaluation with groups: jakarta.transaction.RollbackException: ARJUNA016102: The transaction is not active! Uid is 0:ffff7f000101:a701:694b18b5:2a
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.commitAndDisassociate(TransactionImple.java:1280)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.commit(BaseTransaction.java:104)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.commit(NotifyingTransactionManager.java:70)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.endTransaction(TransactionalInterceptorBase.java:406)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:175)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:107)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:61)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
+	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
+	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
+	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:30)
+	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:27)
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl_Subclass.createEvaluationWithGroups(Unknown Source)
+	at capstone.core.service.impl.ProjectEvaluationServiceImpl_ClientProxy.createEvaluationWithGroups(Unknown Source)
+	at capstone.controller.LabEvaluationController.createEvaluationWithGroups(LabEvaluationController.java:71)
+	at capstone.controller.LabEvaluationController$quarkusrestinvoker$createEvaluationWithGroups_8f804fd6e41819c383895d7187591bd5425184db.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:141)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:635)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2516)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2495)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1521)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+2025-12-23 23:36:17,883 ERROR [cap.con.LabEvaluationController] (executor-thread-1) Request details: name=Project_new_1, teachingUnit=X123456, groupMode=RANDOM
