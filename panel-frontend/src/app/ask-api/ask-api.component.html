@@ -1,54 +1,115 @@
-<div class="card">
-    <div class="card-header">
-      API
+<div class="profile-container fade-in">
+
+  <header class="profile-header">
+    <div class="header-icon">
+      <i class="bi bi-cloud-check"></i>
     </div>
-    <div class="card-body">
-      <button id="gitbutton" [ngClass]="{'bi bi-gitlab': isGitlab, 'bi bi-github': !isGitlab}" (click)="changeAPI()"> {{buttonText}} </button>
-        <form class="login-form" (ngSubmit)="onSubmit()" #userForm="ngForm">
-            <div *ngIf="isGitlab" class="mb-3">
-              <label for="exampleInputEmail1" class="form-label">Nom d'utilisateur</label>
-              <input type="email" class="form-control" id="exampleInputEmail1" name="username" [(ngModel)]="user.username" required>
+    <div class="header-text">
+      <h1>Configuration API</h1>
+      <p>Connectez vos sources de données (GitLab/GitHub).</p>
+    </div>
+  </header>
+
+  <div class="content-wrapper">
+    <div class="profile-card">
+
+      <div class="card-action-header">
+        <h3><i class="bi bi-hdd-network"></i> Sélection de la source</h3>
+
+        <button id="gitbutton" class="btn-toggle-custom"
+          [ngClass]="{'bi bi-gitlab': isGitlab, 'bi bi-github': !isGitlab}" (click)="changeAPI()">
+          {{buttonText}}
+        </button>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-form">
+        <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+
+          <div *ngIf="isGitlab" class="form-group">
+            <label for="exampleInputEmail1">Nom d'utilisateur</label>
+            <div class="input-wrapper">
+              <i class="bi bi-person input-icon"></i>
+              <input type="email" class="modern-input" id="exampleInputEmail1" name="username"
+                [(ngModel)]="user.username" placeholder="Votre identifiant" required>
             </div>
-            <div class="mb-3">
-              <label for="exampleInputPassword1" class="form-label">Token</label>
-              <input type="password" class="form-control" id="exampleInputPassword1" name="token" [(ngModel)]="user.token" required>
-            </div>
-            <button type="submit" class="btn btn-primary" [disabled]="!userForm.valid">Submit</button>
-          </form>
-          <div *ngIf="loading">
-            <p>Chargement des données...</p>
-          </div>
-          
-          <div *ngIf="error">
-            <p>{{ error }}</p>
-          </div>
-          
-          <div *ngIf="data && !loading">
-            <form class="login-form" (ngSubmit)="searchByDescription()" #descriFrom="ngForm">
-                <label for="exampleInputDesription" class="form-label">Description</label>
-                <input type="email" class="form-control" id="exampleInputDescription" name="projectDescription" [(ngModel)]="projectDescription" required>  
-              <button type="submit" class="btn btn-primary">Search by description</button>
-            </form>
           </div>
 
-          <div *ngIf="result && description">
-            <h1>Données récupérées de l'API :</h1>
-            <table class="table table-striped">
-              <thead>
-                <tr>
-                  <th scope="col">ID</th>
-                  <th scope="col">Nom</th>
-                  <th scope="col">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of result">
-                  <td>{{ item.id }}</td>
-                  <td>{{ item.name }}</td>
-                  <td>{{ item.description }}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="form-group">
+            <label for="exampleInputPassword1">Token d'accès</label>
+            <div class="input-wrapper">
+              <i class="bi bi-key input-icon"></i>
+              <input type="password" class="modern-input" id="exampleInputPassword1" name="token"
+                [(ngModel)]="user.token" placeholder="Votre token personnel" required>
+            </div>
+            <small class="hint-text">Token sécurisé requis pour l'accès API.</small>
           </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary-custom" [disabled]="!userForm.valid">
+              <i class="bi bi-box-arrow-in-right"></i> Connexion
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="loading" class="alert-box info mt-4">
+        <div class="spinner"></div> Chargement des données...
+      </div>
+
+      <div *ngIf="error" class="alert-box error mt-4">
+        <i class="bi bi-exclamation-circle"></i> {{ error }}
+      </div>
+
+      <div *ngIf="data && !loading" class="section-search fade-in">
+        <hr class="divider">
+        <h3><i class="bi bi-search"></i> Recherche de projet</h3>
+
+        <form (ngSubmit)="searchByDescription()" #descriFrom="ngForm" class="search-form-layout">
+          <div class="form-group flex-grow">
+            <label for="exampleInputDescription">Description / Mots-clés</label>
+            <div class="input-wrapper">
+              <i class="bi bi-filter input-icon"></i>
+              <input type="email" class="modern-input" id="exampleInputDescription" name="projectDescription"
+                [(ngModel)]="projectDescription" placeholder="Ex: Projet Java..." required>
+            </div>
+          </div>
+          <div class="form-actions align-bottom">
+            <button type="submit" class="btn-primary-custom">
+              Rechercher
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="result && description" class="section-results fade-in">
+        <hr class="divider">
+        <div class="section-header">
+          <h3><i class="bi bi-table"></i> Données récupérées</h3>
+          <span class="badge-count">{{ result.length }} résultats</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 10%">ID</th>
+                <th scope="col" style="width: 30%">Nom</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of result">
+                <td class="id-cell">#{{ item.id }}</td>
+                <td class="name-cell">{{ item.name }}</td>
+                <td class="desc-cell">{{ item.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
     </div>
   </div>
+</div>

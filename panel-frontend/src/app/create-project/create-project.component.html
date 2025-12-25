@@ -1,406 +1,382 @@
-<div class="container mt-4">
-  <div class="card">
-    <div class="card-header">
-      <h3>UC1: Créer un projet de développement</h3>
-      <p class="text-muted mb-0">
-        <strong>Acteur principal:</strong> L'enseignant
-      </p>
+<div class="profile-container fade-in">
+
+  <header class="profile-header">
+    <div class="header-icon">
+      <i class="bi bi-folder-plus"></i>
+    </div>
+    <div class="header-text">
+      <h1>Nouveau Projet</h1>
+      <p>Créez, configurez et assignez un projet aux étudiants.</p>
+    </div>
+  </header>
+
+  <div class="profile-card">
+
+    <div class="card-top-info">
+      <span class="uc-badge">Créer votre projet</span>
+      <span class="uc-actor">Acteur : Enseignant</span>
     </div>
 
-    <div class="card-body">
-      <!-- Indicateur de progression -->
-      <div class="progress-indicator mb-4">
-        <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
-          <div class="step-number">1</div>
-          <div class="step-label">Informations du projet</div>
-        </div>
-        <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
-          <div class="step-number">2</div>
-          <div class="step-label">Formation des groupes</div>
-        </div>
-        <div class="step" [class.active]="currentStep === 3" [class.completed]="currentStep > 3">
-          <div class="step-number">3</div>
-          <div class="step-label">Options avancées</div>
-        </div>
-        <div class="step" [class.active]="currentStep === 4">
-          <div class="step-number">✓</div>
-          <div class="step-label">Confirmation</div>
-        </div>
+    <div class="wizard-progress">
+      <div class="progress-line">
+        <div class="progress-line-fill" [style.width.%]="((currentStep - 1) / 3) * 100"></div>
       </div>
 
-      <!-- Messages d'erreur -->
-      <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        {{ error }}
-        <button type="button" class="btn-close" (click)="error = null"></button>
-      </div>
-
-      <!-- Loader -->
-      <div *ngIf="loading" class="text-center my-4">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Chargement...</span>
+      <div class="step-item" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+        <div class="step-circle">
+          <i *ngIf="currentStep > 1" class="bi bi-check-lg"></i>
+          <span *ngIf="currentStep <= 1">1</span>
         </div>
-        <p class="mt-2">Chargement en cours...</p>
+        <span class="step-label">Infos</span>
       </div>
 
-      <!-- Étape 1: Informations du projet -->
-      <div *ngIf="currentStep === 1 && !loading">
-        <h4 class="mb-3">Étape 1: Informations du projet</h4>
+      <div class="step-item" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+        <div class="step-circle">
+          <i *ngIf="currentStep > 2" class="bi bi-check-lg"></i>
+          <span *ngIf="currentStep <= 2">2</span>
+        </div>
+        <span class="step-label">Groupes</span>
+      </div>
 
-        <div class="mb-3">
-          <label for="projectName" class="form-label">
-            Titre du projet <span class="text-danger">*</span>
-          </label>
-          <input type="text" class="form-control" id="projectName" [(ngModel)]="projectName"
+      <div class="step-item" [class.active]="currentStep === 3" [class.completed]="currentStep > 3">
+        <div class="step-circle">
+          <i *ngIf="currentStep > 3" class="bi bi-check-lg"></i>
+          <span *ngIf="currentStep <= 3">3</span>
+        </div>
+        <span class="step-label">Options</span>
+      </div>
+
+      <div class="step-item" [class.active]="currentStep === 4">
+        <div class="step-circle">
+          <i *ngIf="currentStep === 4" class="bi bi-flag-fill"></i>
+          <span *ngIf="currentStep < 4">4</span>
+        </div>
+        <span class="step-label">Fin</span>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="alert-box error mb-4">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <div class="flex-grow">{{ error }}</div>
+      <button type="button" class="btn-icon-close" (click)="error = null"><i class="bi bi-x"></i></button>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Traitement en cours...</p>
+    </div>
+
+    <div *ngIf="currentStep === 1 && !loading" class="step-content fade-in">
+      <h3 class="step-title">Détails du projet</h3>
+
+      <div class="form-group">
+        <label>Titre du projet <span class="required">*</span></label>
+        <div class="input-wrapper">
+          <i class="bi bi-fonts input-icon"></i>
+          <input type="text" class="modern-input" [(ngModel)]="projectName"
             placeholder="Ex: Projet Spring Boot - Semestre 1" required />
         </div>
+      </div>
 
-        <div class="mb-3">
-          <label for="teachingUnit" class="form-label">
-            Module d'enseignement <span class="text-danger">*</span>
-          </label>
-          <select class="form-select" id="teachingUnit" [(ngModel)]="selectedTeachingUnit"
-            (change)="onTeachingUnitChange()" required>
+      <div class="form-group">
+        <label>Module d'enseignement <span class="required">*</span></label>
+        <div class="input-wrapper">
+          <i class="bi bi-book input-icon"></i>
+          <select class="modern-input" [(ngModel)]="selectedTeachingUnit" (change)="onTeachingUnitChange()" required>
             <option value="">-- Sélectionnez un module --</option>
             <option *ngFor="let unit of teachingUnits" [value]="unit.code">
               {{ unit.name }} ({{ unit.code }})
             </option>
           </select>
-          <div class="form-text">
-            Le module doit contenir au moins un étudiant
-          </div>
+        </div>
+        <small class="hint-text">Le module détermine la liste des étudiants éligibles.</small>
+      </div>
+
+      <div *ngIf="students.length > 0" class="info-section fade-in">
+        <div class="info-header">
+          <i class="bi bi-people-fill"></i>
+          <strong>{{ students.length }}</strong> étudiants trouvés
         </div>
 
-        <div *ngIf="students.length > 0" class="alert alert-info">
-          <i class="bi bi-info-circle me-2"></i>
-          <strong>{{ students.length }}</strong> étudiant(s) trouvé(s) dans ce module
-        </div>
-
-        <!-- GitLab Configuration Section -->
-        <div *ngIf="students.length > 0" class="card mb-4">
-          <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">
-              <i class="bi bi-gitlab me-2"></i>Configuration GitLab des étudiants
-            </h5>
-          </div>
-          <div class="card-body">
-            <div class="mb-3">
-              <div class="alert alert-info">
-                <i class="bi bi-info-circle me-2"></i>
-                Les comptes GitLab seront automatiquement liés ou créés en utilisant le <strong>numéro étudiant</strong>
-                comme nom d'utilisateur.
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-success mb-3" (click)="verifyGitLabAccounts()" [disabled]="loading">
-              <i class="bi bi-check-circle me-2"></i>Vérifier les comptes GitLab
+        <div class="sub-card-gitlab">
+          <div class="sub-header">
+            <h4><i class="bi bi-gitlab"></i> Vérification GitLab</h4>
+            <button class="btn-small-primary" (click)="verifyGitLabAccounts()" [disabled]="loading">
+              <i class="bi bi-arrow-repeat"></i> Vérifier
             </button>
-
-            <!-- Student list with GitLab usernames -->
-            <div class="table-responsive">
-              <table class="table table-sm table-hover">
-                <thead>
-                  <tr>
-                    <th>Étudiant</th>
-                    <th>Numéro Étudiant (GitLab Username)</th>
-                    <th>Statut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let student of students">
-                    <td>{{ student.firstName }} {{ student.lastName }}</td>
-                    <td>{{ student.username }}</td>
-                    <td>
-                      <span *ngIf="student.gitlabAccountExists === true" class="badge bg-success">
-                        <i class="bi bi-check-circle"></i> Existe
-                      </span>
-                      <span *ngIf="student.gitlabAccountExists === false" class="badge bg-danger">
-                        <i class="bi bi-x-circle"></i> Manquant
-                      </span>
-                      <span *ngIf="student.gitlabAccountExists === undefined" class="badge bg-secondary">
-                        <i class="bi bi-question-circle"></i> Non vérifié
-                      </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="alert alert-warning mt-3">
-              <i class="bi bi-exclamation-triangle me-2"></i>
-              <strong>Important:</strong> Si un compte est manquant, il sera créé automatiquement lors de la
-              vérification.
-              pour une meilleure intégration avec GitLab.
-            </div>
           </div>
-        </div>
 
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="startDate" class="form-label">
-              Date de début <span class="text-danger">*</span>
-            </label>
-            <input type="date" class="form-control" id="startDate" [(ngModel)]="startDate" required />
+          <div class="alert-box info mb-3">
+            <i class="bi bi-info-circle"></i>
+            Les comptes manquants seront créés automatiquement basé sur le N° Étudiant.
           </div>
-          <div class="col-md-6 mb-3">
-            <label for="endDate" class="form-label">
-              Date de fin <span class="text-danger">*</span>
-            </label>
-            <input type="date" class="form-control" id="endDate" [(ngModel)]="endDate" required />
-          </div>
-        </div>
 
-        <div class="d-flex justify-content-end mt-4">
-          <button type="button" class="btn btn-primary" (click)="nextStep()">
-            Suivant <i class="bi bi-arrow-right"></i>
-          </button>
+          <div class="table-scroll-container">
+            <table class="modern-table small-table">
+              <thead>
+                <tr>
+                  <th>Étudiant</th>
+                  <th>Username (N° Etu)</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let student of students">
+                  <td>{{ student.firstName }} {{ student.lastName }}</td>
+                  <td class="mono-text">{{ student.username }}</td>
+                  <td>
+                    <span class="status-badge" [ngClass]="{
+                        'success': student.gitlabAccountExists === true, 
+                        'error': student.gitlabAccountExists === false,
+                        'neutral': student.gitlabAccountExists === undefined
+                      }">
+                      <i class="bi" [ngClass]="{
+                        'bi-check-circle': student.gitlabAccountExists === true,
+                        'bi-x-circle': student.gitlabAccountExists === false,
+                        'bi-question-circle': student.gitlabAccountExists === undefined
+                      }"></i>
+                      {{ student.gitlabAccountExists === true ? 'Existe' : (student.gitlabAccountExists === false ?
+                      'Manquant' : 'Non vérifié') }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Étape 2: Formation des groupes -->
-      <div *ngIf="currentStep === 2 && !loading">
-        <h4 class="mb-3">Étape 2: Formation des groupes d'étudiants</h4>
-
-        <!-- Aucun étudiant inscrit -->
-        <div *ngIf="students.length === 0" class="alert alert-info">
-          <i class="bi bi-info-circle me-2"></i>
-          <strong>Aucun étudiant inscrit dans ce module.</strong>
-          <p class="mb-0 mt-2">
-            Le projet sera créé sans groupes d'étudiants. Vous pourrez ajouter des étudiants
-            et créer des groupes ultérieurement depuis la page de gestion du projet.
-          </p>
-        </div>
-
-        <!-- Formulaire de création de groupes si des étudiants existent -->
-        <div *ngIf="students.length > 0">
-          <div class="mb-4">
-            <label class="form-label">Mode de création des groupes <span class="text-danger">*</span></label>
-            <div class="btn-group w-100" role="group">
-              <input type="radio" class="btn-check" name="groupMode" id="randomMode" value="RANDOM"
-                [(ngModel)]="groupCreationMode" (change)="onGroupModeChange()" />
-              <label class="btn btn-outline-primary" for="randomMode">
-                <i class="bi bi-shuffle me-2"></i>Aléatoire
-              </label>
-
-              <input type="radio" class="btn-check" name="groupMode" id="manualMode" value="MANUAL"
-                [(ngModel)]="groupCreationMode" (change)="onGroupModeChange()" />
-              <label class="btn btn-outline-primary" for="manualMode">
-                <i class="bi bi-people me-2"></i>Manuellement
-              </label>
-            </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date de début <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <i class="bi bi-calendar-event input-icon"></i>
+            <input type="date" class="modern-input" [(ngModel)]="startDate" required />
           </div>
         </div>
-
-        <!-- Mode aléatoire -->
-        <div *ngIf="groupCreationMode === 'RANDOM'" class="mb-4">
-          <label for="groupSize" class="form-label">
-            Taille des groupes <span class="text-danger">*</span>
-          </label>
-          <input type="number" class="form-control" id="groupSize" [(ngModel)]="groupSize" min="1"
-            [max]="students.length" required />
-          <div class="form-text">
-            Nombre d'étudiants par groupe.
-            <strong>{{ Math.ceil(students.length / groupSize) }}</strong> groupe(s) seront créé(s).
+        <div class="form-group">
+          <label>Date de fin <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <i class="bi bi-calendar-check input-icon"></i>
+            <input type="date" class="modern-input" [(ngModel)]="endDate" required />
           </div>
-        </div>
-
-        <!-- Mode manuel -->
-        <div *ngIf="groupCreationMode === 'MANUAL'">
-          <div class="card mb-3">
-            <div class="card-header">
-              <h5 class="mb-0">Créer un nouveau groupe</h5>
-            </div>
-            <div class="card-body">
-              <div class="mb-3">
-                <label for="groupName" class="form-label">Nom du groupe</label>
-                <input type="text" class="form-control" id="groupName" [(ngModel)]="currentGroupName"
-                  placeholder="Ex: Groupe A" />
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label">Sélectionner les étudiants</label>
-                <div class="students-selection">
-                  <div *ngIf="availableStudents.length === 0" class="alert alert-warning">
-                    Tous les étudiants ont été assignés à des groupes
-                  </div>
-                  <div *ngFor="let student of availableStudents" class="form-check student-item"
-                    [class.selected]="isStudentSelected(student.username)">
-                    <input class="form-check-input" type="checkbox" [id]="'student-' + student.username"
-                      [checked]="isStudentSelected(student.username)"
-                      (change)="toggleStudentInGroup(student.username)" />
-                    <label class="form-check-label" [for]="'student-' + student.username">
-                      {{ student.firstName }} {{ student.lastName }} ({{ student.username }})
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <button type="button" class="btn btn-success" (click)="addManualGroup()"
-                [disabled]="!currentGroupName || currentGroupStudents.length === 0">
-                <i class="bi bi-plus-circle me-2"></i>Ajouter le groupe
-              </button>
-            </div>
-          </div>
-
-          <!-- Groupes créés -->
-          <div *ngIf="manualGroups.length > 0" class="mt-3">
-            <h5>Groupes créés ({{ manualGroups.length }})</h5>
-            <div class="row">
-              <div *ngFor="let group of manualGroups; let i = index" class="col-md-6 mb-3">
-                <div class="card">
-                  <div class="card-header d-flex justify-content-between align-items-center">
-                    <strong>{{ group.groupName }}</strong>
-                    <button type="button" class="btn btn-sm btn-danger" (click)="removeManualGroup(i)">
-                      <i class="bi bi-trash"></i>
-                    </button>
-                  </div>
-                  <div class="card-body">
-                    <ul class="list-unstyled mb-0">
-                      <li *ngFor="let username of group.studentUsernames">
-                        <i class="bi bi-person-fill me-2"></i>
-                        {{ username }}
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex justify-content-between mt-4">
-          <button type="button" class="btn btn-secondary" (click)="previousStep()">
-            <i class="bi bi-arrow-left"></i> Précédent
-          </button>
-          <button type="button" class="btn btn-primary" (click)="nextStep()">
-            Suivant <i class="bi bi-arrow-right"></i>
-          </button>
         </div>
       </div>
 
-      <!-- Étape 3: Options avancées -->
-      <div *ngIf="currentStep === 3 && !loading">
-        <h4 class="mb-3">Étape 3: Options avancées</h4>
-
-        <!-- Option Token GitLab Personnel -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h5 class="mb-0">Configuration GitLab</h5>
-          </div>
-          <div class="card-body">
-            <div class="form-check form-switch mb-3">
-              <input class="form-check-input" type="checkbox" id="usePersonalToken" [(ngModel)]="usePersonalToken" />
-              <label class="form-check-label" for="usePersonalToken">
-                <strong>Utiliser mon token GitLab personnel</strong>
-              </label>
-              <div class="form-text">
-                Par défaut, le système utilise le token configuré dans le backend.
-                Activez cette option pour utiliser votre propre token GitLab.
-              </div>
-            </div>
-
-            <div *ngIf="usePersonalToken">
-              <div class="mb-3">
-                <label for="gitlabUsername" class="form-label">
-                  Nom d'utilisateur GitLab <span class="text-danger">*</span>
-                </label>
-                <input type="text" class="form-control" id="gitlabUsername" [(ngModel)]="gitlabUsername"
-                  placeholder="Ex: john.doe" required />
-              </div>
-
-              <div class="mb-3">
-                <label for="gitlabToken" class="form-label">
-                  Token d'accès GitLab <span class="text-danger">*</span>
-                </label>
-                <input type="password" class="form-control" id="gitlabToken" [(ngModel)]="gitlabToken"
-                  placeholder="glpat-xxxxxxxxxxxxx" required />
-                <div class="form-text">
-                  Pour obtenir un token :
-                  <a href="http://localhost:8080/-/profile/personal_access_tokens" target="_blank">
-                    GitLab → Preferences → Access Tokens
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-check form-switch mb-4">
-          <input class="form-check-input" type="checkbox" id="useReferenceProject" [(ngModel)]="useReferenceProject" />
-          <label class="form-check-label" for="useReferenceProject">
-            <strong>Créer à partir d'une bifurcation (fork)</strong>
-          </label>
-          <div class="form-text">
-            Activez cette option pour créer les projets des groupes à partir d'un projet de référence existant sur
-            GitLab
-          </div>
-        </div>
-
-        <div *ngIf="useReferenceProject" class="mb-4">
-          <label for="referenceProjectId" class="form-label">
-            ID du projet de référence GitLab <span class="text-danger">*</span>
-          </label>
-          <input type="number" class="form-control" id="referenceProjectId" [(ngModel)]="referenceProjectId"
-            placeholder="Ex: 12345" required />
-          <div class="form-text">
-            L'ID du projet GitLab à partir duquel les projets des groupes seront créés (bifurcation)
-          </div>
-        </div>
-
-        <div class="alert alert-info">
-          <h6><i class="bi bi-info-circle me-2"></i>Que va-t-il se passer ?</h6>
-          <ol class="mb-0">
-            <li>Le système créera un nouveau groupe GitLab pour le projet</li>
-            <li>Autant de projets GitLab que de groupes d'étudiants seront créés</li>
-            <li>L'enseignant sera ajouté comme <strong>propriétaire</strong> de chaque projet</li>
-            <li>Les membres de chaque groupe seront ajoutés comme <strong>développeurs</strong></li>
-            <li *ngIf="useReferenceProject">Chaque projet sera une bifurcation du projet de référence</li>
-          </ol>
-        </div>
-
-        <div class="d-flex justify-content-between mt-4">
-          <button type="button" class="btn btn-secondary" (click)="previousStep()">
-            <i class="bi bi-arrow-left"></i> Précédent
-          </button>
-          <button type="button" class="btn btn-success" (click)="createProject()" [disabled]="loading">
-            <i class="bi bi-check-circle me-2"></i>Créer le projet
-          </button>
-        </div>
-      </div>
-
-      <!-- Étape 4: Confirmation -->
-      <div *ngIf="currentStep === 4 && success">
-        <div class="text-center">
-          <div class="success-icon mb-3">
-            <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
-          </div>
-          <h4 class="text-success mb-3">Projet créé avec succès !</h4>
-
-          <div class="alert alert-success text-start" *ngIf="createdProjectDetails">
-            <h6>Détails du projet créé :</h6>
-            <ul>
-              <li><strong>Nom:</strong> {{ createdProjectDetails.evaluationName }}</li>
-              <li><strong>Module:</strong> {{ createdProjectDetails.teachingUnitName }}</li>
-              <li><strong>Nombre de groupes:</strong> {{ createdProjectDetails.groupsCreated }}</li>
-              <li *ngIf="createdProjectDetails.gitlabGroupUrl">
-                <strong>Groupe GitLab:</strong>
-                <a [href]="createdProjectDetails.gitlabGroupUrl" target="_blank" class="ms-2">
-                  Voir sur GitLab <i class="bi bi-box-arrow-up-right"></i>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-4">
-            <button type="button" class="btn btn-primary me-2" (click)="goToProjectList()">
-              <i class="bi bi-list me-2"></i>Voir tous les projets
-            </button>
-            <button type="button" class="btn btn-outline-primary" (click)="resetForm()">
-              <i class="bi bi-plus-circle me-2"></i>Créer un autre projet
-            </button>
-          </div>
-        </div>
+      <div class="wizard-actions">
+        <div></div> <button class="btn-primary-custom" (click)="nextStep()">
+          Suivant <i class="bi bi-arrow-right"></i>
+        </button>
       </div>
     </div>
+
+    <div *ngIf="currentStep === 2 && !loading" class="step-content fade-in">
+      <h3 class="step-title">Formation des groupes</h3>
+
+      <div *ngIf="students.length === 0" class="alert-box info">
+        <i class="bi bi-info-circle"></i>
+        <span>Aucun étudiant. Le projet sera créé sans groupes initiaux.</span>
+      </div>
+
+      <div *ngIf="students.length > 0">
+        <label class="block-label">Mode de création</label>
+        <div class="mode-selector">
+          <div class="mode-card" [class.selected]="groupCreationMode === 'RANDOM'"
+            (click)="groupCreationMode = 'RANDOM'; onGroupModeChange()">
+            <div class="mode-icon"><i class="bi bi-shuffle"></i></div>
+            <div class="mode-text">Aléatoire</div>
+          </div>
+          <div class="mode-card" [class.selected]="groupCreationMode === 'MANUAL'"
+            (click)="groupCreationMode = 'MANUAL'; onGroupModeChange()">
+            <div class="mode-icon"><i class="bi bi-person-lines-fill"></i></div>
+            <div class="mode-text">Manuel</div>
+          </div>
+        </div>
+
+        <div *ngIf="groupCreationMode === 'RANDOM'" class="config-panel fade-in">
+          <div class="form-group">
+            <label>Taille des groupes <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="bi bi-people input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="groupSize" min="1" [max]="students.length"
+                required />
+            </div>
+            <small class="hint-text">Cela créera environ <strong>{{ Math.ceil(students.length / groupSize) }}</strong>
+              groupe(s).</small>
+          </div>
+        </div>
+
+        <div *ngIf="groupCreationMode === 'MANUAL'" class="config-panel fade-in">
+          <div class="manual-group-creator">
+            <h5>Nouveau groupe</h5>
+            <div class="form-group">
+              <input type="text" class="modern-input" [(ngModel)]="currentGroupName"
+                placeholder="Nom du groupe (ex: Groupe A)" />
+            </div>
+
+            <label class="sub-label">Sélectionner les étudiants :</label>
+            <div class="student-selection-grid">
+              <div *ngIf="availableStudents.length === 0" class="empty-msg">Tous les étudiants sont assignés.</div>
+              <div *ngFor="let student of availableStudents" class="student-chip"
+                [class.active]="isStudentSelected(student.username)" (click)="toggleStudentInGroup(student.username)">
+                <i class="bi" [class.bi-circle]="!isStudentSelected(student.username)"
+                  [class.bi-check-circle-fill]="isStudentSelected(student.username)"></i>
+                {{ student.firstName }} {{ student.lastName }}
+              </div>
+            </div>
+
+            <button class="btn-small-success mt-3" (click)="addManualGroup()"
+              [disabled]="!currentGroupName || currentGroupStudents.length === 0">
+              <i class="bi bi-plus-lg"></i> Ajouter ce groupe
+            </button>
+          </div>
+
+          <div *ngIf="manualGroups.length > 0" class="groups-list mt-4">
+            <h5>Groupes constitués ({{ manualGroups.length }})</h5>
+            <div class="groups-grid">
+              <div *ngFor="let group of manualGroups; let i = index" class="group-card">
+                <div class="group-header">
+                  <strong>{{ group.groupName }}</strong>
+                  <button class="btn-icon-danger" (click)="removeManualGroup(i)"><i class="bi bi-trash"></i></button>
+                </div>
+                <div class="group-members">
+                  <div *ngFor="let u of group.studentUsernames" class="member-row"><i class="bi bi-person-fill"></i> {{
+                    u }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn-secondary-custom" (click)="previousStep()">
+          <i class="bi bi-arrow-left"></i> Précédent
+        </button>
+        <button class="btn-primary-custom" (click)="nextStep()">
+          Suivant <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="currentStep === 3 && !loading" class="step-content fade-in">
+      <h3 class="step-title">Configuration Avancée</h3>
+
+      <div class="option-card">
+        <div class="option-header">
+          <div class="toggle-wrapper">
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="usePersonalToken">
+              <span class="slider round"></span>
+            </label>
+            <div class="option-label">
+              <strong>Utiliser mon token personnel</strong>
+              <p>Par défaut, le système utilise le token global configuré.</p>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="usePersonalToken" class="option-body fade-in">
+          <div class="form-group">
+            <label>Utilisateur GitLab</label>
+            <div class="input-wrapper">
+              <i class="bi bi-person input-icon"></i>
+              <input type="text" class="modern-input" [(ngModel)]="gitlabUsername" placeholder="Ex: john.doe"
+                required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Token (Personal Access Token)</label>
+            <div class="input-wrapper">
+              <i class="bi bi-key input-icon"></i>
+              <input type="password" class="modern-input" [(ngModel)]="gitlabToken" placeholder="glpat-..." required />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <div class="option-header">
+          <div class="toggle-wrapper">
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="useReferenceProject">
+              <span class="slider round"></span>
+            </label>
+            <div class="option-label">
+              <strong>Forker un projet existant</strong>
+              <p>Créer les dépôts étudiants à partir d'un code de base.</p>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="useReferenceProject" class="option-body fade-in">
+          <div class="form-group">
+            <label>ID du projet source (GitLab ID)</label>
+            <div class="input-wrapper">
+              <i class="bi bi-git input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="referenceProjectId" placeholder="Ex: 12345"
+                required />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-box info mt-4">
+        <i class="bi bi-info-circle"></i>
+        <div class="content">
+          <strong>Résumé de l'action :</strong>
+          <ul class="clean-list">
+            <li>Création d'un groupe GitLab pour le module.</li>
+            <li>Création des dépôts et invitation des étudiants (rôle Developer).</li>
+            <li>Vous serez ajouté comme Propriétaire (Owner).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn-secondary-custom" (click)="previousStep()">
+          <i class="bi bi-arrow-left"></i> Précédent
+        </button>
+        <button class="btn-success-custom" (click)="createProject()" [disabled]="loading">
+          <i class="bi bi-check-lg"></i> Créer le projet
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="currentStep === 4 && success" class="step-content text-center fade-in">
+      <div class="success-animation">
+        <div class="checkmark-circle">
+          <div class="checkmark draw"></div>
+        </div>
+      </div>
+
+      <h2 class="success-title">Projet créé avec succès !</h2>
+
+      <div *ngIf="createdProjectDetails" class="success-details">
+        <div class="detail-item">
+          <span class="label">Nom</span>
+          <span class="value">{{ createdProjectDetails.evaluationName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Groupes</span>
+          <span class="value">{{ createdProjectDetails.groupsCreated }}</span>
+        </div>
+        <div *ngIf="createdProjectDetails.gitlabGroupUrl" class="detail-item full-width">
+          <a [href]="createdProjectDetails.gitlabGroupUrl" target="_blank" class="gitlab-link">
+            Voir sur GitLab <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="wizard-actions centered">
+        <button class="btn-primary-custom" (click)="goToProjectList()">
+          <i class="bi bi-list-check"></i> Voir la liste des projets
+        </button>
+        <button class="btn-secondary-custom" (click)="resetForm()">
+          <i class="bi bi-plus-lg"></i> Nouveau projet
+        </button>
+      </div>
+    </div>
+
   </div>
 </div>

@@ -27,15 +27,15 @@
             <i class="fa-solid fa-code-branch"></i> Projets
           </a>
         </li>
-        <li *ngIf="hasRole('TEACHER') || hasRole('ADMIN')">
+        <!-- <li *ngIf="hasRole('TEACHER') || hasRole('ADMIN')">
           <a [class.active]="isActive('/ask-api')" href="/ask-api">
             <i class="fa-solid fa-plug"></i> API
           </a>
-        </li>
+        </li> -->
       </ul>
 
       <div class="nav-actions">
-        
+
         <div class="theme-switch" (click)="changeColorMode()">
           <i class="fa-solid" [ngClass]="colorMode === 'bright' ? 'fa-moon' : 'fa-sun'"></i>
         </div>
