@@ -1,160 +1,108 @@
-<div class="container mt-4">
-  <!-- En-tête de bienvenue -->
-  <div class="row mb-4">
-    <div class="col-12">
-      <h1 class="display-4">
-        <i class="bi bi-mortarboard-fill text-primary me-3"></i>
-        Bienvenue sur Panel Enseignant
-      </h1>
-      <p class="lead text-muted">
-        Plateforme de gestion de projets GitLab pour l'enseignement
-      </p>
+<div class="profile-container fade-in">
+
+  <header class="profile-header">
+    <div class="header-icon">
+      <i class="bi bi-grid-1x2-fill"></i>
     </div>
+    <div class="header-text">
+      <h1>Tableau de bord</h1>
+      <p>Plateforme de gestion de projets GitLab pour l'enseignement.</p>
+    </div>
+  </header>
+
+  <div *ngIf="tokenMessage" class="alert-box warning mb-4 fade-in">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <div class="flex-grow">
+      {{ tokenMessage }}
+      <a href="/profile" class="alert-link">Mettre à jour le token</a>
+    </div>
+    <button type="button" class="btn-icon-close" data-bs-dismiss="alert"><i class="bi bi-x"></i></button>
   </div>
 
-  <!-- Alerte token GitLab -->
-  <div class="row mb-4" *ngIf="tokenMessage">
-    <div class="col-12">
-      <div class="alert alert-warning alert-dismissible fade show" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        {{ tokenMessage }}
-        <a href="/profile" class="alert-link">Mettre à jour votre token GitLab</a>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  <div class="dashboard-grid">
+
+    <a href="/app-teaching-units-management" class="dashboard-card card-blue">
+      <div class="card-icon-wrapper">
+        <i class="bi bi-book-fill"></i>
       </div>
-    </div>
+      <div class="card-content">
+        <h3>Mes Unités d'Enseignement</h3>
+        <p>Consultez vos cours, gérez les inscriptions et suivez les étudiants.</p>
+        <span class="fake-link">Accéder <i class="bi bi-arrow-right"></i></span>
+      </div>
+    </a>
+
+    <a *ngIf="hasRole('TEACHER') || hasRole('ADMIN')" href="/create-project" class="dashboard-card card-indigo">
+      <div class="card-icon-wrapper">
+        <i class="bi bi-plus-lg"></i>
+      </div>
+      <div class="card-content">
+        <h3>Créer un Projet</h3>
+        <p>Lancez un nouveau projet GitLab et déployez les groupes automatiquement.</p>
+        <span class="fake-link">Nouveau projet <i class="bi bi-arrow-right"></i></span>
+      </div>
+    </a>
+
+    <a *ngIf="hasRole('TEACHER') || hasRole('ADMIN')" href="/profile" class="dashboard-card card-purple">
+      <div class="card-icon-wrapper">
+        <i class="bi bi-person-gear"></i>
+      </div>
+      <div class="card-content">
+        <h3>Configuration Profil</h3>
+        <p>Gérez vos identifiants, votre mot de passe et votre token GitLab personnel.</p>
+        <span class="fake-link">Configurer <i class="bi bi-arrow-right"></i></span>
+      </div>
+    </a>
+
   </div>
 
-  <!-- Cartes de fonctionnalités principales -->
-  <div class="row g-4">
-    <!-- Carte: Mes Unités d'Enseignement -->
-    <div class="col-md-6 col-lg-4">
-      <div class="card h-100 shadow-sm hover-card">
-        <div class="card-body text-center">
-          <div class="mb-3">
-            <i class="bi bi-book-fill text-primary" style="font-size: 3rem;"></i>
-          </div>
-          <h5 class="card-title">Mes Unités d'Enseignement</h5>
-          <p class="card-text text-muted">
-            Consultez et gérez vos UE, inscrivez des étudiants
-          </p>
-          <a href="/app-teaching-units-management" class="btn btn-primary">
-            <i class="bi bi-arrow-right-circle me-1"></i> Accéder
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Carte: Créer un Projet (TEACHER/ADMIN uniquement) -->
-    <div class="col-md-6 col-lg-4" *ngIf="hasRole('TEACHER') || hasRole('ADMIN')">
-      <div class="card h-100 shadow-sm hover-card">
-        <div class="card-body text-center">
-          <div class="mb-3">
-            <i class="bi bi-plus-circle-fill text-success" style="font-size: 3rem;"></i>
-          </div>
-          <h5 class="card-title">Créer un Projet</h5>
-          <p class="card-text text-muted">
-            Créez un nouveau projet GitLab avec groupes d'étudiants
-          </p>
-          <a href="/create-project" class="btn btn-success">
-            <i class="bi bi-plus-lg me-1"></i> Nouveau Projet
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Carte: Profil GitLab (TEACHER/ADMIN uniquement) -->
-    <div class="col-md-6 col-lg-4" *ngIf="hasRole('TEACHER') || hasRole('ADMIN')">
-      <div class="card h-100 shadow-sm hover-card">
-        <div class="card-body text-center">
-          <div class="mb-3">
-            <i class="bi bi-person-circle text-info" style="font-size: 3rem;"></i>
-          </div>
-          <h5 class="card-title">Mon Profil</h5>
-          <p class="card-text text-muted">
-            Configurez vos identifiants GitLab personnels
-          </p>
-          <a href="/profile" class="btn btn-info text-white">
-            <i class="bi bi-gear-fill me-1"></i> Configurer
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Carte: Gestion des Projets -->
-    <div class="col-md-6 col-lg-4" *ngIf="hasRole('TEACHER') || hasRole('ADMIN')">
-      <div class="card h-100 shadow-sm hover-card">
-        <div class="card-body text-center">
-          <div class="mb-3">
-            <i class="bi bi-git text-warning" style="font-size: 3rem;"></i>
-          </div>
-          <h5 class="card-title">Projets GitLab</h5>
-          <p class="card-text text-muted">
-            Gérez vos projets et dépôts GitLab existants
-          </p>
-          <a href="/project" class="btn btn-warning">
-            <i class="bi bi-folder-fill me-1"></i> Voir les Projets
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section: Guide de démarrage rapide -->
   <div class="row mt-5" *ngIf="hasRole('TEACHER') || hasRole('ADMIN')">
-    <div class="col-12">
-      <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
-          <h5 class="mb-0">
-            <i class="bi bi-lightbulb-fill me-2"></i>
-            Guide de démarrage rapide
-          </h5>
+    <div class="profile-card">
+      <div class="section-header">
+        <h3><i class="bi bi-lightbulb-fill text-warning"></i> Guide de démarrage rapide</h3>
+      </div>
+
+      <div class="guide-steps">
+        <div class="step-row">
+          <div class="step-number">1</div>
+          <div class="step-text">
+            <strong>Configuration Token</strong>
+            <p>Allez sur votre <a href="/profile">profil</a> pour saisir vos identifiants GitLab.</p>
+          </div>
         </div>
-        <div class="card-body">
-          <ol class="mb-0">
-            <li class="mb-2">
-              <strong>Configurez votre token GitLab :</strong> 
-              Rendez-vous sur votre <a href="/profile">profil</a> pour saisir vos identifiants GitLab
-            </li>
-            <li class="mb-2">
-              <strong>Créez ou gérez vos UE :</strong> 
-              Accédez à <a href="/app-teaching-units-management">Mes UE</a> pour créer une unité d'enseignement et y inscrire des étudiants
-            </li>
-            <li class="mb-2">
-              <strong>Créez un projet GitLab :</strong> 
-              Utilisez <a href="/create-project">Créer un Projet</a> pour générer automatiquement des projets GitLab avec groupes d'étudiants
-            </li>
-            <li>
-              <strong>Suivez vos projets :</strong> 
-              Consultez la progression dans <a href="/project">Projets GitLab</a>
-            </li>
-          </ol>
+        <div class="step-row">
+          <div class="step-number">2</div>
+          <div class="step-text">
+            <strong>Gestion des UE</strong>
+            <p>Créez une UE dans <a href="/app-teaching-units-management">Mes UE</a> et inscrivez-y vos étudiants.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-number">3</div>
+          <div class="step-text">
+            <strong>Lancement Projet</strong>
+            <p>Utilisez <a href="/create-project">Créer un Projet</a> pour générer les dépôts GitLab.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-number">4</div>
+          <div class="step-text">
+            <strong>Suivi</strong>
+            <p>Consultez la progression via l'onglet <a href="/project">Projets GitLab</a>.</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Section pour les étudiants -->
-  <div class="row mt-4" *ngIf="isStudent()">
-    <div class="col-12">
-      <div class="alert alert-info">
-        <h5><i class="bi bi-info-circle-fill me-2"></i>Espace Étudiant</h5>
-        <p class="mb-0">
-          Consultez vos unités d'enseignement dans 
-          <a href="/app-teaching-units-management" class="alert-link">Mes UE</a>
-        </p>
+  <div class="mt-4" *ngIf="isStudent()">
+    <div class="alert-box info">
+      <i class="bi bi-info-circle-fill"></i>
+      <div>
+        <strong>Espace Étudiant :</strong> Consultez vos unités d'enseignement dans <a
+          href="/app-teaching-units-management" class="alert-link">Mes UE</a>.
       </div>
     </div>
   </div>
+
 </div>
-
-<style>
-.hover-card {
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: pointer;
-}
-
-.hover-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2) !important;
-}
-</style>
