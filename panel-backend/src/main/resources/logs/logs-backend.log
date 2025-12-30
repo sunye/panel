@@ -1,5 +1,5 @@
-2025-12-30 20:00:11 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-30 20:00:11 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-30 20:00:17 ERROR [i.q.r.Application] (Quarkus Main Thread) Port 8082 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
-2025-12-30 20:00:17 WARN  [i.q.r.Application] (Quarkus Main Thread) Use 'ss -anop | grep 8082' or 'netstat -anop | grep 8082' to identify the process occupying the port.
-2025-12-30 20:00:17 WARN  [i.q.r.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.
+2025-12-30 21:20:22 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-30 21:20:22 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-30 21:20:26 ERROR [i.q.r.Application] (Quarkus Main Thread) Port 8082 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
+2025-12-30 21:20:26 WARN  [i.q.r.Application] (Quarkus Main Thread) Use 'ss -anop | grep 8082' or 'netstat -anop | grep 8082' to identify the process occupying the port.
+2025-12-30 21:20:26 WARN  [i.q.r.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.

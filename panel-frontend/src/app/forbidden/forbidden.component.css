@@ -1,3 +1,143 @@
-h1 {
+/* --- Variables --- */
+:host {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-page: #f3f4f6;
+    --text-main: #1f2937;
+    --text-light: #6b7280;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --radius: 16px;
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Conteneur Pleine Page (Centré) */
+.error-container {
+    min-height: 80vh;
+    /* Prend la hauteur de l'écran */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem;
+    background-color: transparent;
+    /* Le fond est géré par le body ou le composant parent */
+}
+
+/* Carte d'erreur */
+.error-card {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 3rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid white;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bandeau décoratif en haut (optionnel) */
+.error-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--danger);
+}
+
+/* Icône */
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+    animation: pulse 2s infinite;
+}
+
+/* Texte */
+h1 {
+    margin: 0 0 1rem 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.error-message {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Boutons */
+.actions {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-primary-custom {
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary-custom:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Animation de l'icône */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* Animation d'entrée */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
