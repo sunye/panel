@@ -1,240 +1,303 @@
-<div *ngIf="userService.hasRole('ADMIN'); else nonAdmin" class="container mt-4">
-    <ul class="nav nav-tabs" [ngClass]="['nav-tabs', appComponent.colorMode]" id="myTab" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button class="nav-link active" [ngClass]="['nav-link', appComponent.colorMode]" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Modifier un utilisateur</button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" [ngClass]="['nav-link', appComponent.colorMode]" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Modifier Mot de passe</button>
-        </li>
-        <li class="nav-item" role="presentation" *ngIf="userService.hasRole('TEACHER')">
-          <button class="nav-link" [ngClass]="['nav-link', appComponent.colorMode]" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Modifier token</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" [ngClass]="['nav-link', appComponent.colorMode]" id="account-tab" data-bs-toggle="tab" data-bs-target="#account-tab-pane" type="button" role="tab" aria-controls="account-tab-pane" aria-selected="false">Créer un compte d'Enseignant</button>
-          </li>
+<div class="profile-container fade-in">
 
-        <!-- <li class="nav-item" role="presentation">
-          <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane" type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false" disabled>Disabled</button>
-        </li> -->
-      </ul>
-      <div class="tab-content" id="myTabContent">
-        <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
-            <div class="container mt-4">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
-                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-                                <h4>Recherche d'un utilisateur</h4>
+    <header class="profile-header">
+        <div class="header-icon">
+            <i class="bi bi-person-lines-fill"></i>
+        </div>
+        <div class="header-text">
+            <h1>Administration & Profil</h1>
+            <p>Gérez les utilisateurs, la sécurité et vos configurations.</p>
+        </div>
+    </header>
+
+    <div class="profile-card padding-0">
+
+        <div *ngIf="userService.hasRole('ADMIN'); else nonAdmin">
+
+            <ul class="nav nav-tabs modern-tabs justify-content-center" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane"
+                        type="button" role="tab" aria-selected="true">
+                        <i class="bi bi-people"></i> Gestion Utilisateurs
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane"
+                        type="button" role="tab" aria-selected="false">
+                        <i class="bi bi-shield-lock"></i> Mot de passe
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation" *ngIf="userService.hasRole('TEACHER')">
+                    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane"
+                        type="button" role="tab" aria-selected="false">
+                        <i class="bi bi-code-slash"></i> Token API
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="account-tab" data-bs-toggle="tab" data-bs-target="#account-tab-pane"
+                        type="button" role="tab" aria-selected="false">
+                        <i class="bi bi-person-plus"></i> Créer Enseignant
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="myTabContent">
+
+                <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" tabindex="0">
+                    <div class="pane-content">
+
+                        <div class="settings-card mb-4">
+                            <div class="settings-header">
+                                <h4><i class="bi bi-search"></i> Recherche d'utilisateur</h4>
                             </div>
-                            <div class="card-body">
-                                <form (ngSubmit)="checkUserByUsername()">
-                                    <div class="form-group">
-                                        <label for="name">Nom d'utilisateur</label>
-                                        <div class="input-group">
-                                            <input type="text" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" name="name" placeholder="Entrez votre nom d'utilisateur" [(ngModel)]="user.username">
-                                            <button class="btn btn-custom-submit" type="submit"  [disabled]="user.username == ''"> Rechercher</button>
+                            <div class="settings-body">
+                                <form (ngSubmit)="checkUserByUsername()" class="search-flex">
+                                    <div class="form-group flex-grow">
+                                        <label>Nom d'utilisateur</label>
+                                        <div class="input-wrapper">
+                                            <i class="bi bi-person input-icon"></i>
+                                            <input type="text" class="modern-input"
+                                                placeholder="Entrez le nom d'utilisateur" name="name"
+                                                [(ngModel)]="user.username">
                                         </div>
+                                    </div>
+                                    <div class="btn-align">
+                                        <button class="btn-primary-custom" type="submit"
+                                            [disabled]="user.username == ''">
+                                            Rechercher
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div *ngIf="msg && errorOnUserSearch" class="alert-box error mt-3">
+                                    <i class="bi bi-exclamation-triangle"></i> {{msg}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card fade-in" *ngIf="userExists">
+                            <div class="settings-header">
+                                <h4><i class="bi bi-person-badge"></i> Mise à jour des rôles</h4>
+                                <span class="badge-user">{{user.username}}</span>
+                            </div>
+                            <div class="settings-body">
+                                <form (ngSubmit)="updateRoles()" novalidate>
+                                    <p class="text-hint mb-3">Sélectionnez les rôles à attribuer :</p>
+
+                                    <div class="roles-grid">
+                                        <label class="role-item" *ngFor="let r of existingRoles">
+                                            <input class="checkbox-custom" type="checkbox" [value]="r"
+                                                [checked]="matchRole(r)" (change)="onRoleChange($event)">
+                                            <span class="role-name">{{r}}</span>
+                                        </label>
+                                    </div>
+
+                                    <div *ngIf="successMessage" class="alert-box success mt-3">
+                                        <i class="bi bi-check-circle"></i> {{ successMessage }}
+                                    </div>
+
+                                    <div class="form-actions mt-4">
+                                        <button class="btn-success-custom" type="submit">
+                                            <i class="bi bi-save"></i> Enregistrer les rôles
+                                        </button>
                                     </div>
                                 </form>
                             </div>
-                            <div *ngIf="msg && errorOnUserSearch" class="alert alert-danger w-auto mx-auto" role="alert">{{msg}}</div>
                         </div>
+
                     </div>
-                    <div class="col-md-6" *ngIf="userExists">
-                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
-                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-                                <h4>Mise à jour des rôles</h4>
+                </div>
+
+                <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" tabindex="0">
+                    <div class="pane-content max-w-600 mx-auto">
+                        <div class="settings-card">
+                            <div class="settings-header">
+                                <h4><i class="bi bi-key"></i> Changer de Mot de passe</h4>
                             </div>
-                            <div class="card-body">
-                                <form (ngSubmit)="updateRoles()" novalidate>
+                            <div class="settings-body">
+                                <form (ngSubmit)="onSubmitChangePassword()" #playerForm="ngForm">
+
                                     <div class="form-group">
-                                        <label for="options">Sélectionner les rôles que vous voulez attribuer à l'utilisateur {{user.username}}</label>
-                                        <div class="d-flex align-items-center">
-                                            <div class="form-check me-3" *ngFor="let r of existingRoles">
-                                                <input 
-                                                    *ngIf="matchRole(r); else unchecked"
-                                                    class="form-check-input" 
-                                                    type="checkbox" value="{{r}}" 
-                                                    id="{{r}}" 
-                                                    [value]="r"
-                                                    name="{{r}}"
-                                                    checked
-                                                    (change)="onRoleChange($event)"
-                                                    >
-                                                <ng-template #unchecked>
-                                                    <input 
-                                                        class="form-check-input" 
-                                                        type="checkbox" 
-                                                        [value]="r" 
-                                                        id="{{r}}" 
-                                                        name="{{r}}"
-                                                        (change)="onRoleChange($event)"
-                                                    >
-                                                </ng-template>
-                                                <label class="form-check-label" for="{{r}}">{{r}}</label>
-                                            </div>
-                                            <div>
-                                                <button class="btn btn-outline-success" type="submit">Valider</button>
-                                            </div>
-                                            
+                                        <label>Utilisateur</label>
+                                        <div class="input-wrapper">
+                                            <i class="bi bi-person input-icon"></i>
+                                            <input type="email" class="modern-input disabled" name="username_one"
+                                                [(ngModel)]="userChange.username" readonly>
                                         </div>
-                                    </div> 
-                                    <div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">
-                                        {{ successMessage }}
-                                    </div>                                      
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Mot de passe actuel</label>
+                                        <div class="input-wrapper">
+                                            <i class="bi bi-unlock input-icon"></i>
+                                            <input type="password" class="modern-input"
+                                                placeholder="Mot de passe actuel" name="passwordActuel"
+                                                [(ngModel)]="passwordActual" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row-inputs">
+                                        <div class="form-group">
+                                            <label>Nouveau</label>
+                                            <div class="input-wrapper">
+                                                <i class="bi bi-lock input-icon"></i>
+                                                <input type="password" class="modern-input" placeholder="Nouveau"
+                                                    name="password" [(ngModel)]="userChange.password" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Confirmation</label>
+                                            <div class="input-wrapper">
+                                                <i class="bi bi-shield-check input-icon"></i>
+                                                <input type="password" class="modern-input" placeholder="Confirmer"
+                                                    name="confirmation" [(ngModel)]="passwordConfirmation" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn-primary-custom w-100 mt-3"
+                                        [disabled]="!arePasswordsMatching() || !playerForm.form.valid">
+                                        <i class="bi bi-arrow-repeat"></i> Mettre à jour
+                                    </button>
                                 </form>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
-            <div class="container mt-4">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
-                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-                                <h4>Changer de Mot passe</h4>
+
+                <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" tabindex="0">
+                    <div class="pane-content max-w-600 mx-auto">
+                        <div class="settings-card">
+                            <div class="settings-header">
+                                <h4><i class="bi bi-ticket-detailed"></i> Configuration Token</h4>
                             </div>
-                            <div class="card-body">
-                                <form class="login-form" (ngSubmit)="onSubmitChangePassword()" #playerForm="ngForm">
-                                    <input type="email" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="userChange.username" readonly>
-            
-                                    <input type="password" 
-                                            class="ng-untouched ng-pristine form-control"
-                                            [ngClass]="['form-control', appComponent.colorMode]"
-                                            placeholder="Mot de passe actuel" name="passwordActuel" 
-                                            [(ngModel)]="passwordActual" required>
-            
-                                    <input type="password" 
-                                            class="ng-untouched ng-pristine form-control"
-                                            [ngClass]="['form-control', appComponent.colorMode]"
-                                            placeholder="Nouveau mot de passe" name="password" 
-                                            [(ngModel)]="userChange.password" required>
-                                        
-                                    <input type="password" 
-                                            class="ng-untouched ng-pristine form-control"
-                                            [ngClass]="['form-control', appComponent.colorMode]"
-                                            placeholder="Confirmation du mot de passe" name="confirmation" 
-                                            [(ngModel)]="passwordConfirmation" required>
-                                    
-                                    <!-- <button (click)="researchUser(username)" class="btn btn-custom-submit" [disabled]="!username" [hidden]="submitted">Rechercher l'utilisateur</button>        -->
-                                    
-                                    <button class="btn btn-custom-submit" [disabled]="!arePasswordsMatching() || !playerForm.form.valid"> Changer de mot passe</button>
+                            <div class="settings-body">
+                                <form (ngSubmit)="onSubmitToken()" #tokenForm="ngForm">
+                                    <div class="form-group">
+                                        <label>Token Actuel</label>
+                                        <textarea class="modern-input disabled code-font" rows="2" name="tokenActuel"
+                                            [(ngModel)]="token" readonly></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Nouveau Token</label>
+                                        <textarea class="modern-input code-font" rows="3" placeholder="glpat-..."
+                                            name="token" [(ngModel)]="userChange.token" required></textarea>
+                                    </div>
+
+                                    <div *ngIf="tokenMsg" class="alert-box success mt-3">
+                                        <i class="bi bi-check-circle"></i> {{ tokenMsg }}
+                                    </div>
+
+                                    <button class="btn-primary-custom w-100 mt-3"
+                                        [disabled]="!areTokenRight() || !tokenForm.form.valid">
+                                        <i class="bi bi-save"></i> Enregistrer
+                                    </button>
                                 </form>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="account-tab-pane" role="tabpanel" aria-labelledby="account-tab" tabindex="0">
-            <div class="container mt-4">
-                <app-create-account></app-create-account>
-            </div>  
-        </div>
-        <div *ngIf="userService.hasRole('TEACHER')" class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
-            <div class="container mt-4">
-                <div class="row">
-                    <div class="col-md-6" *ngIf="userService.hasRole('TEACHER')">
-                        <div class="card" [ngClass]="['card', appComponent.colorMode]">
-                            <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-                                <h4>Changer de Token</h4>
-                            </div>
-                            <div class="card-body">
-                                <form class="login-form" (ngSubmit)="onSubmitToken()" #tokenForm="ngForm">
-            
-                                    <textarea class="ng-untouched ng-pristine form-control" 
-                                            [ngClass]="['form-control', appComponent.colorMode]"
-                                            placeholder="Token actuel" name="tokenActuel" rows="3" cols="50"
-                                            [(ngModel)]="token" readonly>
-                                    </textarea>
-            
-                                    <textarea class="ng-untouched ng-pristine form-control mt-2"
-                                            [ngClass]="['form-control', appComponent.colorMode]"
-                                            placeholder="Nouveau token" name="token" rows="3" cols="50"
-                                            [(ngModel)]="userChange.token" required>
-                                    </textarea>
-                                    
-                                    <button class="btn btn-custom-submit mt-2" [disabled]="!areTokenRight() || !tokenForm.form.valid"> Changer de token</button>
-                                </form>
-                                <div *ngIf="tokenMsg" class="alert alert-success mt-3" role="alert">
-                                    {{ tokenMsg }}
-                                </div> 
+
+                <div class="tab-pane fade" id="account-tab-pane" role="tabpanel" tabindex="0">
+                    <div class="pane-content">
+                        <div class="settings-card">
+                            <div class="settings-body">
+                                <app-create-account></app-create-account>
                             </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
-        <!-- <div class="tab-pane fade" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab" tabindex="0">...</div> -->
-      </div>
-</div>
 
-<ng-template class="container mt-4" #nonAdmin>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="card" [ngClass]="['card', appComponent.colorMode]">
-                <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-                    <h4>Changer de Mot passe</h4>
+        <ng-template #nonAdmin>
+            <div class="pane-content max-w-600 mx-auto mt-4">
+
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h4><i class="bi bi-key"></i> Changer de Mot de passe</h4>
+                    </div>
+                    <div class="settings-body">
+                        <form (ngSubmit)="onSubmitChangePassword()" #playerForm="ngForm">
+
+                            <div class="form-group">
+                                <label>Utilisateur</label>
+                                <div class="input-wrapper">
+                                    <i class="bi bi-person input-icon"></i>
+                                    <input type="email" class="modern-input disabled" name="username_one"
+                                        [(ngModel)]="userChange.username" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Mot de passe actuel</label>
+                                <div class="input-wrapper">
+                                    <i class="bi bi-unlock input-icon"></i>
+                                    <input type="password" class="modern-input" placeholder="Mot de passe actuel"
+                                        name="passwordActuel" [(ngModel)]="passwordActual" required>
+                                </div>
+                            </div>
+
+                            <div class="row-inputs">
+                                <div class="form-group">
+                                    <label>Nouveau</label>
+                                    <div class="input-wrapper">
+                                        <i class="bi bi-lock input-icon"></i>
+                                        <input type="password" class="modern-input" placeholder="Nouveau"
+                                            name="password" [(ngModel)]="userChange.password" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirmation</label>
+                                    <div class="input-wrapper">
+                                        <i class="bi bi-shield-check input-icon"></i>
+                                        <input type="password" class="modern-input" placeholder="Confirmer"
+                                            name="confirmation" [(ngModel)]="passwordConfirmation" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary-custom w-100 mt-3"
+                                [disabled]="!arePasswordsMatching() || !playerForm.form.valid">
+                                <i class="bi bi-arrow-repeat"></i> Mettre à jour
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <form class="login-form" (ngSubmit)="onSubmitChangePassword()" #playerForm="ngForm">
-                        <input type="email" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Nom d'utilisateur" name="username_one" [(ngModel)]="userChange.username" readonly>
 
-                        <input type="password" 
-                                class="ng-untouched ng-pristine form-control"
-                                [ngClass]="['form-control', appComponent.colorMode]"
-                                placeholder="Mot de passe actuel" name="passwordActuel" 
-                                [(ngModel)]="passwordActual" required>
+                <div *ngIf="userService.hasRole('TEACHER')" class="settings-card mt-4">
+                    <div class="settings-header">
+                        <h4><i class="bi bi-ticket-detailed"></i> Configuration Token</h4>
+                    </div>
+                    <div class="settings-body">
+                        <form (ngSubmit)="onSubmitToken()" #tokenForm="ngForm">
+                            <div class="form-group">
+                                <label>Token Actuel</label>
+                                <textarea class="modern-input disabled code-font" rows="2" name="tokenActuel"
+                                    [(ngModel)]="token" readonly></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Nouveau Token</label>
+                                <textarea class="modern-input code-font" rows="3" placeholder="glpat-..." name="token"
+                                    [(ngModel)]="userChange.token" required></textarea>
+                            </div>
 
-                        <input type="password" 
-                                class="ng-untouched ng-pristine form-control"
-                                [ngClass]="['form-control', appComponent.colorMode]"
-                                placeholder="Nouveau mot de passe" name="password" 
-                                [(ngModel)]="userChange.password" required>
-                            
-                        <input type="password" 
-                                class="ng-untouched ng-pristine form-control"
-                                [ngClass]="['form-control', appComponent.colorMode]"
-                                placeholder="Confirmation du mot de passe" name="confirmation" 
-                                [(ngModel)]="passwordConfirmation" required>
-                        
-                        <!-- <button (click)="researchUser(username)" class="btn btn-custom-submit" [disabled]="!username" [hidden]="submitted">Rechercher l'utilisateur</button>        -->
-                        
-                        <button class="btn btn-custom-submit" [disabled]="!arePasswordsMatching() || !playerForm.form.valid"> Changer de mot passe</button>
-                    </form>
+                            <div *ngIf="tokenMsg" class="alert-box success mt-3">
+                                <i class="bi bi-check-circle"></i> {{ tokenMsg }}
+                            </div>
+
+                            <button class="btn-primary-custom w-100 mt-3"
+                                [disabled]="!areTokenRight() || !tokenForm.form.valid">
+                                <i class="bi bi-save"></i> Enregistrer
+                            </button>
+                        </form>
+                    </div>
                 </div>
+
             </div>
-        </div>
-        <div class="col-md-6" *ngIf="userService.hasRole('TEACHER')">
-            <div class="card" [ngClass]="['card', appComponent.colorMode]">
-                <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-                    <h4>Changer de Token</h4>
-                </div>
-                <div class="card-body">
-                    <form class="login-form" (ngSubmit)="onSubmitToken()" #tokenForm="ngForm">
+        </ng-template>
 
-                        <textarea class="ng-untouched ng-pristine form-control"
-                                [ngClass]="['form-control', appComponent.colorMode]"
-                                placeholder="Token actuel" name="tokenActuel" rows="3" cols="50"
-                                [(ngModel)]="token" readonly>
-                        </textarea>
-
-                        <textarea class="ng-untouched ng-pristine form-control mt-2"
-                                [ngClass]="['form-control', appComponent.colorMode]" 
-                                placeholder="Nouveau token" name="token" rows="3" cols="50"
-                                [(ngModel)]="userChange.token" required>
-                        </textarea>
-                        
-                        <button class="btn btn-custom-submit mt-2" [disabled]="!areTokenRight() || !tokenForm.form.valid"> Changer de token</button>
-                    </form>
-                    <div *ngIf="tokenMsg" class="alert alert-success mt-3" role="alert">
-                        {{ tokenMsg }}
-                    </div> 
-                </div>
-            </div>
-        </div>
     </div>
-</ng-template>
+</div>

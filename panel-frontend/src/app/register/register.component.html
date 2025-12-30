@@ -1,96 +1,125 @@
-<div class="register-container">
-    <img src="./assets/images/pngegg.png" width="80" height="80">
-    <h2>Créer un compte</h2>
+<div class="auth-container fade-in">
 
-    <!-- Success message -->
-    <div *ngIf="successMsg" class="alert alert-success">
-        <i class="bi bi-check-circle-fill me-2"></i>{{ successMsg }}
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="logo-wrapper">
+                <img src="./assets/images/pngegg.png" alt="Logo" class="app-logo">
+            </div>
+            <h2>Créer un compte</h2>
+            <p class="subtitle">Rejoignez la plateforme de gestion de projets</p>
+        </div>
+
+        <div *ngIf="successMsg" class="alert-box success mb-4 fade-in">
+            <i class="bi bi-check-circle-fill"></i> {{ successMsg }}
+        </div>
+
+        <div *ngIf="errorMsg" class="alert-box error mb-4 fade-in">
+            <i class="bi bi-exclamation-triangle-fill"></i> {{ errorMsg }}
+        </div>
+
+        <div *ngIf="loading" class="loading-overlay fade-in">
+            <div class="spinner"></div>
+            <p>Création du compte...</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm" class="auth-form" [class.blurred]="loading">
+
+            <div class="form-group">
+                <label>Je suis un :</label>
+                <div class="role-grid">
+
+                    <label class="role-card" [class.active]="selectedRole === 'STUDENT'">
+                        <input type="radio" name="role" value="STUDENT" [(ngModel)]="selectedRole"
+                            (change)="selectRole('STUDENT')" hidden>
+                        <div class="role-icon"><i class="bi bi-backpack"></i></div>
+                        <div class="role-label">Étudiant</div>
+                        <div class="check-icon" *ngIf="selectedRole === 'STUDENT'"><i
+                                class="bi bi-check-circle-fill"></i></div>
+                    </label>
+
+                    <label class="role-card" [class.active]="selectedRole === 'TEACHER'">
+                        <input type="radio" name="role" value="TEACHER" [(ngModel)]="selectedRole"
+                            (change)="selectRole('TEACHER')" hidden>
+                        <div class="role-icon"><i class="bi bi-easel"></i></div>
+                        <div class="role-label">Enseignant</div>
+                        <div class="check-icon" *ngIf="selectedRole === 'TEACHER'"><i
+                                class="bi bi-check-circle-fill"></i></div>
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nom d'utilisateur</label>
+                <div class="input-wrapper">
+                    <i class="bi bi-person-badge input-icon"></i>
+                    <input type="text" class="modern-input" name="username" placeholder="Ex: E12345"
+                        [(ngModel)]="user.username" required #username="ngModel">
+                </div>
+                <small class="error-text fade-in" *ngIf="username.invalid && (username.dirty || username.touched)">
+                    Nom d'utilisateur requis.
+                </small>
+            </div>
+
+            <div class="row-inputs">
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" class="modern-input" name="firstname" placeholder="Ex: Jean"
+                            [(ngModel)]="user.firstname" required #firstname="ngModel">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nom</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" class="modern-input" name="lastname" placeholder="Ex: Dupont"
+                            [(ngModel)]="user.lastname" required #lastname="ngModel">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <div class="input-wrapper">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input type="password" class="modern-input" name="password" placeholder="••••••••"
+                        [(ngModel)]="user.password" required #password="ngModel">
+                </div>
+                <small class="error-text fade-in" *ngIf="password.invalid && (password.dirty || password.touched)">
+                    Mot de passe requis.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Confirmer le mot de passe</label>
+                <div class="input-wrapper">
+                    <i class="bi bi-shield-lock input-icon"></i>
+                    <input type="password" class="modern-input" name="confirmPassword" placeholder="••••••••"
+                        [(ngModel)]="confirmPassword" required #confirmPwd="ngModel">
+                </div>
+                <small class="error-text fade-in"
+                    *ngIf="confirmPwd.invalid && (confirmPwd.dirty || confirmPwd.touched)">
+                    Confirmation requise.
+                </small>
+            </div>
+
+            <button type="submit" class="btn-primary-custom w-100 mt-2"
+                [disabled]="!registerForm.form.valid || loading">
+                <i class="bi bi-person-plus"></i> Créer mon compte
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-link">
+                <span>Vous avez déjà un compte ?</span>
+                <a routerLink="/login" class="highlight">Se connecter</a>
+            </div>
+        </div>
+
     </div>
-
-    <!-- Error message -->
-    <div *ngIf="errorMsg" class="alert alert-danger">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMsg }}
-    </div>
-
-    <!-- Loading spinner -->
-    <div *ngIf="loading" class="spinner-container">
-        <div class="spinner"></div>
-        <p>Création du compte en cours...</p>
-    </div>
-
-    <!-- Role selection -->
-    <div class="role-selection mb-4">
-        <label class="form-label">Type de compte</label>
-        <div class="btn-group w-100" role="group">
-            <input type="radio" class="btn-check" name="role" id="studentRole" value="STUDENT"
-                [(ngModel)]="selectedRole" (change)="selectRole('STUDENT')" />
-            <label class="btn btn-outline-primary" for="studentRole">
-                <i class="bi bi-person me-2"></i>Étudiant
-            </label>
-
-            <input type="radio" class="btn-check" name="role" id="teacherRole" value="TEACHER"
-                [(ngModel)]="selectedRole" (change)="selectRole('TEACHER')" />
-            <label class="btn btn-outline-primary" for="teacherRole">
-                <i class="bi bi-person-badge me-2"></i>Enseignant
-            </label>
-        </div>
-    </div>
-
-    <!-- Registration form -->
-    <form class="register-form" (ngSubmit)="onSubmit()" #registerForm="ngForm">
-        <div class="mb-3">
-            <label for="username" class="form-label">Nom d'utilisateur *</label>
-            <input type="text" class="form-control" id="username" name="username" placeholder="Ex: john.doe"
-                [(ngModel)]="user.username" required #username="ngModel" />
-            <div [hidden]="username.valid || username.pristine" class="alert alert-danger mt-2">
-                Nom d'utilisateur requis
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="firstname" class="form-label">Prénom *</label>
-            <input type="text" class="form-control" id="firstname" name="firstname" placeholder="Ex: John"
-                [(ngModel)]="user.firstname" required #firstname="ngModel" />
-            <div [hidden]="firstname.valid || firstname.pristine" class="alert alert-danger mt-2">
-                Prénom requis
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="lastname" class="form-label">Nom *</label>
-            <input type="text" class="form-control" id="lastname" name="lastname" placeholder="Ex: Doe"
-                [(ngModel)]="user.lastname" required #lastname="ngModel" />
-            <div [hidden]="lastname.valid || lastname.pristine" class="alert alert-danger mt-2">
-                Nom requis
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="password" class="form-label">Mot de passe *</label>
-            <input type="password" class="form-control" id="password" name="password"
-                placeholder="Entrez votre mot de passe" [(ngModel)]="user.password" required #password="ngModel" />
-            <div [hidden]="password.valid || password.pristine" class="alert alert-danger mt-2">
-                Mot de passe requis
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="confirmPassword" class="form-label">Confirmer le mot de passe *</label>
-            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
-                placeholder="Confirmez votre mot de passe" [(ngModel)]="confirmPassword" required
-                #confirmPwd="ngModel" />
-            <div [hidden]="confirmPwd.valid || confirmPwd.pristine" class="alert alert-danger mt-2">
-                Confirmation du mot de passe requise
-            </div>
-        </div>
-
-        <button type="submit" class="btn btn-custom-submit mt-3" [disabled]="!registerForm.form.valid || loading">
-            <i class="bi bi-person-plus me-2"></i>Créer mon compte
-        </button>
-    </form>
-
-    <p class="mt-3">
-        Vous avez déjà un compte ?
-        <a routerLink="/login">Se connecter</a>
-    </p>
 </div>

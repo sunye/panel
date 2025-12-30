@@ -1,30 +1,69 @@
-<div class="alert-container">
-  <div *ngIf="sessionEndMsg" class="alert alert-danger custom-alert">
-    {{ sessionEndMsg }}
-  </div>
-</div>
+<div class="auth-container fade-in">
 
-<div class="login-container" [ngClass]="['login-container', appComponent.colorMode]">
-  <img src="./assets/images/pngegg.png" width="80" height="80">
-  <h2 [ngClass]="['h2', appComponent.colorMode]">Connexion</h2>
-  <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
-
-  <!-- Affichage du spinner de chargement quand 'loading' est true -->
-  <div *ngIf="loading" class="spinner-container">
-    <div class="spinner"></div>
-    <p>Connexion en cours...</p>
+  <div class="alert-wrapper" *ngIf="sessionEndMsg">
+    <div class="alert-box error">
+      <i class="bi bi-exclamation-octagon"></i> {{ sessionEndMsg }}
+    </div>
   </div>
 
-  <form class="login-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
-    <input type="email" class="form-control" [ngClass]="['form-control', appComponent.colorMode]" name="username"
-      #mail="ngModel" placeholder="Nom d'utilisateur" [(ngModel)]="user.username" required>
-    <!-- TODO changer Email si c'est pas le truc use pour se connecter avec le password -->
-    <div [hidden]="mail.valid || mail.pristine" class="alert alert-danger">Nom d'utilisateur requis</div>
-    <input type="password" [ngClass]="['form-control', appComponent.colorMode]" class="form-control" name="password"
-      placeholder="Mot de passe" [(ngModel)]="user.password" required>
-    <button type="submit" class="btn btn-custom-submit mt-3" [disabled]="!playerForm.form.valid">Se Connecter</button>
-  </form>
-  <p>Mot de passe oublié ? <a routerLink="/resetPassword"><br>Cliquez ici</a> pour changer de mot de passe</p>
-  <p>Pas encore de compte ? <a routerLink="/register"><br>Créer un compte</a></p>
+  <div class="auth-card">
 
+    <div class="auth-header">
+      <div class="logo-wrapper">
+        <img src="./assets/images/pngegg.png" alt="Logo" class="app-logo">
+      </div>
+      <h2>Bienvenue</h2>
+      <p class="subtitle">Connectez-vous à votre espace</p>
+    </div>
+
+    <div *ngIf="msg" class="alert-box error mb-4 fade-in">
+      <i class="bi bi-x-circle"></i> {{ msg }}
+    </div>
+
+    <div *ngIf="loading" class="loading-overlay fade-in">
+      <div class="spinner"></div>
+      <p>Connexion en cours...</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #playerForm="ngForm" class="auth-form" [class.blurred]="loading">
+
+      <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <div class="input-wrapper">
+          <i class="bi bi-person input-icon"></i>
+          <input type="text" class="modern-input" name="username" #mail="ngModel" [(ngModel)]="user.username"
+            placeholder="Ex: E12345" required>
+        </div>
+        <small class="error-text fade-in" *ngIf="mail.invalid && (mail.dirty || mail.touched)">
+          Le nom d'utilisateur est requis.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <div class="input-wrapper">
+          <i class="bi bi-lock input-icon"></i>
+          <input type="password" class="modern-input" name="password" [(ngModel)]="user.password" placeholder="••••••••"
+            required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary-custom w-100" [disabled]="!playerForm.form.valid || loading">
+        Se Connecter <i class="bi bi-arrow-right"></i>
+      </button>
+
+    </form>
+
+    <div class="auth-footer">
+      <div class="footer-link">
+        <a routerLink="/resetPassword">Mot de passe oublié ?</a>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-link">
+        <span>Pas encore de compte ?</span>
+        <a routerLink="/register" class="highlight">Créer un compte</a>
+      </div>
+    </div>
+
+  </div>
 </div>

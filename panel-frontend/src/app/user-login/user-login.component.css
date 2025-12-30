@@ -1,110 +1,277 @@
-p {
-    margin-top: 5%;
+/* --- Variables --- */
+:host {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-page: #f3f4f6;
+    --bg-input: #f9fafb;
+    --border-color: #e5e7eb;
+    --text-main: #1f2937;
+    --text-light: #6b7280;
+    --radius: 16px;
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
-.ng-invalid:not(form) {
-    border-left: 5px solid #dc3545;
-}
-
-.btn-custom-submit {
-    background-color: #198754; 
-    border-color: #198754;  
-}
-
-
-.btn-custom-submit:disabled {
-    color: white;
-    background-color: #198754 ;  
-    border-color: #198754 ;      
-    opacity: 1 ; 
-}
-
-
-.btn-custom-submit:enabled {
-    background-color: #198754 ;
-    border-color: #198754 ;
-}
-
-.btn-custom-submit:enabled:hover {
-    background-color: #198754 ;  
-    border-color: #198754 ; 
-}
-
-.ng-valid[required], .ng-valid.required {
-    border-left: 5px solid #198754;
-}
-
-.login-container {
-    padding: 20px; 
-    margin: 10px auto; 
-    width: 400px; 
-}
-
-
-input.form-control:focus {
-    border-color: #198754; 
-    box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
-}
-
-
-.spinner-container {
+/* Page Container (Centrage vertical/horizontal) */
+.auth-container {
+    min-height: 100vh;
     display: flex;
-    justify-content: center;   
-    align-items: center;      
-    height: 100%;              
-    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-page);
+    /* Optionnel : petit dégradé de fond subtil */
+    background-image: linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%);
+    padding: 1rem;
 }
-  
+
+/* Alert Wrapper (fixé en haut ou au dessus de la carte) */
+.alert-wrapper {
+    margin-bottom: 1.5rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* --- AUTH CARD --- */
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header & Logo */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo-wrapper {
+    margin-bottom: 1rem;
+}
+
+.app-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    /* Petite ombre portée sur le logo pour le style */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.auth-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.subtitle {
+    margin: 5px 0 0;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* --- FORM --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.modern-input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    /* Espace pour l'icône */
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-input);
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.modern-input:focus {
+    border-color: var(--primary);
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.modern-input:focus+.input-icon {
+    color: var(--primary);
+}
+
+/* Validation Styling (Angular classes) */
+.modern-input.ng-invalid.ng-touched {
+    border-color: #ef4444;
+}
+
+.modern-input.ng-invalid.ng-touched:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: block;
+}
+
+/* --- BUTTONS --- */
+.w-100 {
+    width: 100%;
+}
+
+.btn-primary-custom {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary-custom:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary-custom:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* --- LINKS FOOTER --- */
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.footer-link {
+    margin: 10px 0;
+    color: var(--text-light);
+}
+
+.footer-link a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-link a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.footer-link a.highlight {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.footer-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 15px 0;
+}
+
+/* --- ALERTS --- */
+.alert-box {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-box.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+/* --- SPINNER / LOADING STATE --- */
+.loading-overlay {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
 .spinner {
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-top: 4px solid #198754;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e0e7ff;
+    border-top-color: var(--primary);
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
     animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-  
-.spinner-container p {
-    margin-left: 10px;
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-
-.login-container.dark {
-    color:  var(--color);
-    background-color: var(--background-color);
-    box-shadow: 0 0 10px var(--shadow-color);
+.blurred {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
-.form-control.dark {
-    color: var(--color);
-    background-color: var(--background-color-input);
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
 }
 
-.form-control.dark::placeholder {
-    color: var(--color);
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.h2.dark {
-    color: var(--color);
-}
-
-.alert-container {
-    width: 100%; 
-    text-align: center; 
-}
-  
-.custom-alert {
-    display: inline-block;
-    text-align: center;
-}
-  
-
-  
-
-
-  
+/* Dark mode fallback (si tu veux garder le support legacy) */
+/* J'ai traduit tes classes .dark en variables CSS si tu utilises un thème global */
+/* Pour l'instant, le style ci-dessus est forcé en "Light/Clean mode" car c'est le standard SaaS */
