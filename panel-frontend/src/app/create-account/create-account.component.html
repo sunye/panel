@@ -1,22 +1,87 @@
-<div class="card w-50" [ngClass]="['card', appComponent.colorMode]">
-  <div class="card-header" [ngClass]="['card-header', appComponent.colorMode]">
-    <h4>Création de Compte</h4>
+<div class="creation-container fade-in">
+
+  <div *ngIf="msg" class="alert-box error mb-4">
+    <i class="bi bi-exclamation-triangle-fill"></i> {{msg}}
   </div>
-  <div class="card-body">
-    <div *ngIf="msg" class="alert alert-danger">{{msg}}</div>
-    <form class="login-form" (ngSubmit)="onSubmit()" [formGroup]="profileForm">
-      <input type="email" name="username"  class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Nom d'utilisateur" formControlName="username" required>
-      <input type="email" name="firstname" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Prénom" formControlName="firstname" required>
-      <input type="email" name="lastname"  class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Nom" formControlName="lastname" required>
-      
-      <input type="password" formControlName="password" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Mot de passe" required>
-      <input type="password" formControlName="confirmPassword" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Confirmation du mot de passe" required>
-      <div *ngIf="passwordMatchError" class="alert alert-danger">Les mots de passe ne correspondent pas. Veuillez réessayer.</div>
-      <input type="password" name="token" class="ng-untouched ng-pristine form-control" [ngClass]="['form-control', appComponent.colorMode]" placeholder="Token" formControlName="token" required>
-      <div *ngIf="successMessage" class="alert alert-success">{{successMessage}}</div>
-      <button type="submit" class="btn btn-custom-submit" [disabled]="!profileForm.valid">Créer un compte</button>
-    </form>
-  </div>
+
+  <form (ngSubmit)="onSubmit()" [formGroup]="profileForm">
+
+    <div class="form-section">
+      <h5 class="section-title">Informations Personnelles</h5>
+
+      <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <div class="input-wrapper">
+          <i class="bi bi-person-badge input-icon"></i>
+          <input type="email" class="modern-input" placeholder="Ex: T_DUPONT" formControlName="username" required>
+        </div>
+      </div>
+
+      <div class="row-inputs">
+        <div class="form-group">
+          <label>Prénom</label>
+          <div class="input-wrapper">
+            <i class="bi bi-person input-icon"></i>
+            <input type="text" class="modern-input" placeholder="Prénom" formControlName="firstname" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <div class="input-wrapper">
+            <i class="bi bi-person input-icon"></i>
+            <input type="text" class="modern-input" placeholder="Nom" formControlName="lastname" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="form-section">
+      <h5 class="section-title">Sécurité & Accès</h5>
+
+      <div class="row-inputs">
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <div class="input-wrapper">
+            <i class="bi bi-lock input-icon"></i>
+            <input type="password" class="modern-input" placeholder="Mot de passe" formControlName="password" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirmation</label>
+          <div class="input-wrapper">
+            <i class="bi bi-shield-check input-icon"></i>
+            <input type="password" class="modern-input" placeholder="Confirmer" formControlName="confirmPassword"
+              required>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="passwordMatchError" class="alert-box error mb-3">
+        <i class="bi bi-x-circle"></i> Les mots de passe ne correspondent pas.
+      </div>
+
+      <div class="form-group">
+        <label>Token GitLab (Optionnel)</label>
+        <div class="input-wrapper">
+          <i class="bi bi-ticket-detailed input-icon"></i>
+          <input type="password" class="modern-input code-font" placeholder="glpat-..." formControlName="token"
+            required>
+        </div>
+        <small class="hint-text">Token nécessaire pour les interactions automatiques avec GitLab.</small>
+      </div>
+    </div>
+
+    <div *ngIf="successMessage" class="alert-box success mt-4">
+      <i class="bi bi-check-circle-fill"></i> {{successMessage}}
+    </div>
+
+    <div class="form-actions mt-4">
+      <button type="submit" class="btn-primary-custom w-100" [disabled]="!profileForm.valid">
+        <i class="bi bi-person-plus-fill"></i> Créer le compte Enseignant
+      </button>
+    </div>
+
+  </form>
 </div>
-
-

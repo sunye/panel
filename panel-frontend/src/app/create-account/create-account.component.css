@@ -1,65 +1,194 @@
-p {
-    margin-top: 5%;
+/* --- Variables & Reset --- */
+:host {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-input: #f9fafb;
+    --border-color: #e5e7eb;
+    --text-main: #1f2937;
+    --text-light: #6b7280;
+    --success: #10b981;
+    --danger: #ef4444;
 }
 
-.ng-invalid:not(form) {
-    border-left: 5px solid #dc3545;
+.creation-container {
+    max-width: 700px;
+    margin: 0 auto;
 }
 
-.btn-custom-submit {
-    background-color: #198754; 
-    border-color: #198754;  
+/* Typography */
+.section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
 }
 
+.divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 1.5rem 0;
+}
 
-.btn-custom-submit:disabled {
+/* --- FORMS --- */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.row-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+.modern-input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-input);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: all 0.2s;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.modern-input:focus {
+    border-color: var(--primary);
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Validation Visuals (Angular classes) */
+.modern-input.ng-invalid.ng-touched {
+    border-color: var(--danger);
+}
+
+.modern-input.ng-valid.ng-touched {
+    border-color: var(--success);
+}
+
+.code-font {
+    font-family: monospace;
+}
+
+.hint-text {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 5px;
+    display: block;
+}
+
+/* --- BUTTONS --- */
+.w-100 {
+    width: 100%;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.btn-primary-custom {
+    background: var(--primary);
     color: white;
-    background-color: #198754 ;  
-    border-color: #198754 ;      
-    opacity: 1 ; 
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
 }
 
-
-.btn-custom-submit:enabled {
-    background-color: #198754 ;
-    border-color: #198754 ;
+.btn-primary-custom:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
 }
 
-.btn-custom-submit:enabled:hover {
-    background-color: #198754 ;  
-    border-color: #198754 ; 
+.btn-primary-custom:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
 }
 
-.ng-valid[required], .ng-valid.required {
-    border-left: 5px solid #198754;
+/* --- ALERTS --- */
+.alert-box {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.login-container {
-    padding: 20px; 
-    margin: 10px auto; 
-    width: 400px; 
+.alert-box.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
 }
 
-input.form-control:focus {
-    border-color: #198754; 
-    box-shadow: 0 0 0 0.01rem rgba(25, 135, 84, 0.25); 
+.alert-box.success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
 }
 
-.form-control.dark {
-    color: var(--color);
-    background-color: var(--background-color-input);
+.mb-3 {
+    margin-bottom: 1rem;
 }
 
-.form-control.dark::placeholder {
-    color: var(--color);
+.mb-4 {
+    margin-bottom: 1.5rem;
 }
 
-.login-container.dark {
-    color:  var(--color);
-    background-color: var(--background-color);
-    box-shadow: 0 0 10px var(--shadow-color);
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.4s ease-out;
 }
 
-.h2.dark {
-    color: var(--color);
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .row-inputs {
+        grid-template-columns: 1fr;
+    }
 }
