@@ -1,189 +1,387 @@
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.2em 0.6em;
-    font-size: 0.875rem;
-    font-weight: 600;
-    border-radius: 20px;
-    padding-right: 10px;
-    text-decoration: none;
-    color: white;
+/* --- Variables & Reset --- */
+:host {
+  --primary: #4f46e5;
+  --bg-page: #f3f4f6;
+  --border-color: #e5e7eb;
+  --text-main: #1f2937;
+  --text-light: #6b7280;
+  --radius: 16px;
+
+  /* Status Colors */
+  --s-success: #10b981;
+  --s-success-bg: #d1fae5;
+  --s-failed: #ef4444;
+  --s-failed-bg: #fee2e2;
+  --s-running: #3b82f6;
+  --s-running-bg: #dbeafe;
+  --s-skipped: #6b7280;
+  --s-skipped-bg: #f3f4f6;
+  --s-canceled: #374151;
+  --s-canceled-bg: #e5e7eb;
 }
 
-.link {
-  text-decoration: none;
-  border-radius: 5px;
-  background-color: #ececef;
-  color: #626168;
-  /* background-color: #28272d;
-  color: #bfbfc3; */
-  padding: 0.1em 0.1em;
+.profile-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: 'Inter', sans-serif;
 }
 
-.status-badge.success {
-  background-color: #0d532a;
-}
-.status-badge.failed {
-  background-color: #8d1300;
-}
-.status-badge.skipped {
-  background-color: #64646c;
-}
-.status-badge.canceled {
-  background-color: #64646c;
-}
-.status-badge.running {
-  background-color: #63a6e9;
-}
-.status-badge.created {
-  background-color: #64646c;
-}
-
-.status-badge svg {
-  width: 1.2em;
-  height: 1.2em;
-  margin-right: 0.4em;
-  border-radius: 10px;
-  fill: white;
-  padding: 2px;
-  stroke-width: 1;
-  stroke: white;
-}
-
-th {
-  background-color: #1abc9c;
-  color: white;
-  text-align: center;
-}
-
-td {
-  text-align: center;
-}
-
-.table-section {
-  width: 45%; 
-}
-
-.pipelineLogo {
-  background-color: blueviolet;
-}
-
-.pipelineLogo.canceled {
-  background-color: #1f1e24;
-}
-.pipelineLogo.skipped {
-  background-color: #1f1e24;
-}
-.pipelineLogo.failed {
-  background-color: #f77f6c;
-}
-.pipelineLogo.success {
-  background-color: #52b87a;
-}
-.pipelineLogo.running {
-  background-color: #033464;
-}
-.pipelineLogo.created {
-  background-color: #1f1e24;
-  border-color: #1f1e24
-}
-
-.duration {
-  margin-left: 2px;
-  margin-right: 2px;
-}
-
-td {
-  text-align: center; /* Centre le contenu dans la cellule */
-  vertical-align: middle; /* Centre verticalement dans la cellule */
-}
-
-th {
-  background-color: #198754;
-  color: white;
-  text-align: center;
-}
-
-tr {
-  text-align: center;
-}
-
-tr:first-child th:first-child {
-  border-top-left-radius: 15px; 
-}
-
-tr:first-child th:last-child {
-  border-top-right-radius: 15px; 
-}
-
-tr:last-child td:first-child {
-  border-bottom-left-radius: 15px; 
-}
-
-tr:last-child td:last-child {
-  border-bottom-right-radius: 15px; 
-}
-td.head {
-  background-color: #198754 !important;
-  color: white !important;
-  text-align: center;
-  font-weight: bold;
-  width: 20%;
-}
-
-.param {
-  border-top-right-radius: 7.5px;
-  border-bottom-right-radius: 7.5px;
-  border-top-left-radius: 7.5px;
-  border-bottom-left-radius: 7.5px;
-  float: right;
-}
-
-.bandeau {
-  display: inline-block;
-  vertical-align: middle;
-  margin: 0px;
-}
-
-table {
-  width: 100%;
-  border-collapse: separate; 
-  border-spacing: 0; 
-  border-radius: 15px; 
-  overflow: hidden; 
-  background: white; 
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
-}
-
-h3 {
-  margin-bottom: 10px;
-}
-
-.goToProject {
-  margin-bottom: 6px;
-}
-
-p {
+/* Header */
+.profile-header {
   display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.header-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  color: var(--primary);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.header-text p {
+  margin: 4px 0 0;
+  color: var(--text-light);
+}
+
+/* Main Card */
+.profile-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.padding-0 {
+  padding: 0;
+}
+
+/* --- PIPELINE SUMMARY --- */
+.pipeline-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+  justify-content: space-between;
   align-items: center;
 }
 
-.bandeau {
-  display: inline-block;
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-item .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* Status Badge Large */
+.status-badge-lg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.status-badge-lg:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.svg-wrapper svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Status Colors (Text & BG) */
+.status-badge-lg.success {
+  background: var(--s-success);
+  color: white;
+}
+
+.status-badge-lg.failed {
+  background: var(--s-failed);
+  color: white;
+}
+
+.status-badge-lg.running {
+  background: var(--s-running);
+  color: white;
+}
+
+.status-badge-lg.canceled,
+.status-badge-lg.skipped {
+  background: var(--s-skipped);
+  color: white;
+}
+
+/* Commit Box */
+.commit-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.commit-sha {
+  font-family: monospace;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  background: #e0e7ff;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.commit-msg {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.commit-author {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* Duration */
+.duration-badge {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- JOBS TABLE --- */
+.jobs-container {
+  padding: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.count-badge {
+  background: #e0e7ff;
+  color: var(--primary);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.table-responsive-box {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modern-table th {
+  background: #f9fafb;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modern-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.95rem;
   vertical-align: middle;
-  margin: 0px;
 }
 
-
-.caption.dark {
-  color: var(--color);
+.modern-table tr:last-child td {
+  border-bottom: none;
 }
 
-.caption.bright {
-  color: var(--color);
+.fw-600 {
+  font-weight: 600;
+  color: var(--text-main);
 }
 
-.d.dark {
-  fill: var(--color)
+.stage-badge {
+  background: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
+/* Job Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.status-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.status-pill.success {
+  background: var(--s-success-bg);
+  color: #065f46;
+}
+
+.status-pill.failed {
+  background: var(--s-failed-bg);
+  color: #991b1b;
+}
+
+.status-pill.running {
+  background: var(--s-running-bg);
+  color: #1e40af;
+}
+
+.status-pill.skipped {
+  background: var(--s-skipped-bg);
+  color: #374151;
+}
+
+.status-pill.canceled {
+  background: var(--s-canceled-bg);
+  color: #1f2937;
+}
+
+.status-pill.created {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.status-pill:hover {
+  opacity: 0.8;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-light);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #d1d5db;
+}
+
+/* Alert */
+.alert-box {
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.alert-box.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .pipeline-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .commit-box {
+    max-width: 100%;
+  }
+}
