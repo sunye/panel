@@ -1,5 +1,54 @@
-2025-12-30 21:20:22 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-30 21:20:22 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
-2025-12-30 21:20:26 ERROR [i.q.r.Application] (Quarkus Main Thread) Port 8082 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
-2025-12-30 21:20:26 WARN  [i.q.r.Application] (Quarkus Main Thread) Use 'ss -anop | grep 8082' or 'netstat -anop | grep 8082' to identify the process occupying the port.
-2025-12-30 21:20:26 WARN  [i.q.r.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.
+2025-12-31 15:38:40 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.http.cors.allow-credentials" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-31 15:38:40 WARN  [i.q.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.mailer.auth" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-12-31 15:38:43 INFO  [i.quarkus] (Quarkus Main Thread) backend-quarkus 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.15.1) started in 7.813s. Listening on: http://localhost:8082
+2025-12-31 15:38:43 INFO  [i.quarkus] (Quarkus Main Thread) Profile local activated. Live Coding activated.
+2025-12-31 15:38:43 INFO  [i.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, jdbc-h2, jdbc-mysql, jdbc-postgresql, mailer, narayana-jta, qute, rest, rest-client, rest-client-jackson, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, spring-data-jpa, spring-di, vertx]
+2025-12-31 15:39:34 INFO  [c.c.UserController] (executor-thread-1) login with username: admin
+2025-12-31 15:39:35 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:39:36 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:39:41 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.559s 
+2025-12-31 15:39:41 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:39:44 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:39:47 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.457s 
+2025-12-31 15:39:47 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-31 15:40:14 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-31 15:40:28 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.552s 
+2025-12-31 15:40:28 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:40:30 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-31 15:40:33 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.575s 
+2025-12-31 15:40:33 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:40:33 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:40:33 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:40:35 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:40:35 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:40:47 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.545s 
+2025-12-31 15:40:47 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:41:40 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:41:51 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.608s 
+2025-12-31 15:41:51 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:41:51 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:42:09 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:42:11 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.541s 
+2025-12-31 15:42:22 INFO  [c.c.UserController] (executor-thread-1) getGitLabConfig for username: admin
+2025-12-31 15:42:23 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:42:24 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.500s 
+2025-12-31 15:42:24 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:42:26 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:42:35 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.623s 
+2025-12-31 15:42:35 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:42:35 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:42:45 INFO  [c.c.UserController] (executor-thread-1) get user for username: admin
+2025-12-31 15:46:01 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.580s 
+2025-12-31 15:46:01 INFO  [c.c.UserController] (executor-thread-1) get user for username: admin
+2025-12-31 15:46:05 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:46:05 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:46:05 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:46:07 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.599s 
+2025-12-31 15:46:07 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:46:08 INFO  [c.c.UserController] (executor-thread-1) get user for username: admin
+2025-12-31 15:46:18 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.373s 
+2025-12-31 15:46:18 INFO  [c.c.UserController] (executor-thread-1) get user for username: E12345
+2025-12-31 15:48:37 INFO  [c.c.UserController] (executor-thread-1) get user for username: admin
+2025-12-31 15:48:40 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.565s 
+2025-12-31 15:48:40 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:48:40 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits

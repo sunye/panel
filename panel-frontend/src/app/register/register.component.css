@@ -1,4 +1,4 @@
-/* --- Variables & Reset (Identique Login) --- */
+/* --- Variables & Reset --- */
 :host {
     --primary: #4f46e5;
     --primary-hover: #4338ca;
@@ -11,29 +11,33 @@
     --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
+/* Page Container - Centered Layout */
 .auth-container {
-    min-height: 100vh;
+    min-height: calc(100vh - 80px);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     background-color: var(--bg-page);
-    background-image: linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%);
-    padding: 2rem 1rem;
+    padding: 0rem 1rem;
 }
 
+/* --- AUTH CARD --- */
 .auth-card {
     background: white;
     width: 100%;
-    max-width: 480px;
-    /* Un peu plus large que le login */
+    max-width: 500px;
+    /* Slightly wider for registration to fit side-by-side inputs better */
     padding: 2.5rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
     border: 1px solid white;
     position: relative;
+    /* Ensure no external margins disrupt centering */
+    margin: 0;
 }
 
-/* Header */
+/* Header & Logo */
 .auth-header {
     text-align: center;
     margin-bottom: 2rem;
@@ -63,12 +67,12 @@
     font-size: 0.95rem;
 }
 
-/* --- ROLE SELECTION (New) --- */
+/* --- ROLE SELECTION --- */
 .role-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .role-card {
@@ -80,17 +84,23 @@
     transition: all 0.2s;
     position: relative;
     background: var(--bg-input);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .role-card:hover {
     background: white;
     border-color: #a5b4fc;
+    /* Light indigo */
     transform: translateY(-2px);
 }
 
 .role-card.active {
     border-color: var(--primary);
     background: #e0e7ff;
+    /* Very light indigo */
     color: var(--primary);
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
 }
@@ -98,7 +108,7 @@
 .role-icon {
     font-size: 1.8rem;
     margin-bottom: 0.5rem;
-    color: #6b7280;
+    color: #9ca3af;
     transition: color 0.2s;
 }
 
@@ -132,6 +142,7 @@
     color: var(--text-main);
 }
 
+/* Side-by-side inputs (Firstname / Lastname) */
 .row-inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -149,11 +160,13 @@
     transform: translateY(-50%);
     color: #9ca3af;
     font-size: 1.1rem;
+    transition: color 0.2s;
 }
 
 .modern-input {
     width: 100%;
     padding: 12px 15px 12px 45px;
+    /* Space for icon */
     border: 2px solid var(--border-color);
     border-radius: 12px;
     background: var(--bg-input);
@@ -161,6 +174,7 @@
     color: var(--text-main);
     transition: all 0.2s;
     box-sizing: border-box;
+    /* Crucial for padding calculation */
 }
 
 .modern-input:focus {
@@ -174,7 +188,7 @@
     color: var(--primary);
 }
 
-/* Validation styles */
+/* Validation Styling */
 .modern-input.ng-invalid.ng-touched {
     border-color: #ef4444;
 }
@@ -263,7 +277,7 @@
 .footer-link a {
     color: var(--text-light);
     text-decoration: none;
-    transition: 0.2s;
+    transition: color 0.2s;
 }
 
 .footer-link a.highlight {
