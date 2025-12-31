@@ -52,3 +52,216 @@
 2025-12-31 15:48:40 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.565s 
 2025-12-31 15:48:40 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
 2025-12-31 15:48:40 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:55:00 INFO  [c.c.TeachingUnitController] (executor-thread-1) getTeachingUnits
+2025-12-31 15:55:01 INFO  [c.c.UserController] (executor-thread-1) getTeachingUnits with username: admin
+2025-12-31 15:55:04 INFO  [c.c.TeachingUnitController] (executor-thread-1) getUsers with code: M2000
+2025-12-31 15:55:04 INFO  [c.c.TeachingUnitController] (executor-thread-2) getAllLabEvaluations with code: M2000
+2025-12-31 15:55:04 INFO  [c.c.TeachingUnitController] (executor-thread-3) getTeacherWithToken with code: M2000
+2025-12-31 15:55:04 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.604s 
+2025-12-31 15:55:04 INFO  [c.c.TeachingUnitController] (executor-thread-2) getTeachingUnit by code
+2025-12-31 16:02:24 INFO  [c.c.UserController] (executor-thread-2) getTeachingUnits with username: admin
+2025-12-31 16:02:26 INFO  [c.c.TeachingUnitController] (executor-thread-2) getUsers with code: X62772
+2025-12-31 16:02:26 INFO  [c.c.TeachingUnitController] (executor-thread-4) getAllLabEvaluations with code: X62772
+2025-12-31 16:02:26 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeacherWithToken with code: X62772
+2025-12-31 16:02:26 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.498s 
+2025-12-31 16:02:26 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnit by code
+2025-12-31 16:03:01 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnit by code
+2025-12-31 16:03:01 INFO  [c.c.TeachingUnitController] (executor-thread-6) getAllLabEvaluations with code: X62772
+2025-12-31 16:03:01 INFO  [c.c.TeachingUnitController] (executor-thread-7) getUsers with code: X62772
+2025-12-31 16:03:01 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.894s 
+2025-12-31 16:03:01 INFO  [c.c.TeachingUnitController] (executor-thread-7) getTeacherWithToken with code: X62772
+2025-12-31 16:03:17 INFO  [c.c.TeachingUnitController] (executor-thread-7) getUsers with code: X62772
+2025-12-31 16:03:17 INFO  [c.c.TeachingUnitController] (executor-thread-6) getAllLabEvaluations with code: X62772
+2025-12-31 16:03:17 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeacherWithToken with code: X62772
+2025-12-31 16:03:17 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.594s 
+2025-12-31 16:03:17 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnit by code
+2025-12-31 16:03:29 INFO  [c.c.UserController] (executor-thread-5) getTeachingUnits with username: admin
+2025-12-31 16:03:31 INFO  [c.c.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X62772
+2025-12-31 16:03:31 INFO  [c.c.TeachingUnitController] (executor-thread-6) getUsers with code: X62772
+2025-12-31 16:03:31 INFO  [c.c.TeachingUnitController] (executor-thread-7) getTeacherWithToken with code: X62772
+2025-12-31 16:03:32 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.560s 
+2025-12-31 16:03:32 INFO  [c.c.TeachingUnitController] (executor-thread-6) getTeachingUnit by code
+2025-12-31 16:03:57 INFO  [c.c.TeachingUnitController] (executor-thread-6) getUsers with code: X62772
+2025-12-31 16:03:57 INFO  [c.c.TeachingUnitController] (executor-thread-7) getTeacherWithToken with code: X62772
+2025-12-31 16:03:57 INFO  [c.c.TeachingUnitController] (executor-thread-5) getAllLabEvaluations with code: X62772
+2025-12-31 16:03:57 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.904s 
+2025-12-31 16:03:57 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnit by code
+2025-12-31 16:04:14 INFO  [c.c.UserController] (executor-thread-5) createStudentsWithTeachingUnit with Teaching Unit code: X62772
+2025-12-31 16:04:14 INFO  [c.c.TeachingUnitController] (executor-thread-5) getUsers with code: X62772
+2025-12-31 16:06:54 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.733s 
+2025-12-31 16:06:54 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnits
+2025-12-31 16:06:55 INFO  [c.c.UserController] (executor-thread-5) get user for username: admin
+2025-12-31 16:06:58 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.698s 
+2025-12-31 16:06:58 INFO  [c.c.UserController] (executor-thread-5) getTeachingUnits with username: admin
+2025-12-31 16:06:58 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnits
+2025-12-31 16:06:58 INFO  [c.c.UserController] (executor-thread-5) getTeachingUnits with username: admin
+2025-12-31 16:07:00 INFO  [c.c.TeachingUnitController] (executor-thread-5) getUsers with code: X62772
+2025-12-31 16:07:00 INFO  [c.c.TeachingUnitController] (executor-thread-8) getAllLabEvaluations with code: X62772
+2025-12-31 16:07:00 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeacherWithToken with code: X62772
+2025-12-31 16:07:01 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.783s 
+2025-12-31 16:07:01 INFO  [c.c.TeachingUnitController] (executor-thread-5) getTeachingUnit by code
+2025-12-31 16:10:57 INFO  [c.c.TeachingUnitController] (executor-thread-5) getUsers with code: X62772
+2025-12-31 16:10:57 INFO  [c.c.TeachingUnitController] (executor-thread-9) getAllLabEvaluations with code: X62772
+2025-12-31 16:10:57 INFO  [c.c.TeachingUnitController] (executor-thread-10) getTeacherWithToken with code: X62772
+2025-12-31 16:10:58 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.820s 
+2025-12-31 16:10:58 INFO  [c.c.TeachingUnitController] (executor-thread-10) getTeachingUnit by code
+2025-12-31 16:11:06 INFO  [c.c.TeachingUnitController] (executor-thread-10) getAllLabEvaluations with code: X62772
+2025-12-31 16:11:06 INFO  [c.c.TeachingUnitController] (executor-thread-10) getTeacherWithToken with code: X62772
+2025-12-31 16:11:06 INFO  [c.c.TeachingUnitController] (executor-thread-10) getTeachingUnit by code
+2025-12-31 16:11:07 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.824s 
+2025-12-31 16:11:07 INFO  [c.c.TeachingUnitController] (executor-thread-10) getUsers with code: X62772
+2025-12-31 16:13:08 INFO  [c.c.UserController] (executor-thread-10) createStudentsWithTeachingUnit with Teaching Unit code: X62772
+2025-12-31 16:13:08 INFO  [c.c.UserController] (executor-thread-11) createStudentsWithTeachingUnit with Teaching Unit code: X62772
+2025-12-31 16:13:08 INFO  [c.c.TeachingUnitController] (executor-thread-11) getUsers with code: X62772
+2025-12-31 16:13:08 INFO  [c.c.TeachingUnitController] (executor-thread-11) getUsers with code: X62772
+2025-12-31 16:13:08 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.495s 
+2025-12-31 16:13:08 INFO  [c.c.UserController] (executor-thread-11) createStudentsWithTeachingUnit with Teaching Unit code: X62772
+2025-12-31 16:13:08 INFO  [c.c.TeachingUnitController] (executor-thread-11) getUsers with code: X62772
+2025-12-31 16:13:53 INFO  [c.c.UserController] (executor-thread-11) getTeachingUnits with username: admin
+2025-12-31 16:13:54 INFO  [c.c.TeachingUnitController] (executor-thread-11) getUsers with code: X123456
+2025-12-31 16:13:54 INFO  [c.c.TeachingUnitController] (executor-thread-12) getAllLabEvaluations with code: X123456
+2025-12-31 16:13:54 INFO  [c.c.TeachingUnitController] (executor-thread-13) getTeacherWithToken with code: X123456
+2025-12-31 16:13:55 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.700s 
+2025-12-31 16:13:55 INFO  [c.c.TeachingUnitController] (executor-thread-13) getTeachingUnit by code
+2025-12-31 16:14:05 INFO  [c.c.UserController] (executor-thread-13) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:14:05 INFO  [c.c.UserController] (executor-thread-12) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:14:05 INFO  [c.c.TeachingUnitController] (executor-thread-12) getUsers with code: X123456
+2025-12-31 16:14:05 INFO  [c.c.TeachingUnitController] (executor-thread-12) getUsers with code: X123456
+2025-12-31 16:14:06 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.455s 
+2025-12-31 16:14:06 INFO  [c.c.UserController] (executor-thread-12) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:14:06 INFO  [c.c.TeachingUnitController] (executor-thread-12) getUsers with code: X123456
+2025-12-31 16:14:10 INFO  [c.c.TeachingUnitController] (executor-thread-12) getTeachingUnit by code
+2025-12-31 16:14:10 INFO  [c.c.TeachingUnitController] (executor-thread-12) getAllLabEvaluations with code: X123456
+2025-12-31 16:14:10 INFO  [c.c.TeachingUnitController] (executor-thread-13) getTeacherWithToken with code: X123456
+2025-12-31 16:14:11 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.970s 
+2025-12-31 16:14:11 INFO  [c.c.TeachingUnitController] (executor-thread-12) getUsers with code: X123456
+2025-12-31 16:14:22 INFO  [c.c.UserController] (executor-thread-12) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:14:22 INFO  [c.c.UserController] (executor-thread-13) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:14:22 INFO  [c.c.TeachingUnitController] (executor-thread-13) getUsers with code: X123456
+2025-12-31 16:14:22 INFO  [c.c.TeachingUnitController] (executor-thread-13) getUsers with code: X123456
+2025-12-31 16:14:22 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.443s 
+2025-12-31 16:14:22 INFO  [c.c.UserController] (executor-thread-13) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:14:22 INFO  [c.c.TeachingUnitController] (executor-thread-13) getUsers with code: X123456
+2025-12-31 16:14:26 INFO  [c.c.UserController] (executor-thread-13) getTeachingUnits with username: admin
+2025-12-31 16:15:07 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.485s 
+2025-12-31 16:15:07 INFO  [c.c.TeachingUnitController] (executor-thread-13) createTeachingUnit with code: M2001
+2025-12-31 16:15:07 INFO  [c.c.UserController] (executor-thread-13) addUserToTeachingUnit with username: admin and code :M2001
+2025-12-31 16:15:07 INFO  [c.c.UserController] (executor-thread-13) getTeachingUnits with username: admin
+2025-12-31 16:15:41 INFO  [c.c.TeachingUnitController] (executor-thread-13) getAllLabEvaluations with code: M2001
+2025-12-31 16:15:41 INFO  [c.c.TeachingUnitController] (executor-thread-14) getUsers with code: M2001
+2025-12-31 16:15:41 INFO  [c.c.TeachingUnitController] (executor-thread-15) getTeacherWithToken with code: M2001
+2025-12-31 16:15:42 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.856s 
+2025-12-31 16:15:42 INFO  [c.c.TeachingUnitController] (executor-thread-15) getTeachingUnit by code
+2025-12-31 16:15:54 INFO  [c.c.UserController] (executor-thread-15) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:15:54 INFO  [c.c.TeachingUnitController] (executor-thread-15) getUsers with code: M2001
+2025-12-31 16:16:03 INFO  [c.c.TeachingUnitController] (executor-thread-15) getAllLabEvaluations with code: M2001
+2025-12-31 16:16:03 INFO  [c.c.TeachingUnitController] (executor-thread-14) getUsers with code: M2001
+2025-12-31 16:16:03 INFO  [c.c.TeachingUnitController] (executor-thread-14) getTeacherWithToken with code: M2001
+2025-12-31 16:16:04 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.651s 
+2025-12-31 16:16:04 INFO  [c.c.TeachingUnitController] (executor-thread-14) getTeachingUnit by code
+2025-12-31 16:16:21 INFO  [c.c.UserController] (executor-thread-14) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:16:21 INFO  [c.c.TeachingUnitController] (executor-thread-14) getUsers with code: M2001
+2025-12-31 16:16:30 INFO  [c.c.TeachingUnitController] (executor-thread-14) getUsers with code: M2001
+2025-12-31 16:16:30 INFO  [c.c.TeachingUnitController] (executor-thread-15) getAllLabEvaluations with code: M2001
+2025-12-31 16:16:30 INFO  [c.c.TeachingUnitController] (executor-thread-16) getTeacherWithToken with code: M2001
+2025-12-31 16:16:31 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.699s 
+2025-12-31 16:16:31 INFO  [c.c.TeachingUnitController] (executor-thread-16) getTeachingUnit by code
+2025-12-31 16:16:44 INFO  [c.c.UserController] (executor-thread-16) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:16:44 INFO  [c.c.TeachingUnitController] (executor-thread-16) getUsers with code: M2001
+2025-12-31 16:16:52 INFO  [c.c.UserController] (executor-thread-16) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:16:52 INFO  [c.c.UserController] (executor-thread-14) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:16:52 INFO  [c.c.TeachingUnitController] (executor-thread-16) getUsers with code: M2001
+2025-12-31 16:16:52 INFO  [c.c.TeachingUnitController] (executor-thread-16) getUsers with code: M2001
+2025-12-31 16:16:52 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.519s 
+2025-12-31 16:16:52 INFO  [c.c.UserController] (executor-thread-16) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:16:52 INFO  [c.c.TeachingUnitController] (executor-thread-16) getUsers with code: M2001
+2025-12-31 16:16:55 INFO  [c.c.TeachingUnitController] (executor-thread-16) getTeachingUnit by code
+2025-12-31 16:16:55 INFO  [c.c.TeachingUnitController] (executor-thread-14) getAllLabEvaluations with code: M2001
+2025-12-31 16:16:55 INFO  [c.c.TeachingUnitController] (executor-thread-15) getTeacherWithToken with code: M2001
+2025-12-31 16:16:56 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.562s 
+2025-12-31 16:16:56 INFO  [c.c.TeachingUnitController] (executor-thread-15) getUsers with code: M2001
+2025-12-31 16:17:35 INFO  [c.c.UserController] (executor-thread-15) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:17:35 INFO  [c.c.TeachingUnitController] (executor-thread-15) getUsers with code: M2001
+2025-12-31 16:17:43 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.614s 
+2025-12-31 16:17:43 INFO  [c.c.TeachingUnitController] (executor-thread-15) rename with code: M2001, newName: ReactJS
+2025-12-31 16:17:46 INFO  [c.c.UserController] (executor-thread-15) getTeachingUnits with username: admin
+2025-12-31 16:17:47 INFO  [c.c.TeachingUnitController] (executor-thread-15) getTeachingUnit by code
+2025-12-31 16:17:47 INFO  [c.c.TeachingUnitController] (executor-thread-17) getUsers with code: M2001
+2025-12-31 16:17:47 INFO  [c.c.TeachingUnitController] (executor-thread-18) getAllLabEvaluations with code: M2001
+2025-12-31 16:17:47 INFO  [c.c.TeachingUnitController] (executor-thread-15) getTeacherWithToken with code: M2001
+2025-12-31 16:18:24 INFO  [c.c.TeachingUnitController] (executor-thread-15) getUsers with code: M2001
+2025-12-31 16:18:24 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeacherWithToken with code: M2001
+2025-12-31 16:18:24 INFO  [c.c.TeachingUnitController] (executor-thread-15) getAllLabEvaluations with code: M2001
+2025-12-31 16:18:25 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.923s 
+2025-12-31 16:18:25 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeachingUnit by code
+2025-12-31 16:18:28 INFO  [c.c.TeachingUnitController] (executor-thread-19) getUsers with code: M2001
+2025-12-31 16:18:28 INFO  [c.c.TeachingUnitController] (executor-thread-15) getAllLabEvaluations with code: M2001
+2025-12-31 16:18:28 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeacherWithToken with code: M2001
+2025-12-31 16:18:29 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.824s 
+2025-12-31 16:18:29 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeachingUnit by code
+2025-12-31 16:18:36 INFO  [c.c.UserController] (executor-thread-19) createStudentsWithTeachingUnit with Teaching Unit code: M2001
+2025-12-31 16:18:36 INFO  [c.c.TeachingUnitController] (executor-thread-19) getUsers with code: M2001
+2025-12-31 16:18:50 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.431s 
+2025-12-31 16:18:50 INFO  [c.c.UserController] (executor-thread-19) login with username: admin
+2025-12-31 16:18:51 INFO  [c.c.UserController] (executor-thread-19) getTeachingUnits with username: admin
+2025-12-31 16:18:51 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeachingUnits
+2025-12-31 16:18:54 INFO  [c.c.UserController] (executor-thread-19) getTeachingUnits with username: admin
+2025-12-31 16:18:57 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.456s 
+2025-12-31 16:18:57 INFO  [c.c.UserController] (executor-thread-19) removeUserFromTeachingUnit with username: admin and code :M2001
+2025-12-31 16:18:57 INFO  [c.c.UserController] (executor-thread-19) getTeachingUnits with username: admin
+2025-12-31 16:18:59 INFO  [c.c.TeachingUnitController] (executor-thread-19) getUsers with code: X62772
+2025-12-31 16:18:59 INFO  [c.c.TeachingUnitController] (executor-thread-20) getAllLabEvaluations with code: X62772
+2025-12-31 16:18:59 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeacherWithToken with code: X62772
+2025-12-31 16:18:59 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.581s 
+2025-12-31 16:18:59 INFO  [c.c.TeachingUnitController] (executor-thread-19) getTeachingUnit by code
+2025-12-31 16:19:14 INFO  [c.c.UserController] (executor-thread-19) createStudentsWithTeachingUnit with Teaching Unit code: X62772
+2025-12-31 16:19:14 INFO  [c.c.TeachingUnitController] (executor-thread-19) getUsers with code: X62772
+2025-12-31 16:19:22 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.522s 
+2025-12-31 16:19:22 INFO  [c.c.UserController] (executor-thread-19) getTeachingUnits with username: admin
+2025-12-31 16:19:24 INFO  [c.c.TeachingUnitController] (executor-thread-19) getUsers with code: X123456
+2025-12-31 16:19:24 INFO  [c.c.TeachingUnitController] (executor-thread-20) getAllLabEvaluations with code: X123456
+2025-12-31 16:19:24 INFO  [c.c.TeachingUnitController] (executor-thread-21) getTeacherWithToken with code: X123456
+2025-12-31 16:19:24 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.483s 
+2025-12-31 16:19:24 INFO  [c.c.TeachingUnitController] (executor-thread-21) getTeachingUnit by code
+2025-12-31 16:19:33 INFO  [c.c.UserController] (executor-thread-21) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:19:33 INFO  [c.c.TeachingUnitController] (executor-thread-21) getUsers with code: X123456
+2025-12-31 16:19:48 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.371s 
+2025-12-31 16:19:48 INFO  [c.c.UserController] (executor-thread-21) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:19:48 INFO  [c.c.TeachingUnitController] (executor-thread-21) getUsers with code: X123456
+2025-12-31 16:20:01 INFO  [c.c.UserController] (executor-thread-21) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:20:01 INFO  [c.c.TeachingUnitController] (executor-thread-21) getUsers with code: X123456
+2025-12-31 16:20:05 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.451s 
+2025-12-31 16:20:05 INFO  [c.c.UserController] (executor-thread-21) getTeachingUnits with username: admin
+2025-12-31 16:20:07 INFO  [c.c.TeachingUnitController] (executor-thread-21) getUsers with code: M2000
+2025-12-31 16:20:07 INFO  [c.c.TeachingUnitController] (executor-thread-22) getTeachingUnit by code
+2025-12-31 16:20:07 INFO  [c.c.TeachingUnitController] (executor-thread-23) getTeacherWithToken with code: M2000
+2025-12-31 16:20:07 INFO  [c.c.TeachingUnitController] (executor-thread-24) getAllLabEvaluations with code: M2000
+2025-12-31 16:20:29 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.479s 
+2025-12-31 16:20:29 INFO  [c.c.UserController] (executor-thread-23) createStudentsWithTeachingUnit with Teaching Unit code: M2000
+2025-12-31 16:20:29 INFO  [c.c.TeachingUnitController] (executor-thread-23) getUsers with code: M2000
+2025-12-31 16:20:53 INFO  [c.c.TeachingUnitController] (executor-thread-23) getUsers with code: M2000
+2025-12-31 16:20:53 INFO  [c.c.TeachingUnitController] (executor-thread-23) getAllLabEvaluations with code: M2000
+2025-12-31 16:20:53 INFO  [c.c.TeachingUnitController] (executor-thread-23) getTeacherWithToken with code: M2000
+2025-12-31 16:20:54 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.723s 
+2025-12-31 16:20:54 INFO  [c.c.TeachingUnitController] (executor-thread-23) getTeachingUnit by code
+2025-12-31 16:21:10 INFO  [c.c.UserController] (executor-thread-23) createStudentsWithTeachingUnit with Teaching Unit code: M2000
+2025-12-31 16:21:10 INFO  [c.c.TeachingUnitController] (executor-thread-23) getUsers with code: M2000
+2025-12-31 16:22:39 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.624s 
+2025-12-31 16:22:39 INFO  [c.c.UserController] (executor-thread-23) getTeachingUnits with username: admin
+2025-12-31 16:22:40 INFO  [c.c.TeachingUnitController] (executor-thread-23) getUsers with code: X62772
+2025-12-31 16:22:40 INFO  [c.c.TeachingUnitController] (executor-thread-25) getTeachingUnit by code
+2025-12-31 16:22:40 INFO  [c.c.TeachingUnitController] (executor-thread-26) getAllLabEvaluations with code: X62772
+2025-12-31 16:22:40 INFO  [c.c.TeachingUnitController] (executor-thread-27) getTeacherWithToken with code: X62772
+2025-12-31 16:22:43 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.464s 
+2025-12-31 16:22:43 INFO  [c.c.UserController] (executor-thread-27) getTeachingUnits with username: admin
+2025-12-31 16:22:45 INFO  [c.c.TeachingUnitController] (executor-thread-27) getTeachingUnit by code
+2025-12-31 16:22:45 INFO  [c.c.TeachingUnitController] (executor-thread-26) getTeacherWithToken with code: X123456
+2025-12-31 16:22:45 INFO  [c.c.TeachingUnitController] (executor-thread-25) getAllLabEvaluations with code: X123456
+2025-12-31 16:22:45 INFO  [c.c.TeachingUnitController] (executor-thread-23) getUsers with code: X123456
+2025-12-31 16:23:17 INFO  [c.c.UserController] (executor-thread-28) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:23:17 INFO  [c.c.UserController] (executor-thread-23) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:23:17 INFO  [c.c.TeachingUnitController] (executor-thread-28) getUsers with code: X123456
+2025-12-31 16:23:17 INFO  [c.c.TeachingUnitController] (executor-thread-28) getUsers with code: X123456
+2025-12-31 16:23:17 INFO  [i.q.d.d.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Files changed but restart not needed - notified extensions in: 0.459s 
+2025-12-31 16:23:17 INFO  [c.c.UserController] (executor-thread-28) createStudentsWithTeachingUnit with Teaching Unit code: X123456
+2025-12-31 16:23:17 INFO  [c.c.TeachingUnitController] (executor-thread-28) getUsers with code: X123456

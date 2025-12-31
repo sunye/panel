@@ -175,35 +175,92 @@
         </div>
 
         <div class="settings-card">
-          <div class="settings-header">
-            <h4><i class="bi bi-person-plus"></i> Inscription</h4>
-            <button class="btn-icon-toggle" (click)="selectedForm = 2" [class.active]="selectedForm === 2">
-              <i class="bi bi-chevron-down"></i>
-            </button>
-          </div>
-          <div class="settings-body">
-            <p class="text-light-sm mb-3">Ajoutez un étudiant via son numéro. Un compte sera créé s'il n'existe pas.</p>
+          <div class="settings-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="margin: 0;"><i class="bi bi-person-plus"></i> Inscription</h4>
 
-            <form
-              (ngSubmit)="addUserToTeachingUnit(tempFormData.prenom, tempFormData.nom, tempFormData.number, tempFormData.number)"
-              #AddUserForm="ngForm">
-              <div class="form-group">
-                <input type="text" class="modern-input" name="number" [(ngModel)]="tempFormData.number" required
-                  placeholder="N° Étudiant" />
-              </div>
-              <div class="row-inputs">
-                <input type="text" class="modern-input" name="lastname" [(ngModel)]="tempFormData.nom" required
-                  placeholder="Nom" />
-                <input type="text" class="modern-input" name="firstname" [(ngModel)]="tempFormData.prenom" required
-                  placeholder="Prénom" />
-              </div>
-
-              <div *ngIf="error && selectedForm === 2" class="alert-box error mt-2">{{ error }}</div>
-
-              <button class="btn-success-custom w-100 mt-3" [disabled]="!AddUserForm.valid">
-                <i class="bi bi-plus-lg"></i> Inscrire l'étudiant
+            <div style="background: #eef2ff; padding: 3px; border-radius: 6px; display: flex; gap: 2px;">
+              <button (click)="inscriptionMode = 'MANUAL'"
+                [style.background]="inscriptionMode === 'MANUAL' ? 'white' : 'transparent'"
+                [style.color]="inscriptionMode === 'MANUAL' ? '#4f46e5' : '#6b7280'"
+                [style.boxShadow]="inscriptionMode === 'MANUAL' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none'"
+                style="border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
+                Manuel
               </button>
-            </form>
+              <button (click)="inscriptionMode = 'CSV'"
+                [style.background]="inscriptionMode === 'CSV' ? 'white' : 'transparent'"
+                [style.color]="inscriptionMode === 'CSV' ? '#4f46e5' : '#6b7280'"
+                [style.boxShadow]="inscriptionMode === 'CSV' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none'"
+                style="border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
+                CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-body">
+
+            <div *ngIf="inscriptionMode === 'MANUAL'">
+              <p class="text-light-sm mb-3">Ajoutez un étudiant via son numéro.</p>
+
+              <form
+                (ngSubmit)="addUserToTeachingUnit(tempFormData.prenom, tempFormData.nom, tempFormData.number, tempFormData.number)"
+                #AddUserForm="ngForm">
+                <div class="form-group">
+                  <input type="text" class="modern-input" name="number" [(ngModel)]="tempFormData.number" required
+                    placeholder="N° Étudiant" />
+                </div>
+                <div class="row-inputs">
+                  <input type="text" class="modern-input" name="lastname" [(ngModel)]="tempFormData.nom" required
+                    placeholder="Nom" />
+                  <input type="text" class="modern-input" name="firstname" [(ngModel)]="tempFormData.prenom" required
+                    placeholder="Prénom" />
+                </div>
+
+                <div *ngIf="error && selectedForm === 2" class="alert-box error mt-2">{{ error }}</div>
+
+                <button class="btn-success-custom w-100 mt-3" [disabled]="!AddUserForm.valid"
+                  style="background-color: #198754; color: white; border: none; padding: 10px; border-radius: 8px; width: 100%;">
+                  <i class="bi bi-plus-lg"></i> Inscrire l'étudiant
+                </button>
+              </form>
+            </div>
+
+            <div *ngIf="inscriptionMode === 'CSV'" class="fade-in">
+              <div
+                style="border: 2px dashed #e5e7eb; border-radius: 8px; padding: 1.5rem; text-align: center; background: #f9fafb; margin-bottom: 10px;">
+                <i class="bi bi-filetype-csv"
+                  style="font-size: 2rem; color: #4f46e5; margin-bottom: 0.5rem; display: block;"></i>
+
+                <input type="file" #fileInput (change)="onFileSelected($event)" accept=".csv" style="display: none;">
+
+                <button type="button" (click)="fileInput.click()"
+                  style="background: white; border: 1px solid #d1d5db; color: #374151; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-weight: 500;">
+                  Choisir un fichier
+                </button>
+
+                <div *ngIf="selectedFileName"
+                  style="margin-top: 10px; font-size: 0.8rem; color: #198754; background: #fff; padding: 4px; border-radius: 4px; border: 1px solid #bbf7d0;">
+                  <i class="bi bi-check-circle-fill"></i> {{ selectedFileName }}
+                </div>
+              </div>
+
+              <div *ngIf="csvStudents.length > 0">
+                <div style="text-align: center; font-size: 0.8rem; color: #6b7280; margin-bottom: 5px;">
+                  <strong>{{ csvStudents.length }}</strong> étudiants détectés
+                </div>
+                <button (click)="processCsvImport()" class="btn-success-custom w-100"
+                  style="background-color: #198754; color: white; border: none; padding: 10px; border-radius: 8px; width: 100%;">
+                  <i class="bi bi-upload"></i> Lancer l'importation
+                </button>
+              </div>
+
+              <div
+                style="margin-top: 15px; background: #1e293b; color: #e2e8f0; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 0.75rem;">
+                <div style="color: #94a3b8; font-size: 0.7rem; margin-bottom: 4px;">FORMAT CSV ATTENDU :</div>
+                E12345,Dupont,Jean<br>
+                E67890,Martin,Alice
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -214,7 +271,6 @@
           <h3>
             <i class="bi bi-people"></i> Étudiants inscrits
             <span class="badge-count">{{ teachingUnitStudent.length }}</span>
-
           </h3>
           <button class="btn-danger-custom" [disabled]="!tempUserSelected"
             (click)="removeUserFromTeachingUnit(tempUserSelected.username)">

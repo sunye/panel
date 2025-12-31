@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgFor, NgIf, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -15,7 +15,7 @@ import { LoginServiceService } from '../services/login-service.service';
   templateUrl: './teaching-unit.component.html',
   styleUrl: './teaching-unit.component.css',
 })
-export class TeachingUnitComponent {
+export class TeachingUnitComponent implements OnInit {
   labEvaluations: any[] = [];
   code: string | null | undefined;
 
@@ -46,6 +46,11 @@ export class TeachingUnitComponent {
   totalPages: number = 0; // Total number of pages
   displayedEvaluations: any[] = [];
 
+  // --- NOUVELLES VARIABLES POUR L'IMPORT CSV ---
+  inscriptionMode: 'MANUAL' | 'CSV' = 'MANUAL';
+  selectedFileName: string | null = null;
+  csvStudents: any[] = [];
+
   constructor(
     public router: Router,
     private route: ActivatedRoute,
@@ -53,7 +58,7 @@ export class TeachingUnitComponent {
     public userService: UserServiceService,
     public appComponent: AppComponent,
     public loginService: LoginServiceService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.labEvaluations = [];
@@ -114,17 +119,13 @@ export class TeachingUnitComponent {
 
   // Check if the evaluation corresponds to the selected label
   isStatusMatching(evaluation: any): boolean {
-    //const currentDate = new Date();
     switch (this.selectedStatus) {
       case 'expired':
         return this.isExpired(evaluation.startDate, evaluation.endDate);
-      //return new Date(evaluation.endDate) < currentDate;
       case 'ongoing':
         return this.isOngoing(evaluation.startDate, evaluation.endDate);
-      //return new Date(evaluation.startDate) <= currentDate && new Date(evaluation.endDate) >= currentDate;
       case 'upcoming':
         return this.isUpcoming(evaluation.startDate, evaluation.endDate);
-      //return new Date(evaluation.startDate) > currentDate;
       default:
         return true;
     }
@@ -133,7 +134,6 @@ export class TeachingUnitComponent {
   isExpired(startDate: string, endDate: string): boolean {
     const today = new Date();
     const end = new Date(endDate);
-
     today.setHours(0, 0, 0, 0);
     end.setHours(0, 0, 0, 0);
     return end < today;
@@ -143,7 +143,6 @@ export class TeachingUnitComponent {
     const today = new Date();
     const start = new Date(startDate);
     const end = new Date(endDate);
-
     today.setHours(0, 0, 0, 0);
     start.setHours(0, 0, 0, 0);
     end.setHours(0, 0, 0, 0);
@@ -153,13 +152,11 @@ export class TeachingUnitComponent {
   isUpcoming(startDate: string, endDate: string): boolean {
     const today = new Date();
     const start = new Date(startDate);
-
     today.setHours(0, 0, 0, 0);
     start.setHours(0, 0, 0, 0);
     return start > today;
   }
 
-  // Reset label filter
   clearStatusFilter() {
     this.selectedStatus = '';
     this.filterLabEvaluations();
@@ -167,7 +164,6 @@ export class TeachingUnitComponent {
 
   goToProject(code: string | undefined): void {
     localStorage.setItem('teachingUnitCode', this.code!);
-
     this.router.navigate(['/lab-evaluation'], { queryParams: { id: code } });
   }
 
@@ -196,7 +192,6 @@ export class TeachingUnitComponent {
         } else {
           console.log("Erreur lors de la récupèration de l'UE " + code);
         }
-
         this.error = error;
       }
     );
@@ -204,10 +199,10 @@ export class TeachingUnitComponent {
   }
 
   getTeachingUnitUsers(code: string | undefined | null) {
-    // Retrieve the list of students linked to the teaching unit
     this.teachingUnitService.getTeachingUnitUsers(code!).subscribe(
       (data) => {
         console.log(data);
+        this.teachingUnitStudent = []; // Reset pour éviter duplication
         for (let i = 0; i < data.length; i++) {
           if (data[i].number != null) {
             this.teachingUnitStudent.push(data[i]);
@@ -220,7 +215,7 @@ export class TeachingUnitComponent {
         } else {
           console.log(
             "Erreur lors de la récupèration des utilisateurs présents dans l'UE " +
-              code
+            code
           );
         }
         this.error = error;
@@ -240,13 +235,11 @@ export class TeachingUnitComponent {
           console.log(error);
         }
       );
-    // Clear inputs after submit
     this.labEvaluation = {};
     this.errorMessage = undefined;
   }
 
   onDateChange(startDateEntry: string, endDateEntry: string) {
-    // Check if the dates are correct
     const startDate = new Date(startDateEntry);
     const endDate = new Date(endDateEntry);
     console.log('Lab: ', this.labEvaluation);
@@ -271,10 +264,7 @@ export class TeachingUnitComponent {
       .subscribe(
         (labEvaluation: any[]) => {
           for (let i = 0; i < labEvaluation.length; i++) {
-            console.log(labEvaluation[i]);
-            console.log(JSON.stringify(labEvaluation[i]));
             const code = labEvaluation[i]['id'];
-            console.log(code);
             const name = labEvaluation[i]['name'];
             const startDate = labEvaluation[i]['startDate'];
             const endDate = labEvaluation[i]['endDate'];
@@ -293,7 +283,7 @@ export class TeachingUnitComponent {
           } else {
             console.log(
               "Erreur lors de la récupèration des évaluations pratiques de l'UE " +
-                this.code
+              this.code
             );
           }
           this.error = error;
@@ -346,11 +336,14 @@ export class TeachingUnitComponent {
         (data) => {
           console.log(data);
           if (data) {
-            this.tempFormData.nom = null;
-            this.tempFormData.prenom = null;
-            this.tempFormData.number = null;
+            // Nettoyage uniquement en mode manuel
+            if (this.inscriptionMode === 'MANUAL') {
+              this.tempFormData.nom = null;
+              this.tempFormData.prenom = null;
+              this.tempFormData.number = null;
+            }
             this.selectedForm = 0;
-            this.teachingUnitStudent = [];
+            // On recharge la liste
             this.getTeachingUnitUsers(this.code);
           }
         },
@@ -360,7 +353,7 @@ export class TeachingUnitComponent {
           } else {
             console.log(
               "Erreur lors de la création de l'évaluation pratique dans l'UE " +
-                this.code
+              this.code
             );
           }
           this.error = error;
@@ -387,25 +380,17 @@ export class TeachingUnitComponent {
 
   convertDateToText(numerique: string): string {
     try {
-      // We decompose the yyyy-mm-dd date
       const [year, month, day] = numerique.split('-').map(Number);
-
-      // Create a Date object
       const dateObj = new Date(year, month - 1, day);
-
-      // Check that the date is valid
       if (isNaN(dateObj.getTime())) {
         throw new Error('Date invalide');
       }
-
-      // Options for formatting the date in French
       const options: Intl.DateTimeFormatOptions = {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
         year: 'numeric',
       };
-
       return dateObj.toLocaleDateString('fr-FR', options);
     } catch (error) {
       return 'Format de date invalide';
@@ -418,5 +403,69 @@ export class TeachingUnitComponent {
       (!this.loginService.hasRole('TEACHER') ||
         !this.loginService.hasRole('ADMIN'))
     );
+  }
+
+  // ==========================================
+  // --- MÉTHODES POUR L'IMPORT CSV ---
+  // ==========================================
+
+  onFileSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (file) {
+      this.selectedFileName = file.name;
+      this.csvStudents = [];
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.parseCSV(e.target.result);
+      };
+      reader.readAsText(file);
+    }
+  }
+
+  parseCSV(data: string) {
+    const lines = data.split(/\r\n|\n/);
+
+    // Détection automatique du séparateur (; ou ,)
+    let separator = ',';
+    // On regarde la première ligne non vide pour décider
+    const firstLine = lines.find(line => line.trim().length > 0);
+    if (firstLine && firstLine.includes(';')) {
+      separator = ';';
+    }
+
+    lines.forEach(line => {
+      if (!line.trim()) return;
+      const parts = line.split(separator);
+      // On attend : Identifiant, Nom, Prénom (3 colonnes)
+      if (parts.length >= 3) {
+        this.csvStudents.push({
+          number: parts[0].trim().replace(/^"|"$/g, ''),
+          lastname: parts[1].trim().replace(/^"|"$/g, ''),
+          firstname: parts[2].trim().replace(/^"|"$/g, '')
+        });
+      }
+    });
+  }
+
+  processCsvImport() {
+    if (this.csvStudents.length === 0) return;
+
+    this.csvStudents.forEach(student => {
+      this.addUserToTeachingUnit(
+        student.firstname,
+        student.lastname,
+        student.number, // Username
+        student.number  // Number
+      );
+    });
+
+    // Reset de l'interface
+    this.selectedFileName = null;
+    this.csvStudents = [];
+
+    // Petit délai pour l'UX avant de revenir au mode manuel
+    setTimeout(() => {
+      this.inscriptionMode = 'MANUAL';
+    }, 500);
   }
 }
