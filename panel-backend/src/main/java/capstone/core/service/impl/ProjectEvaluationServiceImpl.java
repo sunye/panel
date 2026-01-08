@@ -128,10 +128,6 @@ public class ProjectEvaluationServiceImpl implements ProjectEvaluationService {
             log.info("🔍 Searching for reference project by GitLab ID: " + targetId);
 
             // 2. FALLBACK: Try to find by DB ID (legacy behavior)
-            if (ref == null) {
-                log.info("🔍 Not found by GitLab ID, trying Database ID: " + targetId);
-                ref = gitProjectRepository.findById(request.getReferenceProjectId());
-            }
 
             // 3. LAST RESORT: Fetch from GitLab if not found locally
             if (ref == null) {
