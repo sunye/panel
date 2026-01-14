@@ -1,0 +1,15 @@
+GEM
+  specs:
+    asciidoctor (2.0.26)
+    asciidoctor-kroki (0.10.0)
+      asciidoctor (~> 2.0)
+
+PLATFORMS
+  arm64-darwin-24
+  ruby
+
+DEPENDENCIES
+  asciidoctor-kroki (~> 0.10.0)
+
+BUNDLED WITH
+   2.7.2

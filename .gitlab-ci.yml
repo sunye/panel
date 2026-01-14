@@ -19,7 +19,7 @@ stages:
   - deploy
 
 services:
-  - name: docker-registry.univ-nantes.fr/e206597m/capstone_tab_git/bdd_postgre:latest
+  - name: postgres:14.15-alpine
     alias: db
 
 cache:
